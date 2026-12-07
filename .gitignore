@@ -1,0 +1,42 @@
+# Python environments and generated files
+.venv/
+.venv*/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# Secrets, credentials, and local configuration
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*credentials*
+*secret*
+
+# Local review and generated runtime state
+.axiom/
+*.sqlite
+*.sqlite3
+*.db
+*.db-journal
+*.log.tmp
+*.swp
+*.tmp
+*.bak
+
+# Acquired datasets and source documents are preserved locally, not vendored.
+data/raw/**
+data/processed/**
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Raw third-party research captures; retain metadata, manifests, hashes, and scripts.
+research/phase6a/samples/**
+
+# Holdout run-specific logs are retained as evaluation evidence, not temp files.

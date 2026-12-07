@@ -1,0 +1,3 @@
+# Optional projection experiment only
+rdflib==7.5.0
+pyparsing==3.2.5
