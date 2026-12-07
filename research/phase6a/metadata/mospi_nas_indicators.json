@@ -1,0 +1,23 @@
+{
+  "name": "mospi_nas_indicators",
+  "requested_at_utc": "2026-12-07T14:25:43.147015+00:00",
+  "method": "GET",
+  "source_url": "https://api.mospi.gov.in/api/nas/getNasIndicatorList",
+  "request_url": "https://api.mospi.gov.in/api/nas/getNasIndicatorList",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 500,
+  "final_url": "https://api.mospi.gov.in/api/nas/getNasIndicatorList",
+  "content_type": "application/json; charset=utf-8",
+  "response_bytes": 52,
+  "sha256": "032848ee7d92949a3735dcc99e2a94cc8e453798f3d75353febd0f95a0ca015d",
+  "sample_path": "samples/mospi_nas_indicators.json",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:25:52 GMT",
+    "ETag": "W/\"34-ArLhw1z2s/mXoWcAEOwlPjIXnbA\"",
+    "Cache-Control": "no-store, no-cache, must-revalidate"
+  },
+  "capture": "complete"
+}

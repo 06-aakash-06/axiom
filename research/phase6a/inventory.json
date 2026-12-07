@@ -1,0 +1,503 @@
+{
+  "research_date": "2026-12-07",
+  "repository_root": "/Users/aakash/Documents/Intern-2",
+  "purpose": "Practical feasibility of official complementary economic data for CPI investigations",
+  "scope": "Read-only research; no operational source integration",
+  "datasets": [
+    {
+      "id": "kerala_des_monthly_essential_prices_86",
+      "publisher": "Department of Economics and Statistics, Government of Kerala",
+      "source_type": "Official state statistical department dataset",
+      "official_urls": [
+        "https://ecostat.kerala.gov.in/dataset/86",
+        "https://ecostat.kerala.gov.in/dataset-download/86",
+        "https://www.ecostat.kerala.gov.in/page/Prices"
+      ],
+      "access": {
+        "method": "Unauthenticated HTTPS GET of direct CSV export",
+        "http_status": 200,
+        "content_type": "text/csv; charset=UTF-8",
+        "response_bytes": 166416,
+        "retrieved_at_utc": "2026-12-07T14:53:11.432777+00:00",
+        "response_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+        "sample": "samples/verify2_kerala_monthly_essential_dataset_download.csv",
+        "metadata": "metadata/verify2_kerala_monthly_essential_dataset_download.json"
+      },
+      "schema": [
+        "Month Begin Date",
+        "Interval",
+        "Item",
+        "Current Interval Average Price",
+        "Current Interval Average Price Unit",
+        "Prev Interval Average Price",
+        "Prev Interval Average Price Unit",
+        "Prev Yr Interval Average Price",
+        "Prev Yr Interval Average Price Unit"
+      ],
+      "observed_coverage": {
+        "rows": 2215,
+        "distinct_items": 72,
+        "period_first": "2024-05",
+        "period_last": "2026-11",
+        "frequency": "Monthly",
+        "target_items": {
+          "Onion big (Kg.)": {
+            "source_dimension_id": 4500,
+            "observations": 31,
+            "missing_months": 0
+          },
+          "Onion small (Kg.)": {
+            "source_dimension_id": 4487,
+            "observations": 31,
+            "missing_months": 0
+          },
+          "Brinjal (Kg.)": {
+            "source_dimension_id": 4501,
+            "observations": 31,
+            "missing_months": 0
+          }
+        },
+        "target_periods_present": [
+          "2025-09",
+          "2025-10",
+          "2026-09",
+          "2026-10"
+        ],
+        "unit": "Rs. per labelled kg for the three target item labels"
+      },
+      "publication_context": {
+        "october_2026_row_updated_at_utc": "2026-11-02T21:49:04Z",
+        "approved_flag": 1,
+        "export_has_vintage_field": false
+      },
+      "compatibility": {
+        "target_geography": "Kerala state average",
+        "target_commodity_labels": [
+          "Onion big",
+          "Onion small",
+          "Brinjal"
+        ],
+        "qualified_for": "Contextual descriptive price comparison with Kerala CPI at monthly frequency",
+        "not_qualified_for": "Direct CPI-equivalent measure or causal explanation",
+        "limitations": [
+          "No demonstrated mapping from CPI Onion to big/small onion series",
+          "No district or market counts/weights in exported rows",
+          "DES average price is not the CPI index or inflation rate",
+          "No explicit export vintage or revision history",
+          "Dataset-specific reuse licence not found in checked pages"
+        ]
+      },
+      "evidence_stage": {
+        "dataset_discovered": true,
+        "metadata_accessed": true,
+        "sample_retrieved": true,
+        "target_geography_commodity_confirmed": true,
+        "target_time_confirmed": true,
+        "sufficient_for_narrow_descriptive_comparison": true
+      },
+      "priority": "Primary complementary source; only candidate passing state/item/month observation gate"
+    },
+    {
+      "id": "mospi_esk_wpi_item_indices",
+      "publisher": "Office of the Economic Adviser, DPIIT; API surfaced through MoSPI/eSankhyiki",
+      "official_urls": [
+        "https://api.mospi.gov.in/api/wpi/getWpiRecords"
+      ],
+      "access": {
+        "method": "Unauthenticated HTTPS GET JSON API",
+        "http_status": 200,
+        "sample_hashes": {
+          "onion": "63ec90a091b3c1752efde5b139b479cbc4f17126f426557b9c136d94bdd290ea",
+          "brinjal": "df7b295b9581949583a9dfa6fd0208d52e7d12bf8a487343a34c4f554d2c578f",
+          "crude": "2490d3ddb911a15ebda467c2e10f53338420c67b18af5712105fb4f011849159"
+        },
+        "metadata_directory": "metadata/",
+        "sample_directory": "samples/"
+      },
+      "schema": [
+        "base_year",
+        "year",
+        "month",
+        "major_group",
+        "group",
+        "sub_group",
+        "sub_sub_group",
+        "item",
+        "index_value"
+      ],
+      "observed_coverage": {
+        "frequency": "Monthly",
+        "base_year": "2022-23",
+        "period_first": "2025-01",
+        "period_last": "2026-10",
+        "observations_per_item": 22,
+        "item_codes": {
+          "Onion": "1101020103",
+          "Brinjal": "1101020104",
+          "Crude Petroleum": "1204010001"
+        },
+        "geography": "India"
+      },
+      "compatibility": {
+        "qualified_for": "National wholesale-price context",
+        "not_qualified_for": "State-level retail CPI explanation",
+        "comparison_observation": {
+          "all_india_cpi_onion_index_sep_oct_2026": [
+            142.91,
+            143.99
+          ],
+          "all_india_cpi_yoy_sep_oct_2026_pct": [
+            108.13,
+            116.22
+          ],
+          "national_wpi_onion_index_sep_oct_2026": [
+            289.0,
+            270.3
+          ],
+          "national_wpi_yoy_sep_oct_2026_pct": [
+            191.3306,
+            180.3942
+          ],
+          "interpretation": "Opposing adjacent-month movement; descriptive only"
+        },
+        "limitations": [
+          "No state or market disaggregation",
+          "Index is not rupees per kg",
+          "Wholesale basket and CPI population/weights differ",
+          "No revision status surfaced in captured response"
+        ]
+      },
+      "evidence_stage": {
+        "dataset_discovered": true,
+        "metadata_accessed": true,
+        "sample_retrieved": true,
+        "target_item_and_month_confirmed": true,
+        "target_state_confirmed": false,
+        "sufficient_for_state_causal_explanation": false
+      },
+      "priority": "Secondary context only"
+    },
+    {
+      "id": "mospi_iip_general",
+      "publisher": "Ministry of Statistics and Programme Implementation",
+      "official_urls": [
+        "https://api.mospi.gov.in/api/iip/getIIPData"
+      ],
+      "access": {
+        "http_status": 200,
+        "sample": "samples/mospi_iip_general_oct_2025_26.json",
+        "sha256": "3a80a07eb6680e6c869c7d50fd8d15a9a08758c2978c9315053ea169dd7fb16e"
+      },
+      "observed_coverage": {
+        "frequency": "Monthly",
+        "geography": "India",
+        "base_year": "2022-23",
+        "observations": [
+          {
+            "period": "2025-10",
+            "index": 111.6,
+            "growth_pct": -0.9
+          },
+          {
+            "period": "2026-10",
+            "index": 126.3,
+            "growth_pct": 13.2
+          }
+        ]
+      },
+      "compatibility": {
+        "qualified_for": "Broad national industrial context only",
+        "not_qualified_for": "Food commodity price explanation",
+        "limitations": [
+          "Volume index rather than price",
+          "No item or state observation"
+        ]
+      },
+      "priority": "Not selected"
+    },
+    {
+      "id": "mospi_isp",
+      "publisher": "Ministry of Statistics and Programme Implementation",
+      "official_urls": [
+        "https://api.mospi.gov.in/api/isp/getISPRecords"
+      ],
+      "access": {
+        "http_status": 200,
+        "sample": "samples/mospi_isp_2026_sep_oct.json",
+        "sha256": "c8c57baf8a91b838159cec385bf7c495c1f28145b198edf96df09bd443419c6e"
+      },
+      "observed_coverage": {
+        "frequency": "Monthly",
+        "base_year": "2024-25",
+        "period_latest_in_sample": "2026-09",
+        "periods_returned": [
+          "2026-09"
+        ],
+        "records": 23,
+        "geography": "India",
+        "variables": [
+          "broad_sub_sector",
+          "index",
+          "growth_rate"
+        ]
+      },
+      "compatibility": {
+        "qualified_for": "Broad national service output context",
+        "not_qualified_for": "State commodity price explanation",
+        "limitations": [
+          "Output index, not price",
+          "No item-level or state-level observations",
+          "October 2026 absent from captured query"
+        ]
+      },
+      "priority": "Not selected"
+    },
+    {
+      "id": "mospi_sppi_rail_freight",
+      "publisher": "Ministry of Statistics and Programme Implementation",
+      "official_urls": [
+        "https://api.mospi.gov.in/api/sppi/get-records"
+      ],
+      "access": {
+        "http_status": 200,
+        "sample_q1": "samples/mospi_sppi_rail_freight_2026_q1.json",
+        "sample_q2": "samples/mospi_sppi_rail_freight_2025_q2.json",
+        "sha256_q1": "6308df824ec01a013881313017892bf5196090a051598f3a54329e246dbc58ef",
+        "sha256_q2": "35ee11f57b55dec8e1644b3c062251de63f0b5714f32c9aaa38afd8165475759"
+      },
+      "observed_coverage": {
+        "frequency": "Quarterly",
+        "geography": "India",
+        "q1_2026_27_index": 103.3,
+        "q2_2026_27_index": 102.3,
+        "response_unit": "-",
+        "filter_issue": "financial_year and quarter query returned quarter values across four financial years"
+      },
+      "compatibility": {
+        "qualified_for": "National rail freight price context only",
+        "not_qualified_for": "Kerala or Tamil Nadu fresh-produce transport cost",
+        "limitations": [
+          "Quarterly and national",
+          "No commodity allocation",
+          "No state linkage",
+          "Filter behavior needs validation"
+        ]
+      },
+      "priority": "Not selected"
+    },
+    {
+      "id": "mospi_nas",
+      "publisher": "Ministry of Statistics and Programme Implementation",
+      "official_urls": [
+        "https://api.mospi.gov.in/api/nas/getNasIndicatorList"
+      ],
+      "access": {
+        "http_status": 500,
+        "sample": "samples/mospi_nas_indicators.json",
+        "sha256": "032848ee7d92949a3735dcc99e2a94cc8e453798f3d75353febd0f95a0ca015d",
+        "response_bytes": 52
+      },
+      "observed_coverage": {
+        "data_rows": 0,
+        "observations": "None retrieved"
+      },
+      "compatibility": {
+        "qualified_for": "None in this audit",
+        "not_qualified_for": "Monthly state commodity analysis",
+        "blocker": "HTTP 500 from endpoint"
+      },
+      "priority": "Blocked"
+    },
+    {
+      "id": "agmarknet_ogd_mandi_prices",
+      "publisher": "Directorate of Marketing and Inspection, Ministry of Agriculture and Farmers Welfare; catalogue surfaced through data.gov.in",
+      "official_urls": [
+        "https://data.gov.in/catalog/current-daily-price-various-commodities-various-markets-mandi",
+        "https://data.gov.in/resource/variety-wise-daily-market-prices-data-commodity",
+        "https://data.gov.in/apis/9ef84268-d588-465a-a308-a864a43d0070",
+        "https://data.gov.in/Godl"
+      ],
+      "access": {
+        "catalog_metadata": "Accessible",
+        "api_detail": "Indicated no ready API",
+        "unauthenticated_query_status": 400,
+        "response_text": "missing Authorization",
+        "sample": "samples/ogd_agmarknet_api_no_key.json",
+        "sample_sha256": "ef57418d0f0a24d74c66abc6872c2dfccc748e4b9dc39ab380c96bb5813d75e3",
+        "api_key_available": false,
+        "registration_or_key_requested": false
+      },
+      "advertised_schema": [
+        "State",
+        "District",
+        "Market",
+        "Commodity",
+        "Variety"
+      ],
+      "advertised_measure": "Daily mandi wholesale min/max/modal price",
+      "coverage": {
+        "actual_target_sample": false,
+        "target_states_items_periods_confirmed": false
+      },
+      "compatibility": {
+        "potential_use": "Market-level upstream wholesale price and possibly arrivals if accessible",
+        "not_qualified_for": "Current investigation without actual target observations",
+        "blocker": "No sample obtained through public query; authorized key/access path unresolved"
+      },
+      "licensing": "Portal publishes Government Open Data License India terms; verify exact resource conditions before redistribution",
+      "priority": "Research lead; not integrated"
+    },
+    {
+      "id": "nhb_market_price_arrival",
+      "publisher": "National Horticulture Board",
+      "official_urls": [
+        "https://www.nhb.gov.in/events/statistics/price-arrival-statistics.html",
+        "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx"
+      ],
+      "access": {
+        "public_form_loaded": true,
+        "target_submissions": 24,
+        "http_status": 200,
+        "empty_result_count": 24,
+        "sample_dir": "samples/nhb3_*",
+        "query_dimensions": [
+          "Chennai",
+          "Trivandrum",
+          "Onion",
+          "Brinjal",
+          "Sep/Oct 2025",
+          "Sep/Oct 2026"
+        ]
+      },
+      "coverage": {
+        "target_observations_retrieved": false,
+        "result": "Search Not Found! with no observation rows"
+      },
+      "compatibility": {
+        "potential_use": "Market-level price/arrival evidence if records become available",
+        "current_use": "None; empty result is not zero"
+      },
+      "priority": "Unqualified"
+    },
+    {
+      "id": "consumer_affairs_wholesale_daily",
+      "publisher": "Department of Consumer Affairs, Government of India",
+      "official_urls": [
+        "https://fcainfoweb.nic.in/Reports/DB/DBprices_W.aspx",
+        "https://fcainfoweb.nic.in/Reports/DB/DBprices.aspx",
+        "https://fcainfoweb.nic.in/reports/report_menu_web.aspx"
+      ],
+      "access": {
+        "wholesale_status": 200,
+        "wholesale_sample": "samples/dca_wholesale_daily.html",
+        "wholesale_sha256": "b27149f175f25d4a5c0faff2d1f72f7e74f6eb28d9f8bd6b7ef22ca98930198f",
+        "sample_date": "2026-12-07",
+        "onion_average_wholesale_rs_per_100kg": 4282.67,
+        "one_month_back_rs_per_100kg": 4669.79,
+        "one_year_back_rs_per_100kg": 1856.92,
+        "retail_status": "Two requests timed out",
+        "history_status": "CAPTCHA displayed; no bypass attempted"
+      },
+      "compatibility": {
+        "qualified_for": "Current all-India context only",
+        "not_qualified_for": "State-specific Sep/Oct 2026 analysis"
+      },
+      "priority": "Not selected"
+    },
+    {
+      "id": "kerala_des_crop_statistics",
+      "publisher": "Department of Economics and Statistics, Government of Kerala",
+      "official_urls": [
+        "https://ecostat.kerala.gov.in/dataset/28",
+        "https://ecostat.kerala.gov.in/publication-detail/agricultural-statistics-2024-25"
+      ],
+      "access": {
+        "metadata_pages": "HTTP 200",
+        "data_rows_sampled": false,
+        "period_in_dataset_metadata": "Annual crop area/production/yield through 2023-24; 2024-25 publication metadata available"
+      },
+      "compatibility": {
+        "potential_use": "Seasonal supply context",
+        "not_qualified_for": "Monthly 2026 movement or causal inference without actual rows"
+      },
+      "priority": "Future source research"
+    },
+    {
+      "id": "tamil_nadu_des_crop_report",
+      "publisher": "Department of Economics and Statistics, Government of Tamil Nadu",
+      "official_urls": [
+        "https://www.des.tn.gov.in/en/node/18"
+      ],
+      "access": {
+        "index_metadata": "Official index discovered",
+        "report_access": "Linked Google Drive required sign-in",
+        "sample_obtained": false,
+        "report_year": "2024-25"
+      },
+      "compatibility": {
+        "potential_use": "District crop and rainfall context if official file is accessible",
+        "not_qualified_for": "Sep/Oct 2026 monthly movement",
+        "blocker": "No credentials used; report contents not retrieved"
+      },
+      "priority": "Future source research"
+    },
+    {
+      "id": "ppac_crude_oil_and_metro_rsp",
+      "publisher": "Petroleum Planning and Analysis Cell, Ministry of Petroleum and Natural Gas",
+      "official_urls": [
+        "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20%281%29.pdf",
+        "https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/rsp-of-petrol-and-diesel-in-metro-cities-since-16-6-2017",
+        "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf"
+      ],
+      "access": {
+        "snapshot": "Pre-existing local research PDF read without modifying or re-downloading",
+        "local_path": "data/raw/publications/ppac_october.pdf",
+        "local_file_bytes": 9875340,
+        "local_sha256": "030d09c6aed0c0ff97edca430feb453b8796f65f58f0e8ceea800618a39fd945",
+        "indian_basket_usd_per_barrel": {
+          "2025-10": 65.08,
+          "2026-09": 116.09,
+          "2026-10": 119.91
+        },
+        "metro_rsp_pdf": {
+          "local_path": "data/raw/publications/retail_sample.pdf",
+          "retrieved_at_utc": "2026-12-04T15:01:14.171392+00:00",
+          "posted_date": "2026-11-06",
+          "http_status": 200,
+          "response_bytes": 3313350,
+          "sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+          "parsed_daily_rows": 3431,
+          "period_first": "2017-06-16",
+          "period_last": "2026-11-06",
+          "target_month_coverage": {
+            "2025-09": 30,
+            "2025-10": 31,
+            "2026-09": 30,
+            "2026-10": 31
+          },
+          "chennai_sep_oct_2026": {
+            "petrol_rs_per_litre": 107.77,
+            "diesel_rs_per_litre": 99.55,
+            "daily_values_constant_across_both_months": true
+          },
+          "chennai_oct_2025": {
+            "petrol_rs_per_litre": 100.8,
+            "diesel_rs_per_litre": 92.39
+          }
+        }
+      },
+      "compatibility": {
+        "potential_use": "National fuel and transport context",
+        "metro_rsp_qualification": "Daily Chennai price observations qualify as local pump-price context, but not as a population-weighted Tamil Nadu series",
+        "not_qualified_for": "Causal statewide transport-cost explanation"
+      },
+      "priority": "Complementary source in primary bounded Tamil Nadu fuel/transport diagnostic"
+    }
+  ],
+  "shortlist": [
+    "Tamil Nadu Transport CPI versus WPI crude and daily Chennai PPAC petrol/diesel RSP",
+    "Kerala Onion CPI versus Kerala DES onion big/small monthly averages",
+    "All-India onion CPI versus national WPI as a constrained wholesale-context comparison"
+  ],
+  "primary_conclusion": "For item-level food CPI, only Kerala DES passes the actual state/item-label/month observation gate. For a bounded mechanism-oriented demonstration, WPI crude and PPAC Chennai RSP provide two genuinely relevant complementary sources for TN Transport CPI, but the city/state boundary and descriptive evidence do not establish causality."
+}

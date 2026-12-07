@@ -1,0 +1,34 @@
+{
+  "name": "nhb_monthly_options_chennai_2025_10",
+  "retrieved_at_utc": "2026-12-07T14:30:39.844366+00:00",
+  "method": "POST",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "query": {
+    "center": "CHENNAI",
+    "center_code": "15",
+    "year": 2025,
+    "month": "10",
+    "category": "2",
+    "crop_trial": "Onion and Brinjal",
+    "button": "Search"
+  },
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 43316,
+  "response_sha256_before_redaction": "8023214a3d1c1a0ff4944aaa100e5ece5bc3d3eb1759b7608c71acfd5524020a",
+  "sample_path": "samples/nhb_monthly_options_chennai_2025_10.html",
+  "redacted_sha256": "ac61f8e786f34e4ba9cb059a017eee8a05aefaeefba8dc09e2cdcf79ba0089f0",
+  "note": "ASP.NET per-request state fields redacted from saved HTML; live form values retained only in memory.",
+  "sha256": "ac61f8e786f34e4ba9cb059a017eee8a05aefaeefba8dc09e2cdcf79ba0089f0",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATE",
+      "__VIEWSTATEGENERATOR",
+      "__EVENTVALIDATION",
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "redacted_hidden_fields_detected": 3,
+    "reason": "ephemeral ASP.NET form state removed from stored sample"
+  }
+}

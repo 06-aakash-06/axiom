@@ -1,0 +1,22 @@
+{
+  "name": "verify2_kerala_monthly_essential_search_onion",
+  "requested_at_utc": "2026-12-07T14:53:10.710952+00:00",
+  "method": "GET",
+  "source_url": "https://ecostat.kerala.gov.in/dataset/86?search=onion",
+  "request_url": "https://ecostat.kerala.gov.in/dataset/86?search=onion",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "curl default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://ecostat.kerala.gov.in/dataset/86?search=onion",
+  "content_type": "text/html; charset=UTF-8",
+  "response_bytes": 171937,
+  "sha256": "912ba9c29672094f5cd7dbd2ab610527fdc8200dc632e995147c677f3a97ab24",
+  "selected_headers": {
+    "Cache-Control": "no-cache, private",
+    "Date": "Mon, 07 Dec 2026 14:53:10 GMT"
+  },
+  "capture": "complete",
+  "sample_path": "samples/verify2_kerala_monthly_essential_search_onion.html"
+}

@@ -1,0 +1,37 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "task": "synthetic_hierarchy",
+  "condition": "prior_only",
+  "prompt": "Anonymous numeric relationship. Predict y from rows of pairs x,w. Modes sum, mean, min, max apply to x only. weighted_sum is sum(x*w), weighted_mean is sum(x*w)/sum(w), weighted_square is sum(x*w*w)/sum(w*w). Return one parsimonious candidate in the required JSON format. No observations are supplied. Choose a prior hypothesis.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "sum",
+          "mean",
+          "min",
+          "max",
+          "weighted_sum",
+          "weighted_mean",
+          "weighted_square"
+        ]
+      }
+    },
+    "required": [
+      "mode"
+    ],
+    "additionalProperties": false
+  },
+  "call": {
+    "response": "{\n  \"mode\": \"sum\"\n}",
+    "input_tokens": 106,
+    "output_tokens": 10,
+    "elapsed_s": 0.4170082909986377,
+    "billed_usd": 0.0
+  },
+  "proposal": {
+    "mode": "sum"
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "name": "mospi_wpi_filters_2022_23",
+  "requested_at_utc": "2026-12-07T14:25:41.570777+00:00",
+  "method": "GET",
+  "source_url": "https://api.mospi.gov.in/api/wpi/getWpiData",
+  "request_url": "https://api.mospi.gov.in/api/wpi/getWpiData?base_year=2022-23",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://api.mospi.gov.in/api/wpi/getWpiData?base_year=2022-23",
+  "content_type": "application/json; charset=utf-8",
+  "response_bytes": 198612,
+  "sha256": "1c09e2bb2041d887be607d6941ace9309ecc183153470360d2a6f16b747e838f",
+  "sample_path": "samples/mospi_wpi_filters_2022_23.json",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:25:58 GMT",
+    "ETag": "W/\"307d4-ZtiM0+ztSMVd7UESiu74WWRymV8\"",
+    "Cache-Control": "no-store, no-cache, must-revalidate"
+  },
+  "capture": "complete"
+}

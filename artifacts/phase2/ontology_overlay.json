@@ -1,0 +1,363 @@
+{
+  "rules": [
+    {
+      "schema_version": 1,
+      "namespace": "phase2-demonstration",
+      "relationship_type": "mathematical",
+      "approval": {
+        "state": "approved",
+        "reviewer": "simulated review fixture"
+      },
+      "dataset": {
+        "id": "mospi:cpi:2024",
+        "sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a"
+      },
+      "id": "axiom:cpi-rate-reconciliation",
+      "version": 1,
+      "status": "approved",
+      "expression": {
+        "op": "when",
+        "args": [
+          {
+            "op": "when",
+            "args": [
+              {
+                "op": "pct_change",
+                "args": [
+                  {
+                    "op": "field",
+                    "parameter": "x"
+                  },
+                  {
+                    "op": "lag",
+                    "parameter": 12
+                  }
+                ]
+              }
+            ],
+            "parameter": "same_release"
+          }
+        ],
+        "parameter": "matched_dimensions"
+      },
+      "applicability": [
+        "Assume index and rate print precision of 0.01 across all 2024-labelled series"
+      ],
+      "inputs": [
+        "current_index",
+        "index_lag_12"
+      ],
+      "concepts": [
+        "index",
+        "published_yoy"
+      ],
+      "dimensions": [
+        "base_year",
+        "geography",
+        "sector",
+        "category",
+        "release_basis"
+      ],
+      "counterexamples": "boundaries.json",
+      "supersedes_if_approved": null,
+      "discovery": {
+        "size": 3,
+        "pass": 3,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0030621179241453835,
+        "max_absolute_error": 0.005341130604282984,
+        "example_failures": []
+      },
+      "validation": {
+        "size": 918,
+        "pass": 918,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.003776829321882629,
+        "max_absolute_error": 0.013984551013832558,
+        "example_failures": []
+      },
+      "official_evidence": [
+        {
+          "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf#page=16",
+          "snapshot_path": "data/raw/publications/launch.pdf",
+          "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+          "page": 16,
+          "section": "CPI launch FAQ",
+          "found_text": "Inflation is calculated as the year-on-year percentage change in CPI. 𝐼 −𝐼 Inflation Rate (%) = 𝑡𝐼 𝑡−12 × 100"
+        },
+        {
+          "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf#page=4",
+          "snapshot_path": "data/raw/publications/october.pdf",
+          "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+          "page": 4,
+          "section": "Rounding note",
+          "found_text": "actual index values without rounding off. However, the indices published are rounded off to two decimal places. Therefore, higher-level indices,"
+        }
+      ],
+      "note": "Seeded demonstration history with an overly broad applicability claim. Only current observations supported it."
+    },
+    {
+      "schema_version": 1,
+      "namespace": "phase2-proposal",
+      "relationship_type": "mathematical",
+      "approval": {
+        "state": "pending_human_review"
+      },
+      "dataset": {
+        "id": "mospi:cpi:2024",
+        "sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a"
+      },
+      "id": "axiom:cpi-rate-reconciliation",
+      "version": 2,
+      "status": "methodologically_confirmed",
+      "expression": {
+        "op": "when",
+        "args": [
+          {
+            "op": "when",
+            "args": [
+              {
+                "op": "when",
+                "args": [
+                  {
+                    "op": "pct_change",
+                    "args": [
+                      {
+                        "op": "field",
+                        "parameter": "x"
+                      },
+                      {
+                        "op": "lag",
+                        "parameter": 12
+                      }
+                    ]
+                  }
+                ],
+                "parameter": "current_series"
+              }
+            ],
+            "parameter": "same_release"
+          }
+        ],
+        "parameter": "matched_dimensions"
+      },
+      "inputs": [
+        "index",
+        "index_lag_12",
+        "published_yoy"
+      ],
+      "concepts": [
+        "index",
+        "index_lag_12",
+        "published_yoy"
+      ],
+      "dimensions": [
+        "base_year",
+        "series",
+        "period",
+        "geography",
+        "sector",
+        "category",
+        "release_basis"
+      ],
+      "applicability": [
+        "Same series/base/geography/sector/category",
+        "Current series",
+        "compatible publication basis",
+        "Required lag and published target exist",
+        "0.01 printed precision"
+      ],
+      "exclusions": [
+        "Linked Back precision",
+        "missing lag",
+        "cross-series, cross-edition or cross-geography mix"
+      ],
+      "discovery": {
+        "size": 3,
+        "pass": 3,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0030621179241453835,
+        "max_absolute_error": 0.005341130604282984,
+        "example_failures": []
+      },
+      "validation": {
+        "size": 918,
+        "pass": 918,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.003776829321882629,
+        "max_absolute_error": 0.013984551013832558,
+        "example_failures": []
+      },
+      "official_evidence": [
+        {
+          "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf#page=16",
+          "snapshot_path": "data/raw/publications/launch.pdf",
+          "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+          "page": 16,
+          "section": "CPI launch FAQ",
+          "found_text": "Inflation is calculated as the year-on-year percentage change in CPI. 𝐼 −𝐼 Inflation Rate (%) = 𝑡𝐼 𝑡−12 × 100"
+        },
+        {
+          "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf#page=4",
+          "snapshot_path": "data/raw/publications/october.pdf",
+          "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+          "page": 4,
+          "section": "Rounding note",
+          "found_text": "actual index values without rounding off. However, the indices published are rounded off to two decimal places. Therefore, higher-level indices,"
+        }
+      ],
+      "counterexamples": "boundaries.json",
+      "supersedes_if_approved": "axiom:cpi-rate-reconciliation@1",
+      "approval_request": "Review scope and cited source, then approve in a separately authenticated change."
+    },
+    {
+      "schema_version": 1,
+      "namespace": "phase2-proposal",
+      "relationship_type": "mathematical",
+      "approval": {
+        "state": "pending_human_review"
+      },
+      "dataset": {
+        "id": "mospi:cpi:2024",
+        "sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a"
+      },
+      "id": "axiom:cpi-parent-index",
+      "version": 1,
+      "status": "methodologically_confirmed",
+      "expression": {
+        "op": "when",
+        "args": [
+          {
+            "op": "when",
+            "args": [
+              {
+                "op": "when",
+                "args": [
+                  {
+                    "op": "weighted_mean",
+                    "args": [
+                      {
+                        "op": "field",
+                        "parameter": "child_x"
+                      },
+                      {
+                        "op": "field",
+                        "parameter": "child_w"
+                      }
+                    ]
+                  }
+                ],
+                "parameter": "closed_partition"
+              }
+            ],
+            "parameter": "same_release"
+          }
+        ],
+        "parameter": "matched_dimensions"
+      },
+      "inputs": [
+        "child_index",
+        "child_weight",
+        "parent_index"
+      ],
+      "concepts": [
+        "child_index",
+        "child_weight",
+        "parent_index"
+      ],
+      "dimensions": [
+        "base_year",
+        "series",
+        "period",
+        "geography",
+        "sector",
+        "category",
+        "release_basis"
+      ],
+      "applicability": [
+        "One immediate-child partition in same vintage and context",
+        "positive fixed weights",
+        "weights close to parent within 1e-9"
+      ],
+      "exclusions": [
+        "missing weights or children",
+        "overlapping or partial partitions",
+        "different series or vintages",
+        "inflation contributions"
+      ],
+      "discovery": {
+        "size": 3,
+        "pass": 3,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0005532070996470869,
+        "max_absolute_error": 0.0016596212989412606,
+        "example_failures": []
+      },
+      "validation": {
+        "size": 756,
+        "pass": 756,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0018350462740965468,
+        "max_absolute_error": 0.009338664798505647,
+        "example_failures": []
+      },
+      "official_evidence": [
+        {
+          "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf#page=60",
+          "snapshot_path": "data/raw/publications/methodology.pdf",
+          "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+          "page": 60,
+          "section": "Expert Group §§4.6.2.4–5",
+          "found_text": "4.6.2.4 In practice, higher-level CPI indices are compiled as the weighted arithmetic mean of item-level indices, using expenditure shares as"
+        }
+      ],
+      "counterexamples": "boundaries.json",
+      "supersedes_if_approved": null,
+      "approval_request": "Review scope and cited source, then approve in a separately authenticated change."
+    }
+  ],
+  "trusted_operational_versions": [],
+  "events": [
+    {
+      "event": "replay_existing_version",
+      "id": "axiom:cpi-rate-reconciliation",
+      "version": 1
+    },
+    {
+      "event": "contradiction_detected",
+      "source": "official Back series",
+      "results": "boundaries.json"
+    },
+    {
+      "event": "investigate_scope",
+      "choices": {
+        "current_series": true,
+        "base_year_2024": false,
+        "exclude_one_sector": false,
+        "changed_precision_validates_back_discovery": true
+      }
+    },
+    {
+      "event": "validation_passed",
+      "with_condition": "current_series"
+    },
+    {
+      "event": "request_human_approval",
+      "id": "axiom:cpi-rate-reconciliation",
+      "version": 2
+    }
+  ],
+  "phase1_ontology_unchanged": true
+}

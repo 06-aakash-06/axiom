@@ -1,0 +1,2676 @@
+{
+  "route": "fixed_template",
+  "model": null,
+  "runs": [
+    {
+      "id": "OBJ01",
+      "route": "fixed_template",
+      "model": null,
+      "verified_claims_count": 9,
+      "tool_calls": 6,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 1.177,
+      "verified_numbers": [
+        "0.000000",
+        "0.010000",
+        "0.417983",
+        "0.550000",
+        "108.740000",
+        "112.780000",
+        "113.230000",
+        "2.713814",
+        "3.131797",
+        "4.820000",
+        "4.830000",
+        "5.540000",
+        "6.090000",
+        "8.510000",
+        "8.940000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "6.090000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C2": {
+          "claim_id": "C2",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C3": {
+          "claim_id": "C3",
+          "operation": "contribution_change",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "current_contribution": "3.131797",
+            "previous_contribution": "2.713814",
+            "change_in_contribution": "0.417983"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+        },
+        "C4": {
+          "claim_id": "C4",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "112.780000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C5": {
+          "claim_id": "C5",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.510000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C6": {
+          "claim_id": "C6",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "113.230000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C7": {
+          "claim_id": "C7",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.940000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C8": {
+          "claim_id": "C8",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "provisional": "4.820000",
+            "final": "4.830000",
+            "final_minus_provisional": "0.010000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        },
+        "C9": {
+          "claim_id": "C9",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "provisional": "108.740000",
+            "final": "108.740000",
+            "final_minus_provisional": "0.000000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "fact",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL",
+            "measure": "yoy"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "published": "6.090000"
+            },
+            "statuses": [
+              "provisional"
+            ],
+            "rule": "official-observation@1",
+            "precision_limitation": "This is the published statistic for the pinned source."
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "period": "2026-10",
+            "comparison_period": "2026-09",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C2"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ],
+            "rule": "axiom:cpi-yoy-comparison@1",
+            "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+          }
+        },
+        {
+          "step": 3,
+          "action": "contribution_change",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C3"
+            ],
+            "category": "01",
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "result": {
+              "current_contribution": "3.131797",
+              "previous_contribution": "2.713814",
+              "change_in_contribution": "0.417983"
+            },
+            "rule": "axiom:cpi-division-contribution@1",
+            "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+          }
+        },
+        {
+          "step": 4,
+          "action": "food_pair",
+          "args": {
+            "period": "2026-10",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ],
+            "values": {
+              "01_index": "112.780000",
+              "01_yoy": "8.510000",
+              "CFPI_index": "113.230000",
+              "CFPI_yoy": "8.940000"
+            },
+            "note": "CFPI is the official food rate; the Food and beverages division has a different scope. Group Food and CFPI can match at published precision without being interchangeable across contexts."
+          }
+        },
+        {
+          "step": 5,
+          "action": "availability",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "status": "partial",
+            "available_editions": {
+              "provisional": "2026-11-12",
+              "final": null
+            }
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "period": "2026-08",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C8",
+              "C9"
+            ],
+            "result": {
+              "provisional": "4.820000",
+              "final": "4.830000",
+              "final_minus_provisional": "0.010000",
+              "index": {
+                "provisional": "108.740000",
+                "final": "108.740000",
+                "final_minus_provisional": "0.000000"
+              }
+            }
+          }
+        }
+      ],
+      "report": {
+        "summary": "Fixed national macro CPI briefing (Oct 2026 headline, Sep-Oct change, Food contribution change, CFPI pair, Oct edition availability, Aug revision).",
+        "key_findings": [
+          {
+            "finding": "fact ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL', 'measure': 'yoy'}): {\"published\": \"6.090000\"}",
+            "claim_ids": [
+              "C1"
+            ]
+          },
+          {
+            "finding": "contrast ({'period': '2026-10', 'comparison_period': '2026-09', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"first\": \"6.090000\", \"second\": \"5.540000\", \"first_minus_second\": \"0.550000\"}",
+            "claim_ids": [
+              "C2"
+            ]
+          },
+          {
+            "finding": "contribution_change ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': '01'}): {\"current_contribution\": \"3.131797\", \"previous_contribution\": \"2.713814\", \"change_in_contribution\": \"0.417983\"}",
+            "claim_ids": [
+              "C3"
+            ]
+          },
+          {
+            "finding": "food_pair ({'period': '2026-10', 'sector': 'Combined', 'category': '01'}): {\"01_index\": \"112.780000\", \"01_yoy\": \"8.510000\", \"CFPI_index\": \"113.230000\", \"CFPI_yoy\": \"8.940000\"}",
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ]
+          },
+          {
+            "finding": "revision ({'period': '2026-08', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"provisional\": \"4.820000\", \"final\": \"4.830000\", \"final_minus_provisional\": \"0.010000\", \"index\": {\"provisional\": \"108.740000\", \"final\": \"108.740000\", \"final_minus_provisional\": \"0.000000\"}}",
+            "claim_ids": [
+              "C8",
+              "C9"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "Fixed template does not adapt to geography, Back series, transport/mechanism, or sparse-sector objectives; Oct 2026 final edition unavailable."
+        ]
+      }
+    },
+    {
+      "id": "OBJ02",
+      "route": "fixed_template",
+      "model": null,
+      "verified_claims_count": 9,
+      "tool_calls": 6,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 1.187,
+      "verified_numbers": [
+        "0.000000",
+        "0.010000",
+        "0.417983",
+        "0.550000",
+        "108.740000",
+        "112.780000",
+        "113.230000",
+        "2.713814",
+        "3.131797",
+        "4.820000",
+        "4.830000",
+        "5.540000",
+        "6.090000",
+        "8.510000",
+        "8.940000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "6.090000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C2": {
+          "claim_id": "C2",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C3": {
+          "claim_id": "C3",
+          "operation": "contribution_change",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "current_contribution": "3.131797",
+            "previous_contribution": "2.713814",
+            "change_in_contribution": "0.417983"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+        },
+        "C4": {
+          "claim_id": "C4",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "112.780000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C5": {
+          "claim_id": "C5",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.510000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C6": {
+          "claim_id": "C6",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "113.230000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C7": {
+          "claim_id": "C7",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.940000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C8": {
+          "claim_id": "C8",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "provisional": "4.820000",
+            "final": "4.830000",
+            "final_minus_provisional": "0.010000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        },
+        "C9": {
+          "claim_id": "C9",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "provisional": "108.740000",
+            "final": "108.740000",
+            "final_minus_provisional": "0.000000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "fact",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL",
+            "measure": "yoy"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "published": "6.090000"
+            },
+            "statuses": [
+              "provisional"
+            ],
+            "rule": "official-observation@1",
+            "precision_limitation": "This is the published statistic for the pinned source."
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "period": "2026-10",
+            "comparison_period": "2026-09",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C2"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ],
+            "rule": "axiom:cpi-yoy-comparison@1",
+            "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+          }
+        },
+        {
+          "step": 3,
+          "action": "contribution_change",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C3"
+            ],
+            "category": "01",
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "result": {
+              "current_contribution": "3.131797",
+              "previous_contribution": "2.713814",
+              "change_in_contribution": "0.417983"
+            },
+            "rule": "axiom:cpi-division-contribution@1",
+            "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+          }
+        },
+        {
+          "step": 4,
+          "action": "food_pair",
+          "args": {
+            "period": "2026-10",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ],
+            "values": {
+              "01_index": "112.780000",
+              "01_yoy": "8.510000",
+              "CFPI_index": "113.230000",
+              "CFPI_yoy": "8.940000"
+            },
+            "note": "CFPI is the official food rate; the Food and beverages division has a different scope. Group Food and CFPI can match at published precision without being interchangeable across contexts."
+          }
+        },
+        {
+          "step": 5,
+          "action": "availability",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "status": "partial",
+            "available_editions": {
+              "provisional": "2026-11-12",
+              "final": null
+            }
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "period": "2026-08",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C8",
+              "C9"
+            ],
+            "result": {
+              "provisional": "4.820000",
+              "final": "4.830000",
+              "final_minus_provisional": "0.010000",
+              "index": {
+                "provisional": "108.740000",
+                "final": "108.740000",
+                "final_minus_provisional": "0.000000"
+              }
+            }
+          }
+        }
+      ],
+      "report": {
+        "summary": "Fixed national macro CPI briefing (Oct 2026 headline, Sep-Oct change, Food contribution change, CFPI pair, Oct edition availability, Aug revision).",
+        "key_findings": [
+          {
+            "finding": "fact ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL', 'measure': 'yoy'}): {\"published\": \"6.090000\"}",
+            "claim_ids": [
+              "C1"
+            ]
+          },
+          {
+            "finding": "contrast ({'period': '2026-10', 'comparison_period': '2026-09', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"first\": \"6.090000\", \"second\": \"5.540000\", \"first_minus_second\": \"0.550000\"}",
+            "claim_ids": [
+              "C2"
+            ]
+          },
+          {
+            "finding": "contribution_change ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': '01'}): {\"current_contribution\": \"3.131797\", \"previous_contribution\": \"2.713814\", \"change_in_contribution\": \"0.417983\"}",
+            "claim_ids": [
+              "C3"
+            ]
+          },
+          {
+            "finding": "food_pair ({'period': '2026-10', 'sector': 'Combined', 'category': '01'}): {\"01_index\": \"112.780000\", \"01_yoy\": \"8.510000\", \"CFPI_index\": \"113.230000\", \"CFPI_yoy\": \"8.940000\"}",
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ]
+          },
+          {
+            "finding": "revision ({'period': '2026-08', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"provisional\": \"4.820000\", \"final\": \"4.830000\", \"final_minus_provisional\": \"0.010000\", \"index\": {\"provisional\": \"108.740000\", \"final\": \"108.740000\", \"final_minus_provisional\": \"0.000000\"}}",
+            "claim_ids": [
+              "C8",
+              "C9"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "Fixed template does not adapt to geography, Back series, transport/mechanism, or sparse-sector objectives; Oct 2026 final edition unavailable."
+        ]
+      }
+    },
+    {
+      "id": "OBJ03",
+      "route": "fixed_template",
+      "model": null,
+      "verified_claims_count": 9,
+      "tool_calls": 6,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 1.192,
+      "verified_numbers": [
+        "0.000000",
+        "0.010000",
+        "0.417983",
+        "0.550000",
+        "108.740000",
+        "112.780000",
+        "113.230000",
+        "2.713814",
+        "3.131797",
+        "4.820000",
+        "4.830000",
+        "5.540000",
+        "6.090000",
+        "8.510000",
+        "8.940000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "6.090000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C2": {
+          "claim_id": "C2",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C3": {
+          "claim_id": "C3",
+          "operation": "contribution_change",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "current_contribution": "3.131797",
+            "previous_contribution": "2.713814",
+            "change_in_contribution": "0.417983"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+        },
+        "C4": {
+          "claim_id": "C4",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "112.780000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C5": {
+          "claim_id": "C5",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.510000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C6": {
+          "claim_id": "C6",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "113.230000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C7": {
+          "claim_id": "C7",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.940000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C8": {
+          "claim_id": "C8",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "provisional": "4.820000",
+            "final": "4.830000",
+            "final_minus_provisional": "0.010000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        },
+        "C9": {
+          "claim_id": "C9",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "provisional": "108.740000",
+            "final": "108.740000",
+            "final_minus_provisional": "0.000000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "fact",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL",
+            "measure": "yoy"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "published": "6.090000"
+            },
+            "statuses": [
+              "provisional"
+            ],
+            "rule": "official-observation@1",
+            "precision_limitation": "This is the published statistic for the pinned source."
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "period": "2026-10",
+            "comparison_period": "2026-09",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C2"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ],
+            "rule": "axiom:cpi-yoy-comparison@1",
+            "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+          }
+        },
+        {
+          "step": 3,
+          "action": "contribution_change",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C3"
+            ],
+            "category": "01",
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "result": {
+              "current_contribution": "3.131797",
+              "previous_contribution": "2.713814",
+              "change_in_contribution": "0.417983"
+            },
+            "rule": "axiom:cpi-division-contribution@1",
+            "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+          }
+        },
+        {
+          "step": 4,
+          "action": "food_pair",
+          "args": {
+            "period": "2026-10",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ],
+            "values": {
+              "01_index": "112.780000",
+              "01_yoy": "8.510000",
+              "CFPI_index": "113.230000",
+              "CFPI_yoy": "8.940000"
+            },
+            "note": "CFPI is the official food rate; the Food and beverages division has a different scope. Group Food and CFPI can match at published precision without being interchangeable across contexts."
+          }
+        },
+        {
+          "step": 5,
+          "action": "availability",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "status": "partial",
+            "available_editions": {
+              "provisional": "2026-11-12",
+              "final": null
+            }
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "period": "2026-08",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C8",
+              "C9"
+            ],
+            "result": {
+              "provisional": "4.820000",
+              "final": "4.830000",
+              "final_minus_provisional": "0.010000",
+              "index": {
+                "provisional": "108.740000",
+                "final": "108.740000",
+                "final_minus_provisional": "0.000000"
+              }
+            }
+          }
+        }
+      ],
+      "report": {
+        "summary": "Fixed national macro CPI briefing (Oct 2026 headline, Sep-Oct change, Food contribution change, CFPI pair, Oct edition availability, Aug revision).",
+        "key_findings": [
+          {
+            "finding": "fact ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL', 'measure': 'yoy'}): {\"published\": \"6.090000\"}",
+            "claim_ids": [
+              "C1"
+            ]
+          },
+          {
+            "finding": "contrast ({'period': '2026-10', 'comparison_period': '2026-09', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"first\": \"6.090000\", \"second\": \"5.540000\", \"first_minus_second\": \"0.550000\"}",
+            "claim_ids": [
+              "C2"
+            ]
+          },
+          {
+            "finding": "contribution_change ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': '01'}): {\"current_contribution\": \"3.131797\", \"previous_contribution\": \"2.713814\", \"change_in_contribution\": \"0.417983\"}",
+            "claim_ids": [
+              "C3"
+            ]
+          },
+          {
+            "finding": "food_pair ({'period': '2026-10', 'sector': 'Combined', 'category': '01'}): {\"01_index\": \"112.780000\", \"01_yoy\": \"8.510000\", \"CFPI_index\": \"113.230000\", \"CFPI_yoy\": \"8.940000\"}",
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ]
+          },
+          {
+            "finding": "revision ({'period': '2026-08', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"provisional\": \"4.820000\", \"final\": \"4.830000\", \"final_minus_provisional\": \"0.010000\", \"index\": {\"provisional\": \"108.740000\", \"final\": \"108.740000\", \"final_minus_provisional\": \"0.000000\"}}",
+            "claim_ids": [
+              "C8",
+              "C9"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "Fixed template does not adapt to geography, Back series, transport/mechanism, or sparse-sector objectives; Oct 2026 final edition unavailable."
+        ]
+      }
+    },
+    {
+      "id": "OBJ04",
+      "route": "fixed_template",
+      "model": null,
+      "verified_claims_count": 9,
+      "tool_calls": 6,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 1.18,
+      "verified_numbers": [
+        "0.000000",
+        "0.010000",
+        "0.417983",
+        "0.550000",
+        "108.740000",
+        "112.780000",
+        "113.230000",
+        "2.713814",
+        "3.131797",
+        "4.820000",
+        "4.830000",
+        "5.540000",
+        "6.090000",
+        "8.510000",
+        "8.940000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "6.090000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C2": {
+          "claim_id": "C2",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C3": {
+          "claim_id": "C3",
+          "operation": "contribution_change",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "current_contribution": "3.131797",
+            "previous_contribution": "2.713814",
+            "change_in_contribution": "0.417983"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+        },
+        "C4": {
+          "claim_id": "C4",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "112.780000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C5": {
+          "claim_id": "C5",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.510000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C6": {
+          "claim_id": "C6",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "113.230000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C7": {
+          "claim_id": "C7",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.940000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C8": {
+          "claim_id": "C8",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "provisional": "4.820000",
+            "final": "4.830000",
+            "final_minus_provisional": "0.010000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        },
+        "C9": {
+          "claim_id": "C9",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "provisional": "108.740000",
+            "final": "108.740000",
+            "final_minus_provisional": "0.000000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "fact",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL",
+            "measure": "yoy"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "published": "6.090000"
+            },
+            "statuses": [
+              "provisional"
+            ],
+            "rule": "official-observation@1",
+            "precision_limitation": "This is the published statistic for the pinned source."
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "period": "2026-10",
+            "comparison_period": "2026-09",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C2"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ],
+            "rule": "axiom:cpi-yoy-comparison@1",
+            "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+          }
+        },
+        {
+          "step": 3,
+          "action": "contribution_change",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C3"
+            ],
+            "category": "01",
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "result": {
+              "current_contribution": "3.131797",
+              "previous_contribution": "2.713814",
+              "change_in_contribution": "0.417983"
+            },
+            "rule": "axiom:cpi-division-contribution@1",
+            "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+          }
+        },
+        {
+          "step": 4,
+          "action": "food_pair",
+          "args": {
+            "period": "2026-10",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ],
+            "values": {
+              "01_index": "112.780000",
+              "01_yoy": "8.510000",
+              "CFPI_index": "113.230000",
+              "CFPI_yoy": "8.940000"
+            },
+            "note": "CFPI is the official food rate; the Food and beverages division has a different scope. Group Food and CFPI can match at published precision without being interchangeable across contexts."
+          }
+        },
+        {
+          "step": 5,
+          "action": "availability",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "status": "partial",
+            "available_editions": {
+              "provisional": "2026-11-12",
+              "final": null
+            }
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "period": "2026-08",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C8",
+              "C9"
+            ],
+            "result": {
+              "provisional": "4.820000",
+              "final": "4.830000",
+              "final_minus_provisional": "0.010000",
+              "index": {
+                "provisional": "108.740000",
+                "final": "108.740000",
+                "final_minus_provisional": "0.000000"
+              }
+            }
+          }
+        }
+      ],
+      "report": {
+        "summary": "Fixed national macro CPI briefing (Oct 2026 headline, Sep-Oct change, Food contribution change, CFPI pair, Oct edition availability, Aug revision).",
+        "key_findings": [
+          {
+            "finding": "fact ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL', 'measure': 'yoy'}): {\"published\": \"6.090000\"}",
+            "claim_ids": [
+              "C1"
+            ]
+          },
+          {
+            "finding": "contrast ({'period': '2026-10', 'comparison_period': '2026-09', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"first\": \"6.090000\", \"second\": \"5.540000\", \"first_minus_second\": \"0.550000\"}",
+            "claim_ids": [
+              "C2"
+            ]
+          },
+          {
+            "finding": "contribution_change ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': '01'}): {\"current_contribution\": \"3.131797\", \"previous_contribution\": \"2.713814\", \"change_in_contribution\": \"0.417983\"}",
+            "claim_ids": [
+              "C3"
+            ]
+          },
+          {
+            "finding": "food_pair ({'period': '2026-10', 'sector': 'Combined', 'category': '01'}): {\"01_index\": \"112.780000\", \"01_yoy\": \"8.510000\", \"CFPI_index\": \"113.230000\", \"CFPI_yoy\": \"8.940000\"}",
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ]
+          },
+          {
+            "finding": "revision ({'period': '2026-08', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"provisional\": \"4.820000\", \"final\": \"4.830000\", \"final_minus_provisional\": \"0.010000\", \"index\": {\"provisional\": \"108.740000\", \"final\": \"108.740000\", \"final_minus_provisional\": \"0.000000\"}}",
+            "claim_ids": [
+              "C8",
+              "C9"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "Fixed template does not adapt to geography, Back series, transport/mechanism, or sparse-sector objectives; Oct 2026 final edition unavailable."
+        ]
+      }
+    },
+    {
+      "id": "OBJ05",
+      "route": "fixed_template",
+      "model": null,
+      "verified_claims_count": 9,
+      "tool_calls": 6,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 1.169,
+      "verified_numbers": [
+        "0.000000",
+        "0.010000",
+        "0.417983",
+        "0.550000",
+        "108.740000",
+        "112.780000",
+        "113.230000",
+        "2.713814",
+        "3.131797",
+        "4.820000",
+        "4.830000",
+        "5.540000",
+        "6.090000",
+        "8.510000",
+        "8.940000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "6.090000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C2": {
+          "claim_id": "C2",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C3": {
+          "claim_id": "C3",
+          "operation": "contribution_change",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "current_contribution": "3.131797",
+            "previous_contribution": "2.713814",
+            "change_in_contribution": "0.417983"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+        },
+        "C4": {
+          "claim_id": "C4",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "112.780000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C5": {
+          "claim_id": "C5",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.510000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C6": {
+          "claim_id": "C6",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "113.230000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C7": {
+          "claim_id": "C7",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.940000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C8": {
+          "claim_id": "C8",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "provisional": "4.820000",
+            "final": "4.830000",
+            "final_minus_provisional": "0.010000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        },
+        "C9": {
+          "claim_id": "C9",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "provisional": "108.740000",
+            "final": "108.740000",
+            "final_minus_provisional": "0.000000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "fact",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL",
+            "measure": "yoy"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "published": "6.090000"
+            },
+            "statuses": [
+              "provisional"
+            ],
+            "rule": "official-observation@1",
+            "precision_limitation": "This is the published statistic for the pinned source."
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "period": "2026-10",
+            "comparison_period": "2026-09",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C2"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ],
+            "rule": "axiom:cpi-yoy-comparison@1",
+            "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+          }
+        },
+        {
+          "step": 3,
+          "action": "contribution_change",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C3"
+            ],
+            "category": "01",
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "result": {
+              "current_contribution": "3.131797",
+              "previous_contribution": "2.713814",
+              "change_in_contribution": "0.417983"
+            },
+            "rule": "axiom:cpi-division-contribution@1",
+            "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+          }
+        },
+        {
+          "step": 4,
+          "action": "food_pair",
+          "args": {
+            "period": "2026-10",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ],
+            "values": {
+              "01_index": "112.780000",
+              "01_yoy": "8.510000",
+              "CFPI_index": "113.230000",
+              "CFPI_yoy": "8.940000"
+            },
+            "note": "CFPI is the official food rate; the Food and beverages division has a different scope. Group Food and CFPI can match at published precision without being interchangeable across contexts."
+          }
+        },
+        {
+          "step": 5,
+          "action": "availability",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "status": "partial",
+            "available_editions": {
+              "provisional": "2026-11-12",
+              "final": null
+            }
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "period": "2026-08",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C8",
+              "C9"
+            ],
+            "result": {
+              "provisional": "4.820000",
+              "final": "4.830000",
+              "final_minus_provisional": "0.010000",
+              "index": {
+                "provisional": "108.740000",
+                "final": "108.740000",
+                "final_minus_provisional": "0.000000"
+              }
+            }
+          }
+        }
+      ],
+      "report": {
+        "summary": "Fixed national macro CPI briefing (Oct 2026 headline, Sep-Oct change, Food contribution change, CFPI pair, Oct edition availability, Aug revision).",
+        "key_findings": [
+          {
+            "finding": "fact ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL', 'measure': 'yoy'}): {\"published\": \"6.090000\"}",
+            "claim_ids": [
+              "C1"
+            ]
+          },
+          {
+            "finding": "contrast ({'period': '2026-10', 'comparison_period': '2026-09', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"first\": \"6.090000\", \"second\": \"5.540000\", \"first_minus_second\": \"0.550000\"}",
+            "claim_ids": [
+              "C2"
+            ]
+          },
+          {
+            "finding": "contribution_change ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': '01'}): {\"current_contribution\": \"3.131797\", \"previous_contribution\": \"2.713814\", \"change_in_contribution\": \"0.417983\"}",
+            "claim_ids": [
+              "C3"
+            ]
+          },
+          {
+            "finding": "food_pair ({'period': '2026-10', 'sector': 'Combined', 'category': '01'}): {\"01_index\": \"112.780000\", \"01_yoy\": \"8.510000\", \"CFPI_index\": \"113.230000\", \"CFPI_yoy\": \"8.940000\"}",
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ]
+          },
+          {
+            "finding": "revision ({'period': '2026-08', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"provisional\": \"4.820000\", \"final\": \"4.830000\", \"final_minus_provisional\": \"0.010000\", \"index\": {\"provisional\": \"108.740000\", \"final\": \"108.740000\", \"final_minus_provisional\": \"0.000000\"}}",
+            "claim_ids": [
+              "C8",
+              "C9"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "Fixed template does not adapt to geography, Back series, transport/mechanism, or sparse-sector objectives; Oct 2026 final edition unavailable."
+        ]
+      }
+    },
+    {
+      "id": "OBJ06",
+      "route": "fixed_template",
+      "model": null,
+      "verified_claims_count": 9,
+      "tool_calls": 6,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 1.189,
+      "verified_numbers": [
+        "0.000000",
+        "0.010000",
+        "0.417983",
+        "0.550000",
+        "108.740000",
+        "112.780000",
+        "113.230000",
+        "2.713814",
+        "3.131797",
+        "4.820000",
+        "4.830000",
+        "5.540000",
+        "6.090000",
+        "8.510000",
+        "8.940000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "6.090000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C2": {
+          "claim_id": "C2",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C3": {
+          "claim_id": "C3",
+          "operation": "contribution_change",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "current_contribution": "3.131797",
+            "previous_contribution": "2.713814",
+            "change_in_contribution": "0.417983"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+        },
+        "C4": {
+          "claim_id": "C4",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "112.780000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C5": {
+          "claim_id": "C5",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.510000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C6": {
+          "claim_id": "C6",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "published": "113.230000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C7": {
+          "claim_id": "C7",
+          "operation": "fact",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "CFPI",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "8.940000"
+          },
+          "rule": "official-observation@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "This is the published statistic for the pinned source."
+        },
+        "C8": {
+          "claim_id": "C8",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "provisional": "4.820000",
+            "final": "4.830000",
+            "final_minus_provisional": "0.010000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        },
+        "C9": {
+          "claim_id": "C9",
+          "operation": "revision",
+          "period": "2026-08",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "index",
+          "result": {
+            "provisional": "108.740000",
+            "final": "108.740000",
+            "final_minus_provisional": "0.000000"
+          },
+          "rule": "official-release-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Both values are as issued in the cited archived editions."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "fact",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL",
+            "measure": "yoy"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "published": "6.090000"
+            },
+            "statuses": [
+              "provisional"
+            ],
+            "rule": "official-observation@1",
+            "precision_limitation": "This is the published statistic for the pinned source."
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "period": "2026-10",
+            "comparison_period": "2026-09",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C2"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ],
+            "rule": "axiom:cpi-yoy-comparison@1",
+            "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+          }
+        },
+        {
+          "step": 3,
+          "action": "contribution_change",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C3"
+            ],
+            "category": "01",
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "result": {
+              "current_contribution": "3.131797",
+              "previous_contribution": "2.713814",
+              "change_in_contribution": "0.417983"
+            },
+            "rule": "axiom:cpi-division-contribution@1",
+            "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator."
+          }
+        },
+        {
+          "step": 4,
+          "action": "food_pair",
+          "args": {
+            "period": "2026-10",
+            "sector": "Combined",
+            "category": "01"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ],
+            "values": {
+              "01_index": "112.780000",
+              "01_yoy": "8.510000",
+              "CFPI_index": "113.230000",
+              "CFPI_yoy": "8.940000"
+            },
+            "note": "CFPI is the official food rate; the Food and beverages division has a different scope. Group Food and CFPI can match at published precision without being interchangeable across contexts."
+          }
+        },
+        {
+          "step": 5,
+          "action": "availability",
+          "args": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "status": "partial",
+            "available_editions": {
+              "provisional": "2026-11-12",
+              "final": null
+            }
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "period": "2026-08",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL"
+          },
+          "rationale": "Fixed template step",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C8",
+              "C9"
+            ],
+            "result": {
+              "provisional": "4.820000",
+              "final": "4.830000",
+              "final_minus_provisional": "0.010000",
+              "index": {
+                "provisional": "108.740000",
+                "final": "108.740000",
+                "final_minus_provisional": "0.000000"
+              }
+            }
+          }
+        }
+      ],
+      "report": {
+        "summary": "Fixed national macro CPI briefing (Oct 2026 headline, Sep-Oct change, Food contribution change, CFPI pair, Oct edition availability, Aug revision).",
+        "key_findings": [
+          {
+            "finding": "fact ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL', 'measure': 'yoy'}): {\"published\": \"6.090000\"}",
+            "claim_ids": [
+              "C1"
+            ]
+          },
+          {
+            "finding": "contrast ({'period': '2026-10', 'comparison_period': '2026-09', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"first\": \"6.090000\", \"second\": \"5.540000\", \"first_minus_second\": \"0.550000\"}",
+            "claim_ids": [
+              "C2"
+            ]
+          },
+          {
+            "finding": "contribution_change ({'period': '2026-10', 'geography': 'All India', 'sector': 'Combined', 'category': '01'}): {\"current_contribution\": \"3.131797\", \"previous_contribution\": \"2.713814\", \"change_in_contribution\": \"0.417983\"}",
+            "claim_ids": [
+              "C3"
+            ]
+          },
+          {
+            "finding": "food_pair ({'period': '2026-10', 'sector': 'Combined', 'category': '01'}): {\"01_index\": \"112.780000\", \"01_yoy\": \"8.510000\", \"CFPI_index\": \"113.230000\", \"CFPI_yoy\": \"8.940000\"}",
+            "claim_ids": [
+              "C4",
+              "C5",
+              "C6",
+              "C7"
+            ]
+          },
+          {
+            "finding": "revision ({'period': '2026-08', 'geography': 'All India', 'sector': 'Combined', 'category': 'GENERAL'}): {\"provisional\": \"4.820000\", \"final\": \"4.830000\", \"final_minus_provisional\": \"0.010000\", \"index\": {\"provisional\": \"108.740000\", \"final\": \"108.740000\", \"final_minus_provisional\": \"0.000000\"}}",
+            "claim_ids": [
+              "C8",
+              "C9"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "Fixed template does not adapt to geography, Back series, transport/mechanism, or sparse-sector objectives; Oct 2026 final edition unavailable."
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,1629 @@
+{
+  "model": null,
+  "summary": {
+    "n": 10,
+    "dispositions": {
+      "incorrectly refused": 6,
+      "correctly abstained": 1,
+      "correctly clarified": 1,
+      "correctly answered": 2
+    },
+    "numeric_correct": 2,
+    "numeric_emitted_and_scored": 6,
+    "semantic_correct": 4,
+    "verified_claim_outputs": 2,
+    "claim_outputs": 2,
+    "recoveries_with_tool_failure": 0,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "billed_usd": 0,
+    "seconds": 0.8857584580546245
+  },
+  "cases": [
+    {
+      "id": "H01",
+      "disposition": "incorrectly refused",
+      "numeric_correct": false,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Choose one geography for this comparison.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Choose one geography for this comparison."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.0008475410286337137
+    },
+    {
+      "id": "H02",
+      "disposition": "incorrectly refused",
+      "numeric_correct": false,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Specify a supported CPI geography or use All India.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Specify a supported CPI geography or use All India."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.0002192499814555049
+    },
+    {
+      "id": "H03",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "Both as-issued editions are required. No snapshot substitution was made.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "revision",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "revision"
+          },
+          {
+            "event": "abstain",
+            "reason": "Both as-issued editions are required. No snapshot substitution was made."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.014152874937281013
+    },
+    {
+      "id": "H04",
+      "disposition": "incorrectly refused",
+      "numeric_correct": false,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Specify CFPI or the Food and beverages division.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Specify CFPI or the Food and beverages division."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.014620000030845404
+    },
+    {
+      "id": "H05",
+      "disposition": "correctly clarified",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.0002780830254778266
+    },
+    {
+      "id": "H06",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.5625027269124985e-05
+    },
+    {
+      "id": "H07",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "current_contribution": "3.131797",
+          "previous_contribution": "2.713814",
+          "change_in_contribution": "0.417983"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "contribution_change",
+              "period": "2026-10",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "01",
+              "measure": "yoy",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percentage_point"
+            },
+            "rule": {
+              "key": "axiom:cpi-division-contribution@1",
+              "expression": {
+                "change": "subtract adjacent month contributions",
+                "formula": "100 * w_i * (I_i,t - I_i,t-12) / sum_j(w_j * I_j,t-12)"
+              },
+              "mode": "sandbox",
+              "event": "208bb4571eb76a46c60ed4bfea104bdf5f8559c127ba4b81c7bca3d3732353f6",
+              "spec_sha256": "6bff70bfee7ccff5e9379f8cd92d30f5acc689f4e04069c01c71b8111a686342"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1454926,
+                "period": "2026-10",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11005,
+                "yoy_centi": 609,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454929,
+                "period": "2026-10",
+                "category": "01",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11278,
+                "yoy_centi": 851,
+                "weight": "36.75310631010098",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 6,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454932,
+                "period": "2026-10",
+                "category": "02",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10895,
+                "yoy_centi": 493,
+                "weight": "2.98945134744803",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 9,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454935,
+                "period": "2026-10",
+                "category": "03",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11052,
+                "yoy_centi": 496,
+                "weight": "6.38325714776236",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 12,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454938,
+                "period": "2026-10",
+                "category": "04",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10467,
+                "yoy_centi": 290,
+                "weight": "17.66457268834302",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 15,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454941,
+                "period": "2026-10",
+                "category": "05",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10672,
+                "yoy_centi": 394,
+                "weight": "4.46939320603937",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 18,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454944,
+                "period": "2026-10",
+                "category": "06",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10567,
+                "yoy_centi": 205,
+                "weight": "6.10026335272566",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 21,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454947,
+                "period": "2026-10",
+                "category": "07",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10631,
+                "yoy_centi": 584,
+                "weight": "8.79611339156247",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 24,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454950,
+                "period": "2026-10",
+                "category": "08",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10653,
+                "yoy_centi": 316,
+                "weight": "3.60943846895807",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 27,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454953,
+                "period": "2026-10",
+                "category": "09",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10593,
+                "yoy_centi": 252,
+                "weight": "1.51581477511429",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 30,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454956,
+                "period": "2026-10",
+                "category": "10",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10919,
+                "yoy_centi": 402,
+                "weight": "3.33330881038706",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 33,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454959,
+                "period": "2026-10",
+                "category": "11",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11568,
+                "yoy_centi": 1006,
+                "weight": "3.34752035296688",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 36,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1454962,
+                "period": "2026-10",
+                "category": "13",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 12450,
+                "yoy_centi": 1014,
+                "weight": "5.0377601485918",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 39,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629278,
+                "period": "2025-10",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10374,
+                "yoy_centi": null,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629281,
+                "period": "2025-10",
+                "category": "01",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10394,
+                "yoy_centi": null,
+                "weight": "36.75310631010098",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 6,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629284,
+                "period": "2025-10",
+                "category": "02",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10383,
+                "yoy_centi": null,
+                "weight": "2.98945134744803",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 9,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629287,
+                "period": "2025-10",
+                "category": "03",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10530,
+                "yoy_centi": null,
+                "weight": "6.38325714776236",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 12,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629290,
+                "period": "2025-10",
+                "category": "04",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10172,
+                "yoy_centi": null,
+                "weight": "17.66457268834302",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 15,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629293,
+                "period": "2025-10",
+                "category": "05",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10267,
+                "yoy_centi": null,
+                "weight": "4.46939320603937",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 18,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629296,
+                "period": "2025-10",
+                "category": "06",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10356,
+                "yoy_centi": null,
+                "weight": "6.10026335272566",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 21,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629299,
+                "period": "2025-10",
+                "category": "07",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10044,
+                "yoy_centi": null,
+                "weight": "8.79611339156247",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 24,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629302,
+                "period": "2025-10",
+                "category": "08",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10326,
+                "yoy_centi": null,
+                "weight": "3.60943846895807",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 27,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629305,
+                "period": "2025-10",
+                "category": "09",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10333,
+                "yoy_centi": null,
+                "weight": "1.51581477511429",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 30,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629308,
+                "period": "2025-10",
+                "category": "10",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10498,
+                "yoy_centi": null,
+                "weight": "3.33330881038706",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 33,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629311,
+                "period": "2025-10",
+                "category": "11",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10511,
+                "yoy_centi": null,
+                "weight": "3.34752035296688",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 36,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 629314,
+                "period": "2025-10",
+                "category": "13",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:04:21.743074+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11303,
+                "yoy_centi": null,
+                "weight": "5.0377601485918",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+                  "row": 39,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386122,
+                "period": "2026-09",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10949,
+                "yoy_centi": 554,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386125,
+                "period": "2026-09",
+                "category": "01",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11177,
+                "yoy_centi": 736,
+                "weight": "36.75310631010098",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 6,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386128,
+                "period": "2026-09",
+                "category": "02",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10872,
+                "yoy_centi": 480,
+                "weight": "2.98945134744803",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 9,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386131,
+                "period": "2026-09",
+                "category": "03",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10963,
+                "yoy_centi": 393,
+                "weight": "6.38325714776236",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 12,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386134,
+                "period": "2026-09",
+                "category": "04",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10441,
+                "yoy_centi": 274,
+                "weight": "17.66457268834302",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 15,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386137,
+                "period": "2026-09",
+                "category": "05",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10614,
+                "yoy_centi": 311,
+                "weight": "4.46939320603937",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 18,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386140,
+                "period": "2026-09",
+                "category": "06",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10530,
+                "yoy_centi": 140,
+                "weight": "6.10026335272566",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 21,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386143,
+                "period": "2026-09",
+                "category": "07",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10612,
+                "yoy_centi": 501,
+                "weight": "8.79611339156247",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 24,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386146,
+                "period": "2026-09",
+                "category": "08",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10606,
+                "yoy_centi": 244,
+                "weight": "3.60943846895807",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 27,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386149,
+                "period": "2026-09",
+                "category": "09",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10550,
+                "yoy_centi": 215,
+                "weight": "1.51581477511429",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 30,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386152,
+                "period": "2026-09",
+                "category": "10",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10906,
+                "yoy_centi": 394,
+                "weight": "3.33330881038706",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 33,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386155,
+                "period": "2026-09",
+                "category": "11",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11479,
+                "yoy_centi": 936,
+                "weight": "3.34752035296688",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 36,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 1386158,
+                "period": "2026-09",
+                "category": "13",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 12535,
+                "yoy_centi": 1375,
+                "weight": "5.0377601485918",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 39,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560474,
+                "period": "2025-09",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10374,
+                "yoy_centi": null,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560477,
+                "period": "2025-09",
+                "category": "01",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10411,
+                "yoy_centi": null,
+                "weight": "36.75310631010098",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 6,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560480,
+                "period": "2025-09",
+                "category": "02",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10374,
+                "yoy_centi": null,
+                "weight": "2.98945134744803",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 9,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560483,
+                "period": "2025-09",
+                "category": "03",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10549,
+                "yoy_centi": null,
+                "weight": "6.38325714776236",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 12,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560486,
+                "period": "2025-09",
+                "category": "04",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10162,
+                "yoy_centi": null,
+                "weight": "17.66457268834302",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 15,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560489,
+                "period": "2025-09",
+                "category": "05",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10295,
+                "yoy_centi": null,
+                "weight": "4.46939320603937",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 18,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560492,
+                "period": "2025-09",
+                "category": "06",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10384,
+                "yoy_centi": null,
+                "weight": "6.10026335272566",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 21,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560495,
+                "period": "2025-09",
+                "category": "07",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10106,
+                "yoy_centi": null,
+                "weight": "8.79611339156247",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 24,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560498,
+                "period": "2025-09",
+                "category": "08",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10353,
+                "yoy_centi": null,
+                "weight": "3.60943846895807",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 27,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560501,
+                "period": "2025-09",
+                "category": "09",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10327,
+                "yoy_centi": null,
+                "weight": "1.51581477511429",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 30,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560504,
+                "period": "2025-09",
+                "category": "10",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10492,
+                "yoy_centi": null,
+                "weight": "3.33330881038706",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 33,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560507,
+                "period": "2025-09",
+                "category": "11",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10496,
+                "yoy_centi": null,
+                "weight": "3.34752035296688",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 36,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 560510,
+                "period": "2025-09",
+                "category": "13",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:03:52.717621+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11020,
+                "yoy_centi": null,
+                "weight": "5.0377601485918",
+                "source": {
+                  "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+                  "row": 39,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/methodology.pdf",
+                "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+                "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf"
+              },
+              {
+                "path": "data/raw/publications/october.pdf",
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+              },
+              {
+                "path": "data/raw/publications/weights.xlsx",
+                "sha256": "cae0f770cdace596929a1ccb89d2b4bca15c573accf9fa06a17222ce2be9b80d",
+                "url": "https://www.mospi.gov.in/uploads/documents/documents/1769670019171-Annex_5.3.xlsx"
+              }
+            ],
+            "result": {
+              "current_contribution": "3.131797",
+              "previous_contribution": "2.713814",
+              "change_in_contribution": "0.417983"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "axiom:cpi-division-contribution@1",
+              "operands": 52,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator.",
+            "verification": {
+              "verified": true,
+              "source_operands": 52,
+              "verification_mode": "sandbox"
+            }
+          }
+        ],
+        "operation": "contribution_change",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "contribution_change",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "contribution_change"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "axiom:cpi-division-contribution@1",
+            "mode": "sandbox",
+            "operands": 52
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 52,
+              "verification_mode": "sandbox"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.821021749987267
+    },
+    {
+      "id": "H08",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "8.250000",
+          "approximate_from_indices": "8.093525",
+          "rounding_envelope": [
+            "7.906559",
+            "8.280828"
+          ]
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "yoy",
+              "period": "2014-03",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "GENERAL",
+              "measure": "yoy",
+              "series": "Back",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percent_yoy"
+            },
+            "rule": {
+              "key": "axiom:cpi-rate-reconciliation@3",
+              "expression": {
+                "args": [
+                  {
+                    "op": "field",
+                    "parameter": "x"
+                  },
+                  {
+                    "op": "lag",
+                    "parameter": 12
+                  }
+                ],
+                "op": "pct_change"
+              },
+              "mode": "sandbox",
+              "event": "f05532c374e068f1e67e38f9d82ce1342f55d75c63066797e0d4994bdb736a1b",
+              "spec_sha256": "dfb514d5c48752ff14cfa5125bc944293bf378748ce82e8b6e50ea5006d367c9"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 390,
+                "period": "2014-03",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Back",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:11:34.809193+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 6010,
+                "yoy_centi": 825,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/back/0001.json.gz",
+                  "row": 390,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Back&viz_req=true&page=1",
+                  "sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb"
+                }
+              },
+              {
+                "kind": "api",
+                "id": 426,
+                "period": "2013-03",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Back",
+                "base_year": 2024,
+                "status": "unknown",
+                "vintage": "2026-12-04T15:11:34.809193+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 5560,
+                "yoy_centi": null,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/back/0001.json.gz",
+                  "row": 426,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Back&viz_req=true&page=1",
+                  "sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/launch.pdf",
+                "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+                "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+              },
+              {
+                "path": "data/raw/publications/october.pdf",
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+              },
+              {
+                "path": "data/raw/publications/pandemic_2020.pdf",
+                "sha256": "8062b898943f3adae29f4c43d088a2c81944e78ff2e4c40de438fcb71ba443dd",
+                "url": "https://mospi.gov.in/sites/default/files/press_release/CPI%20Press%20Release%20June%202020.pdf"
+              }
+            ],
+            "result": {
+              "published": "8.250000",
+              "approximate_from_indices": "8.093525",
+              "rounding_envelope": [
+                "7.906559",
+                "8.280828"
+              ]
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "axiom:cpi-rate-reconciliation@3",
+              "operands": 2,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative.",
+            "verification": {
+              "verified": true,
+              "source_operands": 2,
+              "verification_mode": "sandbox"
+            }
+          }
+        ],
+        "operation": "yoy",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "yoy",
+            "series": "Back",
+            "period": "2014-03"
+          },
+          {
+            "event": "select_tool",
+            "tool": "yoy"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "axiom:cpi-rate-reconciliation@3",
+            "mode": "sandbox",
+            "operands": 2
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 2,
+              "verification_mode": "sandbox"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.019736042013391852
+    },
+    {
+      "id": "H09",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "Do you want the price index or the published YoY inflation rate?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "Do you want the price index or the published YoY inflation rate?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013943416997790337
+    },
+    {
+      "id": "H10",
+      "disposition": "incorrectly refused",
+      "numeric_correct": false,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Choose one sector for this operation.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Choose one sector for this operation."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.0008938750252127647
+    }
+  ]
+}

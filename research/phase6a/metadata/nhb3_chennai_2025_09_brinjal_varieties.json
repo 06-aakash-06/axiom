@@ -1,0 +1,32 @@
+{
+  "name": "nhb3_chennai_2025_09_brinjal_varieties",
+  "retrieved_at_utc": "2026-12-07T14:36:07.189997+00:00",
+  "method": "POST",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "query": {
+    "center": "CHENNAI",
+    "center_id": "15",
+    "year": 2025,
+    "month": "09",
+    "crop": "BRINJAL",
+    "crop_id": "115"
+  },
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 43463,
+  "response_sha256_before_redaction": "7730d3ff3ca05d540842e58be3d34348c16970a2f759b70e1be88bad24a1d3b1",
+  "sample_path": "samples/nhb3_chennai_2025_09_brinjal_varieties.html",
+  "redacted_sha256": "8be02f55f797b19746147ee09527b1ae1af27bc3824ca159c2918d64129359cf",
+  "sha256": "8be02f55f797b19746147ee09527b1ae1af27bc3824ca159c2918d64129359cf",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATE",
+      "__VIEWSTATEGENERATOR",
+      "__EVENTVALIDATION",
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "redacted_hidden_fields_detected": 3,
+    "reason": "ephemeral ASP.NET form state removed from stored sample"
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "nhb3_trivendrum_2025_10_onion_variety_59",
+  "retrieved_at_utc": "2026-12-07T14:36:36.067107+00:00",
+  "method": "POST",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "query": {
+    "center": "TRIVENDRUM",
+    "center_id": "20",
+    "year": 2025,
+    "month": "10",
+    "crop": "ONION",
+    "crop_id": "122",
+    "variety": "ONION",
+    "variety_id": "59"
+  },
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 43323,
+  "response_sha256_before_redaction": "9f295c30280cb8ca4f0548a7d38d0d31429d4d87c60e04af8bd7e0cb9f4e4ca6",
+  "sample_path": "samples/nhb3_trivendrum_2025_10_onion_variety_59.html",
+  "redacted_sha256": "6662a55eedd70cce451bdab06fb85fd858b463a6456ece422e4645f9c4d12bb3",
+  "sha256": "6662a55eedd70cce451bdab06fb85fd858b463a6456ece422e4645f9c4d12bb3",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATE",
+      "__VIEWSTATEGENERATOR",
+      "__EVENTVALIDATION",
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "redacted_hidden_fields_detected": 3,
+    "reason": "ephemeral ASP.NET form state removed from stored sample"
+  }
+}

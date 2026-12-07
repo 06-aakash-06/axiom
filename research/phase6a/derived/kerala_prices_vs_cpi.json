@@ -1,0 +1,379 @@
+{
+  "analysis_date": "2026-12-07",
+  "price_source": {
+    "url": "https://ecostat.kerala.gov.in/dataset-download/86",
+    "retrieved_at_utc": "2026-12-07T14:53:11.432777+00:00",
+    "http_status": 200,
+    "bytes": 166416,
+    "sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+    "path": "research/phase6a/samples/verify2_kerala_monthly_essential_dataset_download.csv"
+  },
+  "cpi_source": {
+    "path": "data/processed/cpi.sqlite",
+    "sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+    "sqlite_open_mode": "read-only",
+    "integrity_check": "ok"
+  },
+  "price_dataset_coverage": {
+    "rows": 2215,
+    "distinct_items": 72,
+    "first_period": "2024-05-01",
+    "last_period": "2026-11-01",
+    "filter_items": {
+      "Onion": [
+        "Onion big (Kg.)",
+        "Onion small (Kg.)"
+      ],
+      "Brinjal": [
+        "Brinjal (Kg.)"
+      ]
+    },
+    "target_item_coverage": {
+      "Onion big (Kg.)": {
+        "rows": 31,
+        "first_period": "2024-05-01",
+        "last_period": "2026-11-01",
+        "missing_periods": []
+      },
+      "Onion small (Kg.)": {
+        "rows": 31,
+        "first_period": "2024-05-01",
+        "last_period": "2026-11-01",
+        "missing_periods": []
+      },
+      "Brinjal (Kg.)": {
+        "rows": 31,
+        "first_period": "2024-05-01",
+        "last_period": "2026-11-01",
+        "missing_periods": []
+      }
+    }
+  },
+  "source_page_item_identifiers_and_update_timestamps": {
+    "onion_search_page": {
+      "url": "https://ecostat.kerala.gov.in/dataset/86?search=onion",
+      "page": 1,
+      "http_status": 200,
+      "sha256": "912ba9c29672094f5cd7dbd2ab610527fdc8200dc632e995147c677f3a97ab24",
+      "retrieved_at_utc": "2026-12-07T14:53:10.710952+00:00"
+    },
+    "brinjal_search_page": {
+      "url": "https://ecostat.kerala.gov.in/dataset/86?search=brinjal",
+      "page": 1,
+      "http_status": 200,
+      "sha256": "890035e6656babe2b7d9abdc1c555bea74859ac63520f9cd931cb857761fbf0a",
+      "retrieved_at_utc": "2026-12-07T14:53:11.100753+00:00"
+    },
+    "october_2026_rows": {
+      "Onion big (Kg.)": {
+        "internal_dimension_id": 4500,
+        "row_updated_at_utc": "2026-11-02T21:49:04.000000Z",
+        "approved_flag": 1
+      },
+      "Onion small (Kg.)": {
+        "internal_dimension_id": 4487,
+        "row_updated_at_utc": "2026-11-02T21:49:04.000000Z",
+        "approved_flag": 1
+      },
+      "Brinjal (Kg.)": {
+        "internal_dimension_id": 4501,
+        "row_updated_at_utc": "2026-11-02T21:49:04.000000Z",
+        "approved_flag": 1
+      }
+    },
+    "note": "Internal page-state dimension IDs and row timestamps are present on the public HTML page; the exported CSV exposes item labels, not these internal IDs."
+  },
+  "release_status": {
+    "2026-09": "final",
+    "2026-10": "provisional"
+  },
+  "ecostat_price_observations_and_calculations": {
+    "Onion big (Kg.)": {
+      "period_observations": {
+        "2025-09": {
+          "price_per_kg_rs": "26.39",
+          "previous_interval_price_rs": "28.01",
+          "previous_year_same_interval_price_rs": "59.8",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        },
+        "2025-10": {
+          "price_per_kg_rs": "25.4",
+          "previous_interval_price_rs": "26.39",
+          "previous_year_same_interval_price_rs": "59.81",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        },
+        "2026-09": {
+          "price_per_kg_rs": "61.46",
+          "previous_interval_price_rs": "43.57",
+          "previous_year_same_interval_price_rs": "26.39",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        },
+        "2026-10": {
+          "price_per_kg_rs": "59.8",
+          "previous_interval_price_rs": "61.46",
+          "previous_year_same_interval_price_rs": "25.4",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        }
+      },
+      "sep_to_oct_2026_price_change_pct": "-2.7009",
+      "september_2026_yoy_price_change_pct": "132.8912",
+      "october_2026_yoy_price_change_pct": "135.4331",
+      "october_minus_september_yoy_price_change_pp": "2.5418"
+    },
+    "Onion small (Kg.)": {
+      "period_observations": {
+        "2025-09": {
+          "price_per_kg_rs": "57.81",
+          "previous_interval_price_rs": "62.02",
+          "previous_year_same_interval_price_rs": "68.21",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        },
+        "2025-10": {
+          "price_per_kg_rs": "65.76",
+          "previous_interval_price_rs": "57.81",
+          "previous_year_same_interval_price_rs": "74.92",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        },
+        "2026-09": {
+          "price_per_kg_rs": "102.9",
+          "previous_interval_price_rs": "87.84",
+          "previous_year_same_interval_price_rs": "57.81",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        },
+        "2026-10": {
+          "price_per_kg_rs": "119.62",
+          "previous_interval_price_rs": "102.9",
+          "previous_year_same_interval_price_rs": "65.76",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        }
+      },
+      "sep_to_oct_2026_price_change_pct": "16.2488",
+      "september_2026_yoy_price_change_pct": "77.9969",
+      "october_2026_yoy_price_change_pct": "81.9039",
+      "october_minus_september_yoy_price_change_pp": "3.9070"
+    },
+    "Brinjal (Kg.)": {
+      "period_observations": {
+        "2025-09": {
+          "price_per_kg_rs": "46.11",
+          "previous_interval_price_rs": "46.36",
+          "previous_year_same_interval_price_rs": "46.34",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        },
+        "2025-10": {
+          "price_per_kg_rs": "47.73",
+          "previous_interval_price_rs": "46.11",
+          "previous_year_same_interval_price_rs": "47.57",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        },
+        "2026-09": {
+          "price_per_kg_rs": "46.87",
+          "previous_interval_price_rs": "50.95",
+          "previous_year_same_interval_price_rs": "46.11",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        },
+        "2026-10": {
+          "price_per_kg_rs": "46.12",
+          "previous_interval_price_rs": "46.87",
+          "previous_year_same_interval_price_rs": "47.73",
+          "unit_label": "Rs.",
+          "interval": "MONTHLY"
+        }
+      },
+      "sep_to_oct_2026_price_change_pct": "-1.6002",
+      "september_2026_yoy_price_change_pct": "1.6482",
+      "october_2026_yoy_price_change_pct": "-3.3731",
+      "october_minus_september_yoy_price_change_pp": "-5.0214"
+    }
+  },
+  "frozen_cpi_observations_and_calculations": {
+    "Onion": {
+      "period_observations": {
+        "2025-09": {
+          "index": "65.33",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.02521885864208",
+          "category_code": "01.1.7.4.1.01",
+          "imputation": "N",
+          "series": "Current",
+          "base_year": 2024,
+          "sector": "Combined"
+        },
+        "2025-10": {
+          "index": "62.73",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.02521885864208",
+          "category_code": "01.1.7.4.1.01",
+          "imputation": "N",
+          "series": "Current",
+          "base_year": 2024,
+          "sector": "Combined"
+        },
+        "2026-09": {
+          "index": "142.39",
+          "published_yoy_inflation_pct": "117.96",
+          "weight_text": "0.02521885864208",
+          "category_code": "01.1.7.4.1.01",
+          "imputation": "N",
+          "series": "Current",
+          "base_year": 2024,
+          "sector": "Combined"
+        },
+        "2026-10": {
+          "index": "138.01",
+          "published_yoy_inflation_pct": "120.01",
+          "weight_text": "0.02521885864208",
+          "category_code": "01.1.7.4.1.01",
+          "imputation": "N",
+          "series": "Current",
+          "base_year": 2024,
+          "sector": "Combined"
+        }
+      },
+      "sep_to_oct_2026_index_change_pct": "-3.08",
+      "sep_to_oct_2026_reported_yoy_change_pp": "2.05",
+      "sep_to_oct_2025_index_change_pct": "-3.98"
+    },
+    "Brinjal": {
+      "period_observations": {
+        "2025-09": {
+          "index": "103.89",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.00297208934535",
+          "category_code": "01.1.7.2.1.03",
+          "imputation": "N",
+          "series": "Current",
+          "base_year": 2024,
+          "sector": "Combined"
+        },
+        "2025-10": {
+          "index": "99.52",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.00297208934535",
+          "category_code": "01.1.7.2.1.03",
+          "imputation": "N",
+          "series": "Current",
+          "base_year": 2024,
+          "sector": "Combined"
+        },
+        "2026-09": {
+          "index": "105.36",
+          "published_yoy_inflation_pct": "1.42",
+          "weight_text": "0.00297208934535",
+          "category_code": "01.1.7.2.1.03",
+          "imputation": "N",
+          "series": "Current",
+          "base_year": 2024,
+          "sector": "Combined"
+        },
+        "2026-10": {
+          "index": "101.98",
+          "published_yoy_inflation_pct": "2.47",
+          "weight_text": "0.00297208934535",
+          "category_code": "01.1.7.2.1.03",
+          "imputation": "N",
+          "series": "Current",
+          "base_year": 2024,
+          "sector": "Combined"
+        }
+      },
+      "sep_to_oct_2026_index_change_pct": "-3.21",
+      "sep_to_oct_2026_reported_yoy_change_pp": "1.05",
+      "sep_to_oct_2025_index_change_pct": "-4.21"
+    }
+  },
+  "national_onion_wpi_cpi_comparison": {
+    "geographies": {
+      "cpi": "All India",
+      "wpi": "India"
+    },
+    "cpi_observations": {
+      "2025-09": {
+        "index": "68.66",
+        "published_yoy_inflation_pct": null,
+        "base_year": 2024,
+        "sector": "Combined",
+        "category_code": "01.1.7.4.1.01"
+      },
+      "2025-10": {
+        "index": "66.60",
+        "published_yoy_inflation_pct": null,
+        "base_year": 2024,
+        "sector": "Combined",
+        "category_code": "01.1.7.4.1.01"
+      },
+      "2026-09": {
+        "index": "142.91",
+        "published_yoy_inflation_pct": "108.13",
+        "base_year": 2024,
+        "sector": "Combined",
+        "category_code": "01.1.7.4.1.01"
+      },
+      "2026-10": {
+        "index": "143.99",
+        "published_yoy_inflation_pct": "116.22",
+        "base_year": 2024,
+        "sector": "Combined",
+        "category_code": "01.1.7.4.1.01"
+      }
+    },
+    "wpi_observations": {
+      "2025-09": {
+        "index": "99.2",
+        "base_year": "2022-23",
+        "item_code": "1101020103",
+        "item": "Onion"
+      },
+      "2025-10": {
+        "index": "96.4",
+        "base_year": "2022-23",
+        "item_code": "1101020103",
+        "item": "Onion"
+      },
+      "2026-09": {
+        "index": "289.0",
+        "base_year": "2022-23",
+        "item_code": "1101020103",
+        "item": "Onion"
+      },
+      "2026-10": {
+        "index": "270.3",
+        "base_year": "2022-23",
+        "item_code": "1101020103",
+        "item": "Onion"
+      }
+    },
+    "wpi_source": {
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1101020103&limit=100&page=1",
+      "retrieved_at_utc": "2026-12-07T14:25:42.761131+00:00",
+      "http_status": 200,
+      "sha256": "63ec90a091b3c1752efde5b139b479cbc4f17126f426557b9c136d94bdd290ea",
+      "path": "research/phase6a/samples/mospi_wpi_onion_2025_26.json"
+    },
+    "cpi_sep_to_oct_2026_index_change_pct": "0.76",
+    "cpi_sep_to_oct_2026_reported_yoy_change_pp": "8.09",
+    "cpi_sep_to_oct_2025_index_change_pct": "-3.00",
+    "wpi_sep_to_oct_2026_index_change_pct": "-6.4706",
+    "wpi_september_2026_yoy_change_pct": "191.3306",
+    "wpi_october_2026_yoy_change_pct": "180.3942",
+    "wpi_october_minus_september_yoy_change_pp": "-10.9365",
+    "interpretation": "National wholesale and consumer indices moved in different directions in this adjacent-month comparison; descriptive only, not evidence of a causal pass-through effect."
+  },
+  "interpretation_limits": [
+    "The CPI item Onion has no demonstrated one-to-one mapping to Ecostat Onion big or Onion small.",
+    "Ecostat prices are state-level average-price observations; they are not the CPI item index or inflation rate.",
+    "The monthly co-movement is descriptive and does not establish a causal effect or an upstream supply mechanism.",
+    "October 2026 CPI release is provisional in the frozen snapshot; September 2026 is final."
+  ]
+}

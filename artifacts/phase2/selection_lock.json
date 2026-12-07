@@ -1,0 +1,1822 @@
+[
+  {
+    "task": "official_temporal",
+    "method": "exhaustive",
+    "seed": null,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 3,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 3,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 3,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 3,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 7,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 7,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 7,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 7,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 11,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 11,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 11,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 11,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 19,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 19,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 19,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 19,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 29,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 29,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 29,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 29,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 41,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 41,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 41,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 41,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 53,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 53,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 53,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 53,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 71,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 71,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 71,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 71,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 101,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 101,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 101,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 101,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "flat_grammar_random",
+    "seed": 149,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "targeted",
+    "seed": 149,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "random",
+    "seed": 149,
+    "candidate": "relative:12:100",
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "no_refinement",
+    "seed": 149,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_examples_once",
+    "seed": null,
+    "candidate": "symmetric:1:1",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 3,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 7,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 11,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 19,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 29,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 41,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 53,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 71,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 101,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 149,
+    "candidate": "relative:12:100",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_prior_only",
+    "seed": null,
+    "candidate": "symmetric:1:1",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_examples_once",
+    "seed": null,
+    "candidate": "relative:12:1",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 3,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 7,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 11,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 19,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 29,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 41,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 53,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 71,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 101,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 149,
+    "candidate": "relative:12:100",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_temporal",
+    "method": "model_prior_only",
+    "seed": null,
+    "candidate": "relative:1:1",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "exhaustive",
+    "seed": null,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 3,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 3,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 3,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 3,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 7,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 7,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 7,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 7,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 11,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 11,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 11,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 11,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 19,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 19,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 19,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 19,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 29,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 29,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 29,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 29,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 41,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 41,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 41,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 41,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 53,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 53,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 53,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 53,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 71,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 71,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 71,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 71,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 101,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 101,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 101,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 101,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 149,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "targeted",
+    "seed": 149,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "random",
+    "seed": 149,
+    "candidate": "weighted_mean",
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "no_refinement",
+    "seed": 149,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_examples_once",
+    "seed": null,
+    "candidate": "mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 3,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 7,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 11,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 19,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 29,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 41,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 53,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 71,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 101,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 149,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_prior_only",
+    "seed": null,
+    "candidate": "weighted_sum",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_examples_once",
+    "seed": null,
+    "candidate": "weighted_sum",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 3,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 7,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 11,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 19,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 29,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 41,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 53,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 71,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 101,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 149,
+    "candidate": "weighted_mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "official_hierarchy",
+    "method": "model_prior_only",
+    "seed": null,
+    "candidate": "sum",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "exhaustive",
+    "seed": null,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 3,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 3,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 3,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 3,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 7,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 7,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 7,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 7,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 11,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 11,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 11,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 11,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 19,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 19,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 19,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 19,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 29,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 29,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 29,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 29,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 41,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 41,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 41,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 41,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 53,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 53,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 53,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 53,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 71,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 71,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 71,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 71,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 101,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 101,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 101,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 101,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "flat_grammar_random",
+    "seed": 149,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "targeted",
+    "seed": 149,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "random",
+    "seed": 149,
+    "candidate": "symmetric:4:50",
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "no_refinement",
+    "seed": 149,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_examples_once",
+    "seed": null,
+    "candidate": "symmetric:1:1",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 3,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 7,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 11,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 19,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 29,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 41,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 53,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 71,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 101,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 149,
+    "candidate": "symmetric:4:50",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_prior_only",
+    "seed": null,
+    "candidate": "symmetric:1:1",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_examples_once",
+    "seed": null,
+    "candidate": "relative:1:1",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 3,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 7,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 11,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 19,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 29,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 41,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 53,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 71,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 101,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_seeded_targeted",
+    "seed": 149,
+    "candidate": "symmetric:4:50",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_temporal",
+    "method": "model_prior_only",
+    "seed": null,
+    "candidate": "relative:1:1",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "exhaustive",
+    "seed": null,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 3,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 3,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 3,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 3,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 7,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 7,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 7,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 7,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 11,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 11,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 11,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 11,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 19,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 19,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 19,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 19,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 29,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 29,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 29,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 29,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 41,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 41,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 41,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 41,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 53,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 53,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 53,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 53,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 71,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 71,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 71,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 71,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 101,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 101,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 101,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 101,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "flat_grammar_random",
+    "seed": 149,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "targeted",
+    "seed": 149,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "random",
+    "seed": 149,
+    "candidate": "weighted_square",
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "no_refinement",
+    "seed": 149,
+    "candidate": null,
+    "model": null
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_examples_once",
+    "seed": null,
+    "candidate": "weighted_mean",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 3,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 7,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 11,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 19,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 29,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 41,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 53,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 71,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 101,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 149,
+    "candidate": "weighted_square",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_prior_only",
+    "seed": null,
+    "candidate": "weighted_sum",
+    "model": "llama3.2:3b"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_examples_once",
+    "seed": null,
+    "candidate": "mean",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 3,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 7,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 11,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 19,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 29,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 41,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 53,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 71,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 101,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_seeded_targeted",
+    "seed": 149,
+    "candidate": "weighted_square",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "method": "model_prior_only",
+    "seed": null,
+    "candidate": "sum",
+    "model": "qwen2.5:7b-instruct-q4_K_M"
+  }
+]

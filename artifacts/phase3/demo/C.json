@@ -1,0 +1,69 @@
+{
+  "schema_version": 1,
+  "claim": {
+    "operation": "fact",
+    "period": "2026-10",
+    "geography": "All India",
+    "sector": "Combined",
+    "category": "GENERAL",
+    "measure": "yoy",
+    "series": "Current",
+    "comparison_period": null,
+    "base_year": 2024,
+    "unit": "percent_yoy"
+  },
+  "rule": {
+    "key": "official-observation@1",
+    "mode": "publisher_passthrough",
+    "expression": "published value"
+  },
+  "operands": [
+    {
+      "kind": "api",
+      "id": 1454926,
+      "period": "2026-10",
+      "category": "GENERAL",
+      "geography": "All India",
+      "sector": "Combined",
+      "series": "Current",
+      "base_year": 2024,
+      "status": "provisional",
+      "vintage": "2026-12-04T15:11:06.328478+00:00",
+      "vintage_kind": "snapshot_retrieved_at",
+      "index_centi": 11005,
+      "yoy_centi": 609,
+      "weight": "100",
+      "source": {
+        "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+        "row": 3,
+        "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+        "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "path": "data/raw/publications/october.pdf",
+      "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+      "page": null,
+      "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+    }
+  ],
+  "result": {
+    "published": "6.090000"
+  },
+  "applicability": {
+    "status": "passed",
+    "snapshot_rule": "official-observation@1",
+    "operands": 1,
+    "publication_bases": [
+      "snapshot_retrieved_at"
+    ]
+  },
+  "precision_limitation": "This is the published statistic for the pinned source.",
+  "verification": {
+    "verified": true,
+    "source_operands": 1,
+    "verification_mode": "publisher_passthrough"
+  }
+}

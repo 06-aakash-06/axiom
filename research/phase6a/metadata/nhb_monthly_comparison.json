@@ -1,0 +1,31 @@
+{
+  "name": "nhb_monthly_comparison",
+  "requested_at_utc": "2026-12-07T14:27:34.384790+00:00",
+  "method": "GET",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/currentandpreviousmonth.aspx",
+  "request_url": "https://www.nhb.gov.in/OnlineClient/currentandpreviousmonth.aspx",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/currentandpreviousmonth.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 41129,
+  "sha256": "0f87b5c321cf8df67d3249b54410fc6bcf9ddd15042a9b604d556b634c095c1c",
+  "sample_path": "samples/nhb_monthly_comparison.html",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:27:34 GMT",
+    "Cache-Control": "private,no-cache, no-store, must-revalidate, pre-check=0, post-check=0, max-age=2628000, s-maxage=0, public"
+  },
+  "capture": "complete",
+  "response_sha256_before_redaction": "08715a3115fe81e28e70f1c14d84b7f03d628c487a30bfda246a22cdcb2b8b9f",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "replacement_count": 1,
+    "reason": "ephemeral ASP.NET hidden form state removed from stored sample"
+  },
+  "redacted_sha256": "0f87b5c321cf8df67d3249b54410fc6bcf9ddd15042a9b604d556b634c095c1c"
+}

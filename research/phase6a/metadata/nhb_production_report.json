@@ -1,0 +1,31 @@
+{
+  "name": "nhb_production_report",
+  "requested_at_utc": "2026-12-07T14:27:34.909449+00:00",
+  "method": "GET",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/rptProduction.aspx",
+  "request_url": "https://www.nhb.gov.in/OnlineClient/rptProduction.aspx",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/rptProduction.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 40715,
+  "sha256": "1cc49d877d2d5859e2617e1df599b525ca388b90b4c76090e11d6699f168296e",
+  "sample_path": "samples/nhb_production_report.html",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:27:34 GMT",
+    "Cache-Control": "private,no-cache, no-store, must-revalidate, pre-check=0, post-check=0, max-age=2628000, s-maxage=0, public"
+  },
+  "capture": "complete",
+  "response_sha256_before_redaction": "3c8b87f21b76132c3dd3b022fc862a97ada03f3d6e07924377725f712e34b5a1",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "replacement_count": 1,
+    "reason": "ephemeral ASP.NET hidden form state removed from stored sample"
+  },
+  "redacted_sha256": "1cc49d877d2d5859e2617e1df599b525ca388b90b4c76090e11d6699f168296e"
+}

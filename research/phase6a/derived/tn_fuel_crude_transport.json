@@ -1,0 +1,260 @@
+{
+  "analysis_date": "2026-12-07",
+  "cpi_source": {
+    "path": "data/processed/cpi.sqlite",
+    "sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+    "sqlite_open_mode": "read-only",
+    "integrity_check": "ok"
+  },
+  "wpi_crude": {
+    "source": {
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1204010001&limit=100&page=1",
+      "retrieved_at_utc": "2026-12-07T14:25:42.927490+00:00",
+      "http_status": 200,
+      "sha256": "2490d3ddb911a15ebda467c2e10f53338420c67b18af5712105fb4f011849159",
+      "sample_path": "research/phase6a/samples/mospi_wpi_crude_2025_26.json"
+    },
+    "base_year": "2022-23",
+    "item_code": "1204010001",
+    "observations": {
+      "2025-09": {
+        "index": "79.7",
+        "item": "Crude Petroleum"
+      },
+      "2025-10": {
+        "index": "75.8",
+        "item": "Crude Petroleum"
+      },
+      "2026-09": {
+        "index": "142.5",
+        "item": "Crude Petroleum"
+      },
+      "2026-10": {
+        "index": "151.3",
+        "item": "Crude Petroleum"
+      }
+    },
+    "sep_to_oct_2026_index_change_pct": "6.1754",
+    "september_2026_yoy_change_pct": "78.7955",
+    "october_2026_yoy_change_pct": "99.6042",
+    "october_minus_september_yoy_change_pp": "20.8087"
+  },
+  "ppac_chennai_retail_prices": {
+    "source": {
+      "url": "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf",
+      "retrieved_at_utc": "2026-12-04T15:01:14.171392+00:00",
+      "http_status": 200,
+      "posted_date": "2026-11-06",
+      "bytes": 3313350,
+      "sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+      "local_path": "data/raw/publications/retail_sample.pdf",
+      "first_daily_date": "2017-06-16",
+      "last_daily_date": "2026-11-06",
+      "unique_daily_rows": 3431
+    },
+    "period_observations": {
+      "2025-09": {
+        "daily_rows": 30,
+        "expected_calendar_days": 30,
+        "complete_calendar_coverage": true,
+        "petrol_chennai_rs_per_litre_unique": [
+          "100.80"
+        ],
+        "diesel_chennai_rs_per_litre_unique": [
+          "92.39"
+        ],
+        "petrol_chennai_monthly_mean_rs_per_litre": "100.80",
+        "diesel_chennai_monthly_mean_rs_per_litre": "92.39"
+      },
+      "2025-10": {
+        "daily_rows": 31,
+        "expected_calendar_days": 31,
+        "complete_calendar_coverage": true,
+        "petrol_chennai_rs_per_litre_unique": [
+          "100.80"
+        ],
+        "diesel_chennai_rs_per_litre_unique": [
+          "92.39"
+        ],
+        "petrol_chennai_monthly_mean_rs_per_litre": "100.80",
+        "diesel_chennai_monthly_mean_rs_per_litre": "92.39"
+      },
+      "2026-09": {
+        "daily_rows": 30,
+        "expected_calendar_days": 30,
+        "complete_calendar_coverage": true,
+        "petrol_chennai_rs_per_litre_unique": [
+          "107.77"
+        ],
+        "diesel_chennai_rs_per_litre_unique": [
+          "99.55"
+        ],
+        "petrol_chennai_monthly_mean_rs_per_litre": "107.77",
+        "diesel_chennai_monthly_mean_rs_per_litre": "99.55"
+      },
+      "2026-10": {
+        "daily_rows": 31,
+        "expected_calendar_days": 31,
+        "complete_calendar_coverage": true,
+        "petrol_chennai_rs_per_litre_unique": [
+          "107.77"
+        ],
+        "diesel_chennai_rs_per_litre_unique": [
+          "99.55"
+        ],
+        "petrol_chennai_monthly_mean_rs_per_litre": "107.77",
+        "diesel_chennai_monthly_mean_rs_per_litre": "99.55"
+      }
+    },
+    "sep_to_oct_2026_petrol_change_pct": "0.0000",
+    "sep_to_oct_2026_diesel_change_pct": "0.0000",
+    "oct_2025_to_oct_2026_petrol_change_pct": "6.9147",
+    "oct_2025_to_oct_2026_diesel_change_pct": "7.7498"
+  },
+  "tamil_nadu_combined_cpi": {
+    "07": {
+      "label": "Transport",
+      "period_observations": {
+        "2025-09": {
+          "index": "100.68",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.87584612814403",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        },
+        "2025-10": {
+          "index": "100.13",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.87584612814403",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        },
+        "2026-09": {
+          "index": "105.30",
+          "published_yoy_inflation_pct": "4.59",
+          "weight_text": "0.87584612814403",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        },
+        "2026-10": {
+          "index": "105.45",
+          "published_yoy_inflation_pct": "5.31",
+          "weight_text": "0.87584612814403",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        }
+      },
+      "sep_to_oct_2026_index_change_pct": "0.14",
+      "sep_to_oct_2026_reported_yoy_change_pp": "0.72",
+      "sep_to_oct_2025_index_change_pct": "-0.55"
+    },
+    "07.2.2": {
+      "label": "Fuels and lubricants for personal transport equipment",
+      "period_observations": {
+        "2025-09": {
+          "index": "99.74",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.50166085221837",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        },
+        "2025-10": {
+          "index": "99.74",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.50166085221837",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        },
+        "2026-09": {
+          "index": "106.60",
+          "published_yoy_inflation_pct": "6.88",
+          "weight_text": "0.50166085221837",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        },
+        "2026-10": {
+          "index": "106.60",
+          "published_yoy_inflation_pct": "6.88",
+          "weight_text": "0.50166085221837",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        }
+      },
+      "sep_to_oct_2026_index_change_pct": "0.00",
+      "sep_to_oct_2026_reported_yoy_change_pp": "0.00",
+      "sep_to_oct_2025_index_change_pct": "0.00"
+    },
+    "07.3": {
+      "label": "Passenger transport services",
+      "period_observations": {
+        "2025-09": {
+          "index": "101.88",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.2561933603541",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        },
+        "2025-10": {
+          "index": "102.08",
+          "published_yoy_inflation_pct": null,
+          "weight_text": "0.2561933603541",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        },
+        "2026-09": {
+          "index": "104.92",
+          "published_yoy_inflation_pct": "2.99",
+          "weight_text": "0.2561933603541",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        },
+        "2026-10": {
+          "index": "105.26",
+          "published_yoy_inflation_pct": "3.11",
+          "weight_text": "0.2561933603541",
+          "imputation": null,
+          "base_year": 2024,
+          "geography": "Tamil Nadu",
+          "sector": "Combined"
+        }
+      },
+      "sep_to_oct_2026_index_change_pct": "0.32",
+      "sep_to_oct_2026_reported_yoy_change_pp": "0.12",
+      "sep_to_oct_2025_index_change_pct": "0.20"
+    }
+  },
+  "release_status": {
+    "2026-09": "final",
+    "2026-10": "provisional"
+  },
+  "interpretation_limits": [
+    "WPI crude is national wholesale index data; it is not a Tamil Nadu crude purchase price.",
+    "PPAC pump prices are for Chennai, not a population-weighted Tamil Nadu average.",
+    "CPI indices, WPI indices and rupees per litre are distinct measures and must be compared only through within-series changes.",
+    "Stable Chennai pump prices alongside a rising WPI crude index do not identify pass-through lags, taxes, margins or causal effects.",
+    "Tamil Nadu Transport is a broad CPI division; the fuel and passenger-service subindices do not provide the contribution of every component.",
+    "September CPI release is final and October 2026 is provisional in the frozen snapshot."
+  ]
+}

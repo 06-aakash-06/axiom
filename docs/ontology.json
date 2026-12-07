@@ -1,0 +1,26 @@
+{
+  "version": "phase1-0.1",
+  "record_context": ["dataset", "series", "classification_version", "geography", "sector", "category", "period"],
+  "versioned_observation_key": ["context", "measure", "publication_or_snapshot"],
+  "measures": {
+    "index": {"unit": "index", "requires": ["base_period"]},
+    "year_on_year": {"unit": "percent", "lag_months": 12},
+    "month_on_month": {"unit": "percent", "lag_months": 1},
+    "contribution": {"unit": "percentage_point", "requires": ["disjoint_partition", "fixed_applicable_weights", "same_denominator"]}
+  },
+  "relationship_types": [
+    {"kind": "source_fact", "predicate": "reports", "from": "release_row", "to": "observation", "requires": ["source_span", "published_on"]},
+    {"kind": "hierarchy", "predicate": "child_of", "from": "category", "to": "category", "requires": ["classification_version", "publisher_or_inference"]},
+    {"kind": "mathematics", "predicate": "derived_from", "from": "calculated_measure", "to": "observation", "requires": ["formula", "units", "operands", "precision", "compatibility_checks"]},
+    {"kind": "empirical_association", "predicate": "associated_with", "from": "series", "to": "series", "requires": ["window", "lags", "transformation", "method", "uncertainty"]},
+    {"kind": "external_mechanism", "predicate": "may_affect", "from": "economic_variable", "to": "economic_variable", "requires": ["study_span", "scope", "modifiers", "limitations"]},
+    {"kind": "causal_hypothesis", "predicate": "hypothesized_to_cause", "from": "event_or_driver", "to": "outcome", "requires": ["counterfactual", "identification_requirements", "hypothesis_status"]}
+  ],
+  "provenance": {
+    "api": ["source_url", "request_parameters", "retrieved_at", "sha256", "page", "row"],
+    "document": ["source_url", "published_on", "sha256", "page", "table_or_section"],
+    "availability": ["published", "imputed", "missing", "out_of_scope", "unreleased"],
+    "release_status": ["provisional", "final", "unknown"],
+    "revision": ["same_series_context_and_period", "earlier_release", "later_release", "value_change_or_status_only"]
+  }
+}

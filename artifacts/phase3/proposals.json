@@ -1,0 +1,306 @@
+[
+  {
+    "id": "axiom:cpi-rate-reconciliation",
+    "version": 2,
+    "operation": "yoy",
+    "expression": {
+      "op": "pct_change",
+      "args": [
+        {
+          "op": "field",
+          "parameter": "x"
+        },
+        {
+          "op": "lag",
+          "parameter": 12
+        }
+      ]
+    },
+    "types": {
+      "inputs": [
+        "index",
+        "index_lag_12",
+        "published_yoy"
+      ],
+      "output": "percent_yoy"
+    },
+    "required_metadata": [
+      "series",
+      "base_year",
+      "period",
+      "geography",
+      "sector",
+      "category",
+      "vintage"
+    ],
+    "policy": {
+      "precision": "hundredths",
+      "guards": [
+        "require_dimensions",
+        "require_vintage",
+        "require_period",
+        "correct_mapping",
+        "require_children",
+        "require_weights",
+        "require_hierarchy"
+      ],
+      "exclude": [
+        "Back"
+      ],
+      "reject": false
+    },
+    "source_defined_constraints": [
+      "compatible statistical context",
+      "preserve the release basis and published measures",
+      "closed fixed positive weight partition for contributions"
+    ],
+    "precision_evidence": "Current at 0.01; linked levels empirically at 0.1; rates at 0.01. Linked validation is reconciliation only.",
+    "evidence": [
+      {
+        "path": "data/raw/publications/launch.pdf",
+        "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+        "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+      },
+      {
+        "path": "data/raw/publications/october.pdf",
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      },
+      {
+        "path": "data/raw/publications/pandemic_2020.pdf",
+        "sha256": "8062b898943f3adae29f4c43d088a2c81944e78ff2e4c40de438fcb71ba443dd",
+        "url": "https://mospi.gov.in/sites/default/files/press_release/CPI%20Press%20Release%20June%202020.pdf"
+      }
+    ],
+    "unsupported_back_periods": [
+      "2020-04",
+      "2020-05"
+    ],
+    "validation": null,
+    "known_counterexamples": "artifacts/phase3/policy_lock.json",
+    "supersedes_if_approved": null,
+    "status": "proposed",
+    "approval": "pending",
+    "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a"
+  },
+  {
+    "id": "axiom:cpi-rate-reconciliation",
+    "version": 3,
+    "operation": "yoy",
+    "expression": {
+      "op": "pct_change",
+      "args": [
+        {
+          "op": "field",
+          "parameter": "x"
+        },
+        {
+          "op": "lag",
+          "parameter": 12
+        }
+      ]
+    },
+    "types": {
+      "inputs": [
+        "index",
+        "index_lag_12",
+        "published_yoy"
+      ],
+      "output": "percent_yoy"
+    },
+    "required_metadata": [
+      "series",
+      "base_year",
+      "period",
+      "geography",
+      "sector",
+      "category",
+      "vintage"
+    ],
+    "policy": {
+      "precision": "series",
+      "guards": [
+        "correct_mapping",
+        "require_children",
+        "require_dimensions",
+        "require_hierarchy",
+        "require_period",
+        "require_vintage"
+      ],
+      "exclude": [],
+      "reject": false
+    },
+    "source_defined_constraints": [
+      "compatible statistical context",
+      "preserve the release basis and published measures",
+      "closed fixed positive weight partition for contributions"
+    ],
+    "precision_evidence": "Current at 0.01; linked levels empirically at 0.1; rates at 0.01. Linked validation is reconciliation only.",
+    "evidence": [
+      {
+        "path": "data/raw/publications/launch.pdf",
+        "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+        "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+      },
+      {
+        "path": "data/raw/publications/october.pdf",
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      },
+      {
+        "path": "data/raw/publications/pandemic_2020.pdf",
+        "sha256": "8062b898943f3adae29f4c43d088a2c81944e78ff2e4c40de438fcb71ba443dd",
+        "url": "https://mospi.gov.in/sites/default/files/press_release/CPI%20Press%20Release%20June%202020.pdf"
+      }
+    ],
+    "unsupported_back_periods": [
+      "2020-04",
+      "2020-05"
+    ],
+    "validation": {
+      "n": 450,
+      "valid_accepted": 240,
+      "valid_total": 240,
+      "invalid_rejected": 210,
+      "invalid_total": 210,
+      "false_accepts": 0,
+      "incorrect_abstentions": 0,
+      "valid_acceptance_rate": 1.0,
+      "invalid_rejection_rate": 1.0,
+      "false_acceptance_rate": 0.0,
+      "incorrect_abstention_rate": 0.0,
+      "coverage": 0.5333333333333333,
+      "predicate_count": 6
+    },
+    "known_counterexamples": "artifacts/phase3/policy_lock.json",
+    "supersedes_if_approved": "axiom:cpi-rate-reconciliation@2",
+    "status": "proposed",
+    "approval": "pending",
+    "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a"
+  },
+  {
+    "id": "axiom:cpi-division-contribution",
+    "version": 1,
+    "operation": "contribution",
+    "expression": {
+      "formula": "100 * w_i * (I_i,t - I_i,t-12) / sum_j(w_j * I_j,t-12)",
+      "change": "subtract adjacent month contributions"
+    },
+    "types": {
+      "inputs": [
+        "child_index",
+        "lagged_child_index",
+        "fixed_weight",
+        "parent_partition"
+      ],
+      "output": "percentage_point"
+    },
+    "required_metadata": [
+      "series",
+      "base_year",
+      "period",
+      "geography",
+      "sector",
+      "category",
+      "vintage"
+    ],
+    "policy": {
+      "precision": "hundredths",
+      "guards": [
+        "require_children",
+        "require_weights",
+        "require_hierarchy"
+      ],
+      "exclude": [],
+      "reject": false
+    },
+    "source_defined_constraints": [
+      "compatible statistical context",
+      "preserve the release basis and published measures",
+      "closed fixed positive weight partition for contributions"
+    ],
+    "precision_evidence": "Current at 0.01; linked levels empirically at 0.1; rates at 0.01. Linked validation is reconciliation only.",
+    "evidence": [
+      {
+        "path": "data/raw/publications/methodology.pdf",
+        "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+        "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf"
+      },
+      {
+        "path": "data/raw/publications/october.pdf",
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      },
+      {
+        "path": "data/raw/publications/weights.xlsx",
+        "sha256": "cae0f770cdace596929a1ccb89d2b4bca15c573accf9fa06a17222ce2be9b80d",
+        "url": "https://www.mospi.gov.in/uploads/documents/documents/1769670019171-Annex_5.3.xlsx"
+      }
+    ],
+    "unsupported_back_periods": [],
+    "validation": null,
+    "known_counterexamples": "artifacts/phase3/policy_lock.json",
+    "supersedes_if_approved": null,
+    "status": "proposed",
+    "approval": "pending",
+    "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a"
+  },
+  {
+    "id": "axiom:cpi-yoy-comparison",
+    "version": 1,
+    "operation": "comparison",
+    "expression": {
+      "formula": "published YoY percent A minus published YoY percent B"
+    },
+    "types": {
+      "inputs": [
+        "published_yoy",
+        "prior_published_yoy"
+      ],
+      "output": "percentage_point"
+    },
+    "required_metadata": [
+      "series",
+      "base_year",
+      "period",
+      "geography",
+      "sector",
+      "category",
+      "vintage"
+    ],
+    "policy": {
+      "precision": "hundredths",
+      "guards": [
+        "require_dimensions",
+        "require_vintage"
+      ],
+      "exclude": [],
+      "reject": false
+    },
+    "source_defined_constraints": [
+      "compatible statistical context",
+      "preserve the release basis and published measures",
+      "closed fixed positive weight partition for contributions"
+    ],
+    "precision_evidence": "Current at 0.01; linked levels empirically at 0.1; rates at 0.01. Linked validation is reconciliation only.",
+    "evidence": [
+      {
+        "path": "data/raw/publications/launch.pdf",
+        "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+        "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+      },
+      {
+        "path": "data/raw/publications/october.pdf",
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      }
+    ],
+    "unsupported_back_periods": [],
+    "validation": null,
+    "known_counterexamples": "artifacts/phase3/policy_lock.json",
+    "supersedes_if_approved": null,
+    "status": "proposed",
+    "approval": "pending",
+    "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a"
+  }
+]

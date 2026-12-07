@@ -1,0 +1,23 @@
+{
+  "name": "mospi_sppi_freight_filters",
+  "requested_at_utc": "2026-12-07T14:25:43.070833+00:00",
+  "method": "GET",
+  "source_url": "https://api.mospi.gov.in/api/sppi/get-filters",
+  "request_url": "https://api.mospi.gov.in/api/sppi/get-filters?sppi_code=8",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://api.mospi.gov.in/api/sppi/get-filters?sppi_code=8",
+  "content_type": "application/json; charset=utf-8",
+  "response_bytes": 448,
+  "sha256": "6278b03489abf11c6a5c580a0a0f67052e755d4a8d143cb81f1b8f25bbac3e9b",
+  "sample_path": "samples/mospi_sppi_freight_filters.json",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:26:00 GMT",
+    "ETag": "W/\"1c0-sRhmaz2lF0/JOK+w+K7AEFkSnz4\"",
+    "Cache-Control": "no-store, no-cache, must-revalidate"
+  },
+  "capture": "complete"
+}

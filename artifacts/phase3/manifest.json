@@ -1,0 +1,16 @@
+{
+  "counts": {
+    "discovery": 588,
+    "evaluation": 450
+  },
+  "hashes": {
+    "data/processed/cpi.sqlite": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+    "artifacts/phase2/results.json": "e0c899b14a212d8cf5e31cecdd6df38d3df3c3121b10ceef22d772d45765a9bc",
+    "artifacts/phase2/traces.jsonl": "1c83b303b4ba292e685e1b9c803f1ec988621a5e3c1bb4fd17d72fd10bb629fc",
+    "artifacts/phase2/ontology_overlay.json": "27f6a472302cdec63750fd7f64103fd2cce98fedc884df969a08544bdc5f2b44",
+    "artifacts/phase2/split_manifest.json": "b5ca2374440b677154b216cf945fb2563504a55c31f0b7dae651c6fd17c66d67",
+    "artifacts/phase3/scope_discovery.json": "2648d1b649b4ff0cd00125795fafbef855f8b416bd0cb6b642d6c95d33e0594c",
+    "artifacts/phase3/scope_evaluation.json": "7994aa450d713053a96456ace3d0083e487982ea6d638fc27657637509b07510"
+  },
+  "design": "New Current target/lag IDs excluded from all Phase 2 operand and target IDs. Back replay reuses Phase 2 historical series; dates are blocked for Phase 3. Controlled faults are separately labelled."
+}

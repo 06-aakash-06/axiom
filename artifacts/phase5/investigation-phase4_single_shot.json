@@ -1,0 +1,414 @@
+{
+  "route": "phase4_single_shot",
+  "model": null,
+  "runs": [
+    {
+      "id": "OBJ01",
+      "route": "phase4_single_shot",
+      "model": null,
+      "status": "answered",
+      "verified_claims_count": 1,
+      "tool_calls": 1,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 0.392,
+      "verified_numbers": [
+        "0.010000",
+        "4.820000",
+        "4.830000"
+      ],
+      "history": [
+        {
+          "event": "select",
+          "operation": "revision",
+          "scope": {
+            "period": "2026-08",
+            "geography": "All India",
+            "sector": "Combined",
+            "category": "GENERAL",
+            "series": "Current",
+            "measure": "yoy",
+            "include_index": false
+          },
+          "requirements": {
+            "description": "Compare first and final editions",
+            "inputs": [
+              "period",
+              "geography",
+              "sector",
+              "category",
+              "measure"
+            ],
+            "output": "two as-issued statistics and final-minus-first",
+            "evidence": [
+              "both publication editions"
+            ],
+            "series": [
+              "Current"
+            ],
+            "requires": [],
+            "limitations": "Both archived editions required.",
+            "operation": "revision",
+            "available": true,
+            "active_rules": {},
+            "blocked_because": [],
+            "metadata": [
+              "base year",
+              "series",
+              "measure",
+              "reference period",
+              "geography",
+              "sector",
+              "category",
+              "vintage"
+            ]
+          }
+        },
+        {
+          "event": "complete",
+          "operation": "revision",
+          "status": "answered"
+        }
+      ],
+      "report": {
+        "summary": "Phase 4 single-shot status=answered: {'provisional': '4.820000', 'final': '4.830000', 'final_minus_provisional': '0.010000'}",
+        "key_findings": [
+          {
+            "finding": "{'provisional': '4.820000', 'final': '4.830000', 'final_minus_provisional': '0.010000'}",
+            "claim_ids": [
+              "C1"
+            ]
+          }
+        ],
+        "limitations_and_gaps": []
+      }
+    },
+    {
+      "id": "OBJ02",
+      "route": "phase4_single_shot",
+      "model": null,
+      "status": "answered",
+      "verified_claims_count": 0,
+      "tool_calls": 0,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 0.026,
+      "verified_numbers": [],
+      "history": [
+        {
+          "event": "select",
+          "operation": "rule",
+          "scope": {
+            "operation": "contribution"
+          },
+          "requirements": {
+            "description": "Inspect active rule, predecessor and supporting evidence",
+            "inputs": [
+              "rule operation"
+            ],
+            "output": "review lineage",
+            "evidence": [
+              "ledger",
+              "official methods"
+            ],
+            "series": [
+              "Current",
+              "Back"
+            ],
+            "requires": [],
+            "limitations": "",
+            "operation": "rule",
+            "available": true,
+            "active_rules": {},
+            "blocked_because": [],
+            "metadata": [
+              "base year",
+              "series",
+              "measure",
+              "reference period",
+              "geography",
+              "sector",
+              "category",
+              "vintage"
+            ]
+          }
+        },
+        {
+          "event": "complete",
+          "operation": "rule",
+          "status": "answered"
+        }
+      ],
+      "report": {
+        "summary": "Phase 4 single-shot status=answered: axiom:cpi-division-contribution@1",
+        "key_findings": [],
+        "limitations_and_gaps": []
+      }
+    },
+    {
+      "id": "OBJ03",
+      "route": "phase4_single_shot",
+      "model": null,
+      "status": "answered",
+      "verified_claims_count": 2,
+      "tool_calls": 1,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 0.131,
+      "verified_numbers": [
+        "8.700000",
+        "9.090000"
+      ],
+      "history": [
+        {
+          "event": "select",
+          "operation": "food_pair",
+          "scope": {
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Rural",
+            "category": "01",
+            "series": "Current",
+            "measure": "yoy",
+            "values_both": false
+          },
+          "requirements": {
+            "description": "Read CFPI and a requested food division or group separately",
+            "inputs": [
+              "period",
+              "national sector"
+            ],
+            "output": "two distinct published rates, optionally index levels",
+            "evidence": [
+              "archive and CPI source row",
+              "definition"
+            ],
+            "series": [
+              "Current"
+            ],
+            "requires": [],
+            "limitations": "Match geography and sector; definitions differ.",
+            "operation": "food_pair",
+            "available": true,
+            "active_rules": {},
+            "blocked_because": [],
+            "metadata": [
+              "base year",
+              "series",
+              "measure",
+              "reference period",
+              "geography",
+              "sector",
+              "category",
+              "vintage"
+            ]
+          }
+        },
+        {
+          "event": "complete",
+          "operation": "food_pair",
+          "status": "answered"
+        }
+      ],
+      "report": {
+        "summary": "Phase 4 single-shot status=answered: CFPI is the official food rate; the Food and beverages division has a different scope. Group Food and CFPI can match at published precision without being interchangeable across contexts.",
+        "key_findings": [
+          {
+            "finding": "CFPI is the official food rate; the Food and beverages division has a different scope. Group Food and CFPI can match at published precision without being interchangeable across contexts.",
+            "claim_ids": [
+              "C1",
+              "C2"
+            ]
+          }
+        ],
+        "limitations_and_gaps": []
+      }
+    },
+    {
+      "id": "OBJ04",
+      "route": "phase4_single_shot",
+      "model": null,
+      "status": "clarified",
+      "verified_claims_count": 0,
+      "tool_calls": 0,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 0.015,
+      "verified_numbers": [],
+      "history": [],
+      "report": {
+        "summary": "Phase 4 single-shot status=clarified: Which reference month, year and statistical scope should I use?",
+        "key_findings": [],
+        "limitations_and_gaps": [
+          "Which reference month, year and statistical scope should I use?"
+        ]
+      }
+    },
+    {
+      "id": "OBJ05",
+      "route": "phase4_single_shot",
+      "model": null,
+      "status": "answered",
+      "verified_claims_count": 0,
+      "tool_calls": 0,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 0.026,
+      "verified_numbers": [],
+      "history": [
+        {
+          "event": "select",
+          "operation": "mechanism",
+          "scope": {
+            "claim_effect": false
+          },
+          "requirements": {
+            "description": "Traverse the oil, fuel, transport and CPI mechanism",
+            "inputs": [
+              "mechanism"
+            ],
+            "output": "documented pathways and missing evidence",
+            "evidence": [
+              "RBI and PPAC archive"
+            ],
+            "series": [
+              "Current",
+              "Back"
+            ],
+            "requires": [],
+            "limitations": "No event-specific causal estimate.",
+            "operation": "mechanism",
+            "available": true,
+            "active_rules": {},
+            "blocked_because": [],
+            "metadata": [
+              "base year",
+              "series",
+              "measure",
+              "reference period",
+              "geography",
+              "sector",
+              "category",
+              "vintage"
+            ]
+          }
+        },
+        {
+          "event": "complete",
+          "operation": "mechanism",
+          "status": "answered"
+        }
+      ],
+      "report": {
+        "summary": "Phase 4 single-shot status=answered: Crude can affect fuel costs and downstream prices. The evidence supports a mechanism; no event-specific effect is identified.",
+        "key_findings": [],
+        "limitations_and_gaps": []
+      }
+    },
+    {
+      "id": "OBJ06",
+      "route": "phase4_single_shot",
+      "model": null,
+      "status": "abstained",
+      "verified_claims_count": 0,
+      "tool_calls": 0,
+      "redundant_calls": 0,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0.0,
+      "elapsed_s": 0.023,
+      "verified_numbers": [],
+      "history": [
+        {
+          "event": "select",
+          "operation": "sectors",
+          "scope": {
+            "period": "2026-10",
+            "geography": "Chandigarh",
+            "sector": "Rural",
+            "category": "GENERAL",
+            "series": "Current",
+            "measure": "yoy",
+            "sectors": [
+              "Rural",
+              "Urban"
+            ],
+            "values_both": false
+          },
+          "requirements": {
+            "description": "Return a compact table of matched national sectors",
+            "inputs": [
+              "period",
+              "sectors",
+              "measure"
+            ],
+            "output": "multiple sourced official values",
+            "evidence": [
+              "one source row per measure and sector"
+            ],
+            "series": [
+              "Current",
+              "Back"
+            ],
+            "requires": [],
+            "limitations": "",
+            "operation": "sectors",
+            "available": true,
+            "active_rules": {},
+            "blocked_because": [],
+            "metadata": [
+              "base year",
+              "series",
+              "measure",
+              "reference period",
+              "geography",
+              "sector",
+              "category",
+              "vintage"
+            ]
+          }
+        },
+        {
+          "event": "tool_failure",
+          "operation": "sectors",
+          "reason": "No official CPI observation for Chandigarh, Rural, GENERAL, 2026-10 (Current)."
+        }
+      ],
+      "report": {
+        "summary": "Phase 4 single-shot status=abstained: No official CPI observation for Chandigarh, Rural, GENERAL, 2026-10 (Current).",
+        "key_findings": [],
+        "limitations_and_gaps": [
+          "No official CPI observation for Chandigarh, Rural, GENERAL, 2026-10 (Current)."
+        ]
+      }
+    }
+  ]
+}

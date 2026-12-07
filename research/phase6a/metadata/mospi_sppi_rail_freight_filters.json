@@ -1,0 +1,22 @@
+{
+  "name": "mospi_sppi_rail_freight_filters",
+  "retrieved_at_utc": "2026-12-07T14:41:10.266680+00:00",
+  "method": "GET",
+  "source_url": "https://api.mospi.gov.in/api/sppi/get-filters",
+  "request_url": "https://api.mospi.gov.in/api/sppi/get-filters?sppi_code=8",
+  "credential_state": "No credentials or API key supplied",
+  "tls_verification": "Default urllib certificate validation enabled",
+  "timeout_seconds": 20,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://api.mospi.gov.in/api/sppi/get-filters?sppi_code=8",
+  "content_type": "application/json; charset=utf-8",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:41:27 GMT",
+    "ETag": "W/\"1c0-sRhmaz2lF0/JOK+w+K7AEFkSnz4\""
+  },
+  "response_bytes": 448,
+  "sha256": "6278b03489abf11c6a5c580a0a0f67052e755d4a8d143cb81f1b8f25bbac3e9b",
+  "capture": "complete",
+  "sample_path": "samples/mospi_sppi_rail_freight_filters.json"
+}

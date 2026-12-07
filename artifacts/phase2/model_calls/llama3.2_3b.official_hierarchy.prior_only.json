@@ -1,0 +1,37 @@
+{
+  "model": "llama3.2:3b",
+  "task": "official_hierarchy",
+  "condition": "prior_only",
+  "prompt": "Anonymous numeric relationship. Predict y from rows of pairs x,w. Modes sum, mean, min, max apply to x only. weighted_sum is sum(x*w), weighted_mean is sum(x*w)/sum(w), weighted_square is sum(x*w*w)/sum(w*w). Return one parsimonious candidate in the required JSON format. No observations are supplied. Choose a prior hypothesis.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "sum",
+          "mean",
+          "min",
+          "max",
+          "weighted_sum",
+          "weighted_mean",
+          "weighted_square"
+        ]
+      }
+    },
+    "required": [
+      "mode"
+    ],
+    "additionalProperties": false
+  },
+  "call": {
+    "response": "{ \"mode\": \"weighted_sum\" }",
+    "input_tokens": 102,
+    "output_tokens": 12,
+    "elapsed_s": 0.3826816249638796,
+    "billed_usd": 0.0
+  },
+  "proposal": {
+    "mode": "weighted_sum"
+  }
+}

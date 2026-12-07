@@ -1,0 +1,119 @@
+{
+  "schema_version": 1,
+  "claim": {
+    "operation": "yoy",
+    "period": "2022-01",
+    "geography": "All India",
+    "sector": "Combined",
+    "category": "GENERAL",
+    "measure": "yoy",
+    "series": "Back",
+    "comparison_period": null,
+    "base_year": 2024,
+    "unit": "percent_yoy"
+  },
+  "rule": {
+    "key": "axiom:cpi-rate-reconciliation@3",
+    "expression": {
+      "args": [
+        {
+          "op": "field",
+          "parameter": "x"
+        },
+        {
+          "op": "lag",
+          "parameter": 12
+        }
+      ],
+      "op": "pct_change"
+    },
+    "mode": "sandbox",
+    "event": "f05532c374e068f1e67e38f9d82ce1342f55d75c63066797e0d4994bdb736a1b",
+    "spec_sha256": "dfb514d5c48752ff14cfa5125bc944293bf378748ce82e8b6e50ea5006d367c9"
+  },
+  "operands": [
+    {
+      "kind": "api",
+      "id": 108,
+      "period": "2022-01",
+      "category": "GENERAL",
+      "geography": "All India",
+      "sector": "Combined",
+      "series": "Back",
+      "base_year": 2024,
+      "status": "unknown",
+      "vintage": "2026-12-04T15:11:34.809193+00:00",
+      "vintage_kind": "snapshot_retrieved_at",
+      "index_centi": 8730,
+      "yoy_centi": 601,
+      "weight": "100",
+      "source": {
+        "path": "data/raw/cpi/back/0001.json.gz",
+        "row": 108,
+        "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Back&viz_req=true&page=1",
+        "sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb"
+      }
+    },
+    {
+      "kind": "api",
+      "id": 144,
+      "period": "2021-01",
+      "category": "GENERAL",
+      "geography": "All India",
+      "sector": "Combined",
+      "series": "Back",
+      "base_year": 2024,
+      "status": "unknown",
+      "vintage": "2026-12-04T15:11:34.809193+00:00",
+      "vintage_kind": "snapshot_retrieved_at",
+      "index_centi": 8230,
+      "yoy_centi": 406,
+      "weight": "100",
+      "source": {
+        "path": "data/raw/cpi/back/0001.json.gz",
+        "row": 144,
+        "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Back&viz_req=true&page=1",
+        "sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "path": "data/raw/publications/launch.pdf",
+      "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+      "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+    },
+    {
+      "path": "data/raw/publications/october.pdf",
+      "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+    },
+    {
+      "path": "data/raw/publications/pandemic_2020.pdf",
+      "sha256": "8062b898943f3adae29f4c43d088a2c81944e78ff2e4c40de438fcb71ba443dd",
+      "url": "https://mospi.gov.in/sites/default/files/press_release/CPI%20Press%20Release%20June%202020.pdf"
+    }
+  ],
+  "result": {
+    "published": "6.010000",
+    "approximate_from_indices": "6.075334",
+    "rounding_envelope": [
+      "5.950213",
+      "6.200608"
+    ]
+  },
+  "applicability": {
+    "status": "passed",
+    "snapshot_rule": "axiom:cpi-rate-reconciliation@3",
+    "operands": 2,
+    "publication_bases": [
+      "snapshot_retrieved_at"
+    ]
+  },
+  "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative.",
+  "verification": {
+    "verified": true,
+    "source_operands": 2,
+    "verification_mode": "sandbox"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "dca_retail_daily",
+  "requested_at_utc": "2026-12-07T14:25:44.186001+00:00",
+  "method": "GET",
+  "source_url": "https://fcainfoweb.nic.in/Reports/DB/DBprices.aspx",
+  "request_url": "https://fcainfoweb.nic.in/Reports/DB/DBprices.aspx",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "error_type": "ReadTimeout",
+  "error": "HTTPSConnectionPool(host='fcainfoweb.nic.in', port=443): Read timed out. (read timeout=18)",
+  "capture": "failed"
+}

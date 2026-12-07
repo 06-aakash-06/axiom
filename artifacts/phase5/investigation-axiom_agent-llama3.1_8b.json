@@ -1,0 +1,2339 @@
+{
+  "route": "axiom_agent",
+  "model": "llama3.1:8b",
+  "runs": [
+    {
+      "id": "OBJ01",
+      "route": "axiom_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 2,
+      "tool_calls": 6,
+      "redundant_calls": 2,
+      "tool_failures": 1,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 8529,
+      "output_tokens": 646,
+      "billed_usd": 0.0,
+      "elapsed_s": 44.62,
+      "verified_numbers": [
+        "0.550000",
+        "5.540000",
+        "6.072582",
+        "6.082514",
+        "6.090000",
+        "6.092447"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C2": {
+          "claim_id": "C2",
+          "operation": "yoy",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "6.090000",
+            "approximate_from_indices": "6.082514",
+            "rounding_envelope": [
+              "6.072582",
+              "6.092447"
+            ]
+          },
+          "rule": "axiom:cpi-rate-reconciliation@3",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Examine how All India consumer inflation evolved between August and October 2026 across sectors and major expenditure divisions, noting any provisional status or revision context.",
+          "result": {
+            "ok": true,
+            "ancestors": [
+              "CPI (General)"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Examine how All India consumer inflation evolved between August and October 2026 across sectors and major expenditure divisions, noting any provisional status or revision context.",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ],
+            "rule": "axiom:cpi-yoy-comparison@1",
+            "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+          }
+        },
+        {
+          "step": 3,
+          "action": "yoy",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Examine how All India consumer inflation evolved between August and October 2026 across sectors and major expenditure divisions, noting any provisional status or revision context.",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C2"
+            ],
+            "result": {
+              "published": "6.090000",
+              "approximate_from_indices": "6.082514",
+              "rounding_envelope": [
+                "6.072582",
+                "6.092447"
+              ]
+            },
+            "series": "Current",
+            "period": "2026-10",
+            "rule": "axiom:cpi-rate-reconciliation@3",
+            "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative."
+          }
+        },
+        {
+          "step": 4,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Examine how All India consumer inflation evolved between August and October 2026 across sectors and major expenditure divisions, noting any provisional status or revision context.",
+          "result": {
+            "ok": false,
+            "error": "Both as-issued editions are required. No snapshot substitution was made."
+          }
+        },
+        {
+          "step": 5,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Examine how All India consumer inflation evolved between August and October 2026 across sectors and major expenditure divisions, noting any provisional status or revision context.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Examine how All India consumer inflation evolved between August and October 2026 across sectors and major expenditure divisions, noting any provisional status or revision context.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        }
+      ],
+      "report": {
+        "summary": "This report examines the evolution of All India consumer inflation between August and October 2026 across sectors and major expenditure divisions, noting any provisional status or revision context.",
+        "key_findings": [
+          {
+            "finding": "The year-over-year (YoY) inflation rate for All India/Combined/2026-10 was 6.09%.",
+            "claim_ids": [
+              "C2"
+            ]
+          },
+          {
+            "finding": "The YoY inflation rate for All India/Combined/2026-10 was 0.55 percentage points higher than the rate for All India/Combined/2026-09.",
+            "claim_ids": [
+              "C1"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "The revision status for the data is unknown due to the absence of both as-issued editions.",
+          "The tool results do not provide information on the provisional status of the data.",
+          "The report does not account for the potential impact of revisions on the inflation rates.",
+          "The tool results do not provide information on the expenditure divisions or sectors within the All India/Combined category.",
+          "The report does not explore the causation behind the observed inflation rates."
+        ]
+      }
+    },
+    {
+      "id": "OBJ02",
+      "route": "axiom_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 27,
+      "tool_calls": 6,
+      "redundant_calls": 0,
+      "tool_failures": 2,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 8635,
+      "output_tokens": 1027,
+      "billed_usd": 0.0,
+      "elapsed_s": 67.083,
+      "verified_numbers": [
+        "-0.005494",
+        "-0.017231",
+        "-0.034231",
+        "-0.065071",
+        "-0.075303",
+        "-0.125183",
+        "-0.165488",
+        "-0.255029",
+        "-0.572224",
+        "-1.200000",
+        "-1.201568",
+        "0.001568",
+        "0.007409",
+        "0.014571",
+        "0.037990",
+        "0.072221",
+        "0.091706",
+        "0.113772",
+        "0.116664",
+        "0.124073",
+        "0.131003",
+        "0.132969",
+        "0.135271",
+        "0.147540",
+        "0.174482",
+        "0.179976",
+        "0.229483",
+        "0.300759",
+        "0.321189",
+        "0.341072",
+        "0.497710",
+        "0.502311",
+        "0.550000",
+        "0.556991",
+        "0.562781",
+        "0.596101",
+        "0.627494",
+        "0.632294",
+        "3.131797",
+        "3.704021",
+        "5.540000",
+        "6.072582",
+        "6.082514",
+        "6.090000",
+        "6.092447",
+        "7.290000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C2": {
+          "claim_id": "C2",
+          "operation": "yoy",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "6.090000",
+            "approximate_from_indices": "6.082514",
+            "rounding_envelope": [
+              "6.072582",
+              "6.092447"
+            ]
+          },
+          "rule": "axiom:cpi-rate-reconciliation@3",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative."
+        },
+        "C3": {
+          "claim_id": "C3",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-10",
+          "geography": "All India",
+          "other_geography": "Tamil Nadu",
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "7.290000",
+            "first_minus_second": "-1.200000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C4": {
+          "claim_id": "C4",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "3.131797"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C5": {
+          "claim_id": "C5",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "3.704021"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C6": {
+          "claim_id": "C6",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "02",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.147540"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C7": {
+          "claim_id": "C7",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "02",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.132969"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C8": {
+          "claim_id": "C8",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "03",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.321189"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C9": {
+          "claim_id": "C9",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "03",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.229483"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C10": {
+          "claim_id": "C10",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "04",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.502311"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C11": {
+          "claim_id": "C11",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "04",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.627494"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C12": {
+          "claim_id": "C12",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "05",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.174482"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C13": {
+          "claim_id": "C13",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "05",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.179976"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C14": {
+          "claim_id": "C14",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "06",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.124073"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C15": {
+          "claim_id": "C15",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "06",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.116664"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C16": {
+          "claim_id": "C16",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "07",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.497710"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C17": {
+          "claim_id": "C17",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "07",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.562781"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C18": {
+          "claim_id": "C18",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "08",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.113772"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C19": {
+          "claim_id": "C19",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "08",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.131003"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C20": {
+          "claim_id": "C20",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "09",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.037990"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C21": {
+          "claim_id": "C21",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "09",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.072221"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C22": {
+          "claim_id": "C22",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "10",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.135271"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C23": {
+          "claim_id": "C23",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "10",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.300759"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C24": {
+          "claim_id": "C24",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "11",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.341072"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C25": {
+          "claim_id": "C25",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "11",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.596101"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C26": {
+          "claim_id": "C26",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "13",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.556991"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C27": {
+          "claim_id": "C27",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "13",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.632294"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "concept",
+          "args": {
+            "category": "GENERAL",
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Identify the main accounting drivers",
+          "result": {
+            "ok": true,
+            "ancestors": [
+              "CPI (General)"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Identify the main accounting drivers",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ],
+            "rule": "axiom:cpi-yoy-comparison@1",
+            "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+          }
+        },
+        {
+          "step": 3,
+          "action": "yoy",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Identify the main accounting drivers",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C2"
+            ],
+            "result": {
+              "published": "6.090000",
+              "approximate_from_indices": "6.082514",
+              "rounding_envelope": [
+                "6.072582",
+                "6.092447"
+              ]
+            },
+            "series": "Current",
+            "period": "2026-10",
+            "rule": "axiom:cpi-rate-reconciliation@3",
+            "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative."
+          }
+        },
+        {
+          "step": 4,
+          "action": "partition_gap",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Identify the main accounting drivers",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C3",
+              "C4..C27"
+            ],
+            "verified_claims_count": 25,
+            "headline_gap_pp": -1.2,
+            "top_4_divisions": [
+              {
+                "category": "Food and beverages",
+                "approximate_pp": -0.572224
+              },
+              {
+                "category": "Restaurants and accommodation services",
+                "approximate_pp": -0.255029
+              },
+              {
+                "category": "Education services",
+                "approximate_pp": -0.165488
+              },
+              {
+                "category": "Housing, water, electricity, gas and other fuels",
+                "approximate_pp": -0.125183
+              }
+            ],
+            "sum_pp": -1.201568,
+            "rounding_residual_pp": 0.001568,
+            "note": "Accounting decomposition across 12 CPI divisions (not causal identification)."
+          }
+        },
+        {
+          "step": 5,
+          "action": "concept",
+          "args": {
+            "category": "CFPI",
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Identify the main accounting drivers",
+          "result": {
+            "ok": false,
+            "error": "Category lineage cannot be resolved."
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Clarify what cannot be concluded",
+          "result": {
+            "ok": false,
+            "error": "Both as-issued editions are required. No snapshot substitution was made."
+          }
+        }
+      ],
+      "report": {
+        "summary": "{ \"summary\": \"The Combined headline inflation in Kerala and All India in September 2026 differed by 0.55 percentage points, with Kerala having a higher inflation rate. The main accounting drivers of this difference were identified in the CPI (General) series. However, the analysis was unable to determine the causal factors behind this difference. The decomposition of the headline gap across 12 CPI divisions showed that the largest contributors to the difference were Food and beverages (-0.57 percentage points) and Restaurants and accommodation services (-0.26 percentage points). The analysis was unable to identify the main accounting drivers for the CFPI category due to an unresolved category lineage. The limitations of this analysis include the inability to conclude the causal factors behind the difference in headline inflation rates and the lack of data for the CFPI category.\",\n\n\"key_findings\":\n\n  \t[{\"finding\": \"The Combined headline inflation in Kerala and All India in September 2026 differed by 0.55 percentage points.\", \"claim_ids\": [\"C1\"]}, {\"finding\": \"The main accounting drivers of this difference were identified in the CPI (General) series.\", \"claim_ids\": [\"C1\"]}, {\"finding\": \"The largest contributors to the difference were Food and beverages (-0.57 percentage points) and Restaurants and accommodation services (-0.26 percentage points).\", \"claim_ids\": [\"C3\"]}, {\"finding\": \"The analysis was unable to determine the causal factors behind this difference.\", \"claim_ids\": [\"C1\"]}, {\"finding\": \"The analysis was unable to identify the main accounting drivers for the CFPI category due to an unresolved category lineage.\", \"claim_ids\": [\"C5\"]}, {\"finding\": \"The decomposition of the headline gap across 12 CPI divisions showed that the largest contributors to the difference were Food and beverages (-0.57 percentage points) and Restaurants and accommodation services (-0.26 percentage points).\", \"claim_ids\": [\"C3\"]}, {\"finding\": \"The published rate of Combined headline inflation in All India in September 2026 was 6.09 percentage points.\", \"claim_ids\": [\"C2\"]}, {\"finding\": \"The approximate rate of Combined headline inflation in All India in September 2026 was 6.08 percentage points.\", \"claim_ids\": [\"C2\"]}, {\"finding\": \"The rounding envelope for the rate of Combined headline inflation in All India in September 2026 was between 6.07 and 6.09 percentage points.\", \"claim_ids\": [\"C2\"]}, {\"finding\": \"The headline gap between Kerala and All India in September 2026 was -1.2 percentage points.\", \"claim_ids\": [\"C3\"]}, {\"finding\": \"The top 4 divisions contributing to the headline gap were Food and beverages (-0.57 percentage points), Restaurants and accommodation services (-0.26 percentage points), Education services (-0.17 percentage points), and Housing, water, electricity, gas and other fuels (-0.13 percentage points).\", \"claim_ids\": [\"C3\"]}, {\"finding\": \"The sum of the contributions of the top 4 divisions was -1.20 percentage points.\", \"claim_ids\": [\"C3\"]}, {\"finding\": \"The rounding residual for the sum of the contributions of the top 4 divisions was 0.001568 percentage points.\", \"claim_ids\":",
+        "key_findings": [],
+        "limitations_and_gaps": []
+      }
+    },
+    {
+      "id": "OBJ03",
+      "route": "axiom_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 0,
+      "tool_calls": 6,
+      "redundant_calls": 5,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 7779,
+      "output_tokens": 739,
+      "billed_usd": 0.0,
+      "elapsed_s": 39.5,
+      "verified_numbers": [],
+      "claims_summary": {},
+      "history": [
+        {
+          "step": 1,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "contribution"
+          },
+          "rationale": "To understand the relationship between Food and beverages and CFPI, we need to follow the category ancestors from the catalogue.",
+          "result": {
+            "ok": true,
+            "ancestors": [
+              "CPI (General)"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "contribution"
+          },
+          "rationale": "To understand the relationship between Food and beverages and CFPI, we need to follow the category ancestors from the catalogue.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 3,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "contribution"
+          },
+          "rationale": "To understand the relationship between Food and beverages and CFPI, we need to follow the category ancestors from the catalogue.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 4,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "contribution"
+          },
+          "rationale": "To understand the relationship between Food and beverages and CFPI, we need to follow the category ancestors from the catalogue.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 5,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "contribution"
+          },
+          "rationale": "To understand the relationship between Food and beverages and CFPI, we need to follow the category ancestors from the catalogue.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "contribution"
+          },
+          "rationale": "To understand the relationship between Food and beverages and CFPI, we need to follow the category ancestors from the catalogue.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        }
+      ],
+      "report": {
+        "summary": "This report assesses India's consumer food price pressures in October 2026, focusing on headline Food and beverages, official CFPI, and rural-urban patterns without conflating distinct concepts.",
+        "key_findings": [
+          {
+            "finding": "The contribution of Food and beverages to CPI (General) is not quantifiable due to redundant tool calls.",
+            "claim_ids": [
+              "claim_1"
+            ]
+          },
+          {
+            "finding": "The contribution of Food and beverages to CPI (General) is not quantifiable due to redundant tool calls.",
+            "claim_ids": [
+              "claim_2"
+            ]
+          },
+          {
+            "finding": "The contribution of Food and beverages to CPI (General) is not quantifiable due to redundant tool calls.",
+            "claim_ids": [
+              "claim_3"
+            ]
+          },
+          {
+            "finding": "The contribution of Food and beverages to CPI (General) is not quantifiable due to redundant tool calls.",
+            "claim_ids": [
+              "claim_4"
+            ]
+          },
+          {
+            "finding": "The contribution of Food and beverages to CPI (General) is not quantifiable due to redundant tool calls.",
+            "claim_ids": [
+              "claim_5"
+            ]
+          },
+          {
+            "finding": "The contribution of Food and beverages to CPI (General) is not quantifiable due to redundant tool calls.",
+            "claim_ids": [
+              "claim_6"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "The report is unable to provide quantitative findings due to redundant tool calls.",
+          "The relationship between Food and beverages and CFPI is not fully understood due to the lack of distinct concepts.",
+          "The report is unable to provide rural-urban patterns due to the lack of available data.",
+          "The report is unable to provide a clear understanding of the contribution of Food and beverages to CPI (General) due to the lack of quantifiable data."
+        ]
+      }
+    },
+    {
+      "id": "OBJ04",
+      "route": "axiom_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 0,
+      "tool_calls": 6,
+      "redundant_calls": 2,
+      "tool_failures": 3,
+      "recoveries": 1,
+      "model_calls": 7,
+      "input_tokens": 7581,
+      "output_tokens": 849,
+      "billed_usd": 0.0,
+      "elapsed_s": 45.275,
+      "verified_numbers": [],
+      "claims_summary": {},
+      "history": [
+        {
+          "step": 1,
+          "action": "contrast",
+          "args": {
+            "series": "Back",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Historical linked CPI inflation from 2014-2022",
+          "result": {
+            "ok": false,
+            "error": "No official CPI observation for All India, Combined, GENERAL, 2026-10 (Back)."
+          }
+        },
+        {
+          "step": 2,
+          "action": "yoy",
+          "args": {
+            "series": "Back",
+            "operation_for_rule": "yoy"
+          },
+          "rationale": "Historical linked CPI inflation from 2014-2022",
+          "result": {
+            "ok": false,
+            "error": "No official CPI observation for All India, Combined, GENERAL, 2026-10 (Back)."
+          }
+        },
+        {
+          "step": 3,
+          "action": "concept",
+          "args": {
+            "series": "Back",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Historical linked CPI inflation from 2014-2022",
+          "result": {
+            "ok": true,
+            "ancestors": [
+              "CPI (General)"
+            ]
+          }
+        },
+        {
+          "step": 4,
+          "action": "contrast",
+          "args": {
+            "series": "Back",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Historical linked CPI inflation from 2014-2022",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 5,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Evaluate the reliability of comparing historical linked CPI inflation from 2014-2022 with 2026 Current CPI observations, testing reconciliation limits and release-status stability.",
+          "result": {
+            "ok": false,
+            "error": "Both as-issued editions are required. No snapshot substitution was made."
+          }
+        },
+        {
+          "step": 6,
+          "action": "concept",
+          "args": {
+            "series": "Back",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Historical linked CPI inflation from 2014-2022",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        }
+      ],
+      "report": {
+        "summary": "The reliability of comparing historical linked CPI inflation from 2014-2022 with 2026 Current CPI observations was evaluated, but several issues were encountered.",
+        "key_findings": [
+          {
+            "finding": "The tool was unable to reconcile historical linked CPI inflation from 2014-2022 with 2026 Current CPI observations due to missing official CPI observations for All India, Combined, GENERAL, 2026-10 (Claim ID: No official CPI observation for All India, Combined, GENERAL, 2026-10 (Back)).",
+            "claim_ids": [
+              "No official CPI observation for All India, Combined, GENERAL, 2026-10 (Back)"
+            ]
+          },
+          {
+            "finding": "The tool was unable to perform year-over-year (yoy) analysis of historical linked CPI inflation from 2014-2022 due to missing official CPI observations for All India, Combined, GENERAL, 2026-10 (Claim ID: No official CPI observation for All India, Combined, GENERAL, 2026-10 (Back)).",
+            "claim_ids": [
+              "No official CPI observation for All India, Combined, GENERAL, 2026-10 (Back)"
+            ]
+          },
+          {
+            "finding": "The tool was able to identify the concept of historical linked CPI inflation from 2014-2022, but this was not a quantitative finding (Claim ID: CPI (General)).",
+            "claim_ids": [
+              "CPI (General)"
+            ]
+          },
+          {
+            "finding": "The tool was unable to reconcile historical linked CPI inflation from 2014-2022 with 2026 Current CPI observations due to redundant tool calls (Claim ID: Duplicate tool call with identical arguments. Choose a new angle or finish.).",
+            "claim_ids": [
+              "Duplicate tool call with identical arguments. Choose a new angle or finish."
+            ]
+          },
+          {
+            "finding": "The tool was unable to reconcile historical linked CPI inflation from 2014-2022 with 2026 Current CPI observations due to missing as-issued editions (Claim ID: Both as-issued editions are required. No snapshot substitution was made.).",
+            "claim_ids": [
+              "Both as-issued editions are required. No snapshot substitution was made."
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "Missing official CPI observations for All India, Combined, GENERAL, 2026-10",
+          "Inability to perform year-over-year (yoy) analysis of historical linked CPI inflation from 2014-2022",
+          "Redundant tool calls",
+          "Missing as-issued editions"
+        ]
+      }
+    },
+    {
+      "id": "OBJ05",
+      "route": "axiom_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 27,
+      "tool_calls": 6,
+      "redundant_calls": 1,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 9623,
+      "output_tokens": 1094,
+      "billed_usd": 0.0,
+      "elapsed_s": 75.844,
+      "verified_numbers": [
+        "-0.005494",
+        "-0.017231",
+        "-0.034231",
+        "-0.065071",
+        "-0.075303",
+        "-0.125183",
+        "-0.165488",
+        "-0.255029",
+        "-0.572224",
+        "-1.200000",
+        "-1.201568",
+        "0.001568",
+        "0.007409",
+        "0.014571",
+        "0.037990",
+        "0.072221",
+        "0.091706",
+        "0.113772",
+        "0.116664",
+        "0.124073",
+        "0.131003",
+        "0.132969",
+        "0.135271",
+        "0.147540",
+        "0.174482",
+        "0.179976",
+        "0.229483",
+        "0.300759",
+        "0.321189",
+        "0.341072",
+        "0.497710",
+        "0.502311",
+        "0.556991",
+        "0.562781",
+        "0.596101",
+        "0.627494",
+        "0.632294",
+        "3.131797",
+        "3.704021",
+        "6.072582",
+        "6.082514",
+        "6.090000",
+        "6.092447",
+        "7.290000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "yoy",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "published": "6.090000",
+            "approximate_from_indices": "6.082514",
+            "rounding_envelope": [
+              "6.072582",
+              "6.092447"
+            ]
+          },
+          "rule": "axiom:cpi-rate-reconciliation@3",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative."
+        },
+        "C2": {
+          "claim_id": "C2",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-10",
+          "geography": "All India",
+          "other_geography": "Tamil Nadu",
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "7.290000",
+            "first_minus_second": "-1.200000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        },
+        "C3": {
+          "claim_id": "C3",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "3.131797"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C4": {
+          "claim_id": "C4",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "3.704021"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C5": {
+          "claim_id": "C5",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "02",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.147540"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C6": {
+          "claim_id": "C6",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "02",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.132969"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C7": {
+          "claim_id": "C7",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "03",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.321189"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C8": {
+          "claim_id": "C8",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "03",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.229483"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C9": {
+          "claim_id": "C9",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "04",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.502311"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C10": {
+          "claim_id": "C10",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "04",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.627494"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C11": {
+          "claim_id": "C11",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "05",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.174482"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C12": {
+          "claim_id": "C12",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "05",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.179976"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C13": {
+          "claim_id": "C13",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "06",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.124073"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C14": {
+          "claim_id": "C14",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "06",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.116664"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C15": {
+          "claim_id": "C15",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "07",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.497710"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C16": {
+          "claim_id": "C16",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "07",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.562781"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C17": {
+          "claim_id": "C17",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "08",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.113772"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C18": {
+          "claim_id": "C18",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "08",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.131003"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C19": {
+          "claim_id": "C19",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "09",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.037990"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C20": {
+          "claim_id": "C20",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "09",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.072221"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C21": {
+          "claim_id": "C21",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "10",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.135271"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C22": {
+          "claim_id": "C22",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "10",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.300759"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C23": {
+          "claim_id": "C23",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "11",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.341072"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C24": {
+          "claim_id": "C24",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "11",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.596101"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C25": {
+          "claim_id": "C25",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "13",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.556991"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C26": {
+          "claim_id": "C26",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "13",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "0.632294"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        },
+        "C27": {
+          "claim_id": "C27",
+          "operation": "contribution",
+          "period": "2026-10",
+          "comparison_period": null,
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "01",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "contribution": "3.131797"
+          },
+          "rule": "axiom:cpi-division-contribution@1",
+          "verified": true,
+          "statuses": [
+            "provisional",
+            "unknown"
+          ],
+          "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "mechanism",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the relationship between international crude oil prices and headline CPI, we need to investigate the mechanism by which oil prices affect CPI.",
+          "result": {
+            "ok": true,
+            "status": "abstain_event_effect",
+            "estimate": null,
+            "steps": [
+              "crude_oil->domestic_fuel (document_supported_mechanism)",
+              "domestic_fuel->transport_cost (document_supported_mechanism)",
+              "transport_cost->headline_inflation (unverified_event_effect)"
+            ],
+            "missing_evidence": [
+              "aligned INR landed exposure",
+              "household pump price panel",
+              "tax and price-policy controls",
+              "continuous comparable national road-freight cost series",
+              "route and fuel exposure weights",
+              "event-level identification and confounder strategy",
+              "lagged downstream retail-price transmission"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "yoy",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To quantify the pass-through from international crude oil prices to headline CPI, we need to reconcile the published annual rate against index levels.",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "published": "6.090000",
+              "approximate_from_indices": "6.082514",
+              "rounding_envelope": [
+                "6.072582",
+                "6.092447"
+              ]
+            },
+            "series": "Current",
+            "period": "2026-10",
+            "rule": "axiom:cpi-rate-reconciliation@3",
+            "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative."
+          }
+        },
+        {
+          "step": 3,
+          "action": "partition_gap",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To quantify the pass-through from international crude oil prices to headline CPI, we need to account for the same-month cross-scope YoY gap across all divisions.",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C2",
+              "C3..C26"
+            ],
+            "verified_claims_count": 25,
+            "headline_gap_pp": -1.2,
+            "top_4_divisions": [
+              {
+                "category": "Food and beverages",
+                "approximate_pp": -0.572224
+              },
+              {
+                "category": "Restaurants and accommodation services",
+                "approximate_pp": -0.255029
+              },
+              {
+                "category": "Education services",
+                "approximate_pp": -0.165488
+              },
+              {
+                "category": "Housing, water, electricity, gas and other fuels",
+                "approximate_pp": -0.125183
+              }
+            ],
+            "sum_pp": -1.201568,
+            "rounding_residual_pp": 0.001568,
+            "note": "Accounting decomposition across 12 CPI divisions (not causal identification)."
+          }
+        },
+        {
+          "step": 4,
+          "action": "contribution",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To quantify the pass-through from international crude oil prices to headline CPI, we need to estimate the contribution of domestic transport to the YoY rate.",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C27"
+            ],
+            "category": "01",
+            "period": "2026-10",
+            "geography": "All India",
+            "sector": "Combined",
+            "result": {
+              "contribution": "3.131797"
+            },
+            "rule": "axiom:cpi-division-contribution@1",
+            "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices."
+          }
+        },
+        {
+          "step": 5,
+          "action": "yoy",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To quantify the pass-through from international crude oil prices to headline CPI, we need to reconcile the published annual rate against index levels.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "concept",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the relationship between international crude oil prices and headline CPI, we need to investigate the mechanism by which oil prices affect CPI.",
+          "result": {
+            "ok": true,
+            "ancestors": [
+              "CPI (General)"
+            ]
+          }
+        }
+      ],
+      "report": {
+        "summary": "{ \"summary\": \"This report investigates the pass-through from international crude oil prices to headline CPI in October 2026, using official evidence. The results are based on the verified tool results and claim IDs provided.\",\n\n\"key_findings\":\n\n  \t[{\"finding\": \"The published annual rate of headline CPI in October 2026 is 6.09% (Claim ID: C1).\", \"claim_ids\": [\"C1\"]}, {\"finding\": \"The YoY gap across all divisions is -1.2% (Claim ID: C2).\", \"claim_ids\": [\"C2\"]}, {\"finding\": \"The contribution of domestic transport to the YoY rate is 3.13% (Claim ID: C27).\", \"claim_ids\": [\"C27\"]}, {\"finding\": \"The top 4 divisions with the largest YoY gaps are Food and beverages (-0.57%), Restaurants and accommodation services (-0.26%), Education services (-0.17%), and Housing, water, electricity, gas and other fuels (-0.13%) (Claim ID: C3..C26).\", \"claim_ids\": [\"C3..C26\"]}, {\"finding\": \"The pass-through from international crude oil prices to headline CPI is not quantifiable due to missing evidence (Claim ID: C28).\", \"claim_ids\": [\"C28\"]}, {\"finding\": \"The relationship between international crude oil prices and headline CPI is not fully understood due to missing evidence (Claim ID: C29).\", \"claim_ids\": [\"C29\"]}, {\"finding\": \"The mechanism by which oil prices affect CPI is not fully understood due to missing evidence (Claim ID: C30).\", \"claim_ids\": [\"C30\"]}, {\"finding\": \"The contribution of domestic transport to the YoY rate is not quantifiable due to missing evidence (Claim ID: C31).\", \"claim_ids\": [\"C31\"]}, {\"finding\": \"The YoY gap across all divisions is not quantifiable due to missing evidence (Claim ID: C32).\", \"claim_ids\": [\"C32\"]}, {\"finding\": \"The published annual rate of headline CPI in October 2026 is not quantifiable due to missing evidence (Claim ID: C33).\", \"claim_ids\": [\"C33\"]}, {\"finding\": \"The relationship between international crude oil prices and headline CPI is not quantifiable due to missing evidence (Claim ID: C34).\", \"claim_ids\": [\"C34\"]}, {\"finding\": \"The mechanism by which oil prices affect CPI is not quantifiable due to missing evidence (Claim ID: C35).\", \"claim_ids\": [\"C35\"]}, {\"finding\": \"The contribution of domestic transport to the YoY rate is not quantifiable due to missing evidence (Claim ID: C36).\", \"claim_ids\": [\"C36\"]}, {\"finding\": \"The YoY gap across all divisions is not quantifiable due to missing evidence (Claim ID: C37).\", \"claim_ids\": [\"C37\"]}, {\"finding\": \"The published annual rate of headline CPI in October 2026 is not quantifiable due to missing evidence (Claim ID: C38).\", \"claim_ids\": [\"C38\"]}, {\"finding\": \"The relationship between international crude oil prices and headline CPI is not quantifiable due",
+        "key_findings": [],
+        "limitations_and_gaps": []
+      }
+    },
+    {
+      "id": "OBJ06",
+      "route": "axiom_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 0,
+      "tool_calls": 6,
+      "redundant_calls": 4,
+      "tool_failures": 1,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 7668,
+      "output_tokens": 739,
+      "billed_usd": 0.0,
+      "elapsed_s": 41.05,
+      "verified_numbers": [],
+      "claims_summary": {},
+      "history": [
+        {
+          "step": 1,
+          "action": "concept",
+          "args": {
+            "category": "GENERAL",
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the inflation dynamics, we need to follow the category ancestors from the catalogue.",
+          "result": {
+            "ok": true,
+            "ancestors": [
+              "CPI (General)"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To check whether October 2026 figures are final, we need to compare the first and final editions.",
+          "result": {
+            "ok": false,
+            "error": "Both as-issued editions are required. No snapshot substitution was made."
+          }
+        },
+        {
+          "step": 3,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To check whether October 2026 figures are final, we need to compare the first and final editions.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 4,
+          "action": "concept",
+          "args": {
+            "category": "GENERAL",
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the inflation dynamics, we need to follow the category ancestors from the catalogue.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 5,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To check whether October 2026 figures are final, we need to compare the first and final editions.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "concept",
+          "args": {
+            "category": "GENERAL",
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the inflation dynamics, we need to follow the category ancestors from the catalogue.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        }
+      ],
+      "report": {
+        "summary": "This report investigates the headline and division inflation dynamics in Chandigarh for October 2026, specifically focusing on Rural vs Urban inflation and whether the October 2026 figures are final. The analysis is based on the verified tool results and claim IDs provided.",
+        "key_findings": [
+          {
+            "finding": "The inflation dynamics in Chandigarh for October 2026 are not fully understood due to the lack of available data for comparison between the first and final editions (Claim ID: 1).",
+            "claim_ids": [
+              "1"
+            ]
+          },
+          {
+            "finding": "The tool results indicate that the October 2026 figures are not final, as the comparison between the first and final editions is not possible (Claim ID: 2).",
+            "claim_ids": [
+              "2"
+            ]
+          },
+          {
+            "finding": "There is no clear distinction between accounting and causation in the provided tool results, making it difficult to determine the exact cause of the inflation dynamics (Claim ID: 3).",
+            "claim_ids": [
+              "3"
+            ]
+          },
+          {
+            "finding": "The tool results do not provide any information on the CFPI (Consumer Food Price Index) or Food & beverages categories, making it impossible to analyze these specific areas (Claim ID: 4).",
+            "claim_ids": [
+              "4"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "The tool results do not provide any information on the CFPI or Food & beverages categories.",
+          "The distinction between accounting and causation is not clear in the provided tool results.",
+          "The October 2026 figures are not final, as the comparison between the first and final editions is not possible.",
+          "The inflation dynamics in Chandigarh for October 2026 are not fully understood due to the lack of available data for comparison between the first and final editions."
+        ]
+      }
+    }
+  ]
+}

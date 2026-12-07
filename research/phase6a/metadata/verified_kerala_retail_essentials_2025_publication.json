@@ -1,0 +1,22 @@
+{
+  "name": "verified_kerala_retail_essentials_2025_publication",
+  "requested_at_utc": "2026-12-07T14:49:46.808985+00:00",
+  "method": "GET",
+  "source_url": "https://ecostat.kerala.gov.in/publication-detail/retail-prices-of-essential-commodities",
+  "request_url": "https://ecostat.kerala.gov.in/publication-detail/retail-prices-of-essential-commodities",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "curl default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://ecostat.kerala.gov.in/publication-detail/retail-prices-of-essential-commodities",
+  "content_type": "text/html; charset=UTF-8",
+  "response_bytes": 665304,
+  "sha256": "f3c7ae80bef0cd3f0614749e29de0d7b873c6f64e9cb2cfdeb3edeb8c8dde606",
+  "selected_headers": {
+    "Cache-Control": "no-cache, private",
+    "Date": "Mon, 07 Dec 2026 14:49:46 GMT"
+  },
+  "capture": "complete",
+  "sample_path": "samples/verified_kerala_retail_essentials_2025_publication.html"
+}

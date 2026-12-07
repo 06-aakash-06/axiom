@@ -1,0 +1,22 @@
+{
+  "name": "mospi_sppi_rail_freight_2025_q2",
+  "retrieved_at_utc": "2026-12-07T14:41:10.862817+00:00",
+  "method": "GET",
+  "source_url": "https://api.mospi.gov.in/api/sppi/get-records",
+  "request_url": "https://api.mospi.gov.in/api/sppi/get-records?sppi_code=8&financial_year=2025-26&quarter_code=2&limit=50&page=1",
+  "credential_state": "No credentials or API key supplied",
+  "tls_verification": "Default urllib certificate validation enabled",
+  "timeout_seconds": 20,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://api.mospi.gov.in/api/sppi/get-records?sppi_code=8&financial_year=2025-26&quarter_code=2&limit=50&page=1",
+  "content_type": "application/json; charset=utf-8",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:41:20 GMT",
+    "ETag": "W/\"2b7-dKLMkIGh7LF+Cg3Z7m1fsBIRP/Y\""
+  },
+  "response_bytes": 695,
+  "sha256": "35ee11f57b55dec8e1644b3c062251de63f0b5714f32c9aaa38afd8165475759",
+  "capture": "complete",
+  "sample_path": "samples/mospi_sppi_rail_freight_2025_q2.json"
+}

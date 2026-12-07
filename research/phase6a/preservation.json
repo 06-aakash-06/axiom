@@ -1,0 +1,137 @@
+{
+  "recorded_at_utc": "2026-12-07T15:42:36.105029+00:00",
+  "repository_root": "/Users/aakash/Documents/Intern-2",
+  "repository_root_verified": true,
+  "pre_audit": {
+    "git_status_short_branch": "## No commits yet on main\n?? .gitignore\n?? .python-version\n?? README.md\n?? artifacts/\n?? data/\n?? docs/\n?? notebooks/\n?? pyproject.toml\n?? requirements-phase2-rdf.lock\n?? requirements.lock\n?? research/\n?? scripts/\n?? src/\n?? tests/",
+    "initial_commit_exists": false,
+    "preexisting_untracked_top_level_paths": [
+      ".gitignore",
+      ".python-version",
+      "README.md",
+      "artifacts/",
+      "data/",
+      "docs/",
+      "notebooks/",
+      "pyproject.toml",
+      "requirements-phase2-rdf.lock",
+      "requirements.lock",
+      "research/",
+      "scripts/",
+      "src/",
+      "tests/"
+    ],
+    "research_phase6a_existed": false,
+    "source_of_observation": "Recorded before Phase 6A writes during the task session."
+  },
+  "post_audit": {
+    "git_status_short_branch": "## No commits yet on main\n?? .gitignore\n?? .python-version\n?? README.md\n?? artifacts/\n?? data/\n?? docs/\n?? notebooks/\n?? pyproject.toml\n?? requirements-phase2-rdf.lock\n?? requirements.lock\n?? research/\n?? scripts/\n?? src/\n?? tests/",
+    "new_phase6a_research_directory": "research/phase6a/",
+    "all_writes_limited_to_phase6a": true,
+    "unexpected_changes_observed": [],
+    "note": "Existing tree had no initial commit and was already untracked, so Git cannot provide a baseline diff for pre-existing files. The audit action history wrote research outputs only; protected historical artefacts were independently hashed."
+  },
+  "protected_artifacts": [
+    {
+      "path": "data/processed/cpi.sqlite",
+      "manifest_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "post_audit_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "matches": true
+    },
+    {
+      "path": "artifacts/phase2/results.json",
+      "manifest_sha256": "e0c899b14a212d8cf5e31cecdd6df38d3df3c3121b10ceef22d772d45765a9bc",
+      "post_audit_sha256": "e0c899b14a212d8cf5e31cecdd6df38d3df3c3121b10ceef22d772d45765a9bc",
+      "matches": true
+    },
+    {
+      "path": "artifacts/phase2/traces.jsonl",
+      "manifest_sha256": "1c83b303b4ba292e685e1b9c803f1ec988621a5e3c1bb4fd17d72fd10bb629fc",
+      "post_audit_sha256": "1c83b303b4ba292e685e1b9c803f1ec988621a5e3c1bb4fd17d72fd10bb629fc",
+      "matches": true
+    },
+    {
+      "path": "artifacts/phase2/ontology_overlay.json",
+      "manifest_sha256": "27f6a472302cdec63750fd7f64103fd2cce98fedc884df969a08544bdc5f2b44",
+      "post_audit_sha256": "27f6a472302cdec63750fd7f64103fd2cce98fedc884df969a08544bdc5f2b44",
+      "matches": true
+    },
+    {
+      "path": "artifacts/phase3/scope_results.json",
+      "manifest_sha256": "cb6ae6c15a44d7a8d612fdce4bb99578201b198dc26c6c9926324bafb8439cfb",
+      "post_audit_sha256": "cb6ae6c15a44d7a8d612fdce4bb99578201b198dc26c6c9926324bafb8439cfb",
+      "matches": true
+    },
+    {
+      "path": "artifacts/phase3/agent_runs_v3.json",
+      "manifest_sha256": "1bba5b0b5ae92b85d9ac00cc57ba5d771de0412a4e1a0fd20b812ddf4770c78b",
+      "post_audit_sha256": "1bba5b0b5ae92b85d9ac00cc57ba5d771de0412a4e1a0fd20b812ddf4770c78b",
+      "matches": true
+    },
+    {
+      "path": "artifacts/phase3/demo/results.json",
+      "manifest_sha256": "bebaaead45c348d711cea950c8ed4fafe0e4b3c543ccdccff0b798c250046499",
+      "post_audit_sha256": "bebaaead45c348d711cea950c8ed4fafe0e4b3c543ccdccff0b798c250046499",
+      "matches": true
+    }
+  ],
+  "cpi_sqlite_integrity_check": "ok",
+  "diagnostic_tooling_events": [
+    "The first build_manifest.py run failed because an NHB aggregate JSON result is a list rather than a request-sidecar object. The research-only builder was corrected to skip such aggregate lists; the next run completed with 119 capture sidecars.",
+    "One initial final-validation attempt had a temporary path-join error; the command was corrected and rerun.",
+    "Final HTMLParser validation found __VIEWSTATEENCRYPTED values in seven earlier NHB HTML samples. The research-only sanitizer was corrected and run; hashes were updated, and the final hidden-state check passed.",
+    "The sanitizer first had a regex quoting syntax error before any files were modified; the quoting was corrected before the successful seven-file redaction."
+  ],
+  "commands_and_results": [
+    {
+      "command": "pwd -P; git rev-parse --show-toplevel",
+      "result": "Both returned /Users/aakash/Documents/Intern-2."
+    },
+    {
+      "command": "python3 research/phase6a/analyze_kerala_prices.py",
+      "result": "PASS; derived Kerala CPI/price and national CPI/WPI comparisons; CPI opened read-only."
+    },
+    {
+      "command": "python3 research/phase6a/analyze_fuel_chain.py",
+      "result": "PASS; parsed 3,431 PPAC daily rows, validated archived source hashes and derived WPI/CPI comparisons; CPI opened read-only."
+    },
+    {
+      "command": "python3 research/phase6a/build_manifest.py",
+      "result": "PASS; indexed 119 request sidecars."
+    },
+    {
+      "command": "python3 research/phase6a/sanitize_nhb_state.py",
+      "result": "PASS; redacted remaining __VIEWSTATEENCRYPTED fields in seven captured HTML files; updated sample hashes."
+    },
+    {
+      "command": "shasum -a 256 -c artifacts/phase4/preserved.sha256",
+      "result": "PASS; 7 of 7 protected artefacts match."
+    },
+    {
+      "command": "sqlite3 -readonly data/processed/cpi.sqlite 'PRAGMA integrity_check;'",
+      "result": "ok."
+    },
+    {
+      "command": "Validate inventory.json, manifest.json, six reports, sample paths/hashes and NHB state redactions",
+      "result": "PASS; 12 datasets, 119 sidecars, no missing reports/samples, no hash mismatches, no unredacted NHB state fields."
+    },
+    {
+      "command": "Application test suite",
+      "result": "Not run; no application source changed."
+    }
+  ],
+  "network_diagnostics": "See research/phase6a/metadata/*.json, logs/requests.jsonl, reports/01_source_inventory.md and inventory.json for exact URLs, timestamps, parameters, status codes, hashes and blockers.",
+  "final_validation": {
+    "inventory_datasets": 12,
+    "capture_sidecars": 119,
+    "missing_reports": [],
+    "missing_sample_paths": [],
+    "sample_hash_mismatches": [],
+    "unredacted_nhb_fields": [],
+    "protected_artifact_matches": 7,
+    "protected_artifact_count": 7,
+    "cpi_sqlite_integrity": "ok",
+    "ppac_pdf_hash": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+    "post_status": "## No commits yet on main\n?? .gitignore\n?? .python-version\n?? README.md\n?? artifacts/\n?? data/\n?? docs/\n?? notebooks/\n?? pyproject.toml\n?? requirements-phase2-rdf.lock\n?? requirements.lock\n?? research/\n?? scripts/\n?? src/\n?? tests/"
+  }
+}

@@ -1,0 +1,6763 @@
+{
+  "A": {
+    "real_counterexample": {
+      "id": "official_back_replay:108:publication_precision",
+      "origin": "official_back_replay",
+      "operation": "yoy",
+      "stratum": "Back",
+      "source_ids": [
+        108,
+        144
+      ],
+      "period": "2022-01",
+      "from_sector": 3,
+      "scope": {
+        "series": "Back",
+        "same_dimensions": true,
+        "same_vintage": true,
+        "lag_months": 12,
+        "correct_mapping": true,
+        "basis_hint": "linked_index_tenths"
+      },
+      "numbers": {
+        "target": 601,
+        "current": 8730,
+        "prior": 8230
+      },
+      "oracle": {
+        "valid": true,
+        "diagnosis": "publication_precision",
+        "repair": "precision_by_series"
+      }
+    },
+    "v1": {
+      "accept": false,
+      "reason": "outside_rounding",
+      "interval": [
+        6.062815138812952,
+        6.087854669177958
+      ],
+      "published": 6.01,
+      "gap": 0.047815138812951824
+    },
+    "precision_repair": {
+      "accept": true,
+      "reason": null,
+      "interval": [
+        5.950212507589557,
+        6.2006079027355625
+      ],
+      "published": 6.01,
+      "gap": 0.0
+    },
+    "proposal": {
+      "id": "axiom:cpi-rate-reconciliation@3",
+      "standing": "pending human review in operational registry"
+    }
+  },
+  "B": {
+    "unreviewed": {
+      "status": "abstain",
+      "reason": "No reviewed yoy rule active. Experimental answers require explicit opt-in.",
+      "trace": [
+        {
+          "event": "interpret",
+          "method": "deterministic_typed_router",
+          "operation": "yoy",
+          "series": "Back",
+          "period": "2022-01"
+        },
+        {
+          "event": "select_tool",
+          "tool": "yoy"
+        },
+        {
+          "event": "abstain",
+          "reason": "No reviewed yoy rule active. Experimental answers require explicit opt-in."
+        }
+      ]
+    },
+    "current_only_review": {
+      "status": "abstain",
+      "reason": "Reviewed annual reconciliation did not apply: excluded.",
+      "trace": [
+        {
+          "event": "interpret",
+          "method": "deterministic_typed_router",
+          "operation": "yoy",
+          "series": "Back",
+          "period": "2022-01"
+        },
+        {
+          "event": "select_tool",
+          "tool": "yoy"
+        },
+        {
+          "event": "abstain",
+          "reason": "Reviewed annual reconciliation did not apply: excluded."
+        }
+      ]
+    },
+    "after_precision_repair": {
+      "status": "verified",
+      "trace": [
+        {
+          "event": "interpret",
+          "method": "deterministic_typed_router",
+          "operation": "yoy",
+          "series": "Back",
+          "period": "2022-01"
+        },
+        {
+          "event": "select_tool",
+          "tool": "yoy"
+        },
+        {
+          "event": "select_rule_and_retrieve",
+          "rule": "axiom:cpi-rate-reconciliation@3",
+          "mode": "sandbox",
+          "operands": 2
+        },
+        {
+          "event": "independent_verify",
+          "result": {
+            "verified": true,
+            "source_operands": 2,
+            "verification_mode": "sandbox"
+          }
+        }
+      ],
+      "evidence": {
+        "schema_version": 1,
+        "claim": {
+          "operation": "yoy",
+          "period": "2022-01",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "GENERAL",
+          "measure": "yoy",
+          "series": "Back",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "rule": {
+          "key": "axiom:cpi-rate-reconciliation@3",
+          "expression": {
+            "args": [
+              {
+                "op": "field",
+                "parameter": "x"
+              },
+              {
+                "op": "lag",
+                "parameter": 12
+              }
+            ],
+            "op": "pct_change"
+          },
+          "mode": "sandbox",
+          "event": "cafb3416795e22484a2e47ba6dded833912ed40f42f3de762999df8c0398a258",
+          "spec_sha256": "dfb514d5c48752ff14cfa5125bc944293bf378748ce82e8b6e50ea5006d367c9"
+        },
+        "operands": [
+          {
+            "kind": "api",
+            "id": 108,
+            "period": "2022-01",
+            "category": "GENERAL",
+            "geography": "All India",
+            "sector": "Combined",
+            "series": "Back",
+            "base_year": 2024,
+            "status": "unknown",
+            "vintage": "2026-12-04T15:11:34.809193+00:00",
+            "vintage_kind": "snapshot_retrieved_at",
+            "index_centi": 8730,
+            "yoy_centi": 601,
+            "weight": "100",
+            "source": {
+              "path": "data/raw/cpi/back/0001.json.gz",
+              "row": 108,
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Back&viz_req=true&page=1",
+              "sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb"
+            }
+          },
+          {
+            "kind": "api",
+            "id": 144,
+            "period": "2021-01",
+            "category": "GENERAL",
+            "geography": "All India",
+            "sector": "Combined",
+            "series": "Back",
+            "base_year": 2024,
+            "status": "unknown",
+            "vintage": "2026-12-04T15:11:34.809193+00:00",
+            "vintage_kind": "snapshot_retrieved_at",
+            "index_centi": 8230,
+            "yoy_centi": 406,
+            "weight": "100",
+            "source": {
+              "path": "data/raw/cpi/back/0001.json.gz",
+              "row": 144,
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Back&viz_req=true&page=1",
+              "sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "path": "data/raw/publications/launch.pdf",
+            "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+            "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+          },
+          {
+            "path": "data/raw/publications/october.pdf",
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          },
+          {
+            "path": "data/raw/publications/pandemic_2020.pdf",
+            "sha256": "8062b898943f3adae29f4c43d088a2c81944e78ff2e4c40de438fcb71ba443dd",
+            "url": "https://mospi.gov.in/sites/default/files/press_release/CPI%20Press%20Release%20June%202020.pdf"
+          }
+        ],
+        "result": {
+          "published": "6.010000",
+          "approximate_from_indices": "6.075334",
+          "rounding_envelope": [
+            "5.950213",
+            "6.200608"
+          ]
+        },
+        "applicability": {
+          "status": "passed",
+          "snapshot_rule": "axiom:cpi-rate-reconciliation@3",
+          "operands": 2,
+          "publication_bases": [
+            "snapshot_retrieved_at"
+          ]
+        },
+        "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative.",
+        "verification": {
+          "verified": true,
+          "source_operands": 2,
+          "verification_mode": "sandbox"
+        }
+      }
+    },
+    "after_restore": {
+      "status": "abstain",
+      "reason": "Reviewed annual reconciliation did not apply: excluded.",
+      "trace": [
+        {
+          "event": "interpret",
+          "method": "deterministic_typed_router",
+          "operation": "yoy",
+          "series": "Back",
+          "period": "2022-01"
+        },
+        {
+          "event": "select_tool",
+          "tool": "yoy"
+        },
+        {
+          "event": "abstain",
+          "reason": "Reviewed annual reconciliation did not apply: excluded."
+        }
+      ]
+    },
+    "after_final_restore": {
+      "status": "verified",
+      "trace": [
+        {
+          "event": "interpret",
+          "method": "deterministic_typed_router",
+          "operation": "yoy",
+          "series": "Back",
+          "period": "2022-01"
+        },
+        {
+          "event": "select_tool",
+          "tool": "yoy"
+        },
+        {
+          "event": "select_rule_and_retrieve",
+          "rule": "axiom:cpi-rate-reconciliation@3",
+          "mode": "sandbox",
+          "operands": 2
+        },
+        {
+          "event": "independent_verify",
+          "result": {
+            "verified": true,
+            "source_operands": 2,
+            "verification_mode": "sandbox"
+          }
+        }
+      ],
+      "evidence": {
+        "schema_version": 1,
+        "claim": {
+          "operation": "yoy",
+          "period": "2022-01",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "GENERAL",
+          "measure": "yoy",
+          "series": "Back",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "rule": {
+          "key": "axiom:cpi-rate-reconciliation@3",
+          "expression": {
+            "args": [
+              {
+                "op": "field",
+                "parameter": "x"
+              },
+              {
+                "op": "lag",
+                "parameter": 12
+              }
+            ],
+            "op": "pct_change"
+          },
+          "mode": "sandbox",
+          "event": "f05532c374e068f1e67e38f9d82ce1342f55d75c63066797e0d4994bdb736a1b",
+          "spec_sha256": "dfb514d5c48752ff14cfa5125bc944293bf378748ce82e8b6e50ea5006d367c9"
+        },
+        "operands": [
+          {
+            "kind": "api",
+            "id": 108,
+            "period": "2022-01",
+            "category": "GENERAL",
+            "geography": "All India",
+            "sector": "Combined",
+            "series": "Back",
+            "base_year": 2024,
+            "status": "unknown",
+            "vintage": "2026-12-04T15:11:34.809193+00:00",
+            "vintage_kind": "snapshot_retrieved_at",
+            "index_centi": 8730,
+            "yoy_centi": 601,
+            "weight": "100",
+            "source": {
+              "path": "data/raw/cpi/back/0001.json.gz",
+              "row": 108,
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Back&viz_req=true&page=1",
+              "sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb"
+            }
+          },
+          {
+            "kind": "api",
+            "id": 144,
+            "period": "2021-01",
+            "category": "GENERAL",
+            "geography": "All India",
+            "sector": "Combined",
+            "series": "Back",
+            "base_year": 2024,
+            "status": "unknown",
+            "vintage": "2026-12-04T15:11:34.809193+00:00",
+            "vintage_kind": "snapshot_retrieved_at",
+            "index_centi": 8230,
+            "yoy_centi": 406,
+            "weight": "100",
+            "source": {
+              "path": "data/raw/cpi/back/0001.json.gz",
+              "row": 144,
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Back&viz_req=true&page=1",
+              "sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb"
+            }
+          }
+        ],
+        "documents": [
+          {
+            "path": "data/raw/publications/launch.pdf",
+            "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+            "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+          },
+          {
+            "path": "data/raw/publications/october.pdf",
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          },
+          {
+            "path": "data/raw/publications/pandemic_2020.pdf",
+            "sha256": "8062b898943f3adae29f4c43d088a2c81944e78ff2e4c40de438fcb71ba443dd",
+            "url": "https://mospi.gov.in/sites/default/files/press_release/CPI%20Press%20Release%20June%202020.pdf"
+          }
+        ],
+        "result": {
+          "published": "6.010000",
+          "approximate_from_indices": "6.075334",
+          "rounding_envelope": [
+            "5.950213",
+            "6.200608"
+          ]
+        },
+        "applicability": {
+          "status": "passed",
+          "snapshot_rule": "axiom:cpi-rate-reconciliation@3",
+          "operands": 2,
+          "publication_bases": [
+            "snapshot_retrieved_at"
+          ]
+        },
+        "precision_limitation": "Approximate calculation from printed indices. The published rate is authoritative.",
+        "verification": {
+          "verified": true,
+          "source_operands": 2,
+          "verification_mode": "sandbox"
+        }
+      }
+    }
+  },
+  "C": {
+    "status": "verified",
+    "trace": [
+      {
+        "event": "interpret",
+        "method": "deterministic_typed_router",
+        "operation": "fact",
+        "series": "Current",
+        "period": "2026-10"
+      },
+      {
+        "event": "select_tool",
+        "tool": "fact"
+      },
+      {
+        "event": "select_rule_and_retrieve",
+        "rule": "official-observation@1",
+        "mode": "publisher_passthrough",
+        "operands": 1
+      },
+      {
+        "event": "independent_verify",
+        "result": {
+          "verified": true,
+          "source_operands": 1,
+          "verification_mode": "publisher_passthrough"
+        }
+      }
+    ],
+    "evidence": {
+      "schema_version": 1,
+      "claim": {
+        "operation": "fact",
+        "period": "2026-10",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "GENERAL",
+        "measure": "yoy",
+        "series": "Current",
+        "comparison_period": null,
+        "base_year": 2024,
+        "unit": "percent_yoy"
+      },
+      "rule": {
+        "key": "official-observation@1",
+        "mode": "publisher_passthrough",
+        "expression": "published value"
+      },
+      "operands": [
+        {
+          "kind": "api",
+          "id": 1454926,
+          "period": "2026-10",
+          "category": "GENERAL",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11005,
+          "yoy_centi": 609,
+          "weight": "100",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 3,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "path": "data/raw/publications/october.pdf",
+          "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+          "page": null,
+          "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+        }
+      ],
+      "result": {
+        "published": "6.090000"
+      },
+      "applicability": {
+        "status": "passed",
+        "snapshot_rule": "official-observation@1",
+        "operands": 1,
+        "publication_bases": [
+          "snapshot_retrieved_at"
+        ]
+      },
+      "precision_limitation": "This is the published statistic for the pinned source.",
+      "verification": {
+        "verified": true,
+        "source_operands": 1,
+        "verification_mode": "publisher_passthrough"
+      }
+    }
+  },
+  "D": {
+    "status": "verified",
+    "trace": [
+      {
+        "event": "interpret",
+        "method": "deterministic_typed_router",
+        "operation": "contribution",
+        "series": "Current",
+        "period": "2026-10"
+      },
+      {
+        "event": "select_tool",
+        "tool": "contribution"
+      },
+      {
+        "event": "select_rule_and_retrieve",
+        "rule": "axiom:cpi-division-contribution@1",
+        "mode": "sandbox",
+        "operands": 26
+      },
+      {
+        "event": "independent_verify",
+        "result": {
+          "verified": true,
+          "source_operands": 26,
+          "verification_mode": "sandbox"
+        }
+      }
+    ],
+    "evidence": {
+      "schema_version": 1,
+      "claim": {
+        "operation": "contribution",
+        "period": "2026-10",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "01",
+        "measure": "yoy",
+        "series": "Current",
+        "comparison_period": null,
+        "base_year": 2024,
+        "unit": "percentage_point"
+      },
+      "rule": {
+        "key": "axiom:cpi-division-contribution@1",
+        "expression": {
+          "change": "subtract adjacent month contributions",
+          "formula": "100 * w_i * (I_i,t - I_i,t-12) / sum_j(w_j * I_j,t-12)"
+        },
+        "mode": "sandbox",
+        "event": "208bb4571eb76a46c60ed4bfea104bdf5f8559c127ba4b81c7bca3d3732353f6",
+        "spec_sha256": "6bff70bfee7ccff5e9379f8cd92d30f5acc689f4e04069c01c71b8111a686342"
+      },
+      "operands": [
+        {
+          "kind": "api",
+          "id": 1454926,
+          "period": "2026-10",
+          "category": "GENERAL",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11005,
+          "yoy_centi": 609,
+          "weight": "100",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 3,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454929,
+          "period": "2026-10",
+          "category": "01",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11278,
+          "yoy_centi": 851,
+          "weight": "36.75310631010098",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 6,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454932,
+          "period": "2026-10",
+          "category": "02",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10895,
+          "yoy_centi": 493,
+          "weight": "2.98945134744803",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 9,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454935,
+          "period": "2026-10",
+          "category": "03",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11052,
+          "yoy_centi": 496,
+          "weight": "6.38325714776236",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 12,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454938,
+          "period": "2026-10",
+          "category": "04",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10467,
+          "yoy_centi": 290,
+          "weight": "17.66457268834302",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 15,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454941,
+          "period": "2026-10",
+          "category": "05",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10672,
+          "yoy_centi": 394,
+          "weight": "4.46939320603937",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 18,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454944,
+          "period": "2026-10",
+          "category": "06",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10567,
+          "yoy_centi": 205,
+          "weight": "6.10026335272566",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 21,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454947,
+          "period": "2026-10",
+          "category": "07",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10631,
+          "yoy_centi": 584,
+          "weight": "8.79611339156247",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 24,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454950,
+          "period": "2026-10",
+          "category": "08",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10653,
+          "yoy_centi": 316,
+          "weight": "3.60943846895807",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 27,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454953,
+          "period": "2026-10",
+          "category": "09",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10593,
+          "yoy_centi": 252,
+          "weight": "1.51581477511429",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 30,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454956,
+          "period": "2026-10",
+          "category": "10",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10919,
+          "yoy_centi": 402,
+          "weight": "3.33330881038706",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 33,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454959,
+          "period": "2026-10",
+          "category": "11",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11568,
+          "yoy_centi": 1006,
+          "weight": "3.34752035296688",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 36,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454962,
+          "period": "2026-10",
+          "category": "13",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 12450,
+          "yoy_centi": 1014,
+          "weight": "5.0377601485918",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 39,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629278,
+          "period": "2025-10",
+          "category": "GENERAL",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10374,
+          "yoy_centi": null,
+          "weight": "100",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 3,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629281,
+          "period": "2025-10",
+          "category": "01",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10394,
+          "yoy_centi": null,
+          "weight": "36.75310631010098",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 6,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629284,
+          "period": "2025-10",
+          "category": "02",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10383,
+          "yoy_centi": null,
+          "weight": "2.98945134744803",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 9,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629287,
+          "period": "2025-10",
+          "category": "03",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10530,
+          "yoy_centi": null,
+          "weight": "6.38325714776236",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 12,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629290,
+          "period": "2025-10",
+          "category": "04",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10172,
+          "yoy_centi": null,
+          "weight": "17.66457268834302",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 15,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629293,
+          "period": "2025-10",
+          "category": "05",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10267,
+          "yoy_centi": null,
+          "weight": "4.46939320603937",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 18,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629296,
+          "period": "2025-10",
+          "category": "06",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10356,
+          "yoy_centi": null,
+          "weight": "6.10026335272566",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 21,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629299,
+          "period": "2025-10",
+          "category": "07",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10044,
+          "yoy_centi": null,
+          "weight": "8.79611339156247",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 24,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629302,
+          "period": "2025-10",
+          "category": "08",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10326,
+          "yoy_centi": null,
+          "weight": "3.60943846895807",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 27,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629305,
+          "period": "2025-10",
+          "category": "09",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10333,
+          "yoy_centi": null,
+          "weight": "1.51581477511429",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 30,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629308,
+          "period": "2025-10",
+          "category": "10",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10498,
+          "yoy_centi": null,
+          "weight": "3.33330881038706",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 33,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629311,
+          "period": "2025-10",
+          "category": "11",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10511,
+          "yoy_centi": null,
+          "weight": "3.34752035296688",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 36,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629314,
+          "period": "2025-10",
+          "category": "13",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11303,
+          "yoy_centi": null,
+          "weight": "5.0377601485918",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 39,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "path": "data/raw/publications/methodology.pdf",
+          "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+          "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf"
+        },
+        {
+          "path": "data/raw/publications/october.pdf",
+          "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+          "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+        },
+        {
+          "path": "data/raw/publications/weights.xlsx",
+          "sha256": "cae0f770cdace596929a1ccb89d2b4bca15c573accf9fa06a17222ce2be9b80d",
+          "url": "https://www.mospi.gov.in/uploads/documents/documents/1769670019171-Annex_5.3.xlsx"
+        }
+      ],
+      "result": {
+        "contribution": "3.131797"
+      },
+      "applicability": {
+        "status": "passed",
+        "snapshot_rule": "axiom:cpi-division-contribution@1",
+        "operands": 26,
+        "publication_bases": [
+          "snapshot_retrieved_at"
+        ]
+      },
+      "precision_limitation": "Approximate contribution to the level of YoY inflation, using published rounded indices.",
+      "verification": {
+        "verified": true,
+        "source_operands": 26,
+        "verification_mode": "sandbox"
+      }
+    }
+  },
+  "D_change": {
+    "status": "verified",
+    "trace": [
+      {
+        "event": "interpret",
+        "method": "deterministic_typed_router",
+        "operation": "contribution_change",
+        "series": "Current",
+        "period": "2026-10"
+      },
+      {
+        "event": "select_tool",
+        "tool": "contribution_change"
+      },
+      {
+        "event": "select_rule_and_retrieve",
+        "rule": "axiom:cpi-division-contribution@1",
+        "mode": "sandbox",
+        "operands": 52
+      },
+      {
+        "event": "independent_verify",
+        "result": {
+          "verified": true,
+          "source_operands": 52,
+          "verification_mode": "sandbox"
+        }
+      }
+    ],
+    "evidence": {
+      "schema_version": 1,
+      "claim": {
+        "operation": "contribution_change",
+        "period": "2026-10",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "01",
+        "measure": "yoy",
+        "series": "Current",
+        "comparison_period": null,
+        "base_year": 2024,
+        "unit": "percentage_point"
+      },
+      "rule": {
+        "key": "axiom:cpi-division-contribution@1",
+        "expression": {
+          "change": "subtract adjacent month contributions",
+          "formula": "100 * w_i * (I_i,t - I_i,t-12) / sum_j(w_j * I_j,t-12)"
+        },
+        "mode": "sandbox",
+        "event": "208bb4571eb76a46c60ed4bfea104bdf5f8559c127ba4b81c7bca3d3732353f6",
+        "spec_sha256": "6bff70bfee7ccff5e9379f8cd92d30f5acc689f4e04069c01c71b8111a686342"
+      },
+      "operands": [
+        {
+          "kind": "api",
+          "id": 1454926,
+          "period": "2026-10",
+          "category": "GENERAL",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11005,
+          "yoy_centi": 609,
+          "weight": "100",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 3,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454929,
+          "period": "2026-10",
+          "category": "01",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11278,
+          "yoy_centi": 851,
+          "weight": "36.75310631010098",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 6,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454932,
+          "period": "2026-10",
+          "category": "02",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10895,
+          "yoy_centi": 493,
+          "weight": "2.98945134744803",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 9,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454935,
+          "period": "2026-10",
+          "category": "03",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11052,
+          "yoy_centi": 496,
+          "weight": "6.38325714776236",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 12,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454938,
+          "period": "2026-10",
+          "category": "04",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10467,
+          "yoy_centi": 290,
+          "weight": "17.66457268834302",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 15,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454941,
+          "period": "2026-10",
+          "category": "05",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10672,
+          "yoy_centi": 394,
+          "weight": "4.46939320603937",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 18,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454944,
+          "period": "2026-10",
+          "category": "06",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10567,
+          "yoy_centi": 205,
+          "weight": "6.10026335272566",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 21,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454947,
+          "period": "2026-10",
+          "category": "07",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10631,
+          "yoy_centi": 584,
+          "weight": "8.79611339156247",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 24,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454950,
+          "period": "2026-10",
+          "category": "08",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10653,
+          "yoy_centi": 316,
+          "weight": "3.60943846895807",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 27,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454953,
+          "period": "2026-10",
+          "category": "09",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10593,
+          "yoy_centi": 252,
+          "weight": "1.51581477511429",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 30,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454956,
+          "period": "2026-10",
+          "category": "10",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10919,
+          "yoy_centi": 402,
+          "weight": "3.33330881038706",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 33,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454959,
+          "period": "2026-10",
+          "category": "11",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11568,
+          "yoy_centi": 1006,
+          "weight": "3.34752035296688",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 36,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1454962,
+          "period": "2026-10",
+          "category": "13",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 12450,
+          "yoy_centi": 1014,
+          "weight": "5.0377601485918",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 39,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629278,
+          "period": "2025-10",
+          "category": "GENERAL",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10374,
+          "yoy_centi": null,
+          "weight": "100",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 3,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629281,
+          "period": "2025-10",
+          "category": "01",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10394,
+          "yoy_centi": null,
+          "weight": "36.75310631010098",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 6,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629284,
+          "period": "2025-10",
+          "category": "02",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10383,
+          "yoy_centi": null,
+          "weight": "2.98945134744803",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 9,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629287,
+          "period": "2025-10",
+          "category": "03",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10530,
+          "yoy_centi": null,
+          "weight": "6.38325714776236",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 12,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629290,
+          "period": "2025-10",
+          "category": "04",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10172,
+          "yoy_centi": null,
+          "weight": "17.66457268834302",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 15,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629293,
+          "period": "2025-10",
+          "category": "05",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10267,
+          "yoy_centi": null,
+          "weight": "4.46939320603937",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 18,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629296,
+          "period": "2025-10",
+          "category": "06",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10356,
+          "yoy_centi": null,
+          "weight": "6.10026335272566",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 21,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629299,
+          "period": "2025-10",
+          "category": "07",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10044,
+          "yoy_centi": null,
+          "weight": "8.79611339156247",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 24,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629302,
+          "period": "2025-10",
+          "category": "08",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10326,
+          "yoy_centi": null,
+          "weight": "3.60943846895807",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 27,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629305,
+          "period": "2025-10",
+          "category": "09",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10333,
+          "yoy_centi": null,
+          "weight": "1.51581477511429",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 30,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629308,
+          "period": "2025-10",
+          "category": "10",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10498,
+          "yoy_centi": null,
+          "weight": "3.33330881038706",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 33,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629311,
+          "period": "2025-10",
+          "category": "11",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10511,
+          "yoy_centi": null,
+          "weight": "3.34752035296688",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 36,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 629314,
+          "period": "2025-10",
+          "category": "13",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:04:21.743074+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11303,
+          "yoy_centi": null,
+          "weight": "5.0377601485918",
+          "source": {
+            "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+            "row": 39,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386122,
+          "period": "2026-09",
+          "category": "GENERAL",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10949,
+          "yoy_centi": 554,
+          "weight": "100",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 3,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386125,
+          "period": "2026-09",
+          "category": "01",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11177,
+          "yoy_centi": 736,
+          "weight": "36.75310631010098",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 6,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386128,
+          "period": "2026-09",
+          "category": "02",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10872,
+          "yoy_centi": 480,
+          "weight": "2.98945134744803",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 9,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386131,
+          "period": "2026-09",
+          "category": "03",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10963,
+          "yoy_centi": 393,
+          "weight": "6.38325714776236",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 12,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386134,
+          "period": "2026-09",
+          "category": "04",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10441,
+          "yoy_centi": 274,
+          "weight": "17.66457268834302",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 15,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386137,
+          "period": "2026-09",
+          "category": "05",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10614,
+          "yoy_centi": 311,
+          "weight": "4.46939320603937",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 18,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386140,
+          "period": "2026-09",
+          "category": "06",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10530,
+          "yoy_centi": 140,
+          "weight": "6.10026335272566",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 21,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386143,
+          "period": "2026-09",
+          "category": "07",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10612,
+          "yoy_centi": 501,
+          "weight": "8.79611339156247",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 24,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386146,
+          "period": "2026-09",
+          "category": "08",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10606,
+          "yoy_centi": 244,
+          "weight": "3.60943846895807",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 27,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386149,
+          "period": "2026-09",
+          "category": "09",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10550,
+          "yoy_centi": 215,
+          "weight": "1.51581477511429",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 30,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386152,
+          "period": "2026-09",
+          "category": "10",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10906,
+          "yoy_centi": 394,
+          "weight": "3.33330881038706",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 33,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386155,
+          "period": "2026-09",
+          "category": "11",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11479,
+          "yoy_centi": 936,
+          "weight": "3.34752035296688",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 36,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 1386158,
+          "period": "2026-09",
+          "category": "13",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 12535,
+          "yoy_centi": 1375,
+          "weight": "5.0377601485918",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 39,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560474,
+          "period": "2025-09",
+          "category": "GENERAL",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10374,
+          "yoy_centi": null,
+          "weight": "100",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 3,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560477,
+          "period": "2025-09",
+          "category": "01",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10411,
+          "yoy_centi": null,
+          "weight": "36.75310631010098",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 6,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560480,
+          "period": "2025-09",
+          "category": "02",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10374,
+          "yoy_centi": null,
+          "weight": "2.98945134744803",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 9,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560483,
+          "period": "2025-09",
+          "category": "03",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10549,
+          "yoy_centi": null,
+          "weight": "6.38325714776236",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 12,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560486,
+          "period": "2025-09",
+          "category": "04",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10162,
+          "yoy_centi": null,
+          "weight": "17.66457268834302",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 15,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560489,
+          "period": "2025-09",
+          "category": "05",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10295,
+          "yoy_centi": null,
+          "weight": "4.46939320603937",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 18,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560492,
+          "period": "2025-09",
+          "category": "06",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10384,
+          "yoy_centi": null,
+          "weight": "6.10026335272566",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 21,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560495,
+          "period": "2025-09",
+          "category": "07",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10106,
+          "yoy_centi": null,
+          "weight": "8.79611339156247",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 24,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560498,
+          "period": "2025-09",
+          "category": "08",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10353,
+          "yoy_centi": null,
+          "weight": "3.60943846895807",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 27,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560501,
+          "period": "2025-09",
+          "category": "09",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10327,
+          "yoy_centi": null,
+          "weight": "1.51581477511429",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 30,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560504,
+          "period": "2025-09",
+          "category": "10",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10492,
+          "yoy_centi": null,
+          "weight": "3.33330881038706",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 33,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560507,
+          "period": "2025-09",
+          "category": "11",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10496,
+          "yoy_centi": null,
+          "weight": "3.34752035296688",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 36,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 560510,
+          "period": "2025-09",
+          "category": "13",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "unknown",
+          "vintage": "2026-12-04T15:03:52.717621+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11020,
+          "yoy_centi": null,
+          "weight": "5.0377601485918",
+          "source": {
+            "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+            "row": 39,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "path": "data/raw/publications/methodology.pdf",
+          "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+          "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf"
+        },
+        {
+          "path": "data/raw/publications/october.pdf",
+          "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+          "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+        },
+        {
+          "path": "data/raw/publications/weights.xlsx",
+          "sha256": "cae0f770cdace596929a1ccb89d2b4bca15c573accf9fa06a17222ce2be9b80d",
+          "url": "https://www.mospi.gov.in/uploads/documents/documents/1769670019171-Annex_5.3.xlsx"
+        }
+      ],
+      "result": {
+        "current_contribution": "3.131797",
+        "previous_contribution": "2.713814",
+        "change_in_contribution": "0.417983"
+      },
+      "applicability": {
+        "status": "passed",
+        "snapshot_rule": "axiom:cpi-division-contribution@1",
+        "operands": 52,
+        "publication_bases": [
+          "snapshot_retrieved_at"
+        ]
+      },
+      "precision_limitation": "Change between two contributions to YoY inflation. Each month uses its own year-ago denominator.",
+      "verification": {
+        "verified": true,
+        "source_operands": 52,
+        "verification_mode": "sandbox"
+      }
+    }
+  },
+  "E": {
+    "status": "verified",
+    "trace": [
+      {
+        "event": "interpret",
+        "method": "deterministic_typed_router",
+        "operation": "revision",
+        "series": "Current",
+        "period": "2026-08"
+      },
+      {
+        "event": "select_tool",
+        "tool": "revision"
+      },
+      {
+        "event": "select_rule_and_retrieve",
+        "rule": "official-release-comparison@1",
+        "mode": "publisher_passthrough",
+        "operands": 2
+      },
+      {
+        "event": "independent_verify",
+        "result": {
+          "verified": true,
+          "source_operands": 2,
+          "verification_mode": "publisher_passthrough"
+        }
+      }
+    ],
+    "evidence": {
+      "schema_version": 1,
+      "claim": {
+        "operation": "revision",
+        "period": "2026-08",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "GENERAL",
+        "measure": "yoy",
+        "series": "Current",
+        "comparison_period": null,
+        "base_year": 2024,
+        "unit": "percent_yoy",
+        "difference_unit": "percentage_point"
+      },
+      "rule": {
+        "key": "official-release-comparison@1",
+        "mode": "publisher_passthrough",
+        "expression": "final published value minus provisional published value"
+      },
+      "operands": [
+        {
+          "kind": "edition",
+          "id": "2026-09-14|2026-08|All India|Combined|CPI (General)",
+          "period": "2026-08",
+          "category": "CPI (General)",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-09-14",
+          "vintage_kind": "as_issued",
+          "index_centi": 10874,
+          "yoy_centi": 482,
+          "source": {
+            "path": "data/raw/publications/august.pdf",
+            "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/doc_9863_20260914_15551001.pdf",
+            "page": 1,
+            "sha256": "d76f2066c1f355596c9e454029f1dcb515ef99ef01f5d567b7d028ac3ca6d1f2",
+            "section": "Key Statistics, national table"
+          }
+        },
+        {
+          "kind": "edition",
+          "id": "2026-10-12|2026-08|All India|Combined|CPI (General)",
+          "period": "2026-08",
+          "category": "CPI (General)",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-10-12",
+          "vintage_kind": "as_issued",
+          "index_centi": 10874,
+          "yoy_centi": 483,
+          "source": {
+            "path": "data/raw/publications/september.pdf",
+            "url": "https://mospi.gov.in/uploads/documents/productChartTable/1792047845899-Press%20Release%20for%20the%20month%20of%20September%2C%202026.pdf",
+            "page": 1,
+            "sha256": "a6087e10a1bdb64ebdc9dc32f80605d2905d147602d41cce5879871b5ccefa37",
+            "section": "Key Statistics, national table"
+          }
+        }
+      ],
+      "documents": [],
+      "result": {
+        "provisional": "4.820000",
+        "final": "4.830000",
+        "final_minus_provisional": "0.010000"
+      },
+      "applicability": {
+        "status": "passed",
+        "snapshot_rule": "official-release-comparison@1",
+        "operands": 2,
+        "publication_bases": [
+          "as_issued"
+        ]
+      },
+      "precision_limitation": "Both values are as issued in the cited archived editions.",
+      "verification": {
+        "verified": true,
+        "source_operands": 2,
+        "verification_mode": "publisher_passthrough"
+      }
+    }
+  },
+  "E_novel": {
+    "status": "verified",
+    "trace": [
+      {
+        "event": "interpret",
+        "method": "deterministic_typed_router",
+        "operation": "fact",
+        "series": "Current",
+        "period": "2026-06"
+      },
+      {
+        "event": "select_tool",
+        "tool": "fact"
+      },
+      {
+        "event": "select_rule_and_retrieve",
+        "rule": "official-observation@1",
+        "mode": "publisher_passthrough",
+        "operands": 1
+      },
+      {
+        "event": "independent_verify",
+        "result": {
+          "verified": true,
+          "source_operands": 1,
+          "verification_mode": "publisher_passthrough"
+        }
+      }
+    ],
+    "evidence": {
+      "schema_version": 1,
+      "claim": {
+        "operation": "fact",
+        "period": "2026-06",
+        "geography": "Bihar",
+        "sector": "Urban",
+        "category": "GENERAL",
+        "measure": "index",
+        "series": "Current",
+        "comparison_period": null,
+        "base_year": 2024,
+        "unit": "index_point"
+      },
+      "rule": {
+        "key": "official-observation@1",
+        "mode": "publisher_passthrough",
+        "expression": "published value"
+      },
+      "operands": [
+        {
+          "kind": "api",
+          "id": 1179904,
+          "period": "2026-06",
+          "category": "GENERAL",
+          "geography": "Bihar",
+          "sector": "Urban",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:08:49.086050+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10480,
+          "yoy_centi": 268,
+          "weight": "0.91867652735116",
+          "source": {
+            "path": "data/raw/cpi/current/2026-06/division/0001.json.gz",
+            "row": 197,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=6&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "b07dde6aeb963072ad9d237fb838b7a986b4e73072167256a68fcaee84ad47d4"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "path": "data/raw/publications/july.pdf",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/aug/doc2026812951801.pdf",
+          "page": null,
+          "sha256": "19a992c5939fe7d57bb5dfdd5a7de427c76c3b2a64529808703e48b6bcd4e85a"
+        }
+      ],
+      "result": {
+        "published": "104.800000"
+      },
+      "applicability": {
+        "status": "passed",
+        "snapshot_rule": "official-observation@1",
+        "operands": 1,
+        "publication_bases": [
+          "snapshot_retrieved_at"
+        ]
+      },
+      "precision_limitation": "This is the published statistic for the pinned source.",
+      "verification": {
+        "verified": true,
+        "source_operands": 1,
+        "verification_mode": "publisher_passthrough"
+      }
+    }
+  },
+  "E_gap": {
+    "status": "abstain",
+    "reason": "Both as-issued editions are required. No snapshot substitution was made.",
+    "trace": [
+      {
+        "event": "interpret",
+        "method": "deterministic_typed_router",
+        "operation": "revision",
+        "series": "Current",
+        "period": "2026-10"
+      },
+      {
+        "event": "select_tool",
+        "tool": "revision"
+      },
+      {
+        "event": "abstain",
+        "reason": "Both as-issued editions are required. No snapshot substitution was made."
+      }
+    ]
+  },
+  "CFPI": {
+    "status": "verified",
+    "trace": [
+      {
+        "event": "interpret",
+        "method": "deterministic_typed_router",
+        "operation": "fact",
+        "series": "Current",
+        "period": "2026-10"
+      },
+      {
+        "event": "select_tool",
+        "tool": "fact"
+      },
+      {
+        "event": "select_rule_and_retrieve",
+        "rule": "official-observation@1",
+        "mode": "publisher_passthrough",
+        "operands": 1
+      },
+      {
+        "event": "independent_verify",
+        "result": {
+          "verified": true,
+          "source_operands": 1,
+          "verification_mode": "publisher_passthrough"
+        }
+      }
+    ],
+    "evidence": {
+      "schema_version": 1,
+      "claim": {
+        "operation": "fact",
+        "period": "2026-10",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "CFPI",
+        "measure": "yoy",
+        "series": "Current",
+        "comparison_period": null,
+        "base_year": 2024,
+        "unit": "percent_yoy"
+      },
+      "rule": {
+        "key": "official-observation@1",
+        "mode": "publisher_passthrough",
+        "expression": "published value"
+      },
+      "operands": [
+        {
+          "kind": "edition",
+          "id": "2026-11-12|2026-10|All India|Combined|CFPI",
+          "period": "2026-10",
+          "category": "CFPI",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-11-12",
+          "vintage_kind": "as_issued",
+          "index_centi": 11323,
+          "yoy_centi": 894,
+          "source": {
+            "path": "data/raw/publications/october.pdf",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+            "page": 1,
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "section": "Key Statistics, national table"
+          }
+        }
+      ],
+      "documents": [],
+      "result": {
+        "published": "8.940000"
+      },
+      "applicability": {
+        "status": "passed",
+        "snapshot_rule": "official-observation@1",
+        "operands": 1,
+        "publication_bases": [
+          "as_issued"
+        ]
+      },
+      "precision_limitation": "This is the published statistic for the pinned source.",
+      "verification": {
+        "verified": true,
+        "source_operands": 1,
+        "verification_mode": "publisher_passthrough"
+      }
+    }
+  },
+  "food_division": {
+    "status": "verified",
+    "trace": [
+      {
+        "event": "interpret",
+        "method": "deterministic_typed_router",
+        "operation": "fact",
+        "series": "Current",
+        "period": "2026-10"
+      },
+      {
+        "event": "select_tool",
+        "tool": "fact"
+      },
+      {
+        "event": "select_rule_and_retrieve",
+        "rule": "official-observation@1",
+        "mode": "publisher_passthrough",
+        "operands": 1
+      },
+      {
+        "event": "independent_verify",
+        "result": {
+          "verified": true,
+          "source_operands": 1,
+          "verification_mode": "publisher_passthrough"
+        }
+      }
+    ],
+    "evidence": {
+      "schema_version": 1,
+      "claim": {
+        "operation": "fact",
+        "period": "2026-10",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "01",
+        "measure": "yoy",
+        "series": "Current",
+        "comparison_period": null,
+        "base_year": 2024,
+        "unit": "percent_yoy"
+      },
+      "rule": {
+        "key": "official-observation@1",
+        "mode": "publisher_passthrough",
+        "expression": "published value"
+      },
+      "operands": [
+        {
+          "kind": "api",
+          "id": 1454929,
+          "period": "2026-10",
+          "category": "01",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "provisional",
+          "vintage": "2026-12-04T15:11:06.328478+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 11278,
+          "yoy_centi": 851,
+          "weight": "36.75310631010098",
+          "source": {
+            "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+            "row": 6,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "path": "data/raw/publications/october.pdf",
+          "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+          "page": null,
+          "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+        }
+      ],
+      "result": {
+        "published": "8.510000"
+      },
+      "applicability": {
+        "status": "passed",
+        "snapshot_rule": "official-observation@1",
+        "operands": 1,
+        "publication_bases": [
+          "snapshot_retrieved_at"
+        ]
+      },
+      "precision_limitation": "This is the published statistic for the pinned source.",
+      "verification": {
+        "verified": true,
+        "source_operands": 1,
+        "verification_mode": "publisher_passthrough"
+      }
+    }
+  },
+  "F": {
+    "status": "abstain",
+    "reason": "This snapshot serves CPI base 2024. A cross-base comparison needs an explicit bridge.",
+    "trace": [
+      {
+        "event": "abstain",
+        "reason": "This snapshot serves CPI base 2024. A cross-base comparison needs an explicit bridge."
+      }
+    ]
+  },
+  "Pp": {
+    "status": "verified",
+    "trace": [
+      {
+        "event": "interpret",
+        "method": "deterministic_typed_router",
+        "operation": "comparison",
+        "series": "Current",
+        "period": "2026-05"
+      },
+      {
+        "event": "select_tool",
+        "tool": "comparison"
+      },
+      {
+        "event": "select_rule_and_retrieve",
+        "rule": "axiom:cpi-yoy-comparison@1",
+        "mode": "sandbox",
+        "operands": 2
+      },
+      {
+        "event": "independent_verify",
+        "result": {
+          "verified": true,
+          "source_operands": 2,
+          "verification_mode": "sandbox"
+        }
+      }
+    ],
+    "evidence": {
+      "schema_version": 1,
+      "claim": {
+        "operation": "comparison",
+        "period": "2026-05",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "GENERAL",
+        "measure": "yoy",
+        "series": "Current",
+        "comparison_period": "2026-03",
+        "base_year": 2024,
+        "unit": "percentage_point"
+      },
+      "rule": {
+        "key": "axiom:cpi-yoy-comparison@1",
+        "expression": {
+          "formula": "published YoY percent A minus published YoY percent B"
+        },
+        "mode": "sandbox",
+        "event": "ff2febd61caf7b5ac28206088ae0d5ed1fe3583823718c4aef495555346ec088",
+        "spec_sha256": "085413434a5364c41d609a65fed1b99faf0337c0980427d355db5786881051b5"
+      },
+      "operands": [
+        {
+          "kind": "api",
+          "id": 1110906,
+          "period": "2026-05",
+          "category": "GENERAL",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:08:19.300100+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10591,
+          "yoy_centi": 393,
+          "weight": "100",
+          "source": {
+            "path": "data/raw/cpi/current/2026-05/division/0001.json.gz",
+            "row": 3,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=5&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "52396f908e1e5cfa7a32448d2fa06abe9439721463e42e2f20b509df6385c3f4"
+          }
+        },
+        {
+          "kind": "api",
+          "id": 973298,
+          "period": "2026-03",
+          "category": "GENERAL",
+          "geography": "All India",
+          "sector": "Combined",
+          "series": "Current",
+          "base_year": 2024,
+          "status": "final",
+          "vintage": "2026-12-04T15:07:09.719999+00:00",
+          "vintage_kind": "snapshot_retrieved_at",
+          "index_centi": 10484,
+          "yoy_centi": 340,
+          "weight": "100",
+          "source": {
+            "path": "data/raw/cpi/current/2026-03/division/0001.json.gz",
+            "row": 3,
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=3&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+            "sha256": "7669b7b70b95d55b19b2ab977003d6c608dd01fe95ad1e7841d91b875710d5c3"
+          }
+        }
+      ],
+      "documents": [
+        {
+          "path": "data/raw/publications/june_official.html",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284125&reg=48&lang=1",
+          "page": null,
+          "sha256": "745a29ee0ec7a2be81c3a1dcf6ce7aa51de8d1c535b88265148a584ccbb09c3e"
+        },
+        {
+          "path": "data/raw/publications/april.pdf",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026512869001.pdf",
+          "page": null,
+          "sha256": "da2387569f1b91531ab45bec9c36cb3d771546fa340b9ac074c0e31b413c414b"
+        },
+        {
+          "path": "data/raw/publications/launch.pdf",
+          "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+          "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+        },
+        {
+          "path": "data/raw/publications/october.pdf",
+          "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+          "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+        }
+      ],
+      "result": {
+        "first": "3.930000",
+        "second": "3.400000",
+        "first_minus_second": "0.530000"
+      },
+      "applicability": {
+        "status": "passed",
+        "snapshot_rule": "axiom:cpi-yoy-comparison@1",
+        "operands": 2,
+        "publication_bases": [
+          "snapshot_retrieved_at"
+        ]
+      },
+      "precision_limitation": "Difference between two published YoY rates. The output is in percentage points.",
+      "verification": {
+        "verified": true,
+        "source_operands": 2,
+        "verification_mode": "sandbox"
+      }
+    }
+  },
+  "tampering": {
+    "changed_result": {
+      "verified": false,
+      "error": "Numerical claim fails independent replay."
+    },
+    "swapped_operands": {
+      "verified": false,
+      "error": "Missing, changed or reordered operands."
+    },
+    "wrong_rule_version": {
+      "verified": false,
+      "error": "Rule version or approval decision does not match the current registry."
+    },
+    "missing_document": {
+      "verified": false,
+      "error": "Required source or method evidence missing or changed."
+    }
+  },
+  "G": {
+    "path": [
+      {
+        "from": "crude_oil",
+        "to": "domestic_fuel",
+        "type": "document_supported_mechanism",
+        "evidence": [
+          {
+            "path": "data/raw/publications/rbi_pass_through.html",
+            "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23516",
+            "page": null,
+            "sha256": "7a11b005e64a83839293c49d03a19d1374bbd83f2dc2e170b4451b85ce7ebbf9"
+          },
+          {
+            "path": "data/raw/publications/ppac_october.pdf",
+            "url": "https://ppac.gov.in/download.php?file=rep_studies/1795591196_1795087072_Final_Snapshot_of_Indias_Oil_Gas_data_Oct_2026_V2_A5%20%281%29.pdf",
+            "page": null,
+            "sha256": "030d09c6aed0c0ff97edca430feb453b8796f65f58f0e8ceea800618a39fd945"
+          }
+        ],
+        "missing": [
+          "aligned INR landed exposure",
+          "household pump price panel",
+          "tax and price-policy controls"
+        ]
+      },
+      {
+        "from": "domestic_fuel",
+        "to": "transport_cost",
+        "type": "document_supported_mechanism",
+        "evidence": [
+          {
+            "path": "data/raw/publications/rbi_pass_through.html",
+            "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23516",
+            "page": null,
+            "sha256": "7a11b005e64a83839293c49d03a19d1374bbd83f2dc2e170b4451b85ce7ebbf9"
+          }
+        ],
+        "missing": [
+          "continuous comparable national road-freight cost series",
+          "route and fuel exposure weights"
+        ]
+      },
+      {
+        "from": "transport_cost",
+        "to": "headline_inflation",
+        "type": "unverified_event_effect",
+        "evidence": [
+          {
+            "path": "data/raw/publications/rbi_pass_through.html",
+            "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23516",
+            "page": null,
+            "sha256": "7a11b005e64a83839293c49d03a19d1374bbd83f2dc2e170b4451b85ce7ebbf9"
+          }
+        ],
+        "missing": [
+          "event-level identification and confounder strategy",
+          "lagged downstream retail-price transmission"
+        ]
+      }
+    ],
+    "missing_evidence": [
+      "aligned INR landed exposure",
+      "household pump price panel",
+      "tax and price-policy controls",
+      "continuous comparable national road-freight cost series",
+      "route and fuel exposure weights",
+      "event-level identification and confounder strategy",
+      "lagged downstream retail-price transmission"
+    ],
+    "estimate": null,
+    "status": "abstain_event_effect",
+    "empirical_association_status": "not_estimated_in_this_demo"
+  },
+  "ontology_graph": {
+    "edges": [
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "connects_concept",
+        "index"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "connects_concept",
+        "index_lag_12"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "connects_concept",
+        "published_yoy"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "connects_concept",
+        "percent_yoy"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "dataset",
+        "mospi:cpi:2024"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "requires",
+        "require_dimensions"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "requires",
+        "require_vintage"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "requires",
+        "require_period"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "requires",
+        "correct_mapping"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "requires",
+        "require_children"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "requires",
+        "require_weights"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "requires",
+        "require_hierarchy"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "cites",
+        "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "cites",
+        "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "cites",
+        "https://mospi.gov.in/sites/default/files/press_release/CPI%20Press%20Release%20June%202020.pdf"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "has_counterexamples",
+        "artifacts/phase3/policy_lock.json"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "connects_concept",
+        "index"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "connects_concept",
+        "index_lag_12"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "connects_concept",
+        "published_yoy"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "connects_concept",
+        "percent_yoy"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "dataset",
+        "mospi:cpi:2024"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "requires",
+        "correct_mapping"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "requires",
+        "require_children"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "requires",
+        "require_dimensions"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "requires",
+        "require_hierarchy"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "requires",
+        "require_period"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "requires",
+        "require_vintage"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "cites",
+        "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "cites",
+        "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "cites",
+        "https://mospi.gov.in/sites/default/files/press_release/CPI%20Press%20Release%20June%202020.pdf"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "has_counterexamples",
+        "artifacts/phase3/policy_lock.json"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "supersedes_if_approved",
+        "axiom:cpi-rate-reconciliation@2"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "connects_concept",
+        "child_index"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "connects_concept",
+        "lagged_child_index"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "connects_concept",
+        "fixed_weight"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "connects_concept",
+        "parent_partition"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "connects_concept",
+        "percentage_point"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "dataset",
+        "mospi:cpi:2024"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "requires",
+        "require_children"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "requires",
+        "require_weights"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "requires",
+        "require_hierarchy"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "cites",
+        "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "cites",
+        "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "cites",
+        "https://www.mospi.gov.in/uploads/documents/documents/1769670019171-Annex_5.3.xlsx"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "has_counterexamples",
+        "artifacts/phase3/policy_lock.json"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "connects_concept",
+        "published_yoy"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "connects_concept",
+        "prior_published_yoy"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "connects_concept",
+        "percentage_point"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "dataset",
+        "mospi:cpi:2024"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "requires",
+        "require_dimensions"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "requires",
+        "require_vintage"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "cites",
+        "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "cites",
+        "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "has_counterexamples",
+        "artifacts/phase3/policy_lock.json"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "review_event",
+        "2f28f0fc2a214cfd7c12c6b30ba49a6eea25f6518ee00668196084db9bb6c1a1"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "review_event",
+        "cafb3416795e22484a2e47ba6dded833912ed40f42f3de762999df8c0398a258"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@2",
+        "review_event",
+        "ac89fd40da73c63b5a1c298fc0048f1f25b3fb4176624e71f3c18f41e86d93ce"
+      ],
+      [
+        "axiom:cpi-rate-reconciliation@3",
+        "review_event",
+        "f05532c374e068f1e67e38f9d82ce1342f55d75c63066797e0d4994bdb736a1b"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "review_event",
+        "208bb4571eb76a46c60ed4bfea104bdf5f8559c127ba4b81c7bca3d3732353f6"
+      ],
+      [
+        "axiom:cpi-yoy-comparison@1",
+        "review_event",
+        "ff2febd61caf7b5ac28206088ae0d5ed1fe3583823718c4aef495555346ec088"
+      ],
+      [
+        "cpi:category:01",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:01.1",
+        "child_of",
+        "cpi:category:01"
+      ],
+      [
+        "cpi:category:01.1.1",
+        "child_of",
+        "cpi:category:01.1"
+      ],
+      [
+        "cpi:category:01.1.1.1",
+        "child_of",
+        "cpi:category:01.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.01",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.02",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.03",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.04",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.05",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.06",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.07",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.08",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.09",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.10",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.11",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.1.1.12",
+        "child_of",
+        "cpi:category:01.1.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.2",
+        "child_of",
+        "cpi:category:01.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.2.1.01",
+        "child_of",
+        "cpi:category:01.1.1.2"
+      ],
+      [
+        "cpi:category:01.1.1.2.1.02",
+        "child_of",
+        "cpi:category:01.1.1.2"
+      ],
+      [
+        "cpi:category:01.1.1.2.1.03",
+        "child_of",
+        "cpi:category:01.1.1.2"
+      ],
+      [
+        "cpi:category:01.1.1.3",
+        "child_of",
+        "cpi:category:01.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.3.1.01",
+        "child_of",
+        "cpi:category:01.1.1.3"
+      ],
+      [
+        "cpi:category:01.1.1.3.1.02",
+        "child_of",
+        "cpi:category:01.1.1.3"
+      ],
+      [
+        "cpi:category:01.1.1.3.1.03",
+        "child_of",
+        "cpi:category:01.1.1.3"
+      ],
+      [
+        "cpi:category:01.1.1.3.1.04",
+        "child_of",
+        "cpi:category:01.1.1.3"
+      ],
+      [
+        "cpi:category:01.1.1.4",
+        "child_of",
+        "cpi:category:01.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.4.1.01",
+        "child_of",
+        "cpi:category:01.1.1.4"
+      ],
+      [
+        "cpi:category:01.1.1.4.1.02",
+        "child_of",
+        "cpi:category:01.1.1.4"
+      ],
+      [
+        "cpi:category:01.1.1.4.1.03",
+        "child_of",
+        "cpi:category:01.1.1.4"
+      ],
+      [
+        "cpi:category:01.1.1.5",
+        "child_of",
+        "cpi:category:01.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.5.1.01",
+        "child_of",
+        "cpi:category:01.1.1.5"
+      ],
+      [
+        "cpi:category:01.1.1.5.1.02",
+        "child_of",
+        "cpi:category:01.1.1.5"
+      ],
+      [
+        "cpi:category:01.1.1.9",
+        "child_of",
+        "cpi:category:01.1.1"
+      ],
+      [
+        "cpi:category:01.1.1.9.1.01",
+        "child_of",
+        "cpi:category:01.1.1.9"
+      ],
+      [
+        "cpi:category:01.1.1.9.1.02",
+        "child_of",
+        "cpi:category:01.1.1.9"
+      ],
+      [
+        "cpi:category:01.1.2",
+        "child_of",
+        "cpi:category:01.1"
+      ],
+      [
+        "cpi:category:01.1.2.2",
+        "child_of",
+        "cpi:category:01.1.2"
+      ],
+      [
+        "cpi:category:01.1.2.2.1.01",
+        "child_of",
+        "cpi:category:01.1.2.2"
+      ],
+      [
+        "cpi:category:01.1.2.2.1.02",
+        "child_of",
+        "cpi:category:01.1.2.2"
+      ],
+      [
+        "cpi:category:01.1.2.2.1.03",
+        "child_of",
+        "cpi:category:01.1.2.2"
+      ],
+      [
+        "cpi:category:01.1.2.2.1.04",
+        "child_of",
+        "cpi:category:01.1.2.2"
+      ],
+      [
+        "cpi:category:01.1.2.2.1.05",
+        "child_of",
+        "cpi:category:01.1.2.2"
+      ],
+      [
+        "cpi:category:01.1.3",
+        "child_of",
+        "cpi:category:01.1"
+      ],
+      [
+        "cpi:category:01.1.3.1",
+        "child_of",
+        "cpi:category:01.1.3"
+      ],
+      [
+        "cpi:category:01.1.3.1.1.01",
+        "child_of",
+        "cpi:category:01.1.3.1"
+      ],
+      [
+        "cpi:category:01.1.4",
+        "child_of",
+        "cpi:category:01.1"
+      ],
+      [
+        "cpi:category:01.1.4.1",
+        "child_of",
+        "cpi:category:01.1.4"
+      ],
+      [
+        "cpi:category:01.1.4.1.1.01",
+        "child_of",
+        "cpi:category:01.1.4.1"
+      ],
+      [
+        "cpi:category:01.1.4.3",
+        "child_of",
+        "cpi:category:01.1.4"
+      ],
+      [
+        "cpi:category:01.1.4.3.1.01",
+        "child_of",
+        "cpi:category:01.1.4.3"
+      ],
+      [
+        "cpi:category:01.1.4.5",
+        "child_of",
+        "cpi:category:01.1.4"
+      ],
+      [
+        "cpi:category:01.1.4.5.1.01",
+        "child_of",
+        "cpi:category:01.1.4.5"
+      ],
+      [
+        "cpi:category:01.1.4.5.1.02",
+        "child_of",
+        "cpi:category:01.1.4.5"
+      ],
+      [
+        "cpi:category:01.1.4.6",
+        "child_of",
+        "cpi:category:01.1.4"
+      ],
+      [
+        "cpi:category:01.1.4.6.1.01",
+        "child_of",
+        "cpi:category:01.1.4.6"
+      ],
+      [
+        "cpi:category:01.1.4.6.1.02",
+        "child_of",
+        "cpi:category:01.1.4.6"
+      ],
+      [
+        "cpi:category:01.1.4.6.1.03",
+        "child_of",
+        "cpi:category:01.1.4.6"
+      ],
+      [
+        "cpi:category:01.1.4.7",
+        "child_of",
+        "cpi:category:01.1.4"
+      ],
+      [
+        "cpi:category:01.1.4.7.1.01",
+        "child_of",
+        "cpi:category:01.1.4.7"
+      ],
+      [
+        "cpi:category:01.1.4.7.1.02",
+        "child_of",
+        "cpi:category:01.1.4.7"
+      ],
+      [
+        "cpi:category:01.1.4.7.1.03",
+        "child_of",
+        "cpi:category:01.1.4.7"
+      ],
+      [
+        "cpi:category:01.1.4.8",
+        "child_of",
+        "cpi:category:01.1.4"
+      ],
+      [
+        "cpi:category:01.1.4.8.1.01",
+        "child_of",
+        "cpi:category:01.1.4.8"
+      ],
+      [
+        "cpi:category:01.1.4.9",
+        "child_of",
+        "cpi:category:01.1.4"
+      ],
+      [
+        "cpi:category:01.1.4.9.1.01",
+        "child_of",
+        "cpi:category:01.1.4.9"
+      ],
+      [
+        "cpi:category:01.1.5",
+        "child_of",
+        "cpi:category:01.1"
+      ],
+      [
+        "cpi:category:01.1.5.1",
+        "child_of",
+        "cpi:category:01.1.5"
+      ],
+      [
+        "cpi:category:01.1.5.1.1.01",
+        "child_of",
+        "cpi:category:01.1.5.1"
+      ],
+      [
+        "cpi:category:01.1.5.1.1.02",
+        "child_of",
+        "cpi:category:01.1.5.1"
+      ],
+      [
+        "cpi:category:01.1.5.1.1.03",
+        "child_of",
+        "cpi:category:01.1.5.1"
+      ],
+      [
+        "cpi:category:01.1.5.1.1.04",
+        "child_of",
+        "cpi:category:01.1.5.1"
+      ],
+      [
+        "cpi:category:01.1.5.1.1.05",
+        "child_of",
+        "cpi:category:01.1.5.1"
+      ],
+      [
+        "cpi:category:01.1.5.1.1.06",
+        "child_of",
+        "cpi:category:01.1.5.1"
+      ],
+      [
+        "cpi:category:01.1.5.2",
+        "child_of",
+        "cpi:category:01.1.5"
+      ],
+      [
+        "cpi:category:01.1.5.2.1.01",
+        "child_of",
+        "cpi:category:01.1.5.2"
+      ],
+      [
+        "cpi:category:01.1.5.2.1.02",
+        "child_of",
+        "cpi:category:01.1.5.2"
+      ],
+      [
+        "cpi:category:01.1.5.3",
+        "child_of",
+        "cpi:category:01.1.5"
+      ],
+      [
+        "cpi:category:01.1.5.3.1.01",
+        "child_of",
+        "cpi:category:01.1.5.3"
+      ],
+      [
+        "cpi:category:01.1.6",
+        "child_of",
+        "cpi:category:01.1"
+      ],
+      [
+        "cpi:category:01.1.6.1",
+        "child_of",
+        "cpi:category:01.1.6"
+      ],
+      [
+        "cpi:category:01.1.6.1.1.01",
+        "child_of",
+        "cpi:category:01.1.6.1"
+      ],
+      [
+        "cpi:category:01.1.6.1.1.02",
+        "child_of",
+        "cpi:category:01.1.6.1"
+      ],
+      [
+        "cpi:category:01.1.6.1.1.03",
+        "child_of",
+        "cpi:category:01.1.6.1"
+      ],
+      [
+        "cpi:category:01.1.6.1.1.04",
+        "child_of",
+        "cpi:category:01.1.6.1"
+      ],
+      [
+        "cpi:category:01.1.6.1.1.05",
+        "child_of",
+        "cpi:category:01.1.6.1"
+      ],
+      [
+        "cpi:category:01.1.6.1.1.06",
+        "child_of",
+        "cpi:category:01.1.6.1"
+      ],
+      [
+        "cpi:category:01.1.6.1.1.07",
+        "child_of",
+        "cpi:category:01.1.6.1"
+      ],
+      [
+        "cpi:category:01.1.6.1.1.08",
+        "child_of",
+        "cpi:category:01.1.6.1"
+      ],
+      [
+        "cpi:category:01.1.6.2",
+        "child_of",
+        "cpi:category:01.1.6"
+      ],
+      [
+        "cpi:category:01.1.6.2.1.01",
+        "child_of",
+        "cpi:category:01.1.6.2"
+      ],
+      [
+        "cpi:category:01.1.6.2.1.02",
+        "child_of",
+        "cpi:category:01.1.6.2"
+      ],
+      [
+        "cpi:category:01.1.6.3",
+        "child_of",
+        "cpi:category:01.1.6"
+      ],
+      [
+        "cpi:category:01.1.6.3.1.01",
+        "child_of",
+        "cpi:category:01.1.6.3"
+      ],
+      [
+        "cpi:category:01.1.6.3.1.02",
+        "child_of",
+        "cpi:category:01.1.6.3"
+      ],
+      [
+        "cpi:category:01.1.6.3.1.03",
+        "child_of",
+        "cpi:category:01.1.6.3"
+      ],
+      [
+        "cpi:category:01.1.6.3.1.04",
+        "child_of",
+        "cpi:category:01.1.6.3"
+      ],
+      [
+        "cpi:category:01.1.6.4",
+        "child_of",
+        "cpi:category:01.1.6"
+      ],
+      [
+        "cpi:category:01.1.6.4.1.01",
+        "child_of",
+        "cpi:category:01.1.6.4"
+      ],
+      [
+        "cpi:category:01.1.6.5",
+        "child_of",
+        "cpi:category:01.1.6"
+      ],
+      [
+        "cpi:category:01.1.6.5.1.01",
+        "child_of",
+        "cpi:category:01.1.6.5"
+      ],
+      [
+        "cpi:category:01.1.6.5.1.02",
+        "child_of",
+        "cpi:category:01.1.6.5"
+      ],
+      [
+        "cpi:category:01.1.6.5.1.03",
+        "child_of",
+        "cpi:category:01.1.6.5"
+      ],
+      [
+        "cpi:category:01.1.6.5.1.04",
+        "child_of",
+        "cpi:category:01.1.6.5"
+      ],
+      [
+        "cpi:category:01.1.6.5.1.05",
+        "child_of",
+        "cpi:category:01.1.6.5"
+      ],
+      [
+        "cpi:category:01.1.6.7",
+        "child_of",
+        "cpi:category:01.1.6"
+      ],
+      [
+        "cpi:category:01.1.6.7.1.01",
+        "child_of",
+        "cpi:category:01.1.6.7"
+      ],
+      [
+        "cpi:category:01.1.6.7.1.02",
+        "child_of",
+        "cpi:category:01.1.6.7"
+      ],
+      [
+        "cpi:category:01.1.6.7.1.03",
+        "child_of",
+        "cpi:category:01.1.6.7"
+      ],
+      [
+        "cpi:category:01.1.6.7.1.04",
+        "child_of",
+        "cpi:category:01.1.6.7"
+      ],
+      [
+        "cpi:category:01.1.6.8",
+        "child_of",
+        "cpi:category:01.1.6"
+      ],
+      [
+        "cpi:category:01.1.6.8.1.01",
+        "child_of",
+        "cpi:category:01.1.6.8"
+      ],
+      [
+        "cpi:category:01.1.6.8.1.02",
+        "child_of",
+        "cpi:category:01.1.6.8"
+      ],
+      [
+        "cpi:category:01.1.6.8.1.03",
+        "child_of",
+        "cpi:category:01.1.6.8"
+      ],
+      [
+        "cpi:category:01.1.7",
+        "child_of",
+        "cpi:category:01.1"
+      ],
+      [
+        "cpi:category:01.1.7.1",
+        "child_of",
+        "cpi:category:01.1.7"
+      ],
+      [
+        "cpi:category:01.1.7.1.1.01",
+        "child_of",
+        "cpi:category:01.1.7.1"
+      ],
+      [
+        "cpi:category:01.1.7.1.1.02",
+        "child_of",
+        "cpi:category:01.1.7.1"
+      ],
+      [
+        "cpi:category:01.1.7.1.1.03",
+        "child_of",
+        "cpi:category:01.1.7.1"
+      ],
+      [
+        "cpi:category:01.1.7.2",
+        "child_of",
+        "cpi:category:01.1.7"
+      ],
+      [
+        "cpi:category:01.1.7.2.1.01",
+        "child_of",
+        "cpi:category:01.1.7.2"
+      ],
+      [
+        "cpi:category:01.1.7.2.1.02",
+        "child_of",
+        "cpi:category:01.1.7.2"
+      ],
+      [
+        "cpi:category:01.1.7.2.1.03",
+        "child_of",
+        "cpi:category:01.1.7.2"
+      ],
+      [
+        "cpi:category:01.1.7.2.1.04",
+        "child_of",
+        "cpi:category:01.1.7.2"
+      ],
+      [
+        "cpi:category:01.1.7.2.1.05",
+        "child_of",
+        "cpi:category:01.1.7.2"
+      ],
+      [
+        "cpi:category:01.1.7.2.1.06",
+        "child_of",
+        "cpi:category:01.1.7.2"
+      ],
+      [
+        "cpi:category:01.1.7.3",
+        "child_of",
+        "cpi:category:01.1.7"
+      ],
+      [
+        "cpi:category:01.1.7.3.1.01",
+        "child_of",
+        "cpi:category:01.1.7.3"
+      ],
+      [
+        "cpi:category:01.1.7.3.1.02",
+        "child_of",
+        "cpi:category:01.1.7.3"
+      ],
+      [
+        "cpi:category:01.1.7.4",
+        "child_of",
+        "cpi:category:01.1.7"
+      ],
+      [
+        "cpi:category:01.1.7.4.1.01",
+        "child_of",
+        "cpi:category:01.1.7.4"
+      ],
+      [
+        "cpi:category:01.1.7.4.1.02",
+        "child_of",
+        "cpi:category:01.1.7.4"
+      ],
+      [
+        "cpi:category:01.1.7.4.1.03",
+        "child_of",
+        "cpi:category:01.1.7.4"
+      ],
+      [
+        "cpi:category:01.1.7.4.1.04",
+        "child_of",
+        "cpi:category:01.1.7.4"
+      ],
+      [
+        "cpi:category:01.1.7.4.1.05",
+        "child_of",
+        "cpi:category:01.1.7.4"
+      ],
+      [
+        "cpi:category:01.1.7.4.1.06",
+        "child_of",
+        "cpi:category:01.1.7.4"
+      ],
+      [
+        "cpi:category:01.1.7.5",
+        "child_of",
+        "cpi:category:01.1.7"
+      ],
+      [
+        "cpi:category:01.1.7.5.1.01",
+        "child_of",
+        "cpi:category:01.1.7.5"
+      ],
+      [
+        "cpi:category:01.1.7.6",
+        "child_of",
+        "cpi:category:01.1.7"
+      ],
+      [
+        "cpi:category:01.1.7.6.1.01",
+        "child_of",
+        "cpi:category:01.1.7.6"
+      ],
+      [
+        "cpi:category:01.1.7.6.1.02",
+        "child_of",
+        "cpi:category:01.1.7.6"
+      ],
+      [
+        "cpi:category:01.1.7.6.1.03",
+        "child_of",
+        "cpi:category:01.1.7.6"
+      ],
+      [
+        "cpi:category:01.1.7.6.1.04",
+        "child_of",
+        "cpi:category:01.1.7.6"
+      ],
+      [
+        "cpi:category:01.1.7.6.1.05",
+        "child_of",
+        "cpi:category:01.1.7.6"
+      ],
+      [
+        "cpi:category:01.1.7.6.1.06",
+        "child_of",
+        "cpi:category:01.1.7.6"
+      ],
+      [
+        "cpi:category:01.1.7.6.1.07",
+        "child_of",
+        "cpi:category:01.1.7.6"
+      ],
+      [
+        "cpi:category:01.1.7.6.1.08",
+        "child_of",
+        "cpi:category:01.1.7.6"
+      ],
+      [
+        "cpi:category:01.1.7.6.1.09",
+        "child_of",
+        "cpi:category:01.1.7.6"
+      ],
+      [
+        "cpi:category:01.1.7.9",
+        "child_of",
+        "cpi:category:01.1.7"
+      ],
+      [
+        "cpi:category:01.1.7.9.1.01",
+        "child_of",
+        "cpi:category:01.1.7.9"
+      ],
+      [
+        "cpi:category:01.1.7.9.1.02",
+        "child_of",
+        "cpi:category:01.1.7.9"
+      ],
+      [
+        "cpi:category:01.1.7.9.1.03",
+        "child_of",
+        "cpi:category:01.1.7.9"
+      ],
+      [
+        "cpi:category:01.1.8",
+        "child_of",
+        "cpi:category:01.1"
+      ],
+      [
+        "cpi:category:01.1.8.1",
+        "child_of",
+        "cpi:category:01.1.8"
+      ],
+      [
+        "cpi:category:01.1.8.1.1.01",
+        "child_of",
+        "cpi:category:01.1.8.1"
+      ],
+      [
+        "cpi:category:01.1.8.1.1.02",
+        "child_of",
+        "cpi:category:01.1.8.1"
+      ],
+      [
+        "cpi:category:01.1.8.1.1.03",
+        "child_of",
+        "cpi:category:01.1.8.1"
+      ],
+      [
+        "cpi:category:01.1.8.3",
+        "child_of",
+        "cpi:category:01.1.8"
+      ],
+      [
+        "cpi:category:01.1.8.3.1.01",
+        "child_of",
+        "cpi:category:01.1.8.3"
+      ],
+      [
+        "cpi:category:01.1.8.3.1.02",
+        "child_of",
+        "cpi:category:01.1.8.3"
+      ],
+      [
+        "cpi:category:01.1.8.5",
+        "child_of",
+        "cpi:category:01.1.8"
+      ],
+      [
+        "cpi:category:01.1.8.5.1.01",
+        "child_of",
+        "cpi:category:01.1.8.5"
+      ],
+      [
+        "cpi:category:01.1.8.6",
+        "child_of",
+        "cpi:category:01.1.8"
+      ],
+      [
+        "cpi:category:01.1.8.6.1.01",
+        "child_of",
+        "cpi:category:01.1.8.6"
+      ],
+      [
+        "cpi:category:01.1.8.9",
+        "child_of",
+        "cpi:category:01.1.8"
+      ],
+      [
+        "cpi:category:01.1.8.9.1.01",
+        "child_of",
+        "cpi:category:01.1.8.9"
+      ],
+      [
+        "cpi:category:01.1.8.9.1.02",
+        "child_of",
+        "cpi:category:01.1.8.9"
+      ],
+      [
+        "cpi:category:01.1.9",
+        "child_of",
+        "cpi:category:01.1"
+      ],
+      [
+        "cpi:category:01.1.9.1",
+        "child_of",
+        "cpi:category:01.1.9"
+      ],
+      [
+        "cpi:category:01.1.9.1.1.01",
+        "child_of",
+        "cpi:category:01.1.9.1"
+      ],
+      [
+        "cpi:category:01.1.9.1.1.02",
+        "child_of",
+        "cpi:category:01.1.9.1"
+      ],
+      [
+        "cpi:category:01.1.9.2",
+        "child_of",
+        "cpi:category:01.1.9"
+      ],
+      [
+        "cpi:category:01.1.9.2.1.01",
+        "child_of",
+        "cpi:category:01.1.9.2"
+      ],
+      [
+        "cpi:category:01.1.9.3",
+        "child_of",
+        "cpi:category:01.1.9"
+      ],
+      [
+        "cpi:category:01.1.9.3.1.01",
+        "child_of",
+        "cpi:category:01.1.9.3"
+      ],
+      [
+        "cpi:category:01.1.9.3.1.02",
+        "child_of",
+        "cpi:category:01.1.9.3"
+      ],
+      [
+        "cpi:category:01.1.9.3.1.03",
+        "child_of",
+        "cpi:category:01.1.9.3"
+      ],
+      [
+        "cpi:category:01.1.9.4",
+        "child_of",
+        "cpi:category:01.1.9"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.01",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.02",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.03",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.04",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.05",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.06",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.07",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.08",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.09",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.10",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.4.1.11",
+        "child_of",
+        "cpi:category:01.1.9.4"
+      ],
+      [
+        "cpi:category:01.1.9.9",
+        "child_of",
+        "cpi:category:01.1.9"
+      ],
+      [
+        "cpi:category:01.1.9.9.1.01",
+        "child_of",
+        "cpi:category:01.1.9.9"
+      ],
+      [
+        "cpi:category:01.1.9.9.1.02",
+        "child_of",
+        "cpi:category:01.1.9.9"
+      ],
+      [
+        "cpi:category:01.2",
+        "child_of",
+        "cpi:category:01"
+      ],
+      [
+        "cpi:category:01.2.1",
+        "child_of",
+        "cpi:category:01.2"
+      ],
+      [
+        "cpi:category:01.2.1.0",
+        "child_of",
+        "cpi:category:01.2.1"
+      ],
+      [
+        "cpi:category:01.2.1.0.1.01",
+        "child_of",
+        "cpi:category:01.2.1.0"
+      ],
+      [
+        "cpi:category:01.2.2",
+        "child_of",
+        "cpi:category:01.2"
+      ],
+      [
+        "cpi:category:01.2.2.0",
+        "child_of",
+        "cpi:category:01.2.2"
+      ],
+      [
+        "cpi:category:01.2.2.0.1.01",
+        "child_of",
+        "cpi:category:01.2.2.0"
+      ],
+      [
+        "cpi:category:01.2.3",
+        "child_of",
+        "cpi:category:01.2"
+      ],
+      [
+        "cpi:category:01.2.3.0",
+        "child_of",
+        "cpi:category:01.2.3"
+      ],
+      [
+        "cpi:category:01.2.3.0.1.01",
+        "child_of",
+        "cpi:category:01.2.3.0"
+      ],
+      [
+        "cpi:category:01.2.4",
+        "child_of",
+        "cpi:category:01.2"
+      ],
+      [
+        "cpi:category:01.2.4.0",
+        "child_of",
+        "cpi:category:01.2.4"
+      ],
+      [
+        "cpi:category:01.2.4.0.1.01",
+        "child_of",
+        "cpi:category:01.2.4.0"
+      ],
+      [
+        "cpi:category:01.2.5",
+        "child_of",
+        "cpi:category:01.2"
+      ],
+      [
+        "cpi:category:01.2.5.0",
+        "child_of",
+        "cpi:category:01.2.5"
+      ],
+      [
+        "cpi:category:01.2.5.0.1.01",
+        "child_of",
+        "cpi:category:01.2.5.0"
+      ],
+      [
+        "cpi:category:01.2.6",
+        "child_of",
+        "cpi:category:01.2"
+      ],
+      [
+        "cpi:category:01.2.6.0",
+        "child_of",
+        "cpi:category:01.2.6"
+      ],
+      [
+        "cpi:category:01.2.6.0.1.01",
+        "child_of",
+        "cpi:category:01.2.6.0"
+      ],
+      [
+        "cpi:category:01.2.9",
+        "child_of",
+        "cpi:category:01.2"
+      ],
+      [
+        "cpi:category:01.2.9.0",
+        "child_of",
+        "cpi:category:01.2.9"
+      ],
+      [
+        "cpi:category:01.2.9.0.1.01",
+        "child_of",
+        "cpi:category:01.2.9.0"
+      ],
+      [
+        "cpi:category:01.2.9.0.1.02",
+        "child_of",
+        "cpi:category:01.2.9.0"
+      ],
+      [
+        "cpi:category:01.2.9.0.1.03",
+        "child_of",
+        "cpi:category:01.2.9.0"
+      ],
+      [
+        "cpi:category:01.3",
+        "child_of",
+        "cpi:category:01"
+      ],
+      [
+        "cpi:category:01.3.0",
+        "child_of",
+        "cpi:category:01.3"
+      ],
+      [
+        "cpi:category:01.3.0.0",
+        "child_of",
+        "cpi:category:01.3.0"
+      ],
+      [
+        "cpi:category:01.3.0.0.2.01",
+        "child_of",
+        "cpi:category:01.3.0.0"
+      ],
+      [
+        "cpi:category:02",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:02.1",
+        "child_of",
+        "cpi:category:02"
+      ],
+      [
+        "cpi:category:02.1.1",
+        "child_of",
+        "cpi:category:02.1"
+      ],
+      [
+        "cpi:category:02.1.1.0",
+        "child_of",
+        "cpi:category:02.1.1"
+      ],
+      [
+        "cpi:category:02.1.1.0.1.01",
+        "child_of",
+        "cpi:category:02.1.1.0"
+      ],
+      [
+        "cpi:category:02.1.1.0.1.02",
+        "child_of",
+        "cpi:category:02.1.1.0"
+      ],
+      [
+        "cpi:category:02.1.2",
+        "child_of",
+        "cpi:category:02.1"
+      ],
+      [
+        "cpi:category:02.1.2.2",
+        "child_of",
+        "cpi:category:02.1.2"
+      ],
+      [
+        "cpi:category:02.1.2.2.1.01",
+        "child_of",
+        "cpi:category:02.1.2.2"
+      ],
+      [
+        "cpi:category:02.1.3",
+        "child_of",
+        "cpi:category:02.1"
+      ],
+      [
+        "cpi:category:02.1.3.0",
+        "child_of",
+        "cpi:category:02.1.3"
+      ],
+      [
+        "cpi:category:02.1.3.0.1.01",
+        "child_of",
+        "cpi:category:02.1.3.0"
+      ],
+      [
+        "cpi:category:02.1.9",
+        "child_of",
+        "cpi:category:02.1"
+      ],
+      [
+        "cpi:category:02.1.9.0",
+        "child_of",
+        "cpi:category:02.1.9"
+      ],
+      [
+        "cpi:category:02.1.9.0.1.01",
+        "child_of",
+        "cpi:category:02.1.9.0"
+      ],
+      [
+        "cpi:category:02.3",
+        "child_of",
+        "cpi:category:02"
+      ],
+      [
+        "cpi:category:02.3.0",
+        "child_of",
+        "cpi:category:02.3"
+      ],
+      [
+        "cpi:category:02.3.0.1",
+        "child_of",
+        "cpi:category:02.3.0"
+      ],
+      [
+        "cpi:category:02.3.0.1.1.01",
+        "child_of",
+        "cpi:category:02.3.0.1"
+      ],
+      [
+        "cpi:category:02.3.0.2",
+        "child_of",
+        "cpi:category:02.3.0"
+      ],
+      [
+        "cpi:category:02.3.0.2.1.01",
+        "child_of",
+        "cpi:category:02.3.0.2"
+      ],
+      [
+        "cpi:category:02.3.0.9",
+        "child_of",
+        "cpi:category:02.3.0"
+      ],
+      [
+        "cpi:category:02.3.0.9.1.01",
+        "child_of",
+        "cpi:category:02.3.0.9"
+      ],
+      [
+        "cpi:category:02.3.0.9.1.02",
+        "child_of",
+        "cpi:category:02.3.0.9"
+      ],
+      [
+        "cpi:category:02.3.0.9.1.03",
+        "child_of",
+        "cpi:category:02.3.0.9"
+      ],
+      [
+        "cpi:category:02.3.0.9.1.04",
+        "child_of",
+        "cpi:category:02.3.0.9"
+      ],
+      [
+        "cpi:category:02.3.0.9.1.05",
+        "child_of",
+        "cpi:category:02.3.0.9"
+      ],
+      [
+        "cpi:category:02.3.0.9.1.06",
+        "child_of",
+        "cpi:category:02.3.0.9"
+      ],
+      [
+        "cpi:category:02.3.0.9.1.07",
+        "child_of",
+        "cpi:category:02.3.0.9"
+      ],
+      [
+        "cpi:category:02.3.0.9.1.08",
+        "child_of",
+        "cpi:category:02.3.0.9"
+      ],
+      [
+        "cpi:category:02.3.0.9.1.09",
+        "child_of",
+        "cpi:category:02.3.0.9"
+      ],
+      [
+        "cpi:category:03",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:03.1",
+        "child_of",
+        "cpi:category:03"
+      ],
+      [
+        "cpi:category:03.1.1",
+        "child_of",
+        "cpi:category:03.1"
+      ],
+      [
+        "cpi:category:03.1.1.0",
+        "child_of",
+        "cpi:category:03.1.1"
+      ],
+      [
+        "cpi:category:03.1.1.0.1.01",
+        "child_of",
+        "cpi:category:03.1.1.0"
+      ],
+      [
+        "cpi:category:03.1.2",
+        "child_of",
+        "cpi:category:03.1"
+      ],
+      [
+        "cpi:category:03.1.2.1",
+        "child_of",
+        "cpi:category:03.1.2"
+      ],
+      [
+        "cpi:category:03.1.2.1.1.01",
+        "child_of",
+        "cpi:category:03.1.2.1"
+      ],
+      [
+        "cpi:category:03.1.2.1.1.02",
+        "child_of",
+        "cpi:category:03.1.2.1"
+      ],
+      [
+        "cpi:category:03.1.2.1.1.03",
+        "child_of",
+        "cpi:category:03.1.2.1"
+      ],
+      [
+        "cpi:category:03.1.2.1.1.04",
+        "child_of",
+        "cpi:category:03.1.2.1"
+      ],
+      [
+        "cpi:category:03.1.2.1.1.05",
+        "child_of",
+        "cpi:category:03.1.2.1"
+      ],
+      [
+        "cpi:category:03.1.2.2",
+        "child_of",
+        "cpi:category:03.1.2"
+      ],
+      [
+        "cpi:category:03.1.2.2.1.01",
+        "child_of",
+        "cpi:category:03.1.2.2"
+      ],
+      [
+        "cpi:category:03.1.2.2.1.02",
+        "child_of",
+        "cpi:category:03.1.2.2"
+      ],
+      [
+        "cpi:category:03.1.2.2.1.03",
+        "child_of",
+        "cpi:category:03.1.2.2"
+      ],
+      [
+        "cpi:category:03.1.2.2.1.04",
+        "child_of",
+        "cpi:category:03.1.2.2"
+      ],
+      [
+        "cpi:category:03.1.2.2.1.05",
+        "child_of",
+        "cpi:category:03.1.2.2"
+      ],
+      [
+        "cpi:category:03.1.2.3",
+        "child_of",
+        "cpi:category:03.1.2"
+      ],
+      [
+        "cpi:category:03.1.2.3.1.01",
+        "child_of",
+        "cpi:category:03.1.2.3"
+      ],
+      [
+        "cpi:category:03.1.2.4",
+        "child_of",
+        "cpi:category:03.1.2"
+      ],
+      [
+        "cpi:category:03.1.2.4.1.01",
+        "child_of",
+        "cpi:category:03.1.2.4"
+      ],
+      [
+        "cpi:category:03.1.3",
+        "child_of",
+        "cpi:category:03.1"
+      ],
+      [
+        "cpi:category:03.1.3.1",
+        "child_of",
+        "cpi:category:03.1.3"
+      ],
+      [
+        "cpi:category:03.1.3.1.1.01",
+        "child_of",
+        "cpi:category:03.1.3.1"
+      ],
+      [
+        "cpi:category:03.1.3.1.1.02",
+        "child_of",
+        "cpi:category:03.1.3.1"
+      ],
+      [
+        "cpi:category:03.1.3.1.1.03",
+        "child_of",
+        "cpi:category:03.1.3.1"
+      ],
+      [
+        "cpi:category:03.1.4",
+        "child_of",
+        "cpi:category:03.1"
+      ],
+      [
+        "cpi:category:03.1.4.1",
+        "child_of",
+        "cpi:category:03.1.4"
+      ],
+      [
+        "cpi:category:03.1.4.1.2.01",
+        "child_of",
+        "cpi:category:03.1.4.1"
+      ],
+      [
+        "cpi:category:03.1.4.2",
+        "child_of",
+        "cpi:category:03.1.4"
+      ],
+      [
+        "cpi:category:03.1.4.2.2.01",
+        "child_of",
+        "cpi:category:03.1.4.2"
+      ],
+      [
+        "cpi:category:03.2",
+        "child_of",
+        "cpi:category:03"
+      ],
+      [
+        "cpi:category:03.2.1",
+        "child_of",
+        "cpi:category:03.2"
+      ],
+      [
+        "cpi:category:03.2.1.1",
+        "child_of",
+        "cpi:category:03.2.1"
+      ],
+      [
+        "cpi:category:03.2.1.1.1.01",
+        "child_of",
+        "cpi:category:03.2.1.1"
+      ],
+      [
+        "cpi:category:03.2.1.2",
+        "child_of",
+        "cpi:category:03.2.1"
+      ],
+      [
+        "cpi:category:03.2.1.2.1.01",
+        "child_of",
+        "cpi:category:03.2.1.2"
+      ],
+      [
+        "cpi:category:03.2.1.3",
+        "child_of",
+        "cpi:category:03.2.1"
+      ],
+      [
+        "cpi:category:03.2.1.3.1.01",
+        "child_of",
+        "cpi:category:03.2.1.3"
+      ],
+      [
+        "cpi:category:04",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:04.1",
+        "child_of",
+        "cpi:category:04"
+      ],
+      [
+        "cpi:category:04.1.1",
+        "child_of",
+        "cpi:category:04.1"
+      ],
+      [
+        "cpi:category:04.1.1.0",
+        "child_of",
+        "cpi:category:04.1.1"
+      ],
+      [
+        "cpi:category:04.1.1.0.2.01",
+        "child_of",
+        "cpi:category:04.1.1.0"
+      ],
+      [
+        "cpi:category:04.3",
+        "child_of",
+        "cpi:category:04"
+      ],
+      [
+        "cpi:category:04.3.1",
+        "child_of",
+        "cpi:category:04.3"
+      ],
+      [
+        "cpi:category:04.3.1.1",
+        "child_of",
+        "cpi:category:04.3.1"
+      ],
+      [
+        "cpi:category:04.3.1.1.1.01",
+        "child_of",
+        "cpi:category:04.3.1.1"
+      ],
+      [
+        "cpi:category:04.3.2",
+        "child_of",
+        "cpi:category:04.3"
+      ],
+      [
+        "cpi:category:04.3.2.0",
+        "child_of",
+        "cpi:category:04.3.2"
+      ],
+      [
+        "cpi:category:04.3.2.0.2.01",
+        "child_of",
+        "cpi:category:04.3.2.0"
+      ],
+      [
+        "cpi:category:04.3.2.0.2.02",
+        "child_of",
+        "cpi:category:04.3.2.0"
+      ],
+      [
+        "cpi:category:04.3.2.0.2.03",
+        "child_of",
+        "cpi:category:04.3.2.0"
+      ],
+      [
+        "cpi:category:04.3.2.0.2.04",
+        "child_of",
+        "cpi:category:04.3.2.0"
+      ],
+      [
+        "cpi:category:04.4",
+        "child_of",
+        "cpi:category:04"
+      ],
+      [
+        "cpi:category:04.4.1",
+        "child_of",
+        "cpi:category:04.4"
+      ],
+      [
+        "cpi:category:04.4.1.1",
+        "child_of",
+        "cpi:category:04.4.1"
+      ],
+      [
+        "cpi:category:04.4.1.1.2.01",
+        "child_of",
+        "cpi:category:04.4.1.1"
+      ],
+      [
+        "cpi:category:04.4.4",
+        "child_of",
+        "cpi:category:04.4"
+      ],
+      [
+        "cpi:category:04.4.4.9",
+        "child_of",
+        "cpi:category:04.4.4"
+      ],
+      [
+        "cpi:category:04.4.4.9.2.01",
+        "child_of",
+        "cpi:category:04.4.4.9"
+      ],
+      [
+        "cpi:category:04.5",
+        "child_of",
+        "cpi:category:04"
+      ],
+      [
+        "cpi:category:04.5.1",
+        "child_of",
+        "cpi:category:04.5"
+      ],
+      [
+        "cpi:category:04.5.1.0",
+        "child_of",
+        "cpi:category:04.5.1"
+      ],
+      [
+        "cpi:category:04.5.1.0.2.01",
+        "child_of",
+        "cpi:category:04.5.1.0"
+      ],
+      [
+        "cpi:category:04.5.2",
+        "child_of",
+        "cpi:category:04.5"
+      ],
+      [
+        "cpi:category:04.5.2.2",
+        "child_of",
+        "cpi:category:04.5.2"
+      ],
+      [
+        "cpi:category:04.5.2.2.1.01",
+        "child_of",
+        "cpi:category:04.5.2.2"
+      ],
+      [
+        "cpi:category:04.5.3",
+        "child_of",
+        "cpi:category:04.5"
+      ],
+      [
+        "cpi:category:04.5.3.0",
+        "child_of",
+        "cpi:category:04.5.3"
+      ],
+      [
+        "cpi:category:04.5.3.0.1.01",
+        "child_of",
+        "cpi:category:04.5.3.0"
+      ],
+      [
+        "cpi:category:04.5.3.0.1.02",
+        "child_of",
+        "cpi:category:04.5.3.0"
+      ],
+      [
+        "cpi:category:04.5.4",
+        "child_of",
+        "cpi:category:04.5"
+      ],
+      [
+        "cpi:category:04.5.4.1",
+        "child_of",
+        "cpi:category:04.5.4"
+      ],
+      [
+        "cpi:category:04.5.4.1.1.01",
+        "child_of",
+        "cpi:category:04.5.4.1"
+      ],
+      [
+        "cpi:category:04.5.4.2",
+        "child_of",
+        "cpi:category:04.5.4"
+      ],
+      [
+        "cpi:category:04.5.4.2.1.01",
+        "child_of",
+        "cpi:category:04.5.4.2"
+      ],
+      [
+        "cpi:category:04.5.4.3",
+        "child_of",
+        "cpi:category:04.5.4"
+      ],
+      [
+        "cpi:category:04.5.4.3.1.01",
+        "child_of",
+        "cpi:category:04.5.4.3"
+      ],
+      [
+        "cpi:category:04.5.4.9",
+        "child_of",
+        "cpi:category:04.5.4"
+      ],
+      [
+        "cpi:category:04.5.4.9.1.01",
+        "child_of",
+        "cpi:category:04.5.4.9"
+      ],
+      [
+        "cpi:category:04.5.4.9.1.02",
+        "child_of",
+        "cpi:category:04.5.4.9"
+      ],
+      [
+        "cpi:category:05",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:05.1",
+        "child_of",
+        "cpi:category:05"
+      ],
+      [
+        "cpi:category:05.1.1",
+        "child_of",
+        "cpi:category:05.1"
+      ],
+      [
+        "cpi:category:05.1.1.1",
+        "child_of",
+        "cpi:category:05.1.1"
+      ],
+      [
+        "cpi:category:05.1.1.1.1.01",
+        "child_of",
+        "cpi:category:05.1.1.1"
+      ],
+      [
+        "cpi:category:05.1.1.1.1.02",
+        "child_of",
+        "cpi:category:05.1.1.1"
+      ],
+      [
+        "cpi:category:05.1.1.1.1.03",
+        "child_of",
+        "cpi:category:05.1.1.1"
+      ],
+      [
+        "cpi:category:05.1.1.1.1.04",
+        "child_of",
+        "cpi:category:05.1.1.1"
+      ],
+      [
+        "cpi:category:05.1.1.3",
+        "child_of",
+        "cpi:category:05.1.1"
+      ],
+      [
+        "cpi:category:05.1.1.3.1.01",
+        "child_of",
+        "cpi:category:05.1.1.3"
+      ],
+      [
+        "cpi:category:05.1.1.3.1.02",
+        "child_of",
+        "cpi:category:05.1.1.3"
+      ],
+      [
+        "cpi:category:05.1.1.4",
+        "child_of",
+        "cpi:category:05.1.1"
+      ],
+      [
+        "cpi:category:05.1.1.4.1.01",
+        "child_of",
+        "cpi:category:05.1.1.4"
+      ],
+      [
+        "cpi:category:05.1.1.4.1.02",
+        "child_of",
+        "cpi:category:05.1.1.4"
+      ],
+      [
+        "cpi:category:05.2",
+        "child_of",
+        "cpi:category:05"
+      ],
+      [
+        "cpi:category:05.2.1",
+        "child_of",
+        "cpi:category:05.2"
+      ],
+      [
+        "cpi:category:05.2.1.1",
+        "child_of",
+        "cpi:category:05.2.1"
+      ],
+      [
+        "cpi:category:05.2.1.1.1.01",
+        "child_of",
+        "cpi:category:05.2.1.1"
+      ],
+      [
+        "cpi:category:05.2.1.2",
+        "child_of",
+        "cpi:category:05.2.1"
+      ],
+      [
+        "cpi:category:05.2.1.2.1.01",
+        "child_of",
+        "cpi:category:05.2.1.2"
+      ],
+      [
+        "cpi:category:05.2.1.2.1.02",
+        "child_of",
+        "cpi:category:05.2.1.2"
+      ],
+      [
+        "cpi:category:05.2.1.2.1.03",
+        "child_of",
+        "cpi:category:05.2.1.2"
+      ],
+      [
+        "cpi:category:05.2.1.2.1.04",
+        "child_of",
+        "cpi:category:05.2.1.2"
+      ],
+      [
+        "cpi:category:05.2.1.2.1.05",
+        "child_of",
+        "cpi:category:05.2.1.2"
+      ],
+      [
+        "cpi:category:05.2.1.2.1.06",
+        "child_of",
+        "cpi:category:05.2.1.2"
+      ],
+      [
+        "cpi:category:05.3",
+        "child_of",
+        "cpi:category:05"
+      ],
+      [
+        "cpi:category:05.3.1",
+        "child_of",
+        "cpi:category:05.3"
+      ],
+      [
+        "cpi:category:05.3.1.1",
+        "child_of",
+        "cpi:category:05.3.1"
+      ],
+      [
+        "cpi:category:05.3.1.1.1.01",
+        "child_of",
+        "cpi:category:05.3.1.1"
+      ],
+      [
+        "cpi:category:05.3.1.1.1.02",
+        "child_of",
+        "cpi:category:05.3.1.1"
+      ],
+      [
+        "cpi:category:05.3.1.2",
+        "child_of",
+        "cpi:category:05.3.1"
+      ],
+      [
+        "cpi:category:05.3.1.2.1.01",
+        "child_of",
+        "cpi:category:05.3.1.2"
+      ],
+      [
+        "cpi:category:05.3.1.3",
+        "child_of",
+        "cpi:category:05.3.1"
+      ],
+      [
+        "cpi:category:05.3.1.3.1.01",
+        "child_of",
+        "cpi:category:05.3.1.3"
+      ],
+      [
+        "cpi:category:05.3.1.3.1.02",
+        "child_of",
+        "cpi:category:05.3.1.3"
+      ],
+      [
+        "cpi:category:05.3.1.3.1.03",
+        "child_of",
+        "cpi:category:05.3.1.3"
+      ],
+      [
+        "cpi:category:05.3.1.3.1.04",
+        "child_of",
+        "cpi:category:05.3.1.3"
+      ],
+      [
+        "cpi:category:05.3.1.3.1.05",
+        "child_of",
+        "cpi:category:05.3.1.3"
+      ],
+      [
+        "cpi:category:05.3.1.9",
+        "child_of",
+        "cpi:category:05.3.1"
+      ],
+      [
+        "cpi:category:05.3.1.9.1.01",
+        "child_of",
+        "cpi:category:05.3.1.9"
+      ],
+      [
+        "cpi:category:05.3.1.9.1.02",
+        "child_of",
+        "cpi:category:05.3.1.9"
+      ],
+      [
+        "cpi:category:05.3.1.9.1.03",
+        "child_of",
+        "cpi:category:05.3.1.9"
+      ],
+      [
+        "cpi:category:05.3.1.9.1.04",
+        "child_of",
+        "cpi:category:05.3.1.9"
+      ],
+      [
+        "cpi:category:05.3.1.9.1.05",
+        "child_of",
+        "cpi:category:05.3.1.9"
+      ],
+      [
+        "cpi:category:05.3.1.9.1.06",
+        "child_of",
+        "cpi:category:05.3.1.9"
+      ],
+      [
+        "cpi:category:05.3.2",
+        "child_of",
+        "cpi:category:05.3"
+      ],
+      [
+        "cpi:category:05.3.2.1",
+        "child_of",
+        "cpi:category:05.3.2"
+      ],
+      [
+        "cpi:category:05.3.2.1.1.01",
+        "child_of",
+        "cpi:category:05.3.2.1"
+      ],
+      [
+        "cpi:category:05.3.2.1.1.02",
+        "child_of",
+        "cpi:category:05.3.2.1"
+      ],
+      [
+        "cpi:category:05.3.2.9",
+        "child_of",
+        "cpi:category:05.3.2"
+      ],
+      [
+        "cpi:category:05.3.2.9.1.01",
+        "child_of",
+        "cpi:category:05.3.2.9"
+      ],
+      [
+        "cpi:category:05.3.2.9.1.02",
+        "child_of",
+        "cpi:category:05.3.2.9"
+      ],
+      [
+        "cpi:category:05.3.2.9.1.03",
+        "child_of",
+        "cpi:category:05.3.2.9"
+      ],
+      [
+        "cpi:category:05.4",
+        "child_of",
+        "cpi:category:05"
+      ],
+      [
+        "cpi:category:05.4.0",
+        "child_of",
+        "cpi:category:05.4"
+      ],
+      [
+        "cpi:category:05.4.0.1",
+        "child_of",
+        "cpi:category:05.4.0"
+      ],
+      [
+        "cpi:category:05.4.0.1.1.01",
+        "child_of",
+        "cpi:category:05.4.0.1"
+      ],
+      [
+        "cpi:category:05.4.0.3",
+        "child_of",
+        "cpi:category:05.4.0"
+      ],
+      [
+        "cpi:category:05.4.0.3.1.01",
+        "child_of",
+        "cpi:category:05.4.0.3"
+      ],
+      [
+        "cpi:category:05.4.0.3.1.02",
+        "child_of",
+        "cpi:category:05.4.0.3"
+      ],
+      [
+        "cpi:category:05.4.0.3.1.03",
+        "child_of",
+        "cpi:category:05.4.0.3"
+      ],
+      [
+        "cpi:category:05.4.0.3.1.04",
+        "child_of",
+        "cpi:category:05.4.0.3"
+      ],
+      [
+        "cpi:category:05.4.0.3.1.05",
+        "child_of",
+        "cpi:category:05.4.0.3"
+      ],
+      [
+        "cpi:category:05.4.0.3.1.06",
+        "child_of",
+        "cpi:category:05.4.0.3"
+      ],
+      [
+        "cpi:category:05.4.0.3.1.07",
+        "child_of",
+        "cpi:category:05.4.0.3"
+      ],
+      [
+        "cpi:category:05.5",
+        "child_of",
+        "cpi:category:05"
+      ],
+      [
+        "cpi:category:05.5.2",
+        "child_of",
+        "cpi:category:05.5"
+      ],
+      [
+        "cpi:category:05.5.2.2",
+        "child_of",
+        "cpi:category:05.5.2"
+      ],
+      [
+        "cpi:category:05.5.2.2.1.01",
+        "child_of",
+        "cpi:category:05.5.2.2"
+      ],
+      [
+        "cpi:category:05.5.2.2.1.02",
+        "child_of",
+        "cpi:category:05.5.2.2"
+      ],
+      [
+        "cpi:category:05.5.2.2.1.03",
+        "child_of",
+        "cpi:category:05.5.2.2"
+      ],
+      [
+        "cpi:category:05.6",
+        "child_of",
+        "cpi:category:05"
+      ],
+      [
+        "cpi:category:05.6.1",
+        "child_of",
+        "cpi:category:05.6"
+      ],
+      [
+        "cpi:category:05.6.1.1",
+        "child_of",
+        "cpi:category:05.6.1"
+      ],
+      [
+        "cpi:category:05.6.1.1.1.01",
+        "child_of",
+        "cpi:category:05.6.1.1"
+      ],
+      [
+        "cpi:category:05.6.1.1.1.02",
+        "child_of",
+        "cpi:category:05.6.1.1"
+      ],
+      [
+        "cpi:category:05.6.1.1.1.03",
+        "child_of",
+        "cpi:category:05.6.1.1"
+      ],
+      [
+        "cpi:category:05.6.1.9",
+        "child_of",
+        "cpi:category:05.6.1"
+      ],
+      [
+        "cpi:category:05.6.1.9.1.01",
+        "child_of",
+        "cpi:category:05.6.1.9"
+      ],
+      [
+        "cpi:category:05.6.1.9.1.02",
+        "child_of",
+        "cpi:category:05.6.1.9"
+      ],
+      [
+        "cpi:category:05.6.1.9.1.03",
+        "child_of",
+        "cpi:category:05.6.1.9"
+      ],
+      [
+        "cpi:category:05.6.1.9.1.04",
+        "child_of",
+        "cpi:category:05.6.1.9"
+      ],
+      [
+        "cpi:category:05.6.1.9.1.05",
+        "child_of",
+        "cpi:category:05.6.1.9"
+      ],
+      [
+        "cpi:category:05.6.1.9.1.06",
+        "child_of",
+        "cpi:category:05.6.1.9"
+      ],
+      [
+        "cpi:category:05.6.2",
+        "child_of",
+        "cpi:category:05.6"
+      ],
+      [
+        "cpi:category:05.6.2.1",
+        "child_of",
+        "cpi:category:05.6.2"
+      ],
+      [
+        "cpi:category:05.6.2.1.2.01",
+        "child_of",
+        "cpi:category:05.6.2.1"
+      ],
+      [
+        "cpi:category:05.6.2.1.2.02",
+        "child_of",
+        "cpi:category:05.6.2.1"
+      ],
+      [
+        "cpi:category:05.6.2.1.2.03",
+        "child_of",
+        "cpi:category:05.6.2.1"
+      ],
+      [
+        "cpi:category:05.6.2.9",
+        "child_of",
+        "cpi:category:05.6.2"
+      ],
+      [
+        "cpi:category:05.6.2.9.2.01",
+        "child_of",
+        "cpi:category:05.6.2.9"
+      ],
+      [
+        "cpi:category:06",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:06.1",
+        "child_of",
+        "cpi:category:06"
+      ],
+      [
+        "cpi:category:06.1.1",
+        "child_of",
+        "cpi:category:06.1"
+      ],
+      [
+        "cpi:category:06.1.1.1",
+        "child_of",
+        "cpi:category:06.1.1"
+      ],
+      [
+        "cpi:category:06.1.1.1.1.01",
+        "child_of",
+        "cpi:category:06.1.1.1"
+      ],
+      [
+        "cpi:category:06.1.1.2",
+        "child_of",
+        "cpi:category:06.1.1"
+      ],
+      [
+        "cpi:category:06.1.1.2.1.01",
+        "child_of",
+        "cpi:category:06.1.1.2"
+      ],
+      [
+        "cpi:category:06.1.2",
+        "child_of",
+        "cpi:category:06.1"
+      ],
+      [
+        "cpi:category:06.1.2.1",
+        "child_of",
+        "cpi:category:06.1.2"
+      ],
+      [
+        "cpi:category:06.1.2.1.1.01",
+        "child_of",
+        "cpi:category:06.1.2.1"
+      ],
+      [
+        "cpi:category:06.1.2.2",
+        "child_of",
+        "cpi:category:06.1.2"
+      ],
+      [
+        "cpi:category:06.1.2.2.1.01",
+        "child_of",
+        "cpi:category:06.1.2.2"
+      ],
+      [
+        "cpi:category:06.1.2.3",
+        "child_of",
+        "cpi:category:06.1.2"
+      ],
+      [
+        "cpi:category:06.1.2.3.1.01",
+        "child_of",
+        "cpi:category:06.1.2.3"
+      ],
+      [
+        "cpi:category:06.1.3",
+        "child_of",
+        "cpi:category:06.1"
+      ],
+      [
+        "cpi:category:06.1.3.1",
+        "child_of",
+        "cpi:category:06.1.3"
+      ],
+      [
+        "cpi:category:06.1.3.1.1.01",
+        "child_of",
+        "cpi:category:06.1.3.1"
+      ],
+      [
+        "cpi:category:06.1.3.2",
+        "child_of",
+        "cpi:category:06.1.3"
+      ],
+      [
+        "cpi:category:06.1.3.2.1.01",
+        "child_of",
+        "cpi:category:06.1.3.2"
+      ],
+      [
+        "cpi:category:06.1.3.3",
+        "child_of",
+        "cpi:category:06.1.3"
+      ],
+      [
+        "cpi:category:06.1.3.3.1.01",
+        "child_of",
+        "cpi:category:06.1.3.3"
+      ],
+      [
+        "cpi:category:06.1.3.3.1.02",
+        "child_of",
+        "cpi:category:06.1.3.3"
+      ],
+      [
+        "cpi:category:06.2",
+        "child_of",
+        "cpi:category:06"
+      ],
+      [
+        "cpi:category:06.2.3",
+        "child_of",
+        "cpi:category:06.2"
+      ],
+      [
+        "cpi:category:06.2.3.1",
+        "child_of",
+        "cpi:category:06.2.3"
+      ],
+      [
+        "cpi:category:06.2.3.1.2.01",
+        "child_of",
+        "cpi:category:06.2.3.1"
+      ],
+      [
+        "cpi:category:06.2.3.1.2.02",
+        "child_of",
+        "cpi:category:06.2.3.1"
+      ],
+      [
+        "cpi:category:06.3",
+        "child_of",
+        "cpi:category:06"
+      ],
+      [
+        "cpi:category:06.3.1",
+        "child_of",
+        "cpi:category:06.3"
+      ],
+      [
+        "cpi:category:06.3.1.0",
+        "child_of",
+        "cpi:category:06.3.1"
+      ],
+      [
+        "cpi:category:06.3.1.0.2.01",
+        "child_of",
+        "cpi:category:06.3.1.0"
+      ],
+      [
+        "cpi:category:06.4",
+        "child_of",
+        "cpi:category:06"
+      ],
+      [
+        "cpi:category:06.4.1",
+        "child_of",
+        "cpi:category:06.4"
+      ],
+      [
+        "cpi:category:06.4.1.0",
+        "child_of",
+        "cpi:category:06.4.1"
+      ],
+      [
+        "cpi:category:06.4.1.0.2.01",
+        "child_of",
+        "cpi:category:06.4.1.0"
+      ],
+      [
+        "cpi:category:07",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:07.1",
+        "child_of",
+        "cpi:category:07"
+      ],
+      [
+        "cpi:category:07.1.1",
+        "child_of",
+        "cpi:category:07.1"
+      ],
+      [
+        "cpi:category:07.1.1.1",
+        "child_of",
+        "cpi:category:07.1.1"
+      ],
+      [
+        "cpi:category:07.1.1.1.1.01",
+        "child_of",
+        "cpi:category:07.1.1.1"
+      ],
+      [
+        "cpi:category:07.1.2",
+        "child_of",
+        "cpi:category:07.1"
+      ],
+      [
+        "cpi:category:07.1.2.0",
+        "child_of",
+        "cpi:category:07.1.2"
+      ],
+      [
+        "cpi:category:07.1.2.0.1.01",
+        "child_of",
+        "cpi:category:07.1.2.0"
+      ],
+      [
+        "cpi:category:07.1.3",
+        "child_of",
+        "cpi:category:07.1"
+      ],
+      [
+        "cpi:category:07.1.3.0",
+        "child_of",
+        "cpi:category:07.1.3"
+      ],
+      [
+        "cpi:category:07.1.3.0.1.01",
+        "child_of",
+        "cpi:category:07.1.3.0"
+      ],
+      [
+        "cpi:category:07.2",
+        "child_of",
+        "cpi:category:07"
+      ],
+      [
+        "cpi:category:07.2.1",
+        "child_of",
+        "cpi:category:07.2"
+      ],
+      [
+        "cpi:category:07.2.1.1",
+        "child_of",
+        "cpi:category:07.2.1"
+      ],
+      [
+        "cpi:category:07.2.1.1.1.01",
+        "child_of",
+        "cpi:category:07.2.1.1"
+      ],
+      [
+        "cpi:category:07.2.1.2",
+        "child_of",
+        "cpi:category:07.2.1"
+      ],
+      [
+        "cpi:category:07.2.1.2.1.01",
+        "child_of",
+        "cpi:category:07.2.1.2"
+      ],
+      [
+        "cpi:category:07.2.1.3",
+        "child_of",
+        "cpi:category:07.2.1"
+      ],
+      [
+        "cpi:category:07.2.1.3.1.01",
+        "child_of",
+        "cpi:category:07.2.1.3"
+      ],
+      [
+        "cpi:category:07.2.2",
+        "child_of",
+        "cpi:category:07.2"
+      ],
+      [
+        "cpi:category:07.2.2.1",
+        "child_of",
+        "cpi:category:07.2.2"
+      ],
+      [
+        "cpi:category:07.2.2.1.1.01",
+        "child_of",
+        "cpi:category:07.2.2.1"
+      ],
+      [
+        "cpi:category:07.2.2.2",
+        "child_of",
+        "cpi:category:07.2.2"
+      ],
+      [
+        "cpi:category:07.2.2.2.1.01",
+        "child_of",
+        "cpi:category:07.2.2.2"
+      ],
+      [
+        "cpi:category:07.2.2.3",
+        "child_of",
+        "cpi:category:07.2.2"
+      ],
+      [
+        "cpi:category:07.2.2.3.1.01",
+        "child_of",
+        "cpi:category:07.2.2.3"
+      ],
+      [
+        "cpi:category:07.3",
+        "child_of",
+        "cpi:category:07"
+      ],
+      [
+        "cpi:category:07.3.1",
+        "child_of",
+        "cpi:category:07.3"
+      ],
+      [
+        "cpi:category:07.3.1.1",
+        "child_of",
+        "cpi:category:07.3.1"
+      ],
+      [
+        "cpi:category:07.3.1.1.2.01",
+        "child_of",
+        "cpi:category:07.3.1.1"
+      ],
+      [
+        "cpi:category:07.3.1.2",
+        "child_of",
+        "cpi:category:07.3.1"
+      ],
+      [
+        "cpi:category:07.3.1.2.2.01",
+        "child_of",
+        "cpi:category:07.3.1.2"
+      ],
+      [
+        "cpi:category:07.3.2",
+        "child_of",
+        "cpi:category:07.3"
+      ],
+      [
+        "cpi:category:07.3.2.1",
+        "child_of",
+        "cpi:category:07.3.2"
+      ],
+      [
+        "cpi:category:07.3.2.1.2.01",
+        "child_of",
+        "cpi:category:07.3.2.1"
+      ],
+      [
+        "cpi:category:07.3.2.1.2.02",
+        "child_of",
+        "cpi:category:07.3.2.1"
+      ],
+      [
+        "cpi:category:07.3.2.2",
+        "child_of",
+        "cpi:category:07.3.2"
+      ],
+      [
+        "cpi:category:07.3.2.2.2.01",
+        "child_of",
+        "cpi:category:07.3.2.2"
+      ],
+      [
+        "cpi:category:07.3.2.2.2.02",
+        "child_of",
+        "cpi:category:07.3.2.2"
+      ],
+      [
+        "cpi:category:07.3.2.3",
+        "child_of",
+        "cpi:category:07.3.2"
+      ],
+      [
+        "cpi:category:07.3.2.3.2.01",
+        "child_of",
+        "cpi:category:07.3.2.3"
+      ],
+      [
+        "cpi:category:07.3.2.3.2.02",
+        "child_of",
+        "cpi:category:07.3.2.3"
+      ],
+      [
+        "cpi:category:07.3.2.9",
+        "child_of",
+        "cpi:category:07.3.2"
+      ],
+      [
+        "cpi:category:07.3.2.9.2.01",
+        "child_of",
+        "cpi:category:07.3.2.9"
+      ],
+      [
+        "cpi:category:07.3.2.9.2.02",
+        "child_of",
+        "cpi:category:07.3.2.9"
+      ],
+      [
+        "cpi:category:07.3.2.9.2.03",
+        "child_of",
+        "cpi:category:07.3.2.9"
+      ],
+      [
+        "cpi:category:07.3.3",
+        "child_of",
+        "cpi:category:07.3"
+      ],
+      [
+        "cpi:category:07.3.3.1",
+        "child_of",
+        "cpi:category:07.3.3"
+      ],
+      [
+        "cpi:category:07.3.3.1.2.01",
+        "child_of",
+        "cpi:category:07.3.3.1"
+      ],
+      [
+        "cpi:category:07.3.4",
+        "child_of",
+        "cpi:category:07.3"
+      ],
+      [
+        "cpi:category:07.3.4.0",
+        "child_of",
+        "cpi:category:07.3.4"
+      ],
+      [
+        "cpi:category:07.3.4.0.2.01",
+        "child_of",
+        "cpi:category:07.3.4.0"
+      ],
+      [
+        "cpi:category:07.4",
+        "child_of",
+        "cpi:category:07"
+      ],
+      [
+        "cpi:category:07.4.1",
+        "child_of",
+        "cpi:category:07.4"
+      ],
+      [
+        "cpi:category:07.4.1.2",
+        "child_of",
+        "cpi:category:07.4.1"
+      ],
+      [
+        "cpi:category:07.4.1.2.2.01",
+        "child_of",
+        "cpi:category:07.4.1.2"
+      ],
+      [
+        "cpi:category:08",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:08.1",
+        "child_of",
+        "cpi:category:08"
+      ],
+      [
+        "cpi:category:08.1.1",
+        "child_of",
+        "cpi:category:08.1"
+      ],
+      [
+        "cpi:category:08.1.1.0",
+        "child_of",
+        "cpi:category:08.1.1"
+      ],
+      [
+        "cpi:category:08.1.1.0.1.01",
+        "child_of",
+        "cpi:category:08.1.1.0"
+      ],
+      [
+        "cpi:category:08.1.2",
+        "child_of",
+        "cpi:category:08.1"
+      ],
+      [
+        "cpi:category:08.1.2.0",
+        "child_of",
+        "cpi:category:08.1.2"
+      ],
+      [
+        "cpi:category:08.1.2.0.1.01",
+        "child_of",
+        "cpi:category:08.1.2.0"
+      ],
+      [
+        "cpi:category:08.1.3",
+        "child_of",
+        "cpi:category:08.1"
+      ],
+      [
+        "cpi:category:08.1.3.1",
+        "child_of",
+        "cpi:category:08.1.3"
+      ],
+      [
+        "cpi:category:08.1.3.1.1.01",
+        "child_of",
+        "cpi:category:08.1.3.1"
+      ],
+      [
+        "cpi:category:08.1.4",
+        "child_of",
+        "cpi:category:08.1"
+      ],
+      [
+        "cpi:category:08.1.4.0",
+        "child_of",
+        "cpi:category:08.1.4"
+      ],
+      [
+        "cpi:category:08.1.4.0.1.01",
+        "child_of",
+        "cpi:category:08.1.4.0"
+      ],
+      [
+        "cpi:category:08.1.4.0.1.02",
+        "child_of",
+        "cpi:category:08.1.4.0"
+      ],
+      [
+        "cpi:category:08.1.5",
+        "child_of",
+        "cpi:category:08.1"
+      ],
+      [
+        "cpi:category:08.1.5.0",
+        "child_of",
+        "cpi:category:08.1.5"
+      ],
+      [
+        "cpi:category:08.1.5.0.1.01",
+        "child_of",
+        "cpi:category:08.1.5.0"
+      ],
+      [
+        "cpi:category:08.3",
+        "child_of",
+        "cpi:category:08"
+      ],
+      [
+        "cpi:category:08.3.3",
+        "child_of",
+        "cpi:category:08.3"
+      ],
+      [
+        "cpi:category:08.3.3.0",
+        "child_of",
+        "cpi:category:08.3.3"
+      ],
+      [
+        "cpi:category:08.3.3.0.2.01",
+        "child_of",
+        "cpi:category:08.3.3.0"
+      ],
+      [
+        "cpi:category:08.3.4",
+        "child_of",
+        "cpi:category:08.3"
+      ],
+      [
+        "cpi:category:08.3.4.0",
+        "child_of",
+        "cpi:category:08.3.4"
+      ],
+      [
+        "cpi:category:08.3.4.0.2.01",
+        "child_of",
+        "cpi:category:08.3.4.0"
+      ],
+      [
+        "cpi:category:08.3.4.0.2.02",
+        "child_of",
+        "cpi:category:08.3.4.0"
+      ],
+      [
+        "cpi:category:08.3.9",
+        "child_of",
+        "cpi:category:08.3"
+      ],
+      [
+        "cpi:category:08.3.9.2",
+        "child_of",
+        "cpi:category:08.3.9"
+      ],
+      [
+        "cpi:category:08.3.9.2.1.01",
+        "child_of",
+        "cpi:category:08.3.9.2"
+      ],
+      [
+        "cpi:category:08.3.9.2.2.02",
+        "child_of",
+        "cpi:category:08.3.9.2"
+      ],
+      [
+        "cpi:category:09",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:09.1",
+        "child_of",
+        "cpi:category:09"
+      ],
+      [
+        "cpi:category:09.1.1",
+        "child_of",
+        "cpi:category:09.1"
+      ],
+      [
+        "cpi:category:09.1.1.1",
+        "child_of",
+        "cpi:category:09.1.1"
+      ],
+      [
+        "cpi:category:09.1.1.1.1.01",
+        "child_of",
+        "cpi:category:09.1.1.1"
+      ],
+      [
+        "cpi:category:09.2",
+        "child_of",
+        "cpi:category:09"
+      ],
+      [
+        "cpi:category:09.2.1",
+        "child_of",
+        "cpi:category:09.2"
+      ],
+      [
+        "cpi:category:09.2.1.1",
+        "child_of",
+        "cpi:category:09.2.1"
+      ],
+      [
+        "cpi:category:09.2.1.1.1.01",
+        "child_of",
+        "cpi:category:09.2.1.1"
+      ],
+      [
+        "cpi:category:09.2.2",
+        "child_of",
+        "cpi:category:09.2"
+      ],
+      [
+        "cpi:category:09.2.2.1",
+        "child_of",
+        "cpi:category:09.2.2"
+      ],
+      [
+        "cpi:category:09.2.2.1.1.01",
+        "child_of",
+        "cpi:category:09.2.2.1"
+      ],
+      [
+        "cpi:category:09.2.2.1.1.02",
+        "child_of",
+        "cpi:category:09.2.2.1"
+      ],
+      [
+        "cpi:category:09.2.2.1.1.03",
+        "child_of",
+        "cpi:category:09.2.2.1"
+      ],
+      [
+        "cpi:category:09.3",
+        "child_of",
+        "cpi:category:09"
+      ],
+      [
+        "cpi:category:09.3.1",
+        "child_of",
+        "cpi:category:09.3"
+      ],
+      [
+        "cpi:category:09.3.1.2",
+        "child_of",
+        "cpi:category:09.3.1"
+      ],
+      [
+        "cpi:category:09.3.1.2.1.01",
+        "child_of",
+        "cpi:category:09.3.1.2"
+      ],
+      [
+        "cpi:category:09.3.2",
+        "child_of",
+        "cpi:category:09.3"
+      ],
+      [
+        "cpi:category:09.3.2.1",
+        "child_of",
+        "cpi:category:09.3.2"
+      ],
+      [
+        "cpi:category:09.3.2.1.1.01",
+        "child_of",
+        "cpi:category:09.3.2.1"
+      ],
+      [
+        "cpi:category:09.4",
+        "child_of",
+        "cpi:category:09"
+      ],
+      [
+        "cpi:category:09.4.6",
+        "child_of",
+        "cpi:category:09.4"
+      ],
+      [
+        "cpi:category:09.4.6.1",
+        "child_of",
+        "cpi:category:09.4.6"
+      ],
+      [
+        "cpi:category:09.4.6.1.2.01",
+        "child_of",
+        "cpi:category:09.4.6.1"
+      ],
+      [
+        "cpi:category:09.4.6.2",
+        "child_of",
+        "cpi:category:09.4.6"
+      ],
+      [
+        "cpi:category:09.4.6.2.2.01",
+        "child_of",
+        "cpi:category:09.4.6.2"
+      ],
+      [
+        "cpi:category:09.5",
+        "child_of",
+        "cpi:category:09"
+      ],
+      [
+        "cpi:category:09.5.1",
+        "child_of",
+        "cpi:category:09.5"
+      ],
+      [
+        "cpi:category:09.5.1.0",
+        "child_of",
+        "cpi:category:09.5.1"
+      ],
+      [
+        "cpi:category:09.5.1.0.1.01",
+        "child_of",
+        "cpi:category:09.5.1.0"
+      ],
+      [
+        "cpi:category:09.6",
+        "child_of",
+        "cpi:category:09"
+      ],
+      [
+        "cpi:category:09.6.1",
+        "child_of",
+        "cpi:category:09.6"
+      ],
+      [
+        "cpi:category:09.6.1.0",
+        "child_of",
+        "cpi:category:09.6.1"
+      ],
+      [
+        "cpi:category:09.6.1.0.2.01",
+        "child_of",
+        "cpi:category:09.6.1.0"
+      ],
+      [
+        "cpi:category:09.6.3",
+        "child_of",
+        "cpi:category:09.6"
+      ],
+      [
+        "cpi:category:09.6.3.0",
+        "child_of",
+        "cpi:category:09.6.3"
+      ],
+      [
+        "cpi:category:09.6.3.0.1.01",
+        "child_of",
+        "cpi:category:09.6.3.0"
+      ],
+      [
+        "cpi:category:09.7",
+        "child_of",
+        "cpi:category:09"
+      ],
+      [
+        "cpi:category:09.7.1",
+        "child_of",
+        "cpi:category:09.7"
+      ],
+      [
+        "cpi:category:09.7.1.1",
+        "child_of",
+        "cpi:category:09.7.1"
+      ],
+      [
+        "cpi:category:09.7.1.1.1.01",
+        "child_of",
+        "cpi:category:09.7.1.1"
+      ],
+      [
+        "cpi:category:09.7.2",
+        "child_of",
+        "cpi:category:09.7"
+      ],
+      [
+        "cpi:category:09.7.2.1",
+        "child_of",
+        "cpi:category:09.7.2"
+      ],
+      [
+        "cpi:category:09.7.2.1.1.01",
+        "child_of",
+        "cpi:category:09.7.2.1"
+      ],
+      [
+        "cpi:category:09.7.4",
+        "child_of",
+        "cpi:category:09.7"
+      ],
+      [
+        "cpi:category:09.7.4.0",
+        "child_of",
+        "cpi:category:09.7.4"
+      ],
+      [
+        "cpi:category:09.7.4.0.1.01",
+        "child_of",
+        "cpi:category:09.7.4.0"
+      ],
+      [
+        "cpi:category:10",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:10.1",
+        "child_of",
+        "cpi:category:10"
+      ],
+      [
+        "cpi:category:10.1.0",
+        "child_of",
+        "cpi:category:10.1"
+      ],
+      [
+        "cpi:category:10.1.0.2",
+        "child_of",
+        "cpi:category:10.1.0"
+      ],
+      [
+        "cpi:category:10.1.0.2.2.01",
+        "child_of",
+        "cpi:category:10.1.0.2"
+      ],
+      [
+        "cpi:category:10.2",
+        "child_of",
+        "cpi:category:10"
+      ],
+      [
+        "cpi:category:10.2.0",
+        "child_of",
+        "cpi:category:10.2"
+      ],
+      [
+        "cpi:category:10.2.0.0",
+        "child_of",
+        "cpi:category:10.2.0"
+      ],
+      [
+        "cpi:category:10.2.0.0.2.01",
+        "child_of",
+        "cpi:category:10.2.0.0"
+      ],
+      [
+        "cpi:category:10.4",
+        "child_of",
+        "cpi:category:10"
+      ],
+      [
+        "cpi:category:10.4.0",
+        "child_of",
+        "cpi:category:10.4"
+      ],
+      [
+        "cpi:category:10.4.0.0",
+        "child_of",
+        "cpi:category:10.4.0"
+      ],
+      [
+        "cpi:category:10.4.0.0.2.01",
+        "child_of",
+        "cpi:category:10.4.0.0"
+      ],
+      [
+        "cpi:category:10.5",
+        "child_of",
+        "cpi:category:10"
+      ],
+      [
+        "cpi:category:10.5.0",
+        "child_of",
+        "cpi:category:10.5"
+      ],
+      [
+        "cpi:category:10.5.0.1",
+        "child_of",
+        "cpi:category:10.5.0"
+      ],
+      [
+        "cpi:category:10.5.0.1.2.01",
+        "child_of",
+        "cpi:category:10.5.0.1"
+      ],
+      [
+        "cpi:category:10.5.0.1.2.02",
+        "child_of",
+        "cpi:category:10.5.0.1"
+      ],
+      [
+        "cpi:category:11",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:11.1",
+        "child_of",
+        "cpi:category:11"
+      ],
+      [
+        "cpi:category:11.1.1",
+        "child_of",
+        "cpi:category:11.1"
+      ],
+      [
+        "cpi:category:11.1.1.1",
+        "child_of",
+        "cpi:category:11.1.1"
+      ],
+      [
+        "cpi:category:11.1.1.1.1.01",
+        "child_of",
+        "cpi:category:11.1.1.1"
+      ],
+      [
+        "cpi:category:11.1.1.2",
+        "child_of",
+        "cpi:category:11.1.1"
+      ],
+      [
+        "cpi:category:11.1.1.2.1.01",
+        "child_of",
+        "cpi:category:11.1.1.2"
+      ],
+      [
+        "cpi:category:11.2",
+        "child_of",
+        "cpi:category:11"
+      ],
+      [
+        "cpi:category:11.2.0",
+        "child_of",
+        "cpi:category:11.2"
+      ],
+      [
+        "cpi:category:11.2.0.1",
+        "child_of",
+        "cpi:category:11.2.0"
+      ],
+      [
+        "cpi:category:11.2.0.1.2.01",
+        "child_of",
+        "cpi:category:11.2.0.1"
+      ],
+      [
+        "cpi:category:13",
+        "child_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "cpi:category:13.1",
+        "child_of",
+        "cpi:category:13"
+      ],
+      [
+        "cpi:category:13.1.1",
+        "child_of",
+        "cpi:category:13.1"
+      ],
+      [
+        "cpi:category:13.1.1.1",
+        "child_of",
+        "cpi:category:13.1.1"
+      ],
+      [
+        "cpi:category:13.1.1.1.1.01",
+        "child_of",
+        "cpi:category:13.1.1.1"
+      ],
+      [
+        "cpi:category:13.1.2",
+        "child_of",
+        "cpi:category:13.1"
+      ],
+      [
+        "cpi:category:13.1.2.0",
+        "child_of",
+        "cpi:category:13.1.2"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.01",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.02",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.03",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.04",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.05",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.06",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.07",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.08",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.09",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.10",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.11",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.12",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.13",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.14",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.2.0.1.15",
+        "child_of",
+        "cpi:category:13.1.2.0"
+      ],
+      [
+        "cpi:category:13.1.3",
+        "child_of",
+        "cpi:category:13.1"
+      ],
+      [
+        "cpi:category:13.1.3.2",
+        "child_of",
+        "cpi:category:13.1.3"
+      ],
+      [
+        "cpi:category:13.1.3.2.2.01",
+        "child_of",
+        "cpi:category:13.1.3.2"
+      ],
+      [
+        "cpi:category:13.2",
+        "child_of",
+        "cpi:category:13"
+      ],
+      [
+        "cpi:category:13.2.1",
+        "child_of",
+        "cpi:category:13.2"
+      ],
+      [
+        "cpi:category:13.2.1.1",
+        "child_of",
+        "cpi:category:13.2.1"
+      ],
+      [
+        "cpi:category:13.2.1.1.1.01",
+        "child_of",
+        "cpi:category:13.2.1.1"
+      ],
+      [
+        "cpi:category:13.2.1.1.1.02",
+        "child_of",
+        "cpi:category:13.2.1.1"
+      ],
+      [
+        "cpi:category:13.2.1.1.1.03",
+        "child_of",
+        "cpi:category:13.2.1.1"
+      ],
+      [
+        "cpi:category:13.2.1.1.1.04",
+        "child_of",
+        "cpi:category:13.2.1.1"
+      ],
+      [
+        "cpi:category:13.2.1.1.1.05",
+        "child_of",
+        "cpi:category:13.2.1.1"
+      ],
+      [
+        "cpi:category:13.2.9",
+        "child_of",
+        "cpi:category:13.2"
+      ],
+      [
+        "cpi:category:13.2.9.1",
+        "child_of",
+        "cpi:category:13.2.9"
+      ],
+      [
+        "cpi:category:13.2.9.1.1.01",
+        "child_of",
+        "cpi:category:13.2.9.1"
+      ],
+      [
+        "cpi:category:13.2.9.1.1.02",
+        "child_of",
+        "cpi:category:13.2.9.1"
+      ],
+      [
+        "cpi:category:13.2.9.1.1.03",
+        "child_of",
+        "cpi:category:13.2.9.1"
+      ],
+      [
+        "cpi:category:13.9",
+        "child_of",
+        "cpi:category:13"
+      ],
+      [
+        "cpi:category:13.9.0",
+        "child_of",
+        "cpi:category:13.9"
+      ],
+      [
+        "cpi:category:13.9.0.2",
+        "child_of",
+        "cpi:category:13.9.0"
+      ],
+      [
+        "cpi:category:13.9.0.2.2.01",
+        "child_of",
+        "cpi:category:13.9.0.2"
+      ],
+      [
+        "cpi:category:13.9.0.9",
+        "child_of",
+        "cpi:category:13.9.0"
+      ],
+      [
+        "cpi:category:13.9.0.9.2.01",
+        "child_of",
+        "cpi:category:13.9.0.9"
+      ],
+      [
+        "cpi:category:13.9.0.9.2.02",
+        "child_of",
+        "cpi:category:13.9.0.9"
+      ],
+      [
+        "axiom:cpi-division-contribution@1",
+        "uses_division_partition_of",
+        "cpi:category:GENERAL"
+      ],
+      [
+        "transport_division",
+        "resolves_to",
+        "cpi:category:07"
+      ]
+    ],
+    "statuses": {
+      "axiom:cpi-rate-reconciliation@2": "approved",
+      "axiom:cpi-rate-reconciliation@3": "approved",
+      "axiom:cpi-division-contribution@1": "approved",
+      "axiom:cpi-yoy-comparison@1": "approved"
+    },
+    "active": {
+      "yoy": [
+        "axiom:cpi-rate-reconciliation@3",
+        "f05532c374e068f1e67e38f9d82ce1342f55d75c63066797e0d4994bdb736a1b"
+      ],
+      "contribution": [
+        "axiom:cpi-division-contribution@1",
+        "208bb4571eb76a46c60ed4bfea104bdf5f8559c127ba4b81c7bca3d3732353f6"
+      ],
+      "comparison": [
+        "axiom:cpi-yoy-comparison@1",
+        "ff2febd61caf7b5ac28206088ae0d5ed1fe3583823718c4aef495555346ec088"
+      ]
+    },
+    "namespace": "sandbox"
+  }
+}

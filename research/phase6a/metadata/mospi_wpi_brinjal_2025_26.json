@@ -1,0 +1,23 @@
+{
+  "name": "mospi_wpi_brinjal_2025_26",
+  "requested_at_utc": "2026-12-07T14:25:42.853831+00:00",
+  "method": "GET",
+  "source_url": "https://api.mospi.gov.in/api/wpi/getWpiRecords",
+  "request_url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1101020104&limit=100&page=1",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1101020104&limit=100&page=1",
+  "content_type": "application/json; charset=utf-8",
+  "response_bytes": 4799,
+  "sha256": "df7b295b9581949583a9dfa6fd0208d52e7d12bf8a487343a34c4f554d2c578f",
+  "sample_path": "samples/mospi_wpi_brinjal_2025_26.json",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:25:51 GMT",
+    "ETag": "W/\"12bf-U2RoVqWOm3NtL0uBQNgTHEWX/vk\"",
+    "Cache-Control": "no-store, no-cache, must-revalidate"
+  },
+  "capture": "complete"
+}

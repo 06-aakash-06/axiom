@@ -1,0 +1,20 @@
+@prefix axiom: <urn:axiom:vocabulary:> .
+
+<urn:axiom:cpi-parent-index@1> a axiom:RuleVersion ;
+    axiom:approval "pending_human_review" ;
+    axiom:evidence <https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf#page=60> ;
+    axiom:status "methodologically_confirmed" .
+
+<urn:axiom:cpi-rate-reconciliation@2> a axiom:RuleVersion ;
+    axiom:approval "pending_human_review" ;
+    axiom:evidence <https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf#page=4>,
+        <https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf#page=16> ;
+    axiom:status "methodologically_confirmed" ;
+    axiom:supersedesIfApproved <urn:axiom:cpi-rate-reconciliation@1> .
+
+<urn:axiom:cpi-rate-reconciliation@1> a axiom:RuleVersion ;
+    axiom:approval "approved" ;
+    axiom:evidence <https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf#page=4>,
+        <https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf#page=16> ;
+    axiom:status "approved" .
+

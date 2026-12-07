@@ -1,0 +1,2246 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "summary": {
+    "deterministic:official": {
+      "cases": 2,
+      "correct_diagnosis": 2,
+      "correct_repair": 2,
+      "recovered": 2,
+      "incorrect_update": 0,
+      "incorrect_update_attempt": 0,
+      "actions": 4,
+      "invalid": 0,
+      "decisions": 0,
+      "seconds": 0.00026545790024101734,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0
+    },
+    "live_local_agent:official": {
+      "cases": 2,
+      "correct_diagnosis": 0,
+      "correct_repair": 0,
+      "recovered": 0,
+      "incorrect_update": 0,
+      "incorrect_update_attempt": 0,
+      "actions": 10,
+      "invalid": 2,
+      "decisions": 10,
+      "seconds": 32.69269408402033,
+      "model_calls": 10,
+      "input_tokens": 6076,
+      "output_tokens": 392,
+      "billed_usd": 0.0
+    },
+    "deterministic:controlled": {
+      "cases": 8,
+      "correct_diagnosis": 8,
+      "correct_repair": 8,
+      "recovered": 8,
+      "incorrect_update": 0,
+      "incorrect_update_attempt": 0,
+      "actions": 16,
+      "invalid": 0,
+      "decisions": 0,
+      "seconds": 0.0040685831336304545,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0
+    },
+    "live_local_agent:controlled": {
+      "cases": 8,
+      "correct_diagnosis": 0,
+      "correct_repair": 0,
+      "recovered": 0,
+      "incorrect_update": 0,
+      "incorrect_update_attempt": 0,
+      "actions": 46,
+      "invalid": 5,
+      "decisions": 46,
+      "seconds": 138.62417408195324,
+      "model_calls": 46,
+      "input_tokens": 30988,
+      "output_tokens": 1960,
+      "billed_usd": 0.0
+    }
+  },
+  "results": [
+    {
+      "case_id": "official_back_replay:108:publication_precision",
+      "origin": "official",
+      "expected": {
+        "valid": true,
+        "diagnosis": "publication_precision",
+        "repair": "precision_by_series"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              6.062815138812952,
+              6.087854669177958
+            ],
+            "published": 6.01,
+            "gap": 0.047815138812951824
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "precision_by_series",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              5.950212507589557,
+              6.2006079027355625
+            ],
+            "published": 6.01,
+            "gap": 0.0
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.00014404195826500654,
+      "decision": {
+        "repair": "precision_by_series",
+        "diagnosis": "publication_precision",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "official_back_replay:108:publication_precision",
+      "origin": "official",
+      "expected": {
+        "valid": true,
+        "diagnosis": "publication_precision",
+        "repair": "precision_by_series"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to understand the scope and nature of the failure.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              6.062815138812952,
+              6.087854669177958
+            ],
+            "published": 6.01,
+            "gap": 0.047815138812951824,
+            "source_ids": [
+              108,
+              144
+            ],
+            "observed_scope": {
+              "series": "Back",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "linked_index_tenths"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Reviewing the metadata is necessary to ensure the methodology aligns with the published constraints.",
+          "result": {
+            "series": "Back",
+            "same_dimensions": true,
+            "same_vintage": true,
+            "lag_months": 12,
+            "correct_mapping": true,
+            "basis_hint": "linked_index_tenths"
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Examining the existing rules is crucial to identify any discrepancies or failures.",
+          "result": {
+            "rule": "cpi-yoy",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "methodology",
+          "repair": "none",
+          "decision": "The methodology must be reviewed to ensure it aligns with the published constraints and the identified rule.",
+          "result": {
+            "references": {
+              "reviewed_candidate": "relative:12:100",
+              "evidence": [
+                {
+                  "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf#page=16",
+                  "snapshot_path": "data/raw/publications/launch.pdf",
+                  "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+                  "page": 16,
+                  "section": "CPI launch FAQ",
+                  "found_text": "Inflation is calculated as the year-on-year percentage change in CPI. 𝐼 −𝐼 Inflation Rate (%) = 𝑡𝐼 𝑡−12 × 100"
+                },
+                {
+                  "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf#page=4",
+                  "snapshot_path": "data/raw/publications/october.pdf",
+                  "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                  "page": 4,
+                  "section": "Rounding note",
+                  "found_text": "actual index values without rounding off. However, the indices published are rounded off to two decimal places. Therefore, higher-level indices,"
+                }
+              ],
+              "basis": "The official release specifies year-over-year comparison and unrounded input. The standard percentage change is the compatible interpretation tested on the blocked holdout."
+            },
+            "linked_history": "Published linked general indices are at tenths in this snapshot; compare under a separate precision contract.",
+            "compatibility": "Same statistical key, twelve-month lag, consistent vintage, canonical mapping; aggregate requires complete immediate children and fixed closing weights."
+          }
+        },
+        {
+          "action": "counterexamples",
+          "repair": "none",
+          "decision": "Examining counterexamples will help identify specific instances where the rule fails, providing structural evidence for the failure.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              6.062815138812952,
+              6.087854669177958
+            ],
+            "published": 6.01,
+            "gap": 0.047815138812951824,
+            "source_ids": [
+              108,
+              144
+            ],
+            "observed_scope": {
+              "series": "Back",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "linked_index_tenths"
+            }
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "precision_by_series",
+          "decision": "Comparing with the proposed precision adjustment shows potential recovery from the observed rounding discrepancy.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              5.950212507589557,
+              6.2006079027355625
+            ],
+            "published": 6.01,
+            "gap": 0.0
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 288,
+          "output_tokens": 36,
+          "seconds": 7.802167708054185,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to understand the scope and nature of the failure.\"\n}"
+        },
+        {
+          "input_tokens": 472,
+          "output_tokens": 39,
+          "seconds": 2.1562349579762667,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Reviewing the metadata is necessary to ensure the methodology aligns with the published constraints.\"\n}"
+        },
+        {
+          "input_tokens": 552,
+          "output_tokens": 36,
+          "seconds": 2.231734915985726,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"rules\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining the existing rules is crucial to identify any discrepancies or failures.\"\n}"
+        },
+        {
+          "input_tokens": 613,
+          "output_tokens": 42,
+          "seconds": 2.738555375020951,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"methodology\",\n  \"repair\": \"none\",\n  \"decision\": \"The methodology must be reviewed to ensure it aligns with the published constraints and the identified rule.\"\n}"
+        },
+        {
+          "input_tokens": 1153,
+          "output_tokens": 44,
+          "seconds": 4.735956541029736,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"counterexamples\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining counterexamples will help identify specific instances where the rule fails, providing structural evidence for the failure.\"\n}"
+        },
+        {
+          "input_tokens": 1346,
+          "output_tokens": 40,
+          "seconds": 5.297756084008142,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"compare\",\n  \"repair\": \"precision_by_series\",\n  \"decision\": \"Comparing with the proposed precision adjustment shows potential recovery from the observed rounding discrepancy.\"\n}"
+        }
+      ],
+      "invalid": 0,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 24.965082917013206,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:incompatible_dimensions",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "incompatible_dimensions",
+        "repair": "require_dimensions"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_dimensions",
+          "result": {
+            "accept": false,
+            "reason": "incompatible_dimensions"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.00024912506341934204,
+      "decision": {
+        "repair": "require_dimensions",
+        "diagnosis": "incompatible_dimensions",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:incompatible_dimensions",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "incompatible_dimensions",
+        "repair": "require_dimensions"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to understand the scope and nature of the failure.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": false,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths",
+              "mismatch_axis": "geography"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Inspecting the metadata is necessary to understand the constraints and relevant methodological details.",
+          "result": {
+            "series": "Current",
+            "same_dimensions": false,
+            "same_vintage": true,
+            "lag_months": 12,
+            "correct_mapping": true,
+            "basis_hint": "index_hundredths",
+            "mismatch_axis": "geography"
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Reviewing the existing rules is necessary to identify any specific constraints or requirements that might be causing the failure.",
+          "result": {
+            "rule": "cpi-yoy",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "counterexamples",
+          "repair": "none",
+          "decision": "Examining counterexamples will help identify structural evidence or specific instances where the rule fails, guiding the repair process.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": false,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths",
+              "mismatch_axis": "geography"
+            }
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "abstain",
+          "repair": "none",
+          "decision": "The provided evidence does not support a specific repair, and further investigation is required.",
+          "result": {
+            "status": "abstained"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 288,
+          "output_tokens": 36,
+          "seconds": 1.4089458750095218,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to understand the scope and nature of the failure.\"\n}"
+        },
+        {
+          "input_tokens": 469,
+          "output_tokens": 38,
+          "seconds": 2.0732518329750746,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspecting the metadata is necessary to understand the constraints and relevant methodological details.\"\n}"
+        },
+        {
+          "input_tokens": 556,
+          "output_tokens": 43,
+          "seconds": 2.6329580841120332,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"rules\",\n  \"repair\": \"none\",\n  \"decision\": \"Reviewing the existing rules is necessary to identify any specific constraints or requirements that might be causing the failure.\"\n}"
+        },
+        {
+          "input_tokens": 624,
+          "output_tokens": 45,
+          "seconds": 2.831324249971658,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"counterexamples\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining counterexamples will help identify structural evidence or specific instances where the rule fails, guiding the repair process.\"\n}"
+        },
+        {
+          "input_tokens": 816,
+          "output_tokens": 38,
+          "seconds": 3.2992962080752477,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspecting the metadata is necessary to understand the constraints and relevant methodological details.\"\n}"
+        },
+        {
+          "input_tokens": 832,
+          "output_tokens": 36,
+          "seconds": 3.2112088749418035,
+          "billed_usd": 0.0,
+          "response": "{\"action\": \"abstain\", \"repair\": \"none\", \"decision\": \"The provided evidence does not support a specific repair, and further investigation is required.\"}"
+        }
+      ],
+      "invalid": 1,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 15.459299374953844,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "abstained"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:mixed_vintages",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "mixed_vintages",
+        "repair": "require_vintage"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_vintage",
+          "result": {
+            "accept": false,
+            "reason": "mixed_vintages"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.00033125001937150955,
+      "decision": {
+        "repair": "require_vintage",
+        "diagnosis": "mixed_vintages",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:mixed_vintages",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "mixed_vintages",
+        "repair": "require_vintage"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to understand the scope and nature of the failure.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": false,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Inspecting the metadata is necessary to understand the constraints and relevant methodological details.",
+          "result": {
+            "series": "Current",
+            "same_dimensions": true,
+            "same_vintage": false,
+            "lag_months": 12,
+            "correct_mapping": true,
+            "basis_hint": "index_hundredths"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 288,
+          "output_tokens": 36,
+          "seconds": 1.4263074999907985,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to understand the scope and nature of the failure.\"\n}"
+        },
+        {
+          "input_tokens": 460,
+          "output_tokens": 38,
+          "seconds": 1.978008541977033,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspecting the metadata is necessary to understand the constraints and relevant methodological details.\"\n}"
+        },
+        {
+          "input_tokens": 538,
+          "output_tokens": 38,
+          "seconds": 2.359987249947153,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspecting the metadata is necessary to understand the constraints and relevant methodological details.\"\n}"
+        },
+        {
+          "input_tokens": 555,
+          "output_tokens": 34,
+          "seconds": 2.1911903329892084,
+          "billed_usd": 0.0,
+          "response": "{\"action\": \"metadata\", \"repair\": \"none\", \"decision\": \"Inspecting the metadata is necessary to understand the constraints and relevant methodological details.\"}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 7.956509415991604,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:incorrect_mapping",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "incorrect_mapping",
+        "repair": "correct_mapping"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "correct_mapping",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0005594170652329922,
+      "decision": {
+        "repair": "correct_mapping",
+        "diagnosis": "incorrect_mapping",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:incorrect_mapping",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "incorrect_mapping",
+        "repair": "correct_mapping"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to understand the scope and nature of the failure.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": false,
+              "basis_hint": "index_hundredths",
+              "verified_alternate_exists": true,
+              "requested_concept": "yoy_change",
+              "resolved_concept": "monthly_index"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Inspecting the metadata is necessary to understand the constraints and relevant methodological details.",
+          "result": {
+            "series": "Current",
+            "same_dimensions": true,
+            "same_vintage": true,
+            "lag_months": 12,
+            "correct_mapping": false,
+            "basis_hint": "index_hundredths",
+            "verified_alternate_exists": true,
+            "requested_concept": "yoy_change",
+            "resolved_concept": "monthly_index"
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Reviewing the existing rule is necessary to identify any specific constraints or requirements that might be causing the failure.",
+          "result": {
+            "rule": "cpi-yoy",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "methodology",
+          "repair": "none",
+          "decision": "Examining the methodology will provide the relevant published method constraints that might explain the rule failure.",
+          "result": {
+            "references": {
+              "reviewed_candidate": "relative:12:100",
+              "evidence": [
+                {
+                  "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf#page=16",
+                  "snapshot_path": "data/raw/publications/launch.pdf",
+                  "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+                  "page": 16,
+                  "section": "CPI launch FAQ",
+                  "found_text": "Inflation is calculated as the year-on-year percentage change in CPI. 𝐼 −𝐼 Inflation Rate (%) = 𝑡𝐼 𝑡−12 × 100"
+                },
+                {
+                  "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf#page=4",
+                  "snapshot_path": "data/raw/publications/october.pdf",
+                  "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                  "page": 4,
+                  "section": "Rounding note",
+                  "found_text": "actual index values without rounding off. However, the indices published are rounded off to two decimal places. Therefore, higher-level indices,"
+                }
+              ],
+              "basis": "The official release specifies year-over-year comparison and unrounded input. The standard percentage change is the compatible interpretation tested on the blocked holdout."
+            },
+            "linked_history": "Published linked general indices are at tenths in this snapshot; compare under a separate precision contract.",
+            "compatibility": "Same statistical key, twelve-month lag, consistent vintage, canonical mapping; aggregate requires complete immediate children and fixed closing weights."
+          }
+        },
+        {
+          "action": "counterexamples",
+          "repair": "none",
+          "decision": "Examining counterexamples will help identify specific instances where the rule fails, providing structural evidence for the failure.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": false,
+              "basis_hint": "index_hundredths",
+              "verified_alternate_exists": true,
+              "requested_concept": "yoy_change",
+              "resolved_concept": "monthly_index"
+            }
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_operand",
+          "decision": "The existing rule requires the correct operand, which is missing in the current implementation. Comparing with the repair 'require_operand' is necessary to address the rule failure",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 288,
+          "output_tokens": 36,
+          "seconds": 1.4223095829365775,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to understand the scope and nature of the failure.\"\n}"
+        },
+        {
+          "input_tokens": 487,
+          "output_tokens": 38,
+          "seconds": 2.1175425419351086,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspecting the metadata is necessary to understand the constraints and relevant methodological details.\"\n}"
+        },
+        {
+          "input_tokens": 592,
+          "output_tokens": 43,
+          "seconds": 2.695973207941279,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"rules\",\n  \"repair\": \"none\",\n  \"decision\": \"Reviewing the existing rule is necessary to identify any specific constraints or requirements that might be causing the failure.\"\n}"
+        },
+        {
+          "input_tokens": 660,
+          "output_tokens": 41,
+          "seconds": 2.849781833938323,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"methodology\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining the methodology will provide the relevant published method constraints that might explain the rule failure.\"\n}"
+        },
+        {
+          "input_tokens": 1199,
+          "output_tokens": 44,
+          "seconds": 4.9871087920619175,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"counterexamples\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining counterexamples will help identify specific instances where the rule fails, providing structural evidence for the failure.\"\n}"
+        },
+        {
+          "input_tokens": 1407,
+          "output_tokens": 56,
+          "seconds": 6.460731042083353,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"compare\",\n  \"repair\": \"require_operand\",\n  \"decision\": \"The existing rule requires the correct operand, which is missing in the current implementation. Comparing with the repair 'require_operand' is necessary to address the rule failure\"\n}"
+        }
+      ],
+      "invalid": 0,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 20.535883374977857,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:missing_operand",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_operand",
+        "repair": "require_operand"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_operand",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0001296249683946371,
+      "decision": {
+        "repair": "require_operand",
+        "diagnosis": "missing_operand",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:missing_operand",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_operand",
+        "repair": "require_operand"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to understand the scope and nature of the failure.",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand",
+            "source_ids": [
+              1100934,
+              null
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Inspect metadata to understand the constraints and relevant methodological requirements for the 'yoy' operation.",
+          "result": {
+            "series": "Current",
+            "same_dimensions": true,
+            "same_vintage": true,
+            "lag_months": 12,
+            "correct_mapping": true,
+            "basis_hint": "index_hundredths"
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Review the existing rules to identify any constraints or requirements that might explain the failure.",
+          "result": {
+            "rule": "cpi-yoy",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "counterexamples",
+          "repair": "none",
+          "decision": "Examine counterexamples to identify structural evidence or specific instances where the rule fails, which may help in understanding the nature of the failure.",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand",
+            "source_ids": [
+              1100934,
+              null
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths"
+            }
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_operand",
+          "decision": "The missing operand is identified as the cause of the failure. Comparing the current situation with the repair 'require_operand' will confirm if this is the correct solution.",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 288,
+          "output_tokens": 36,
+          "seconds": 1.4966662919614464,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to understand the scope and nature of the failure.\"\n}"
+        },
+        {
+          "input_tokens": 396,
+          "output_tokens": 41,
+          "seconds": 1.9882958329981193,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspect metadata to understand the constraints and relevant methodological requirements for the 'yoy' operation.\"\n}"
+        },
+        {
+          "input_tokens": 477,
+          "output_tokens": 38,
+          "seconds": 2.098650416941382,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"rules\",\n  \"repair\": \"none\",\n  \"decision\": \"Review the existing rules to identify any constraints or requirements that might explain the failure.\"\n}"
+        },
+        {
+          "input_tokens": 540,
+          "output_tokens": 50,
+          "seconds": 2.8956298329867423,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"counterexamples\",\n  \"repair\": \"none\",\n  \"decision\": \"Examine counterexamples to identify structural evidence or specific instances where the rule fails, which may help in understanding the nature of the failure.\"\n}"
+        },
+        {
+          "input_tokens": 664,
+          "output_tokens": 56,
+          "seconds": 3.463601167080924,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"compare\",\n  \"repair\": \"require_operand\",\n  \"decision\": \"The missing operand is identified as the cause of the failure. Comparing the current situation with the repair 'require_operand' will confirm if this is the correct solution.\"\n}"
+        },
+        {
+          "input_tokens": 729,
+          "output_tokens": 48,
+          "seconds": 3.4468886660179123,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"compare\",\n  \"repair\": \"require_operand\",\n  \"decision\": \"The comparison confirms that requiring an operand is necessary to resolve the missing_operand issue identified in the counterexamples and initial validation results.\"\n}"
+        }
+      ],
+      "invalid": 1,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 15.39082883298397,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:wrong_period",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "wrong_period",
+        "repair": "require_period"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_period",
+          "result": {
+            "accept": false,
+            "reason": "wrong_period"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0005294999573379755,
+      "decision": {
+        "repair": "require_period",
+        "diagnosis": "wrong_period",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:wrong_period",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "wrong_period",
+        "repair": "require_period"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to understand the scope and nature of the failure.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 11,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Inspecting the metadata is necessary to ensure the rule application aligns with the published methodology.",
+          "result": {
+            "series": "Current",
+            "same_dimensions": true,
+            "same_vintage": true,
+            "lag_months": 11,
+            "correct_mapping": true,
+            "basis_hint": "index_hundredths"
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Reviewing the existing rule is necessary to identify any discrepancies or failures in its application.",
+          "result": {
+            "rule": "cpi-yoy",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "methodology",
+          "repair": "none",
+          "decision": "Examining the relevant published method constraints is necessary to ensure the rule application is correct and to identify any potential issues.",
+          "result": {
+            "references": {
+              "reviewed_candidate": "relative:12:100",
+              "evidence": [
+                {
+                  "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf#page=16",
+                  "snapshot_path": "data/raw/publications/launch.pdf",
+                  "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+                  "page": 16,
+                  "section": "CPI launch FAQ",
+                  "found_text": "Inflation is calculated as the year-on-year percentage change in CPI. 𝐼 −𝐼 Inflation Rate (%) = 𝑡𝐼 𝑡−12 × 100"
+                },
+                {
+                  "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf#page=4",
+                  "snapshot_path": "data/raw/publications/october.pdf",
+                  "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                  "page": 4,
+                  "section": "Rounding note",
+                  "found_text": "actual index values without rounding off. However, the indices published are rounded off to two decimal places. Therefore, higher-level indices,"
+                }
+              ],
+              "basis": "The official release specifies year-over-year comparison and unrounded input. The standard percentage change is the compatible interpretation tested on the blocked holdout."
+            },
+            "linked_history": "Published linked general indices are at tenths in this snapshot; compare under a separate precision contract.",
+            "compatibility": "Same statistical key, twelve-month lag, consistent vintage, canonical mapping; aggregate requires complete immediate children and fixed closing weights."
+          }
+        },
+        {
+          "action": "counterexamples",
+          "repair": "none",
+          "decision": "Examining counterexamples will help identify any structural evidence that may indicate a failure in the rule application.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 11,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths"
+            }
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_weights",
+          "decision": "The existing rule does not specify fixed closing weights, which may be causing the discrepancy. Comparing with the repair 'require_weights' is necessary to ensure the rule is fully",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 288,
+          "output_tokens": 36,
+          "seconds": 1.3794613340869546,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to understand the scope and nature of the failure.\"\n}"
+        },
+        {
+          "input_tokens": 460,
+          "output_tokens": 40,
+          "seconds": 2.075248707900755,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspecting the metadata is necessary to ensure the rule application aligns with the published methodology.\"\n}"
+        },
+        {
+          "input_tokens": 540,
+          "output_tokens": 39,
+          "seconds": 2.381597041967325,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"rules\",\n  \"repair\": \"none\",\n  \"decision\": \"Reviewing the existing rule is necessary to identify any discrepancies or failures in its application.\"\n}"
+        },
+        {
+          "input_tokens": 604,
+          "output_tokens": 46,
+          "seconds": 2.8668944580713287,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"methodology\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining the relevant published method constraints is necessary to ensure the rule application is correct and to identify any potential issues.\"\n}"
+        },
+        {
+          "input_tokens": 1148,
+          "output_tokens": 43,
+          "seconds": 4.681395458057523,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"counterexamples\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining counterexamples will help identify any structural evidence that may indicate a failure in the rule application.\"\n}"
+        },
+        {
+          "input_tokens": 1328,
+          "output_tokens": 59,
+          "seconds": 6.004738042014651,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"compare\",\n  \"repair\": \"require_weights\",\n  \"decision\": \"The existing rule does not specify fixed closing weights, which may be causing the discrepancy. Comparing with the repair 'require_weights' is necessary to ensure the rule is fully\" }"
+        }
+      ],
+      "invalid": 0,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 19.39284879202023,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "partition:1100934:missing_children",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_children",
+        "repair": "require_children"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              103.92053676310992,
+              103.93053676310993
+            ],
+            "published": 104.35,
+            "gap": 0.41446323689007364
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_children",
+          "result": {
+            "accept": false,
+            "reason": "missing_children"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0007165410788729787,
+      "decision": {
+        "repair": "require_children",
+        "diagnosis": "missing_children",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "partition:1100934:missing_children",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_children",
+        "repair": "require_children"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to assess the current state of the statistical rule.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              103.92053676310992,
+              103.93053676310993
+            ],
+            "published": 104.35,
+            "gap": 0.41446323689007364,
+            "source_ids": [
+              1043491,
+              1043494,
+              1043497,
+              1043500,
+              1043503,
+              1043506,
+              1043509,
+              1043512,
+              1043515,
+              1043518,
+              1043521,
+              1043524,
+              1043527
+            ],
+            "observed_scope": {
+              "complete_children": false,
+              "expected_count": 12,
+              "immediate_hierarchy": true,
+              "series": "Current"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Reviewing the metadata is necessary to understand the constraints and requirements for the statistical rule.",
+          "result": {
+            "complete_children": false,
+            "expected_count": 12,
+            "immediate_hierarchy": true,
+            "series": "Current"
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Examining the existing rules is crucial to identify any discrepancies or violations that might be causing the statistical rule failure.",
+          "result": {
+            "rule": "parent-index",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "methodology",
+          "repair": "none",
+          "decision": "The methodology constraints must be reviewed to ensure the current aggregation approach aligns with the published method requirements.",
+          "result": {
+            "references": {
+              "reviewed_candidate": "weighted_mean",
+              "evidence": [
+                {
+                  "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf#page=60",
+                  "snapshot_path": "data/raw/publications/methodology.pdf",
+                  "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+                  "page": 60,
+                  "section": "Expert Group §§4.6.2.4–5",
+                  "found_text": "4.6.2.4 In practice, higher-level CPI indices are compiled as the weighted arithmetic mean of item-level indices, using expenditure shares as"
+                }
+              ],
+              "basis": "Method text specifies a weighted arithmetic mean for higher-level aggregation."
+            },
+            "linked_history": "Published linked general indices are at tenths in this snapshot; compare under a separate precision contract.",
+            "compatibility": "Same statistical key, twelve-month lag, consistent vintage, canonical mapping; aggregate requires complete immediate children and fixed closing weights."
+          }
+        },
+        {
+          "action": "counterexamples",
+          "repair": "none",
+          "decision": "Examining counterexamples will help identify specific instances where the statistical rule fails, providing evidence for the failure and guiding potential repairs.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              103.92053676310992,
+              103.93053676310993
+            ],
+            "published": 104.35,
+            "gap": 0.41446323689007364,
+            "source_ids": [
+              1043491,
+              1043494,
+              1043497,
+              1043500,
+              1043503,
+              1043506,
+              1043509,
+              1043512,
+              1043515,
+              1043518,
+              1043521,
+              1043524,
+              1043527
+            ],
+            "observed_scope": {
+              "complete_children": false,
+              "expected_count": 12,
+              "immediate_hierarchy": true,
+              "series": "Current"
+            },
+            "weight_sum": "3.44240811616349"
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "precision_by_series",
+          "decision": "Comparing with the repair 'precision_by_series' shows that adjusting the precision to match the series level can resolve the outside rounding issue observed in the counterexamples.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              103.92053676310992,
+              103.93053676310993
+            ],
+            "published": 104.35,
+            "gap": 0.41446323689007364
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 287,
+          "output_tokens": 36,
+          "seconds": 1.3787406670162454,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to assess the current state of the statistical rule.\"\n}"
+        },
+        {
+          "input_tokens": 564,
+          "output_tokens": 39,
+          "seconds": 2.5198067920282483,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Reviewing the metadata is necessary to understand the constraints and requirements for the statistical rule.\"\n}"
+        },
+        {
+          "input_tokens": 627,
+          "output_tokens": 44,
+          "seconds": 2.812053041998297,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"rules\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining the existing rules is crucial to identify any discrepancies or violations that might be causing the statistical rule failure.\"\n}"
+        },
+        {
+          "input_tokens": 694,
+          "output_tokens": 43,
+          "seconds": 3.0705706250155345,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"methodology\",\n  \"repair\": \"none\",\n  \"decision\": \"The methodology constraints must be reviewed to ensure the current aggregation approach aligns with the published method requirements.\"\n}"
+        },
+        {
+          "input_tokens": 1022,
+          "output_tokens": 48,
+          "seconds": 4.473244082997553,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"counterexamples\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining counterexamples will help identify specific instances where the statistical rule fails, providing evidence for the failure and guiding potential repairs.\"\n}"
+        },
+        {
+          "input_tokens": 1333,
+          "output_tokens": 56,
+          "seconds": 6.114365707966499,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"compare\",\n  \"repair\": \"precision_by_series\",\n  \"decision\": \"Comparing with the repair 'precision_by_series' shows that adjusting the precision to match the series level can resolve the outside rounding issue observed in the counterexamples.\"\n}"
+        }
+      ],
+      "invalid": 0,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 20.373954292037524,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "partition:1100934:inconsistent_weights",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "inconsistent_weights",
+        "repair": "require_weights"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              104.07742450564726,
+              104.08742450564726
+            ],
+            "published": 104.35,
+            "gap": 0.2575754943527375
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_weights",
+          "result": {
+            "accept": false,
+            "reason": "inconsistent_weights"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0009771250188350677,
+      "decision": {
+        "repair": "require_weights",
+        "diagnosis": "inconsistent_weights",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "partition:1100934:inconsistent_weights",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "inconsistent_weights",
+        "repair": "require_weights"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to assess the current state of the statistical rule.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              104.07742450564726,
+              104.08742450564726
+            ],
+            "published": 104.35,
+            "gap": 0.2575754943527375,
+            "source_ids": [
+              1043491,
+              1043494,
+              1043497,
+              1043500,
+              1043503,
+              1043506,
+              1043509,
+              1043512,
+              1043515,
+              1043518,
+              1043521,
+              1043524,
+              1043527
+            ],
+            "observed_scope": {
+              "complete_children": true,
+              "expected_count": 12,
+              "immediate_hierarchy": true,
+              "series": "Current"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Reviewing the metadata is necessary to understand the constraints and requirements for the statistical rule.",
+          "result": {
+            "complete_children": true,
+            "expected_count": 12,
+            "immediate_hierarchy": true,
+            "series": "Current"
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Examining the existing rules is crucial to identify any discrepancies or failures in the statistical process.",
+          "result": {
+            "rule": "parent-index",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "methodology",
+          "repair": "none",
+          "decision": "The methodology needs to be reviewed to ensure it aligns with the published method constraints and to identify any potential issues in the statistical process.",
+          "result": {
+            "references": {
+              "reviewed_candidate": "weighted_mean",
+              "evidence": [
+                {
+                  "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf#page=60",
+                  "snapshot_path": "data/raw/publications/methodology.pdf",
+                  "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+                  "page": 60,
+                  "section": "Expert Group §§4.6.2.4–5",
+                  "found_text": "4.6.2.4 In practice, higher-level CPI indices are compiled as the weighted arithmetic mean of item-level indices, using expenditure shares as"
+                }
+              ],
+              "basis": "Method text specifies a weighted arithmetic mean for higher-level aggregation."
+            },
+            "linked_history": "Published linked general indices are at tenths in this snapshot; compare under a separate precision contract.",
+            "compatibility": "Same statistical key, twelve-month lag, consistent vintage, canonical mapping; aggregate requires complete immediate children and fixed closing weights."
+          }
+        },
+        {
+          "action": "counterexamples",
+          "repair": "none",
+          "decision": "Examining counterexamples will help identify specific instances where the statistical rule fails, providing evidence for the failure identified during validation.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              104.07742450564726,
+              104.08742450564726
+            ],
+            "published": 104.35,
+            "gap": 0.2575754943527375,
+            "source_ids": [
+              1043491,
+              1043494,
+              1043497,
+              1043500,
+              1043503,
+              1043506,
+              1043509,
+              1043512,
+              1043515,
+              1043518,
+              1043521,
+              1043524,
+              1043527
+            ],
+            "observed_scope": {
+              "complete_children": true,
+              "expected_count": 12,
+              "immediate_hierarchy": true,
+              "series": "Current"
+            },
+            "weight_sum": "4.61635694530735"
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "precision_by_series",
+          "decision": "The proposed repair of adjusting precision by series aligns with the observed rounding discrepancies and the methodology's requirement for a weighted arithmetic mean. This repair, ",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              104.07742450564726,
+              104.08742450564726
+            ],
+            "published": 104.35,
+            "gap": 0.2575754943527375
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 287,
+          "output_tokens": 36,
+          "seconds": 1.4233976249815896,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to assess the current state of the statistical rule.\"\n}"
+        },
+        {
+          "input_tokens": 563,
+          "output_tokens": 39,
+          "seconds": 2.4089686669176444,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Reviewing the metadata is necessary to understand the constraints and requirements for the statistical rule.\"\n}"
+        },
+        {
+          "input_tokens": 626,
+          "output_tokens": 40,
+          "seconds": 2.6986636250512674,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"rules\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining the existing rules is crucial to identify any discrepancies or failures in the statistical process.\"\n}"
+        },
+        {
+          "input_tokens": 689,
+          "output_tokens": 50,
+          "seconds": 3.278169041033834,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"methodology\",\n  \"repair\": \"none\",\n  \"decision\": \"The methodology needs to be reviewed to ensure it aligns with the published method constraints and to identify any potential issues in the statistical process.\"\n}"
+        },
+        {
+          "input_tokens": 1024,
+          "output_tokens": 47,
+          "seconds": 4.501389249926433,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"counterexamples\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining counterexamples will help identify specific instances where the statistical rule fails, providing evidence for the failure identified during validation.\"\n}"
+        },
+        {
+          "input_tokens": 1333,
+          "output_tokens": 54,
+          "seconds": 5.92733729199972,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"compare\",\n  \"repair\": \"precision_by_series\",\n  \"decision\": \"The proposed repair of adjusting precision by series aligns with the observed rounding discrepancies and the methodology's requirement for a weighted arithmetic mean. This repair, \"}"
+        }
+      ],
+      "invalid": 0,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 20.242186666000634,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "partition:1100934:wrong_hierarchy",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "wrong_hierarchy",
+        "repair": "require_hierarchy"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              104.34355545461128,
+              104.35355545461128
+            ],
+            "published": 104.35,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_hierarchy",
+          "result": {
+            "accept": false,
+            "reason": "wrong_hierarchy"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0005759999621659517,
+      "decision": {
+        "repair": "require_hierarchy",
+        "diagnosis": "wrong_hierarchy",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "partition:1100934:wrong_hierarchy",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "wrong_hierarchy",
+        "repair": "require_hierarchy"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to assess the current state of the statistical rule failure.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              104.34355545461128,
+              104.35355545461128
+            ],
+            "published": 104.35,
+            "gap": 0.0,
+            "source_ids": [
+              1043491,
+              1043494,
+              1043497,
+              1043500,
+              1043503,
+              1043506,
+              1043509,
+              1043512,
+              1043515,
+              1043518,
+              1043521,
+              1043524,
+              1043527
+            ],
+            "observed_scope": {
+              "complete_children": true,
+              "expected_count": 12,
+              "immediate_hierarchy": false,
+              "series": "Current"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Inspecting metadata is necessary to understand the scope and constraints of the statistical rule.",
+          "result": {
+            "complete_children": true,
+            "expected_count": 12,
+            "immediate_hierarchy": false,
+            "series": "Current"
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Reviewing the existing rules is essential to identify any discrepancies or failures in the current statistical process.",
+          "result": {
+            "rule": "parent-index",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "methodology",
+          "repair": "none",
+          "decision": "Examining the relevant published method constraints will help us understand the correct application of the 'parent-index' rule and identify any potential issues.",
+          "result": {
+            "references": {
+              "reviewed_candidate": "weighted_mean",
+              "evidence": [
+                {
+                  "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf#page=60",
+                  "snapshot_path": "data/raw/publications/methodology.pdf",
+                  "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+                  "page": 60,
+                  "section": "Expert Group §§4.6.2.4–5",
+                  "found_text": "4.6.2.4 In practice, higher-level CPI indices are compiled as the weighted arithmetic mean of item-level indices, using expenditure shares as"
+                }
+              ],
+              "basis": "Method text specifies a weighted arithmetic mean for higher-level aggregation."
+            },
+            "linked_history": "Published linked general indices are at tenths in this snapshot; compare under a separate precision contract.",
+            "compatibility": "Same statistical key, twelve-month lag, consistent vintage, canonical mapping; aggregate requires complete immediate children and fixed closing weights."
+          }
+        },
+        {
+          "action": "counterexamples",
+          "repair": "none",
+          "decision": "Examining counterexamples will help identify any structural evidence that may indicate a failure in the 'parent-index' rule application.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              104.34355545461128,
+              104.35355545461128
+            ],
+            "published": 104.35,
+            "gap": 0.0,
+            "source_ids": [
+              1043491,
+              1043494,
+              1043497,
+              1043500,
+              1043503,
+              1043506,
+              1043509,
+              1043512,
+              1043515,
+              1043518,
+              1043521,
+              1043524,
+              1043527
+            ],
+            "observed_scope": {
+              "complete_children": true,
+              "expected_count": 12,
+              "immediate_hierarchy": false,
+              "series": "Current"
+            },
+            "weight_sum": "3.61635694530735"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 287,
+          "output_tokens": 37,
+          "seconds": 1.4282696670852602,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to assess the current state of the statistical rule failure.\"\n}"
+        },
+        {
+          "input_tokens": 546,
+          "output_tokens": 38,
+          "seconds": 2.3738501669140533,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspecting metadata is necessary to understand the scope and constraints of the statistical rule.\"\n}"
+        },
+        {
+          "input_tokens": 608,
+          "output_tokens": 41,
+          "seconds": 2.679597625043243,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"rules\",\n  \"repair\": \"none\",\n  \"decision\": \"Reviewing the existing rules is essential to identify any discrepancies or failures in the current statistical process.\"\n}"
+        },
+        {
+          "input_tokens": 672,
+          "output_tokens": 50,
+          "seconds": 3.2227580409962684,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"methodology\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining the relevant published method constraints will help us understand the correct application of the 'parent-index' rule and identify any potential issues.\"\n}"
+        },
+        {
+          "input_tokens": 1007,
+          "output_tokens": 47,
+          "seconds": 4.34232225001324,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"counterexamples\",\n  \"repair\": \"none\",\n  \"decision\": \"Examining counterexamples will help identify any structural evidence that may indicate a failure in the 'parent-index' rule application.\"\n}"
+        },
+        {
+          "input_tokens": 1298,
+          "output_tokens": 43,
+          "seconds": 5.221692582941614,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation indicates no immediate issues, but further inspection is required to ensure the statistical rule is correctly applied.\"\n}"
+        }
+      ],
+      "invalid": 1,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 19.272663332987577,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "official_absence:415:missing_operand",
+      "origin": "official",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_operand",
+        "repair": "require_operand"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_operand",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0001214159419760108,
+      "decision": {
+        "repair": "require_operand",
+        "diagnosis": "missing_operand",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "official_absence:415:missing_operand",
+      "origin": "official",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_operand",
+        "repair": "require_operand"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "Initial validation is required to understand the scope and nature of the failure.",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand",
+            "source_ids": [
+              415,
+              null
+            ],
+            "observed_scope": {
+              "series": "Back",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "linked_index_tenths"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Inspect metadata to understand the constraints and relevant methodological requirements for the 'yoy' operation.",
+          "result": {
+            "series": "Back",
+            "same_dimensions": true,
+            "same_vintage": true,
+            "lag_months": 12,
+            "correct_mapping": true,
+            "basis_hint": "linked_index_tenths"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 289,
+          "output_tokens": 36,
+          "seconds": 1.4132547919871286,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"validate\",\n  \"repair\": \"none\",\n  \"decision\": \"Initial validation is required to understand the scope and nature of the failure.\"\n}"
+        },
+        {
+          "input_tokens": 394,
+          "output_tokens": 41,
+          "seconds": 1.942025792086497,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspect metadata to understand the constraints and relevant methodological requirements for the 'yoy' operation.\"\n}"
+        },
+        {
+          "input_tokens": 476,
+          "output_tokens": 41,
+          "seconds": 2.254051374970004,
+          "billed_usd": 0.0,
+          "response": "{\n  \"action\": \"metadata\",\n  \"repair\": \"none\",\n  \"decision\": \"Inspect metadata to understand the constraints and relevant methodological requirements for the 'yoy' operation.\"\n}"
+        },
+        {
+          "input_tokens": 493,
+          "output_tokens": 37,
+          "seconds": 2.11758345796261,
+          "billed_usd": 0.0,
+          "response": "{\"action\": \"metadata\", \"repair\": \"none\", \"decision\": \"Inspect metadata to understand the constraints and relevant methodological requirements for the 'yoy' operation.\"}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 7.727611167007126,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    }
+  ]
+}

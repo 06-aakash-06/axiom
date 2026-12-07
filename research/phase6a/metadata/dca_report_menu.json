@@ -1,0 +1,22 @@
+{
+  "name": "dca_report_menu",
+  "requested_at_utc": "2026-12-07T14:26:18.402182+00:00",
+  "method": "GET",
+  "source_url": "https://fcainfoweb.nic.in/reports/report_menu_web.aspx",
+  "request_url": "https://fcainfoweb.nic.in/reports/report_menu_web.aspx",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://fcainfoweb.nic.in/reports/report_menu_web.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 9976,
+  "sha256": "28ca4cc4979beb149c734478561c8247f7f3ffd2a8d09bb5f2341d1c4a392e6d",
+  "sample_path": "samples/dca_report_menu.html",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:26:18 GMT",
+    "Cache-Control": "no-cache,no-cache, no-store, must-revalidate"
+  },
+  "capture": "complete"
+}

@@ -1,0 +1,17 @@
+# 01 Phase 2 audit
+
+The official SQLite snapshot and the original result, trace, split and ontology artefacts are byte-preserved. The Phase 3 manifest pins their hashes and both new evaluation files.
+
+| Question | Audit finding |
+|---|---|
+| Grammar and oracle | All four target expressions were representable by design. The official families were curated, and the synthetic generator deliberately used in-grammar targets. The harness oracle compared selected expression IDs after search. The model prompts supplied candidate shapes but omitted the winners and official variable names. These are bounded identification experiments. |
+| Holdout leakage | The staged search and model examples used the development fixtures. The runner wrote selection and holdout locks before consulting official methodology. Original case labels can be inspected locally and the results are now known. Phase 3 uses new Current target/comparator IDs, excludes Phase 2 operand IDs from their pairs, and freezes the fixtures before policy fitting. |
+| Repeated seeds | 268 primary runs reused four problem families and fixed development/validation blocks. The 80 selector runs reused one synthetic stress task. They are repeated search trajectories, not 348 independent discoveries. Several comparisons share the exact same validation cases. |
+| Rounding mathematics | For positive index values, division rises with the numerator and falls with the denominator. Using the compatible low/high corners gives the exact closed interval given the declared input precision. Fixed positive weights preserve the child rounding bound after normalization. A publication target also has its own rounding interval. The new rational implementation agreed with the Phase 2 float decisions on all 960 audited checks. |
+| Meaning of the contradiction | The 74/108 failures followed from checking printed Back levels under the Current two-decimal contract. Linked levels match the old 2012 series after sector-specific linking and rounding to one decimal. Of 396 legacy rate cases, 390 retain the old published rate. The six April/May 2020 cases have no old rate in the matching source. |
+| Coverage cost of scope exclusion | Phase 2's Current-only repair rejected all 108 Back cases. Phase 3 compares this safe but low-coverage response with one-decimal reconciliation. The Back split is blocked within Phase 3 but reuses observations exposed in Phase 2. It counts as a historical replication, with the older 2012 source as external corroboration. |
+| Selector efficiency | Both primary selectors recovered 40/40 with three labels per run. Targeting added 57.6 operand-only probes on average and slightly increased reported search time. The 39/40 versus 9/40 contrast is evidence from the designed rare-counterexample task. |
+
+Phase 3 keeps the 2020 cases available for faithful retrieval while the reconciler abstains on those periods. The numeric interval is a compatibility check on printed values. It neither proves a particular unrounded value nor independently establishes pandemic-era source completeness.
+
+[Phase 2 results](../phase2/04_experimental_results.md) · [Phase 3 manifest](../../artifacts/phase3/manifest.json) · [Rational arithmetic and comparison audit](../../artifacts/phase3/scope_results.json) · [Legacy imputation notice](https://mospi.gov.in/sites/default/files/press_release/CPI%20Press%20Release%20June%202020.pdf)

@@ -1,0 +1,37 @@
+{
+  "model": "llama3.2:3b",
+  "task": "synthetic_hierarchy",
+  "condition": "examples_once",
+  "prompt": "Anonymous numeric relationship. Predict y from rows of pairs x,w. Modes sum, mean, min, max apply to x only. weighted_sum is sum(x*w), weighted_mean is sum(x*w)/sum(w), weighted_square is sum(x*w*w)/sum(w*w). Return one parsimonious candidate in the required JSON format. Discovery examples only: [{\"rows_x_w\":[[117.142048,6.718492242434],[110.320077,2.674947634517],[126.184343,5.704224685454]],\"y\":120.0349},{\"rows_x_w\":[[95.038326,4.224948659471],[103.680269,2.71740340075]],\"y\":97.5672},{\"rows_x_w\":[[94.689765,2.741448091433],[140.28181,1.117908322298],[94.279709,4.758825702626],[87.868662,6.655824594463],[172.501787,1.692450130428]],\"y\":94.2876},{\"rows_x_w\":[[139.657147,5.002086805418],[165.578793,6.657704813724],[100.132949,7.371220460371],[121.876107,3.921458206141],[65.975368,4.244499713461],[136.543292,5.686462896867]],\"y\":125.4017},{\"rows_x_w\":[[126.465668,6.455580197733],[101.597905,6.003820985261],[83.007938,7.784307039029],[177.046604,5.045039719568],[70.698937,4.787241681069]],\"y\":107.6086},{\"rows_x_w\":[[167.201078,1.94697774954],[90.248287,7.258138692413],[141.007579,3.767742679387]],\"y\":104.5729}]",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "sum",
+          "mean",
+          "min",
+          "max",
+          "weighted_sum",
+          "weighted_mean",
+          "weighted_square"
+        ]
+      }
+    },
+    "required": [
+      "mode"
+    ],
+    "additionalProperties": false
+  },
+  "call": {
+    "response": "{\n\n  \"mode\": \"weighted_mean\"\n\n}",
+    "input_tokens": 463,
+    "output_tokens": 12,
+    "elapsed_s": 1.0063860410591587,
+    "billed_usd": 0.0
+  },
+  "proposal": {
+    "mode": "weighted_mean"
+  }
+}

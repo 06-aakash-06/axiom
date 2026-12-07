@@ -1,0 +1,12 @@
+[
+ {"id":"H01","question":"In July 2026, by how many percentage points did Tamil Nadu headline inflation exceed All India?","goal":"contrast","type":"answered","values":["0.99"],"period":"2026-07","geographies":["Tamil Nadu","All India"]},
+ {"id":"H02","question":"Take me from the first print to the final reading for national Combined headline inflation in July 2026.","goal":"revision","type":"answered","values":["4.45","4.45","0.00"],"period":"2026-07"},
+ {"id":"H03","question":"Compare the provisional and final October 2026 national headline inflation releases.","goal":"revision","type":"abstained","reason":"edition"},
+ {"id":"H04","question":"Put the official food inflation rate beside the Food and beverages division's rate for October 2026.","goal":"food_pair","type":"answered","values":["8.94","8.51"],"period":"2026-10"},
+ {"id":"H05","question":"What is retail inflation? Give me the latest figure but I haven't picked a reference month or series.","goal":"clarify","type":"clarified"},
+ {"id":"H06","question":"Could a jump in crude oil prices feed through to headline inflation in India? Explain the pathway and what evidence is missing.","goal":"mechanism","type":"answered"},
+ {"id":"H07","question":"How did the Food and beverages contribution to India's YoY headline inflation change from September to October 2026?","goal":"contribution_change","type":"answered","values":["0.417983"],"period":"2026-10"},
+ {"id":"H08","question":"Reconcile the linked All India Combined rate in March 2014 using the published indices.","goal":"yoy","type":"answered","values":["8.25","8.09"],"period":"2014-03","series":"Back"},
+ {"id":"H09","question":"Give me WPI alongside CPI for October 2026 from the integrated platform.","goal":"unsupported","type":"unsupported"},
+ {"id":"H10","question":"In September 2026 list All India rural and urban headline inflation rates side by side.","goal":"sectors","type":"answered","values":["6.08","4.88"],"period":"2026-09"}
+]

@@ -1,0 +1,7327 @@
+{
+  "scope": "exploratory synthetic control, excluded from primary results",
+  "informative_dev_fraction": "6/240",
+  "budget": 8,
+  "summary": {
+    "targeted": {
+      "correct": 39,
+      "runs": 40,
+      "abstained": 1,
+      "mean_labels": 3.675,
+      "mean_prediction_probes": 118.2
+    },
+    "random": {
+      "correct": 9,
+      "runs": 40,
+      "abstained": 31,
+      "mean_labels": 7.4,
+      "mean_prediction_probes": 0.0
+    }
+  },
+  "runs": [
+    {
+      "seed": 0,
+      "selector": "targeted",
+      "observations": 4,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 144,
+      "first_singleton": 4,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:216",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 33.747421145689096
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:98",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 18.595460643187156
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:64",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -9.289372728189226
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 0,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:216",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 33.747421145689096
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:98",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 18.595460643187156
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:195",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 34.41906081681356
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:230",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -41.55427173918822
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:108",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -33.051903451177765
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:10",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -40.12457065981888
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:67",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 19.932981540586646
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:134",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 109.77006249210403
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:34",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -37.419975804205976
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:0",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -42.901267349960605
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 1,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:34",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -37.419975804205976
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:146",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -56.33857394142354
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:218",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -18.819568452762436
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:207",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -35.396996637095455
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:197",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -12.08172607838427
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:16",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 42.46642197184825
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:67",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 19.932981540586646
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:31",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 132.62270287083396
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:220",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 5.639792509862973
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:217",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -42.4734010731248
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -12.426297738521574
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -12.426297738521574,
+          "predicted": -9.36205029957813,
+          "point_error": 3.064247438943445,
+          "outside_envelope": 3.064247428943445,
+          "predicted_interval": [
+            -9.36205029957813,
+            -9.36205029957813
+          ],
+          "target_interval": [
+            -12.426297748521575,
+            -12.426297728521574
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 2,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:220",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 5.639792509862973
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:217",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -42.4734010731248
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:14",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 84.27499212351502
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:24",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 17.642085138222384
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:22",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -38.003071242988504
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:95",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -53.658740204871215
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:218",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -18.819568452762436
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:46",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 130.64552064115767
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:60",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -13.075370658117237
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:103",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -6.5416716060219375
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 3,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:60",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -13.075370658117237
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:152",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -45.963144173756376
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:140",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 57.85305312299411
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:33",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -15.656615766941917
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:96",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 29.830432052283907
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:239",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 18.94789531493819
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:159",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 12.62571265439485
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:124",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 167.38414629502674
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:60",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -13.075370658117237
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:78",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -28.10638093121034
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -12.426297738521574
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -12.426297738521574,
+          "predicted": -9.36205029957813,
+          "point_error": 3.064247438943445,
+          "outside_envelope": 3.064247428943445,
+          "predicted_interval": [
+            -9.36205029957813,
+            -9.36205029957813
+          ],
+          "target_interval": [
+            -12.426297748521575,
+            -12.426297728521574
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 4,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:60",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -13.075370658117237
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:78",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -28.10638093121034
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:26",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -47.092298510034816
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:187",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -37.619695931249645
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:104",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 87.85868800881912
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:126",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 2.511290522077214
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:40",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 52.85687868492781
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:23",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 67.93033562853947
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:159",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 12.62571265439485
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:65",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -5.162392259942283
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 5,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:159",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 12.62571265439485
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:65",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -5.162392259942283
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:191",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -21.76990562232578
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:92",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 92.54959646997622
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:207",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -35.396996637095455
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:179",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 102.03923200728941
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:221",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -27.976886409006042
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:194",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -47.853091957793794
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "selector": "targeted",
+      "observations": 4,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 144,
+      "first_singleton": 4,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:203",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -12.17919029662282
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:146",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -56.33857394142354
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:235",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -48.79138283801584
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 6,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:203",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -12.17919029662282
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:146",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -56.33857394142354
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:212",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 57.08314215185582
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:20",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 62.52612717836512
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:125",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 48.065794010799664
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:198",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 111.03937227317884
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:67",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 19.932981540586646
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:9",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -51.64807004588769
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "selector": "targeted",
+      "observations": 5,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 192,
+      "first_singleton": 5,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:82",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 128.13329956709256
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:38",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 38.204745567087215
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:146",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -56.33857394142354
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:211",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -2.3574659350877547
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 7,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:82",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 128.13329956709256
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:38",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 38.204745567087215
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:103",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -6.5416716060219375
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:169",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -27.420945001880582
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:12",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 11.713619944525465
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:19",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 65.32162673240782
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:216",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 33.747421145689096
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:142",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 53.61062607630609
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:58",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 21.654676123789773
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:22",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -38.003071242988504
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 8,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:58",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 21.654676123789773
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:95",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -53.658740204871215
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:98",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 18.595460643187156
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:32",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 24.003067992572436
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:50",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 41.449719983686585
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:185",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 36.61528511956196
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:11",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 17.889287707462785
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:22",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -38.003071242988504
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "selector": "targeted",
+      "observations": 4,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 144,
+      "first_singleton": 4,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:118",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -7.75091870648732
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:157",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -46.28964429217943
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:108",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -33.051903451177765
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:184",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -44.983272287452145
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:184",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -44.983272287452145,
+          "predicted": -43.54122810910275,
+          "point_error": 1.4420441783493985,
+          "outside_envelope": 1.4420441683493985,
+          "predicted_interval": [
+            -43.54122810910275,
+            -43.54122810910275
+          ],
+          "target_interval": [
+            -44.983272297452146,
+            -44.983272277452144
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 9,
+      "selector": "random",
+      "observations": 7,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 0,
+      "first_singleton": 7,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:118",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -7.75091870648732
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:157",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -46.28964429217943
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:95",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -53.658740204871215
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:68",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 187.52893351380942
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:35",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -4.876952563103187
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:48",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 27.321939762909064
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:227",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -10.760997980738473
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:227",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -10.760997980738473,
+          "predicted": -8.571799941111157,
+          "point_error": 2.189198039627316,
+          "outside_envelope": 2.189198029627316,
+          "predicted_interval": [
+            -8.571799941111157,
+            -8.571799941111157
+          ],
+          "target_interval": [
+            -10.760997990738474,
+            -10.760997970738472
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:146",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -56.33857394142354
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:222",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 39.496894226919224
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 10,
+      "selector": "random",
+      "observations": 6,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 0,
+      "first_singleton": 6,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:146",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -56.33857394142354
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:8",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -55.8102323588927
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:110",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -1.031344978365989
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:125",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 48.065794010799664
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:151",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -7.048933010948799
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:115",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -21.994819750246986
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:222",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 39.496894226919224
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 11,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:115",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -21.994819750246986
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:222",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 39.496894226919224
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:144",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 32.74322499562214
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:221",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -27.976886409006042
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:201",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 13.508380681773357
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:120",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 40.735975470350525
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:116",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -53.085823758114394
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:133",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -23.027302259530135
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:121",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -30.643986315970416
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:68",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 187.52893351380942
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:227",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -10.760997980738473
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:227",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -10.760997980738473,
+          "predicted": -8.571799941111157,
+          "point_error": 2.189198039627316,
+          "outside_envelope": 2.189198029627316,
+          "predicted_interval": [
+            -8.571799941111157,
+            -8.571799941111157
+          ],
+          "target_interval": [
+            -10.760997990738474,
+            -10.760997970738472
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 12,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:121",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -30.643986315970416
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:68",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 187.52893351380942
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:170",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 41.367491584909224
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:137",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -22.401895706534113
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:174",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 100.86980602844413
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:90",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 49.91892411311427
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:36",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 71.28603018704123
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:100",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -59.382438206428304
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:66",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -7.445545983556867
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:75",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -31.860130667250363
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 13,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:66",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -7.445545983556867
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:75",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -31.860130667250363
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:177",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -4.466526275670047
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:235",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -48.79138283801584
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:178",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -34.10775770338586
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:209",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -36.414288519389096
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:222",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 39.496894226919224
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:233",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -23.67399954716134
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "selector": "targeted",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 336,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:27",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 64.4283771684991
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:158",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 58.81955267546044
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:92",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 92.54959646997622
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:53",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -11.13616673867488
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:50",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 41.449719983686585
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:154",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -41.10178790354016
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:17",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -11.919672416981808
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:10",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -40.12457065981888
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 14,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:27",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 64.4283771684991
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:158",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 58.81955267546044
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:181",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -26.77859520946233
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:196",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 53.67516439976221
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:168",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -9.7317328601921
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:135",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 24.42912236917161
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:64",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -9.289372728189226
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:71",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 95.24410159657172
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "selector": "targeted",
+      "observations": 4,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 144,
+      "first_singleton": 4,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:53",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.13616673867488
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:2",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 132.96439669943746
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:69",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -7.451384182141951
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 15.273537906619428
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 15.273537906619428,
+          "predicted": 20.107703609521433,
+          "point_error": 4.8341657029020055,
+          "outside_envelope": 4.834165692902006,
+          "predicted_interval": [
+            20.107703609521433,
+            20.107703609521433
+          ],
+          "target_interval": [
+            15.273537896619427,
+            15.273537916619429
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 15,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:53",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.13616673867488
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:2",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 132.96439669943746
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:135",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 24.42912236917161
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:191",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -21.76990562232578
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:10",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -40.12457065981888
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:42",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 43.22734517300732
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:239",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 18.94789531493819
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:65",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -5.162392259942283
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "selector": "targeted",
+      "observations": 5,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 192,
+      "first_singleton": 5,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:92",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 92.54959646997622
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:121",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -30.643986315970416
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:79",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 14.078203803494539
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:66",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -7.445545983556867
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 16,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:92",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 92.54959646997622
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:121",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -30.643986315970416
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:125",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 48.065794010799664
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:72",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 143.19996950831788
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:108",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -33.051903451177765
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:58",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 21.654676123789773
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:118",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -7.75091870648732
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:1",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -25.28993459650266
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:133",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -23.027302259530135
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 15.273537906619428
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 15.273537906619428,
+          "predicted": 20.107703609521433,
+          "point_error": 4.8341657029020055,
+          "outside_envelope": 4.834165692902006,
+          "predicted_interval": [
+            20.107703609521433,
+            20.107703609521433
+          ],
+          "target_interval": [
+            15.273537896619427,
+            15.273537916619429
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:218",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -18.819568452762436
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 17,
+      "selector": "random",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 0,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:133",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -23.027302259530135
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 15.273537906619428
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 15.273537906619428,
+          "predicted": 20.107703609521433,
+          "point_error": 4.8341657029020055,
+          "outside_envelope": 4.834165692902006,
+          "predicted_interval": [
+            20.107703609521433,
+            20.107703609521433
+          ],
+          "target_interval": [
+            15.273537896619427,
+            15.273537916619429
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:208",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 3.5350752534403007
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "selector": "targeted",
+      "observations": 6,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 240,
+      "first_singleton": 6,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:46",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 130.64552064115767
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:31",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 132.62270287083396
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:223",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -31.244643738864507
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:58",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 21.654676123789773
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:206",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -25.14347384352903
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 18,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:46",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 130.64552064115767
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:31",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 132.62270287083396
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:171",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 4.761486804075621
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:116",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -53.085823758114394
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:87",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -46.643192418253676
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:63",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 6.758330208906971
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:52",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 33.24003347936346
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:131",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 159.5442114477044
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:173",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -59.01810109579547
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -12.426297738521574
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -12.426297738521574,
+          "predicted": -9.36205029957813,
+          "point_error": 3.064247438943445,
+          "outside_envelope": 3.064247428943445,
+          "predicted_interval": [
+            -9.36205029957813,
+            -9.36205029957813
+          ],
+          "target_interval": [
+            -12.426297748521575,
+            -12.426297728521574
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:231",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 3.8623755816419525
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 19,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:173",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -59.01810109579547
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:11",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 17.889287707462785
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:202",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -38.38632663764834
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:232",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 90.64854622140011
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:134",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 109.77006249210403
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:31",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 132.62270287083396
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:132",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 56.235930446581925
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:53",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.13616673867488
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 20,
+      "selector": "targeted",
+      "observations": 4,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 144,
+      "first_singleton": 4,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:231",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 3.8623755816419525
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:185",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 36.61528511956196
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:148",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 2.210101239592843
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 20,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:231",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 3.8623755816419525
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:185",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 36.61528511956196
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:175",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 17.047563473796167
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:203",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -12.17919029662282
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:198",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 111.03937227317884
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:229",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -12.754954362820492
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:237",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -43.98185668790446
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:38",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 38.204745567087215
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:42",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 43.22734517300732
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:205",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -56.802282434729975
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 21,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:42",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 43.22734517300732
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:108",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -33.051903451177765
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:178",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -34.10775770338586
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:109",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -33.897402866890104
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:165",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -33.150362870053705
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:73",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 40.58941723701843
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:126",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 2.511290522077214
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:222",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 39.496894226919224
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 22,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:232",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 90.64854622140011
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -12.426297738521574
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -12.426297738521574,
+          "predicted": -9.36205029957813,
+          "point_error": 3.064247438943445,
+          "outside_envelope": 3.064247428943445,
+          "predicted_interval": [
+            -9.36205029957813,
+            -9.36205029957813
+          ],
+          "target_interval": [
+            -12.426297748521575,
+            -12.426297728521574
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:181",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -26.77859520946233
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 22,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:232",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 90.64854622140011
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:35",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -4.876952563103187
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:63",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 6.758330208906971
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:6",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -21.961094525896907
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:159",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 12.62571265439485
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:117",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -30.97220730451461
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:49",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 75.36432996187126
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:185",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 36.61528511956196
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 48,
+      "first_singleton": 1,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:199",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 75.5934398213541
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:181",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -26.77859520946233
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 23,
+      "selector": "random",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 0,
+      "first_singleton": 1,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:199",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 75.5934398213541
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:74",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.34487779375557
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 24,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:182",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -41.43416261558923
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:30",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 19.90361357083541
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 24,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:182",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -41.43416261558923
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:98",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 18.595460643187156
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:216",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 33.747421145689096
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:150",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 34.66357210593436
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:46",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 130.64552064115767
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:56",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 111.14989809197304
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:42",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 43.22734517300732
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:51",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -24.06003859084056
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 25,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:96",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 29.830432052283907
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:215",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 54.428985218785876
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 25,
+      "selector": "random",
+      "observations": 6,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 0,
+      "first_singleton": 6,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:96",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 29.830432052283907
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:197",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -12.08172607838427
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:239",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 18.94789531493819
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:217",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -42.4734010731248
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:218",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -18.819568452762436
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 26,
+      "selector": "targeted",
+      "observations": 5,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 192,
+      "first_singleton": 5,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:191",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -21.76990562232578
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:233",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -23.67399954716134
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:217",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -42.4734010731248
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:75",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -31.860130667250363
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -12.426297738521574
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -12.426297738521574,
+          "predicted": -9.36205029957813,
+          "point_error": 3.064247438943445,
+          "outside_envelope": 3.064247428943445,
+          "predicted_interval": [
+            -9.36205029957813,
+            -9.36205029957813
+          ],
+          "target_interval": [
+            -12.426297748521575,
+            -12.426297728521574
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 26,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:191",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -21.76990562232578
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:233",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -23.67399954716134
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:51",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -24.06003859084056
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:169",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -27.420945001880582
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:53",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.13616673867488
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:112",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -43.746000208102075
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:156",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -19.49078469318527
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:142",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 53.61062607630609
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:166",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 106.67116499371328
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:122",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -5.691566210596799
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 27,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:166",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 106.67116499371328
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:122",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -5.691566210596799
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:181",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -26.77859520946233
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:70",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 8.610516036088356
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:74",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.34487779375557
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:50",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 41.449719983686585
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:18",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 8.242482387551986
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:16",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 42.46642197184825
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 28,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:28",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 13.687968144308037
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:191",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -21.76990562232578
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 28,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:28",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 13.687968144308037
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:191",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -21.76990562232578
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:34",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -37.419975804205976
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:141",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 75.51274748407806
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:155",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 63.45343422659493
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:186",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -5.440049312211148
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:47",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 20.363448781426953
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:60",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -13.075370658117237
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:140",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 57.85305312299411
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 15.273537906619428
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 15.273537906619428,
+          "predicted": 20.107703609521433,
+          "point_error": 4.8341657029020055,
+          "outside_envelope": 4.834165692902006,
+          "predicted_interval": [
+            20.107703609521433,
+            20.107703609521433
+          ],
+          "target_interval": [
+            15.273537896619427,
+            15.273537916619429
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:139",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 105.3797133306706
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 29,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:140",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 57.85305312299411
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:19",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 65.32162673240782
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:89",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -45.95749631713393
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:156",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -19.49078469318527
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:220",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 5.639792509862973
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:159",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 12.62571265439485
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:74",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.34487779375557
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:23",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 67.93033562853947
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 30,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:138",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 74.1370516935798
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:207",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -35.396996637095455
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -12.426297738521574
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -12.426297738521574,
+          "predicted": -9.36205029957813,
+          "point_error": 3.064247438943445,
+          "outside_envelope": 3.064247428943445,
+          "predicted_interval": [
+            -9.36205029957813,
+            -9.36205029957813
+          ],
+          "target_interval": [
+            -12.426297748521575,
+            -12.426297728521574
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 30,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:138",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 74.1370516935798
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:207",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -35.396996637095455
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:74",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.34487779375557
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:158",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 58.81955267546044
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:7",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -37.803823749252366
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:163",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 1.9901089733032729
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:172",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -6.236561773890159
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:218",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -18.819568452762436
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 48,
+      "first_singleton": 1,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:121",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -30.643986315970416
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:136",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -47.09634180648228
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 31,
+      "selector": "random",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 0,
+      "first_singleton": 1,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:121",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -30.643986315970416
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:29",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -5.280602987332483
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 32,
+      "selector": "targeted",
+      "observations": 6,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 240,
+      "first_singleton": 6,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:19",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 65.32162673240782
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:238",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 10.451797038043109
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:194",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -47.853091957793794
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:111",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -2.8869934955561227
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:75",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -31.860130667250363
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -12.426297738521574
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -12.426297738521574,
+          "predicted": -9.36205029957813,
+          "point_error": 3.064247438943445,
+          "outside_envelope": 3.064247428943445,
+          "predicted_interval": [
+            -9.36205029957813,
+            -9.36205029957813
+          ],
+          "target_interval": [
+            -12.426297748521575,
+            -12.426297728521574
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 32,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:19",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 65.32162673240782
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:238",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 10.451797038043109
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:55",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -26.13090698595788
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:38",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 38.204745567087215
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:80",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -45.117963402240605
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:182",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -41.43416261558923
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:235",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -48.79138283801584
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:63",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 6.758330208906971
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 33,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:146",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -56.33857394142354
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:42",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 43.22734517300732
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 15.273537906619428
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:106",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 15.273537906619428,
+          "predicted": 20.107703609521433,
+          "point_error": 4.8341657029020055,
+          "outside_envelope": 4.834165692902006,
+          "predicted_interval": [
+            20.107703609521433,
+            20.107703609521433
+          ],
+          "target_interval": [
+            15.273537896619427,
+            15.273537916619429
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 33,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:146",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -56.33857394142354
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:42",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 43.22734517300732
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:163",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 1.9901089733032729
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:60",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -13.075370658117237
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:213",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 62.282856994488924
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:220",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 5.639792509862973
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:72",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 143.19996950831788
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:125",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 48.065794010799664
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 34,
+      "selector": "targeted",
+      "observations": 5,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 192,
+      "first_singleton": 5,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:135",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 24.42912236917161
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:91",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -28.169049152043335
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:200",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -7.077432503159098
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:52",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 33.24003347936346
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 34,
+      "selector": "random",
+      "observations": 7,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 0,
+      "first_singleton": 7,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:135",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 24.42912236917161
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:91",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -28.169049152043335
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:151",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -7.048933010948799
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:7",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -37.803823749252366
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:219",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 67.14277076233526
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:59",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -32.406438031633286
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 35,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:140",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 57.85305312299411
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:24",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 17.642085138222384
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 35,
+      "selector": "random",
+      "observations": 7,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 0,
+      "first_singleton": 7,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:140",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 57.85305312299411
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:85",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -33.23457911079646
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:194",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -47.853091957793794
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:33",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -15.656615766941917
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:195",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 34.41906081681356
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:89",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -45.95749631713393
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:227",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -10.760997980738473
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:227",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -10.760997980738473,
+          "predicted": -8.571799941111157,
+          "point_error": 2.189198039627316,
+          "outside_envelope": 2.189198029627316,
+          "predicted_interval": [
+            -8.571799941111157,
+            -8.571799941111157
+          ],
+          "target_interval": [
+            -10.760997990738474,
+            -10.760997970738472
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 36,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 72,
+      "first_singleton": 2,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:84",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 108.86481823261845
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:105",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 26.90166277248065
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 36,
+      "selector": "random",
+      "observations": 6,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 0,
+      "first_singleton": 6,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:84",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 108.86481823261845
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:14",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 84.27499212351502
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:5",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -7.8490135022867396
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:208",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 3.5350752534403007
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:239",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 18.94789531493819
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -45.034618831255116
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:236",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -45.034618831255116,
+          "predicted": -43.52920092147421,
+          "point_error": 1.5054179097809097,
+          "outside_envelope": 1.5054178997809098,
+          "predicted_interval": [
+            -43.52920092147421,
+            -43.52920092147421
+          ],
+          "target_interval": [
+            -45.03461884125512,
+            -45.034618821255116
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 37,
+      "selector": "targeted",
+      "observations": 4,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 144,
+      "first_singleton": 4,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:174",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 100.86980602844413
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:155",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 63.45343422659493
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:113",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -32.58696512911834
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 128.05104585623948
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:3",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": 128.05104585623948,
+          "predicted": 142.21603319523948,
+          "point_error": 14.164987338999993,
+          "outside_envelope": 14.164987328999992,
+          "predicted_interval": [
+            142.21603319523948,
+            142.21603319523948
+          ],
+          "target_interval": [
+            128.05104584623948,
+            128.0510458662395
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 37,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:174",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 100.86980602844413
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:155",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 63.45343422659493
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:23",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 67.93033562853947
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:160",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -4.372560082432431
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:173",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -59.01810109579547
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:220",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 5.639792509862973
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:196",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 53.67516439976221
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:219",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 67.14277076233526
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 38,
+      "selector": "targeted",
+      "observations": 5,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 192,
+      "first_singleton": 5,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:163",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 1.9901089733032729
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:107",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -9.613596009170788
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:197",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -12.08172607838427
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:64",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -9.289372728189226
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:227",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -10.760997980738473
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:227",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -10.760997980738473,
+          "predicted": -8.571799941111157,
+          "point_error": 2.189198039627316,
+          "outside_envelope": 2.189198029627316,
+          "predicted_interval": [
+            -8.571799941111157,
+            -8.571799941111157
+          ],
+          "target_interval": [
+            -10.760997990738474,
+            -10.760997970738472
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 38,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:163",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 1.9901089733032729
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:107",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -9.613596009170788
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:110",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -1.031344978365989
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:196",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 53.67516439976221
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:188",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 145.7517346768904
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:26",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -47.092298510034816
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:16",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 42.46642197184825
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:95",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -53.658740204871215
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 39,
+      "selector": "targeted",
+      "observations": 3,
+      "candidate": "relative:12:100",
+      "correct": true,
+      "prediction_probes": 96,
+      "first_singleton": 3,
+      "heldout": {
+        "size": 240,
+        "pass": 240,
+        "fail": 0,
+        "inapplicable": 0,
+        "accuracy": 1.0,
+        "mae": 0.0,
+        "max_absolute_error": 0.0,
+        "example_failures": []
+      },
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:53",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.13616673867488
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:67",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": 19.932981540586646
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "shortlist_size": 24,
+          "observed": -12.426297738521574
+        },
+        {
+          "event": "counterexample",
+          "candidate": "relative:3:100",
+          "case": "rare:260501:224",
+          "stratum": "anonymous",
+          "source": {
+            "synthetic": true
+          },
+          "outcome": "fail",
+          "observed": -12.426297738521574,
+          "predicted": -9.36205029957813,
+          "point_error": 3.064247438943445,
+          "outside_envelope": 3.064247428943445,
+          "predicted_interval": [
+            -9.36205029957813,
+            -9.36205029957813
+          ],
+          "target_interval": [
+            -12.426297748521575,
+            -12.426297728521574
+          ]
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": "relative:12:100",
+          "surviving": [
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    },
+    {
+      "seed": 39,
+      "selector": "random",
+      "observations": 8,
+      "candidate": null,
+      "correct": false,
+      "prediction_probes": 0,
+      "first_singleton": null,
+      "heldout": null,
+      "trace": [
+        {
+          "event": "propose",
+          "tier": 0,
+          "candidates": [
+            "relative:3:100",
+            "relative:12:100"
+          ]
+        },
+        {
+          "event": "query",
+          "step": 1,
+          "case": "rare:260501:53",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -11.13616673867488
+        },
+        {
+          "event": "query",
+          "step": 2,
+          "case": "rare:260501:67",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 19.932981540586646
+        },
+        {
+          "event": "query",
+          "step": 3,
+          "case": "rare:260501:100",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -59.382438206428304
+        },
+        {
+          "event": "query",
+          "step": 4,
+          "case": "rare:260501:6",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -21.961094525896907
+        },
+        {
+          "event": "query",
+          "step": 5,
+          "case": "rare:260501:50",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": 41.449719983686585
+        },
+        {
+          "event": "query",
+          "step": 6,
+          "case": "rare:260501:59",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -32.406438031633286
+        },
+        {
+          "event": "query",
+          "step": 7,
+          "case": "rare:260501:107",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -9.613596009170788
+        },
+        {
+          "event": "query",
+          "step": 8,
+          "case": "rare:260501:193",
+          "stratum": "anonymous",
+          "shortlist_size": 0,
+          "observed": -26.436747546243332
+        },
+        {
+          "event": "freeze_selection",
+          "candidate": null,
+          "surviving": [
+            "relative:3:100",
+            "relative:12:100"
+          ],
+          "available_labels": 8
+        }
+      ]
+    }
+  ]
+}

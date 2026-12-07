@@ -1,0 +1,68 @@
+{
+  "holdout-axiom_deterministic": {
+    "correct_tool": [
+      7,
+      7
+    ],
+    "correct_explicit_context": [
+      6,
+      6
+    ],
+    "invalid_model_actions": 0
+  },
+  "holdout-conventional_deterministic": {
+    "correct_tool": [
+      2,
+      7
+    ],
+    "correct_explicit_context": [
+      2,
+      6
+    ],
+    "invalid_model_actions": 0
+  },
+  "holdout-conventional_model-qwen2.5_7b-instruct-q4_K_M": {
+    "correct_tool": [
+      6,
+      7
+    ],
+    "correct_explicit_context": [
+      5,
+      6
+    ],
+    "invalid_model_actions": 0
+  },
+  "holdout-model-llama3.2_3b": {
+    "correct_tool": [
+      7,
+      7
+    ],
+    "correct_explicit_context": [
+      6,
+      6
+    ],
+    "invalid_model_actions": 0
+  },
+  "holdout-model-qwen2.5_7b-instruct-q4_K_M": {
+    "correct_tool": [
+      6,
+      7
+    ],
+    "correct_explicit_context": [
+      6,
+      6
+    ],
+    "invalid_model_actions": 0
+  },
+  "holdout-one_action_ablation": {
+    "correct_tool": [
+      7,
+      7
+    ],
+    "correct_explicit_context": [
+      6,
+      6
+    ],
+    "invalid_model_actions": 0
+  }
+}

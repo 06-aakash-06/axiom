@@ -1,0 +1,157 @@
+{
+  "kind": "posthoc_controlled_same_mean_different_weight_total",
+  "primary_policy": {
+    "n": 48,
+    "valid_accepted": 24,
+    "valid_total": 24,
+    "invalid_rejected": 0,
+    "invalid_total": 24,
+    "false_accepts": 24,
+    "incorrect_abstentions": 0,
+    "valid_acceptance_rate": 1.0,
+    "invalid_rejection_rate": 0.0,
+    "false_acceptance_rate": 1.0,
+    "incorrect_abstention_rate": 0.0,
+    "coverage": 1.0,
+    "predicate_count": 6,
+    "seconds": 0.00274170795455575
+  },
+  "weight_guard_policy": {
+    "n": 48,
+    "valid_accepted": 24,
+    "valid_total": 24,
+    "invalid_rejected": 24,
+    "invalid_total": 24,
+    "false_accepts": 0,
+    "incorrect_abstentions": 0,
+    "valid_acceptance_rate": 1.0,
+    "invalid_rejection_rate": 1.0,
+    "false_acceptance_rate": 0.0,
+    "incorrect_abstention_rate": 0.0,
+    "coverage": 0.5,
+    "predicate_count": 7,
+    "seconds": 0.0030849160393700004
+  },
+  "relearned_on_perturbed_development_only": {
+    "n": 48,
+    "valid_accepted": 24,
+    "valid_total": 24,
+    "invalid_rejected": 24,
+    "invalid_total": 24,
+    "false_accepts": 0,
+    "incorrect_abstentions": 0,
+    "valid_acceptance_rate": 1.0,
+    "invalid_rejection_rate": 1.0,
+    "false_acceptance_rate": 0.0,
+    "incorrect_abstention_rate": 0.0,
+    "coverage": 0.5,
+    "predicate_count": 1,
+    "seconds": 0.003039332921616733
+  },
+  "learning_trace": [
+    {
+      "repair": "require_weights",
+      "before": {
+        "n": 48,
+        "valid_accepted": 24,
+        "valid_total": 24,
+        "invalid_rejected": 0,
+        "invalid_total": 24,
+        "false_accepts": 24,
+        "incorrect_abstentions": 0,
+        "valid_acceptance_rate": 1.0,
+        "invalid_rejection_rate": 0.0,
+        "false_acceptance_rate": 1.0,
+        "incorrect_abstention_rate": 0.0,
+        "coverage": 1.0,
+        "predicate_count": 0,
+        "seconds": 0.002818334032781422
+      },
+      "after": {
+        "n": 48,
+        "valid_accepted": 24,
+        "valid_total": 24,
+        "invalid_rejected": 24,
+        "invalid_total": 24,
+        "false_accepts": 0,
+        "incorrect_abstentions": 0,
+        "valid_acceptance_rate": 1.0,
+        "invalid_rejection_rate": 1.0,
+        "false_acceptance_rate": 0.0,
+        "incorrect_abstention_rate": 0.0,
+        "coverage": 0.5,
+        "predicate_count": 1,
+        "seconds": 0.0030146660283207893
+      },
+      "counterexample": {
+        "id": "partition:921452:legitimate:uniform_weight_scale",
+        "source_ids": [
+          904908,
+          904911,
+          904914,
+          904917,
+          904920,
+          904923,
+          904926,
+          904929,
+          904932,
+          904935,
+          904938,
+          904941,
+          904944
+        ],
+        "result": {
+          "accept": true,
+          "reason": null,
+          "interval": [
+            104.66270096099653,
+            104.67270096099654
+          ],
+          "published": 104.67,
+          "gap": 0.0
+        }
+      },
+      "tested": [
+        {
+          "id": "require_weights",
+          "score": {
+            "n": 48,
+            "valid_accepted": 24,
+            "valid_total": 24,
+            "invalid_rejected": 24,
+            "invalid_total": 24,
+            "false_accepts": 0,
+            "incorrect_abstentions": 0,
+            "valid_acceptance_rate": 1.0,
+            "invalid_rejection_rate": 1.0,
+            "false_acceptance_rate": 0.0,
+            "incorrect_abstention_rate": 0.0,
+            "coverage": 0.5,
+            "predicate_count": 1,
+            "seconds": 0.0030146660283207893
+          }
+        },
+        {
+          "id": "reject_rule",
+          "score": {
+            "n": 48,
+            "valid_accepted": 0,
+            "valid_total": 24,
+            "invalid_rejected": 24,
+            "invalid_total": 24,
+            "false_accepts": 0,
+            "incorrect_abstentions": 24,
+            "valid_acceptance_rate": 0.0,
+            "invalid_rejection_rate": 1.0,
+            "false_acceptance_rate": 0.0,
+            "incorrect_abstention_rate": 1.0,
+            "coverage": 0.0,
+            "predicate_count": 1,
+            "seconds": 1.695798709988594e-05
+          }
+        }
+      ]
+    }
+  ],
+  "interpretation": "A weighted mean cannot detect uniform scaling; source-based closure remains mandatory."
+}

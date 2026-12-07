@@ -1,0 +1,22 @@
+{
+  "name": "verify2_kerala_monthly_essential_search_brinjal",
+  "requested_at_utc": "2026-12-07T14:53:11.100753+00:00",
+  "method": "GET",
+  "source_url": "https://ecostat.kerala.gov.in/dataset/86?search=brinjal",
+  "request_url": "https://ecostat.kerala.gov.in/dataset/86?search=brinjal",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "curl default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://ecostat.kerala.gov.in/dataset/86?search=brinjal",
+  "content_type": "text/html; charset=UTF-8",
+  "response_bytes": 151383,
+  "sha256": "890035e6656babe2b7d9abdc1c555bea74859ac63520f9cd931cb857761fbf0a",
+  "selected_headers": {
+    "Cache-Control": "no-cache, private",
+    "Date": "Mon, 07 Dec 2026 14:53:11 GMT"
+  },
+  "capture": "complete",
+  "sample_path": "samples/verify2_kerala_monthly_essential_search_brinjal.html"
+}

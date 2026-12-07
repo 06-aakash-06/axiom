@@ -1,0 +1,32 @@
+{
+  "name": "nhb3_trivendrum_2026_10_brinjal_varieties",
+  "retrieved_at_utc": "2026-12-07T14:36:47.147257+00:00",
+  "method": "POST",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "query": {
+    "center": "TRIVENDRUM",
+    "center_id": "20",
+    "year": 2026,
+    "month": "10",
+    "crop": "BRINJAL",
+    "crop_id": "115"
+  },
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 43463,
+  "response_sha256_before_redaction": "5105c407ef237de230bba2171e9386f8a1d1a01b129028ef9117443adc846743",
+  "sample_path": "samples/nhb3_trivendrum_2026_10_brinjal_varieties.html",
+  "redacted_sha256": "3a456f2032da70b7252c8898436bb43b72144e790e83c069bba8c8f757b8b40d",
+  "sha256": "3a456f2032da70b7252c8898436bb43b72144e790e83c069bba8c8f757b8b40d",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATE",
+      "__VIEWSTATEGENERATOR",
+      "__EVENTVALIDATION",
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "redacted_hidden_fields_detected": 3,
+    "reason": "ephemeral ASP.NET form state removed from stored sample"
+  }
+}

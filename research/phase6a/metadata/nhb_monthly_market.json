@@ -1,0 +1,31 @@
+{
+  "name": "nhb_monthly_market",
+  "requested_at_utc": "2026-12-07T14:27:34.090043+00:00",
+  "method": "GET",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "request_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 42215,
+  "sha256": "3f1355d735ffd8e1bb0e6d8772723a4faaf38c0d232d583f512b9b22f69c0c85",
+  "sample_path": "samples/nhb_monthly_market.html",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:27:33 GMT",
+    "Cache-Control": "private,no-cache, no-store, must-revalidate, pre-check=0, post-check=0, max-age=2628000, s-maxage=0, public"
+  },
+  "capture": "complete",
+  "response_sha256_before_redaction": "1a8531fab535a3fa6f55bdb24ac328ec351f7b776fe679838edb56e22d6c698c",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "replacement_count": 1,
+    "reason": "ephemeral ASP.NET hidden form state removed from stored sample"
+  },
+  "redacted_sha256": "3f1355d735ffd8e1bb0e6d8772723a4faaf38c0d232d583f512b9b22f69c0c85"
+}

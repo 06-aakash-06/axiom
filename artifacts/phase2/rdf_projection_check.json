@@ -1,0 +1,11 @@
+{
+  "triples": 15,
+  "round_trip_equal": true,
+  "pending_supersession_links": [
+    [
+      "urn:axiom:cpi-rate-reconciliation@2",
+      "urn:axiom:cpi-rate-reconciliation@1"
+    ]
+  ],
+  "purpose": "Lineage and evidence lookup only"
+}

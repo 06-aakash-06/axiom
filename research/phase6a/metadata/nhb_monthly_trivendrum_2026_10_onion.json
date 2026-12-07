@@ -1,0 +1,36 @@
+{
+  "name": "nhb_monthly_trivendrum_2026_10_onion",
+  "retrieved_at_utc": "2026-12-07T14:30:46.805176+00:00",
+  "method": "POST",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "query": {
+    "center": "TRIVENDRUM",
+    "center_code": "20",
+    "year": 2026,
+    "month": "10",
+    "category": "2",
+    "crop_trial": "Onion and Brinjal",
+    "button": "Search",
+    "crop_id": "122",
+    "crop": "ONION"
+  },
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 43391,
+  "response_sha256_before_redaction": "17f3abd81372dc9517b8f92dee7c870d1acfa214824ee3ec9e2903680909bb83",
+  "sample_path": "samples/nhb_monthly_trivendrum_2026_10_onion.html",
+  "redacted_sha256": "28051d9d521f8f43de9ca88f945f4eec860a546fed8a6f342cd7a39d3f706c69",
+  "note": "ASP.NET per-request state fields redacted from saved HTML; live form values retained only in memory.",
+  "sha256": "28051d9d521f8f43de9ca88f945f4eec860a546fed8a6f342cd7a39d3f706c69",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATE",
+      "__VIEWSTATEGENERATOR",
+      "__EVENTVALIDATION",
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "redacted_hidden_fields_detected": 3,
+    "reason": "ephemeral ASP.NET form state removed from stored sample"
+  }
+}

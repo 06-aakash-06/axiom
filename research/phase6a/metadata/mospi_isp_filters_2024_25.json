@@ -1,0 +1,22 @@
+{
+  "name": "mospi_isp_filters_2024_25",
+  "retrieved_at_utc": "2026-12-07T14:41:09.586077+00:00",
+  "method": "GET",
+  "source_url": "https://api.mospi.gov.in/api/isp/getISPFilter",
+  "request_url": "https://api.mospi.gov.in/api/isp/getISPFilter?base_year=2024-25&frequency_code=2",
+  "credential_state": "No credentials or API key supplied",
+  "tls_verification": "Default urllib certificate validation enabled",
+  "timeout_seconds": 20,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://api.mospi.gov.in/api/isp/getISPFilter?base_year=2024-25&frequency_code=2",
+  "content_type": "application/json; charset=utf-8",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:41:26 GMT",
+    "ETag": "W/\"90a-tcu9Pj1zL9i9wTcjSgbzNB5vZ+Y\""
+  },
+  "response_bytes": 2314,
+  "sha256": "7ea303257a99893be184c290a62f03ecdbf1a5b08003f66b33aec9c47f070f1a",
+  "capture": "complete",
+  "sample_path": "samples/mospi_isp_filters_2024_25.json"
+}

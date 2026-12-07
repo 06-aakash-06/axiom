@@ -1,0 +1,30 @@
+{
+  "name": "nhb3_chennai_2025_09_crop_options",
+  "retrieved_at_utc": "2026-12-07T14:36:05.148913+00:00",
+  "method": "POST",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "query": {
+    "center": "CHENNAI",
+    "center_id": "15",
+    "year": 2025,
+    "month": "09"
+  },
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 43316,
+  "response_sha256_before_redaction": "b24c834b7d7e85e8f2ced56621a002270022c7bea4c90ef414355e56fb7181c3",
+  "sample_path": "samples/nhb3_chennai_2025_09_crop_options.html",
+  "redacted_sha256": "0bba53eed3c3c8855b9db7fdce1b261f993109dccf2fbc6e595d952837e93284",
+  "sha256": "0bba53eed3c3c8855b9db7fdce1b261f993109dccf2fbc6e595d952837e93284",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATE",
+      "__VIEWSTATEGENERATOR",
+      "__EVENTVALIDATION",
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "redacted_hidden_fields_detected": 3,
+    "reason": "ephemeral ASP.NET form state removed from stored sample"
+  }
+}

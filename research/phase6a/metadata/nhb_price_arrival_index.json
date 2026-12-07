@@ -1,0 +1,26 @@
+{
+  "name": "nhb_price_arrival_index",
+  "requested_at_utc": "2026-12-07T14:26:18.458599+00:00",
+  "method": "GET",
+  "source_url": "https://www.nhb.gov.in/events/statistics/price-arrival-statistics.html",
+  "request_url": "https://www.nhb.gov.in/events/statistics/price-arrival-statistics.html",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/events/statistics/price-arrival-statistics.html",
+  "content_type": "text/html",
+  "response_bytes": 10350,
+  "sha256": "b3502e96637527c4001e6467f3314ffaf60c190715316f30c6a9366fc05585e4",
+  "sample_path": "samples/nhb_price_arrival_index.html",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:26:18 GMT",
+    "Last-Modified": "Wed, 12 Dec 2012 05:44:22 GMT",
+    "ETag": "\"0ff6bbc2bd8cd1:0\"",
+    "Cache-Control": "max-age=1209600,no-cache, no-store, must-revalidate, pre-check=0, post-check=0, max-age=2628000, s-maxage=0, public"
+  },
+  "capture": "complete",
+  "response_sha256_before_redaction": "b3502e96637527c4001e6467f3314ffaf60c190715316f30c6a9366fc05585e4",
+  "redacted_sha256": "b3502e96637527c4001e6467f3314ffaf60c190715316f30c6a9366fc05585e4"
+}

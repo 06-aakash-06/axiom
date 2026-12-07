@@ -1,0 +1,21 @@
+{
+  "name": "ogd_agmarknet_api_no_key",
+  "requested_at_utc": "2026-12-07T14:25:43.281362+00:00",
+  "method": "GET",
+  "source_url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070",
+  "request_url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=5&offset=0&filters%5BState%5D=Tamil+Nadu&filters%5BCommodity%5D=Onion",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 400,
+  "final_url": "https://api.data.gov.in/resource/9ef84268-d588-465a-a308-a864a43d0070?format=json&limit=5&offset=0&filters%5BState%5D=Tamil+Nadu&filters%5BCommodity%5D=Onion",
+  "content_type": "application/json",
+  "response_bytes": 46,
+  "sha256": "ef57418d0f0a24d74c66abc6872c2dfccc748e4b9dc39ab380c96bb5813d75e3",
+  "sample_path": "samples/ogd_agmarknet_api_no_key.json",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:25:43 GMT"
+  },
+  "capture": "complete"
+}

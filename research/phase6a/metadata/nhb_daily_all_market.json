@@ -1,0 +1,31 @@
+{
+  "name": "nhb_daily_all_market",
+  "requested_at_utc": "2026-12-07T14:27:33.540959+00:00",
+  "method": "GET",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/categorywiseallvarietyreport.aspx",
+  "request_url": "https://www.nhb.gov.in/OnlineClient/categorywiseallvarietyreport.aspx",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/categorywiseallvarietyreport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 41665,
+  "sha256": "e1fc42e29c38015dd806ffcdc55ed2d057b6da353b1cdf48c9c6c50f5a3b811d",
+  "sample_path": "samples/nhb_daily_all_market.html",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:27:33 GMT",
+    "Cache-Control": "private,no-cache, no-store, must-revalidate, pre-check=0, post-check=0, max-age=2628000, s-maxage=0, public"
+  },
+  "capture": "complete",
+  "response_sha256_before_redaction": "9002149e7f5b5ef4e2db17b78c56ad8748ffbd33e8ab14b18bdf1d53a34984d5",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "replacement_count": 1,
+    "reason": "ephemeral ASP.NET hidden form state removed from stored sample"
+  },
+  "redacted_sha256": "e1fc42e29c38015dd806ffcdc55ed2d057b6da353b1cdf48c9c6c50f5a3b811d"
+}

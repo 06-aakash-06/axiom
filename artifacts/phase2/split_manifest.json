@@ -1,0 +1,66 @@
+{
+  "design": {
+    "dev": [
+      "2026-01",
+      "2026-07",
+      1,
+      25,
+      8
+    ],
+    "test": [
+      "2026-08",
+      "2026-10",
+      26,
+      37,
+      18
+    ]
+  },
+  "lags": [
+    1,
+    2,
+    3,
+    4,
+    6,
+    9,
+    12
+  ],
+  "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+  "synthetic_seeds": {
+    "dev": 6127,
+    "test": 9281
+  },
+  "files": {
+    "official_temporal.dev.jsonl": {
+      "count": 1008,
+      "sha256": "1aa4479b917be259c412d860f2af63b9439ee924a64b6cb03ff2affa17323970"
+    },
+    "official_hierarchy.dev.jsonl": {
+      "count": 840,
+      "sha256": "f1831e2ca0cfbedb9e93e5ff916dc03019b828c5539067112f4c1df46070c9a1"
+    },
+    "synthetic_temporal.dev.jsonl": {
+      "count": 240,
+      "sha256": "d253c98856c5414981a6056d8edf362e96678cbbfea3b9b3b80397066cfc84d6"
+    },
+    "synthetic_hierarchy.dev.jsonl": {
+      "count": 240,
+      "sha256": "2139bcfd738df082f671e3d97e5d6381aaf43faa4169ba071a866ab90b66cf67"
+    },
+    "official_temporal.test.jsonl": {
+      "count": 918,
+      "sha256": "1ab95312857132aaceeee40d34fe918d737b9564a67944db4abe0b5269059d1c"
+    },
+    "official_hierarchy.test.jsonl": {
+      "count": 756,
+      "sha256": "a8ccc66bf9fa676e96dc094c881e8112fcb4dc005d63f9738ebc8b99e842e741"
+    },
+    "synthetic_temporal.test.jsonl": {
+      "count": 240,
+      "sha256": "b28a2f2ea78e176f1252fb38293184cb83808eb43ff56fec045c06f223d9b020"
+    },
+    "synthetic_hierarchy.test.jsonl": {
+      "count": 240,
+      "sha256": "4d612da2c63769db4b52838df6601b0fcd28cd96a83e4763082c428a19cb5db7"
+    }
+  }
+}

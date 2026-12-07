@@ -1,0 +1,26 @@
+{
+  "name": "nhb_area_production_index",
+  "requested_at_utc": "2026-12-07T14:26:18.767326+00:00",
+  "method": "GET",
+  "source_url": "https://nhb.gov.in/statistics/area-production-statistics.html",
+  "request_url": "https://nhb.gov.in/statistics/area-production-statistics.html",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://nhb.gov.in/statistics/area-production-statistics.html",
+  "content_type": "text/html",
+  "response_bytes": 13939,
+  "sha256": "1e25b4d5ebb549119d0e6bd60694bccf8a3abede074549ffce5c5037156e7f1b",
+  "sample_path": "samples/nhb_area_production_index.html",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:26:18 GMT",
+    "Last-Modified": "Wed, 12 Dec 2012 07:51:58 GMT",
+    "ETag": "\"0e3c08f3dd8cd1:0\"",
+    "Cache-Control": "max-age=1209600,no-cache, no-store, must-revalidate, pre-check=0, post-check=0, max-age=2628000, s-maxage=0, public"
+  },
+  "capture": "complete",
+  "response_sha256_before_redaction": "1e25b4d5ebb549119d0e6bd60694bccf8a3abede074549ffce5c5037156e7f1b",
+  "redacted_sha256": "1e25b4d5ebb549119d0e6bd60694bccf8a3abede074549ffce5c5037156e7f1b"
+}

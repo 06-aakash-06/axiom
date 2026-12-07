@@ -1,0 +1,38 @@
+{
+  "official_temporal": {
+    "reviewed_candidate": "relative:12:100",
+    "evidence": [
+      {
+        "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf#page=16",
+        "snapshot_path": "data/raw/publications/launch.pdf",
+        "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+        "page": 16,
+        "section": "CPI launch FAQ",
+        "found_text": "Inflation is calculated as the year-on-year percentage change in CPI. 𝐼 −𝐼 Inflation Rate (%) = 𝑡𝐼 𝑡−12 × 100"
+      },
+      {
+        "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf#page=4",
+        "snapshot_path": "data/raw/publications/october.pdf",
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "page": 4,
+        "section": "Rounding note",
+        "found_text": "actual index values without rounding off. However, the indices published are rounded off to two decimal places. Therefore, higher-level indices,"
+      }
+    ],
+    "basis": "The official release specifies year-over-year comparison and unrounded input. The standard percentage change is the compatible interpretation tested on the blocked holdout."
+  },
+  "official_hierarchy": {
+    "reviewed_candidate": "weighted_mean",
+    "evidence": [
+      {
+        "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf#page=60",
+        "snapshot_path": "data/raw/publications/methodology.pdf",
+        "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+        "page": 60,
+        "section": "Expert Group §§4.6.2.4–5",
+        "found_text": "4.6.2.4 In practice, higher-level CPI indices are compiled as the weighted arithmetic mean of item-level indices, using expenditure shares as"
+      }
+    ],
+    "basis": "Method text specifies a weighted arithmetic mean for higher-level aggregation."
+  }
+}

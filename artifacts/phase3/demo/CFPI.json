@@ -1,0 +1,62 @@
+{
+  "schema_version": 1,
+  "claim": {
+    "operation": "fact",
+    "period": "2026-10",
+    "geography": "All India",
+    "sector": "Combined",
+    "category": "CFPI",
+    "measure": "yoy",
+    "series": "Current",
+    "comparison_period": null,
+    "base_year": 2024,
+    "unit": "percent_yoy"
+  },
+  "rule": {
+    "key": "official-observation@1",
+    "mode": "publisher_passthrough",
+    "expression": "published value"
+  },
+  "operands": [
+    {
+      "kind": "edition",
+      "id": "2026-11-12|2026-10|All India|Combined|CFPI",
+      "period": "2026-10",
+      "category": "CFPI",
+      "geography": "All India",
+      "sector": "Combined",
+      "series": "Current",
+      "base_year": 2024,
+      "status": "provisional",
+      "vintage": "2026-11-12",
+      "vintage_kind": "as_issued",
+      "index_centi": 11323,
+      "yoy_centi": 894,
+      "source": {
+        "path": "data/raw/publications/october.pdf",
+        "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+        "page": 1,
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "section": "Key Statistics, national table"
+      }
+    }
+  ],
+  "documents": [],
+  "result": {
+    "published": "8.940000"
+  },
+  "applicability": {
+    "status": "passed",
+    "snapshot_rule": "official-observation@1",
+    "operands": 1,
+    "publication_bases": [
+      "as_issued"
+    ]
+  },
+  "precision_limitation": "This is the published statistic for the pinned source.",
+  "verification": {
+    "verified": true,
+    "source_operands": 1,
+    "verification_mode": "publisher_passthrough"
+  }
+}

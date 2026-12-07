@@ -1,0 +1,113 @@
+{
+  "schema_version": 1,
+  "claim": {
+    "operation": "comparison",
+    "period": "2026-05",
+    "geography": "All India",
+    "sector": "Combined",
+    "category": "GENERAL",
+    "measure": "yoy",
+    "series": "Current",
+    "comparison_period": "2026-03",
+    "base_year": 2024,
+    "unit": "percentage_point"
+  },
+  "rule": {
+    "key": "axiom:cpi-yoy-comparison@1",
+    "expression": {
+      "formula": "published YoY percent A minus published YoY percent B"
+    },
+    "mode": "sandbox",
+    "event": "ff2febd61caf7b5ac28206088ae0d5ed1fe3583823718c4aef495555346ec088",
+    "spec_sha256": "085413434a5364c41d609a65fed1b99faf0337c0980427d355db5786881051b5"
+  },
+  "operands": [
+    {
+      "kind": "api",
+      "id": 1110906,
+      "period": "2026-05",
+      "category": "GENERAL",
+      "geography": "All India",
+      "sector": "Combined",
+      "series": "Current",
+      "base_year": 2024,
+      "status": "final",
+      "vintage": "2026-12-04T15:08:19.300100+00:00",
+      "vintage_kind": "snapshot_retrieved_at",
+      "index_centi": 10591,
+      "yoy_centi": 393,
+      "weight": "100",
+      "source": {
+        "path": "data/raw/cpi/current/2026-05/division/0001.json.gz",
+        "row": 3,
+        "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=5&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+        "sha256": "52396f908e1e5cfa7a32448d2fa06abe9439721463e42e2f20b509df6385c3f4"
+      }
+    },
+    {
+      "kind": "api",
+      "id": 973298,
+      "period": "2026-03",
+      "category": "GENERAL",
+      "geography": "All India",
+      "sector": "Combined",
+      "series": "Current",
+      "base_year": 2024,
+      "status": "final",
+      "vintage": "2026-12-04T15:07:09.719999+00:00",
+      "vintage_kind": "snapshot_retrieved_at",
+      "index_centi": 10484,
+      "yoy_centi": 340,
+      "weight": "100",
+      "source": {
+        "path": "data/raw/cpi/current/2026-03/division/0001.json.gz",
+        "row": 3,
+        "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=3&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+        "sha256": "7669b7b70b95d55b19b2ab977003d6c608dd01fe95ad1e7841d91b875710d5c3"
+      }
+    }
+  ],
+  "documents": [
+    {
+      "path": "data/raw/publications/june_official.html",
+      "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2284125&reg=48&lang=1",
+      "page": null,
+      "sha256": "745a29ee0ec7a2be81c3a1dcf6ce7aa51de8d1c535b88265148a584ccbb09c3e"
+    },
+    {
+      "path": "data/raw/publications/april.pdf",
+      "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/may/doc2026512869001.pdf",
+      "page": null,
+      "sha256": "da2387569f1b91531ab45bec9c36cb3d771546fa340b9ac074c0e31b413c414b"
+    },
+    {
+      "path": "data/raw/publications/launch.pdf",
+      "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+      "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+    },
+    {
+      "path": "data/raw/publications/october.pdf",
+      "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+    }
+  ],
+  "result": {
+    "first": "3.930000",
+    "second": "3.400000",
+    "first_minus_second": "0.530000"
+  },
+  "applicability": {
+    "status": "passed",
+    "snapshot_rule": "axiom:cpi-yoy-comparison@1",
+    "operands": 2,
+    "publication_bases": [
+      "snapshot_retrieved_at"
+    ]
+  },
+  "precision_limitation": "Difference between two published YoY rates. The output is in percentage points.",
+  "verification": {
+    "verified": true,
+    "source_operands": 2,
+    "verification_mode": "sandbox"
+  }
+}

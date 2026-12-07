@@ -1,0 +1,914 @@
+[
+  {
+    "query": {
+      "center": "CHENNAI",
+      "center_code": "15",
+      "year": 2025,
+      "month": "09",
+      "category": "2",
+      "crop_trial": "Onion and Brinjal",
+      "button": "Search"
+    },
+    "status": 200,
+    "crop_options": [
+      {
+        "value": "0",
+        "label": "Select Crop"
+      },
+      {
+        "value": "114",
+        "label": "BITTER GOURD"
+      },
+      {
+        "value": "115",
+        "label": "BRINJAL"
+      },
+      {
+        "value": "284",
+        "label": "Brinjal (GI Product)"
+      },
+      {
+        "value": "116",
+        "label": "CABBAGE"
+      },
+      {
+        "value": "117",
+        "label": "CAULIFLOWER"
+      },
+      {
+        "value": "118",
+        "label": "GARLIC"
+      },
+      {
+        "value": "119",
+        "label": "GINGER"
+      },
+      {
+        "value": "120",
+        "label": "GREEN CHILLY"
+      },
+      {
+        "value": "121",
+        "label": "OKRA"
+      },
+      {
+        "value": "122",
+        "label": "ONION"
+      },
+      {
+        "value": "123",
+        "label": "PEAS"
+      },
+      {
+        "value": "283",
+        "label": "Pointed Gourd"
+      },
+      {
+        "value": "124",
+        "label": "POTATO"
+      },
+      {
+        "value": "282",
+        "label": "Spine Gourd"
+      },
+      {
+        "value": "79",
+        "label": "TOMATO"
+      }
+    ],
+    "outcomes": [
+      {
+        "query": {
+          "center": "CHENNAI",
+          "center_code": "15",
+          "year": 2025,
+          "month": "09",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "122",
+          "crop": "ONION"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      },
+      {
+        "query": {
+          "center": "CHENNAI",
+          "center_code": "15",
+          "year": 2025,
+          "month": "09",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "115",
+          "crop": "BRINJAL"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      }
+    ]
+  },
+  {
+    "query": {
+      "center": "CHENNAI",
+      "center_code": "15",
+      "year": 2025,
+      "month": "10",
+      "category": "2",
+      "crop_trial": "Onion and Brinjal",
+      "button": "Search"
+    },
+    "status": 200,
+    "crop_options": [
+      {
+        "value": "0",
+        "label": "Select Crop"
+      },
+      {
+        "value": "114",
+        "label": "BITTER GOURD"
+      },
+      {
+        "value": "115",
+        "label": "BRINJAL"
+      },
+      {
+        "value": "284",
+        "label": "Brinjal (GI Product)"
+      },
+      {
+        "value": "116",
+        "label": "CABBAGE"
+      },
+      {
+        "value": "117",
+        "label": "CAULIFLOWER"
+      },
+      {
+        "value": "118",
+        "label": "GARLIC"
+      },
+      {
+        "value": "119",
+        "label": "GINGER"
+      },
+      {
+        "value": "120",
+        "label": "GREEN CHILLY"
+      },
+      {
+        "value": "121",
+        "label": "OKRA"
+      },
+      {
+        "value": "122",
+        "label": "ONION"
+      },
+      {
+        "value": "123",
+        "label": "PEAS"
+      },
+      {
+        "value": "283",
+        "label": "Pointed Gourd"
+      },
+      {
+        "value": "124",
+        "label": "POTATO"
+      },
+      {
+        "value": "282",
+        "label": "Spine Gourd"
+      },
+      {
+        "value": "79",
+        "label": "TOMATO"
+      }
+    ],
+    "outcomes": [
+      {
+        "query": {
+          "center": "CHENNAI",
+          "center_code": "15",
+          "year": 2025,
+          "month": "10",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "122",
+          "crop": "ONION"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      },
+      {
+        "query": {
+          "center": "CHENNAI",
+          "center_code": "15",
+          "year": 2025,
+          "month": "10",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "115",
+          "crop": "BRINJAL"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      }
+    ]
+  },
+  {
+    "query": {
+      "center": "CHENNAI",
+      "center_code": "15",
+      "year": 2026,
+      "month": "09",
+      "category": "2",
+      "crop_trial": "Onion and Brinjal",
+      "button": "Search"
+    },
+    "status": 200,
+    "crop_options": [
+      {
+        "value": "0",
+        "label": "Select Crop"
+      },
+      {
+        "value": "114",
+        "label": "BITTER GOURD"
+      },
+      {
+        "value": "115",
+        "label": "BRINJAL"
+      },
+      {
+        "value": "284",
+        "label": "Brinjal (GI Product)"
+      },
+      {
+        "value": "116",
+        "label": "CABBAGE"
+      },
+      {
+        "value": "117",
+        "label": "CAULIFLOWER"
+      },
+      {
+        "value": "118",
+        "label": "GARLIC"
+      },
+      {
+        "value": "119",
+        "label": "GINGER"
+      },
+      {
+        "value": "120",
+        "label": "GREEN CHILLY"
+      },
+      {
+        "value": "121",
+        "label": "OKRA"
+      },
+      {
+        "value": "122",
+        "label": "ONION"
+      },
+      {
+        "value": "123",
+        "label": "PEAS"
+      },
+      {
+        "value": "283",
+        "label": "Pointed Gourd"
+      },
+      {
+        "value": "124",
+        "label": "POTATO"
+      },
+      {
+        "value": "282",
+        "label": "Spine Gourd"
+      },
+      {
+        "value": "79",
+        "label": "TOMATO"
+      }
+    ],
+    "outcomes": [
+      {
+        "query": {
+          "center": "CHENNAI",
+          "center_code": "15",
+          "year": 2026,
+          "month": "09",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "122",
+          "crop": "ONION"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      },
+      {
+        "query": {
+          "center": "CHENNAI",
+          "center_code": "15",
+          "year": 2026,
+          "month": "09",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "115",
+          "crop": "BRINJAL"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      }
+    ]
+  },
+  {
+    "query": {
+      "center": "CHENNAI",
+      "center_code": "15",
+      "year": 2026,
+      "month": "10",
+      "category": "2",
+      "crop_trial": "Onion and Brinjal",
+      "button": "Search"
+    },
+    "status": 200,
+    "crop_options": [
+      {
+        "value": "0",
+        "label": "Select Crop"
+      },
+      {
+        "value": "114",
+        "label": "BITTER GOURD"
+      },
+      {
+        "value": "115",
+        "label": "BRINJAL"
+      },
+      {
+        "value": "284",
+        "label": "Brinjal (GI Product)"
+      },
+      {
+        "value": "116",
+        "label": "CABBAGE"
+      },
+      {
+        "value": "117",
+        "label": "CAULIFLOWER"
+      },
+      {
+        "value": "118",
+        "label": "GARLIC"
+      },
+      {
+        "value": "119",
+        "label": "GINGER"
+      },
+      {
+        "value": "120",
+        "label": "GREEN CHILLY"
+      },
+      {
+        "value": "121",
+        "label": "OKRA"
+      },
+      {
+        "value": "122",
+        "label": "ONION"
+      },
+      {
+        "value": "123",
+        "label": "PEAS"
+      },
+      {
+        "value": "283",
+        "label": "Pointed Gourd"
+      },
+      {
+        "value": "124",
+        "label": "POTATO"
+      },
+      {
+        "value": "282",
+        "label": "Spine Gourd"
+      },
+      {
+        "value": "79",
+        "label": "TOMATO"
+      }
+    ],
+    "outcomes": [
+      {
+        "query": {
+          "center": "CHENNAI",
+          "center_code": "15",
+          "year": 2026,
+          "month": "10",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "122",
+          "crop": "ONION"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      },
+      {
+        "query": {
+          "center": "CHENNAI",
+          "center_code": "15",
+          "year": 2026,
+          "month": "10",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "115",
+          "crop": "BRINJAL"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      }
+    ]
+  },
+  {
+    "query": {
+      "center": "TRIVENDRUM",
+      "center_code": "20",
+      "year": 2025,
+      "month": "09",
+      "category": "2",
+      "crop_trial": "Onion and Brinjal",
+      "button": "Search"
+    },
+    "status": 200,
+    "crop_options": [
+      {
+        "value": "0",
+        "label": "Select Crop"
+      },
+      {
+        "value": "114",
+        "label": "BITTER GOURD"
+      },
+      {
+        "value": "115",
+        "label": "BRINJAL"
+      },
+      {
+        "value": "284",
+        "label": "Brinjal (GI Product)"
+      },
+      {
+        "value": "116",
+        "label": "CABBAGE"
+      },
+      {
+        "value": "117",
+        "label": "CAULIFLOWER"
+      },
+      {
+        "value": "118",
+        "label": "GARLIC"
+      },
+      {
+        "value": "119",
+        "label": "GINGER"
+      },
+      {
+        "value": "120",
+        "label": "GREEN CHILLY"
+      },
+      {
+        "value": "121",
+        "label": "OKRA"
+      },
+      {
+        "value": "122",
+        "label": "ONION"
+      },
+      {
+        "value": "123",
+        "label": "PEAS"
+      },
+      {
+        "value": "283",
+        "label": "Pointed Gourd"
+      },
+      {
+        "value": "124",
+        "label": "POTATO"
+      },
+      {
+        "value": "282",
+        "label": "Spine Gourd"
+      },
+      {
+        "value": "79",
+        "label": "TOMATO"
+      }
+    ],
+    "outcomes": [
+      {
+        "query": {
+          "center": "TRIVENDRUM",
+          "center_code": "20",
+          "year": 2025,
+          "month": "09",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "122",
+          "crop": "ONION"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      },
+      {
+        "query": {
+          "center": "TRIVENDRUM",
+          "center_code": "20",
+          "year": 2025,
+          "month": "09",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "115",
+          "crop": "BRINJAL"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      }
+    ]
+  },
+  {
+    "query": {
+      "center": "TRIVENDRUM",
+      "center_code": "20",
+      "year": 2025,
+      "month": "10",
+      "category": "2",
+      "crop_trial": "Onion and Brinjal",
+      "button": "Search"
+    },
+    "status": 200,
+    "crop_options": [
+      {
+        "value": "0",
+        "label": "Select Crop"
+      },
+      {
+        "value": "114",
+        "label": "BITTER GOURD"
+      },
+      {
+        "value": "115",
+        "label": "BRINJAL"
+      },
+      {
+        "value": "284",
+        "label": "Brinjal (GI Product)"
+      },
+      {
+        "value": "116",
+        "label": "CABBAGE"
+      },
+      {
+        "value": "117",
+        "label": "CAULIFLOWER"
+      },
+      {
+        "value": "118",
+        "label": "GARLIC"
+      },
+      {
+        "value": "119",
+        "label": "GINGER"
+      },
+      {
+        "value": "120",
+        "label": "GREEN CHILLY"
+      },
+      {
+        "value": "121",
+        "label": "OKRA"
+      },
+      {
+        "value": "122",
+        "label": "ONION"
+      },
+      {
+        "value": "123",
+        "label": "PEAS"
+      },
+      {
+        "value": "283",
+        "label": "Pointed Gourd"
+      },
+      {
+        "value": "124",
+        "label": "POTATO"
+      },
+      {
+        "value": "282",
+        "label": "Spine Gourd"
+      },
+      {
+        "value": "79",
+        "label": "TOMATO"
+      }
+    ],
+    "outcomes": [
+      {
+        "query": {
+          "center": "TRIVENDRUM",
+          "center_code": "20",
+          "year": 2025,
+          "month": "10",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "122",
+          "crop": "ONION"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      },
+      {
+        "query": {
+          "center": "TRIVENDRUM",
+          "center_code": "20",
+          "year": 2025,
+          "month": "10",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "115",
+          "crop": "BRINJAL"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      }
+    ]
+  },
+  {
+    "query": {
+      "center": "TRIVENDRUM",
+      "center_code": "20",
+      "year": 2026,
+      "month": "09",
+      "category": "2",
+      "crop_trial": "Onion and Brinjal",
+      "button": "Search"
+    },
+    "status": 200,
+    "crop_options": [
+      {
+        "value": "0",
+        "label": "Select Crop"
+      },
+      {
+        "value": "114",
+        "label": "BITTER GOURD"
+      },
+      {
+        "value": "115",
+        "label": "BRINJAL"
+      },
+      {
+        "value": "284",
+        "label": "Brinjal (GI Product)"
+      },
+      {
+        "value": "116",
+        "label": "CABBAGE"
+      },
+      {
+        "value": "117",
+        "label": "CAULIFLOWER"
+      },
+      {
+        "value": "118",
+        "label": "GARLIC"
+      },
+      {
+        "value": "119",
+        "label": "GINGER"
+      },
+      {
+        "value": "120",
+        "label": "GREEN CHILLY"
+      },
+      {
+        "value": "121",
+        "label": "OKRA"
+      },
+      {
+        "value": "122",
+        "label": "ONION"
+      },
+      {
+        "value": "123",
+        "label": "PEAS"
+      },
+      {
+        "value": "283",
+        "label": "Pointed Gourd"
+      },
+      {
+        "value": "124",
+        "label": "POTATO"
+      },
+      {
+        "value": "282",
+        "label": "Spine Gourd"
+      },
+      {
+        "value": "79",
+        "label": "TOMATO"
+      }
+    ],
+    "outcomes": [
+      {
+        "query": {
+          "center": "TRIVENDRUM",
+          "center_code": "20",
+          "year": 2026,
+          "month": "09",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "122",
+          "crop": "ONION"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      },
+      {
+        "query": {
+          "center": "TRIVENDRUM",
+          "center_code": "20",
+          "year": 2026,
+          "month": "09",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "115",
+          "crop": "BRINJAL"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      }
+    ]
+  },
+  {
+    "query": {
+      "center": "TRIVENDRUM",
+      "center_code": "20",
+      "year": 2026,
+      "month": "10",
+      "category": "2",
+      "crop_trial": "Onion and Brinjal",
+      "button": "Search"
+    },
+    "status": 200,
+    "crop_options": [
+      {
+        "value": "0",
+        "label": "Select Crop"
+      },
+      {
+        "value": "114",
+        "label": "BITTER GOURD"
+      },
+      {
+        "value": "115",
+        "label": "BRINJAL"
+      },
+      {
+        "value": "284",
+        "label": "Brinjal (GI Product)"
+      },
+      {
+        "value": "116",
+        "label": "CABBAGE"
+      },
+      {
+        "value": "117",
+        "label": "CAULIFLOWER"
+      },
+      {
+        "value": "118",
+        "label": "GARLIC"
+      },
+      {
+        "value": "119",
+        "label": "GINGER"
+      },
+      {
+        "value": "120",
+        "label": "GREEN CHILLY"
+      },
+      {
+        "value": "121",
+        "label": "OKRA"
+      },
+      {
+        "value": "122",
+        "label": "ONION"
+      },
+      {
+        "value": "123",
+        "label": "PEAS"
+      },
+      {
+        "value": "283",
+        "label": "Pointed Gourd"
+      },
+      {
+        "value": "124",
+        "label": "POTATO"
+      },
+      {
+        "value": "282",
+        "label": "Spine Gourd"
+      },
+      {
+        "value": "79",
+        "label": "TOMATO"
+      }
+    ],
+    "outcomes": [
+      {
+        "query": {
+          "center": "TRIVENDRUM",
+          "center_code": "20",
+          "year": 2026,
+          "month": "10",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "122",
+          "crop": "ONION"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      },
+      {
+        "query": {
+          "center": "TRIVENDRUM",
+          "center_code": "20",
+          "year": 2026,
+          "month": "10",
+          "category": "2",
+          "crop_trial": "Onion and Brinjal",
+          "button": "Search",
+          "crop_id": "115",
+          "crop": "BRINJAL"
+        },
+        "status": 200,
+        "tables": 8,
+        "has_empty_message": false,
+        "response_sample": "btnSearch\" value=\"Search\" onclick=\"javascript:WebForm_DoPostBackWithOptions(new WebForm_PostBackOptions(&quot;ctl00$ContentPlaceHolder1$btnSearch&quot;, &quot;&quot;, true, &quot;&quot;, &quot;&quot;, false, false))\" id=\"ContentPlaceHolder1_btnSearch\" />\r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp; \r\n                                                                                                        &nbsp;&nbsp;\r\n                                                                                        "
+      }
+    ]
+  }
+]

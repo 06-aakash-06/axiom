@@ -1,0 +1,34 @@
+{
+  "name": "nhb3_chennai_2026_09_brinjal_variety_11",
+  "retrieved_at_utc": "2026-12-07T14:36:20.996254+00:00",
+  "method": "POST",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "query": {
+    "center": "CHENNAI",
+    "center_id": "15",
+    "year": 2026,
+    "month": "09",
+    "crop": "BRINJAL",
+    "crop_id": "115",
+    "variety": "BRINJAL LONG",
+    "variety_id": "11"
+  },
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 43395,
+  "response_sha256_before_redaction": "d685b1b85f96d11752b8715040a48505ac0bb1c4b7f0f853db0ffdbdc68c746e",
+  "sample_path": "samples/nhb3_chennai_2026_09_brinjal_variety_11.html",
+  "redacted_sha256": "246c0796a717470e59a85dccf197d7d6ed2019e69f3b782183614a1d4504c204",
+  "sha256": "246c0796a717470e59a85dccf197d7d6ed2019e69f3b782183614a1d4504c204",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATE",
+      "__VIEWSTATEGENERATOR",
+      "__EVENTVALIDATION",
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "redacted_hidden_fields_detected": 3,
+    "reason": "ephemeral ASP.NET form state removed from stored sample"
+  }
+}

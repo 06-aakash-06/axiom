@@ -1,0 +1,22 @@
+{
+  "name": "verified_kerala_monthly_essential_dataset_page4",
+  "requested_at_utc": "2026-12-07T14:49:43.490873+00:00",
+  "method": "GET",
+  "source_url": "https://ecostat.kerala.gov.in/dataset/86?page=4",
+  "request_url": "https://ecostat.kerala.gov.in/dataset/86?page=4",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "curl default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://ecostat.kerala.gov.in/dataset/86?page=4",
+  "content_type": "text/html; charset=UTF-8",
+  "response_bytes": 176577,
+  "sha256": "4ff8f1514882f85159f2f4b9dfb95eb24ec319dca7711fcb4587483256a2cbef",
+  "selected_headers": {
+    "Cache-Control": "no-cache, private",
+    "Date": "Mon, 07 Dec 2026 14:49:43 GMT"
+  },
+  "capture": "complete",
+  "sample_path": "samples/verified_kerala_monthly_essential_dataset_page4.html"
+}

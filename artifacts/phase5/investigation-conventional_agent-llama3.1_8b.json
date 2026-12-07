@@ -1,0 +1,849 @@
+{
+  "route": "conventional_agent",
+  "model": "llama3.1:8b",
+  "runs": [
+    {
+      "id": "OBJ01",
+      "route": "conventional_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 1,
+      "tool_calls": 6,
+      "redundant_calls": 5,
+      "tool_failures": 0,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 4764,
+      "output_tokens": 559,
+      "billed_usd": 0.0,
+      "elapsed_s": 39.965,
+      "verified_numbers": [
+        "0.550000",
+        "5.540000",
+        "6.090000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "contrast",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "yoy"
+          },
+          "rationale": "To examine the evolution of All India consumer inflation between August and October 2026, we need to compare the YoY rates for these months.",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "yoy"
+          },
+          "rationale": "To examine the evolution of All India consumer inflation between August and October 2026, we need to compare the YoY rates for these months.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 3,
+          "action": "contrast",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "yoy"
+          },
+          "rationale": "To examine the evolution of All India consumer inflation between August and October 2026, we need to compare the YoY rates for these months.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 4,
+          "action": "contrast",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "yoy"
+          },
+          "rationale": "To examine the evolution of All India consumer inflation between August and October 2026, we need to compare the YoY rates for these months.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 5,
+          "action": "contrast",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "yoy"
+          },
+          "rationale": "To examine the evolution of All India consumer inflation between August and October 2026, we need to compare the YoY rates for these months.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "contrast",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "yoy"
+          },
+          "rationale": "To examine the evolution of All India consumer inflation between August and October 2026, we need to compare the YoY rates for these months.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        }
+      ],
+      "report": {
+        "summary": "Economic Briefing: All India Consumer Inflation (August-October 2026)",
+        "key_findings": [
+          {
+            "finding": "The year-over-year (YoY) inflation rate for All India consumer inflation decreased from 6.09% in August 2026 to 5.54% in October 2026, indicating a decline in inflation over the period.",
+            "claim_ids": [
+              "C1"
+            ]
+          },
+          {
+            "finding": "The difference in YoY inflation rates between August and October 2026 was 0.55 percentage points, indicating a moderate decrease in inflation over the period.",
+            "claim_ids": [
+              "C1"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "The tool results do not provide information on the provisional status or revision context of the inflation data."
+        ]
+      }
+    },
+    {
+      "id": "OBJ02",
+      "route": "conventional_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 0,
+      "tool_calls": 6,
+      "redundant_calls": 5,
+      "tool_failures": 1,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 4293,
+      "output_tokens": 421,
+      "billed_usd": 0.0,
+      "elapsed_s": 26.632,
+      "verified_numbers": [],
+      "claims_summary": {},
+      "history": [
+        {
+          "step": 1,
+          "action": "contrast",
+          "args": {
+            "period": "2026-09",
+            "series": "Back",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Combined headline inflation",
+          "result": {
+            "ok": false,
+            "error": "No official CPI observation for All India, Combined, GENERAL, 2026-09 (Back)."
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "period": "2026-09",
+            "series": "Back",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Combined headline inflation",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 3,
+          "action": "contrast",
+          "args": {
+            "period": "2026-09",
+            "series": "Back",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Combined headline inflation",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 4,
+          "action": "contrast",
+          "args": {
+            "period": "2026-09",
+            "series": "Back",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Combined headline inflation",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 5,
+          "action": "contrast",
+          "args": {
+            "period": "2026-09",
+            "series": "Back",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Combined headline inflation",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "contrast",
+          "args": {
+            "period": "2026-09",
+            "series": "Back",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Combined headline inflation",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        }
+      ],
+      "report": {
+        "summary": "Economic Briefing: September 2026 Combined Headline Inflation in Kerala and All India",
+        "key_findings": [],
+        "limitations_and_gaps": [
+          "No official CPI observation for All India, Combined, GENERAL, 2026-09 (Back).",
+          "Duplicate tool calls with identical arguments."
+        ]
+      }
+    },
+    {
+      "id": "OBJ03",
+      "route": "conventional_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 0,
+      "tool_calls": 6,
+      "redundant_calls": 5,
+      "tool_failures": 1,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 4297,
+      "output_tokens": 422,
+      "billed_usd": 0.0,
+      "elapsed_s": 25.57,
+      "verified_numbers": [],
+      "claims_summary": {},
+      "history": [
+        {
+          "step": 1,
+          "action": "fact",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "India's headline Food and beverages YoY rate for October 2026",
+          "result": {
+            "ok": false,
+            "error": "That official edition is absent from the captured release archive."
+          }
+        },
+        {
+          "step": 2,
+          "action": "fact",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "India's headline Food and beverages YoY rate for October 2026",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 3,
+          "action": "fact",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "India's headline Food and beverages YoY rate for October 2026",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 4,
+          "action": "fact",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "India's headline Food and beverages YoY rate for October 2026",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 5,
+          "action": "fact",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "India's headline Food and beverages YoY rate for October 2026",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "fact",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "India's headline Food and beverages YoY rate for October 2026",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        }
+      ],
+      "report": {
+        "summary": "Economic Briefing: India's Consumer Food Price Pressures in October 2026",
+        "key_findings": [],
+        "limitations_and_gaps": [
+          "The tool results indicate that the official edition for the headline Food and beverages YoY rate for October 2026 is absent from the captured release archive, and there are multiple duplicate tool calls with identical arguments."
+        ]
+      }
+    },
+    {
+      "id": "OBJ04",
+      "route": "conventional_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 0,
+      "tool_calls": 6,
+      "redundant_calls": 5,
+      "tool_failures": 1,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 4526,
+      "output_tokens": 597,
+      "billed_usd": 0.0,
+      "elapsed_s": 33.534,
+      "verified_numbers": [],
+      "claims_summary": {},
+      "history": [
+        {
+          "step": 1,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Compare first and final editions of CPI inflation from 2014-2022 with 2026 Current CPI observations",
+          "result": {
+            "ok": false,
+            "error": "Both as-issued editions are required. No snapshot substitution was made."
+          }
+        },
+        {
+          "step": 2,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Compare first and final editions of CPI inflation from 2014-2022 with 2026 Current CPI observations",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 3,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Compare first and final editions of CPI inflation from 2014-2022 with 2026 Current CPI observations",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 4,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Compare first and final editions of CPI inflation from 2014-2022 with 2026 Current CPI observations",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 5,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "The previous revisions were redundant and did not provide any new information. This revision will provide a new perspective on the comparison between historical linked CPI inflation from 2014-2022 and 2026 Current CPI.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "The previous revisions were redundant and did not provide any new information. This revision will provide a new perspective on the comparison between historical linked CPI inflation from 2014-2022 and 2026 Current CPI.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        }
+      ],
+      "report": {
+        "summary": "Economic Briefing",
+        "key_findings": [
+          {
+            "finding": "Comparison of historical linked CPI inflation from 2014-2022 with 2026 Current CPI observations is unreliable due to redundant tool calls.",
+            "claim_ids": [
+              "CPI_inflation_comparison"
+            ]
+          },
+          {
+            "finding": "Reconciliation limits and release-status stability are not stable due to duplicate tool calls.",
+            "claim_ids": [
+              "reconciliation_limits",
+              "release_status_stability"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "The tool results do not provide any new information on the comparison between historical linked CPI inflation from 2014-2022 and 2026 Current CPI.",
+          "The previous revisions were redundant and did not provide any new information."
+        ]
+      }
+    },
+    {
+      "id": "OBJ05",
+      "route": "conventional_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 0,
+      "tool_calls": 6,
+      "redundant_calls": 4,
+      "tool_failures": 1,
+      "recoveries": 0,
+      "model_calls": 7,
+      "input_tokens": 5108,
+      "output_tokens": 615,
+      "billed_usd": 0.0,
+      "elapsed_s": 36.699,
+      "verified_numbers": [],
+      "claims_summary": {},
+      "history": [
+        {
+          "step": 1,
+          "action": "mechanism",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the relationship between international crude oil prices and domestic transport inflation, we need to examine the mechanism through which oil prices affect transport costs.",
+          "result": {
+            "ok": true,
+            "status": "abstain_event_effect",
+            "estimate": null,
+            "steps": [
+              "crude_oil->domestic_fuel (document_supported_mechanism)",
+              "domestic_fuel->transport_cost (document_supported_mechanism)",
+              "transport_cost->headline_inflation (unverified_event_effect)"
+            ],
+            "missing_evidence": [
+              "aligned INR landed exposure",
+              "household pump price panel",
+              "tax and price-policy controls",
+              "continuous comparable national road-freight cost series",
+              "route and fuel exposure weights",
+              "event-level identification and confounder strategy",
+              "lagged downstream retail-price transmission"
+            ]
+          }
+        },
+        {
+          "step": 2,
+          "action": "mechanism",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the relationship between international crude oil prices and domestic transport inflation, we need to examine the mechanism through which oil prices affect transport costs.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 3,
+          "action": "mechanism",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the relationship between international crude oil prices and domestic transport inflation, we need to examine the mechanism through which oil prices affect transport costs.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 4,
+          "action": "mechanism",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the relationship between international crude oil prices and domestic transport inflation, we need to examine the mechanism through which oil prices affect transport costs.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 5,
+          "action": "mechanism",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To understand the relationship between international crude oil prices and domestic transport inflation, we need to examine the mechanism through which oil prices affect transport costs.",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "To quantify the pass-through from international crude oil prices to headline CPI, we need to compare the first and final editions of the official evidence.",
+          "result": {
+            "ok": false,
+            "error": "Both as-issued editions are required. No snapshot substitution was made."
+          }
+        }
+      ],
+      "report": {
+        "summary": "Economic Briefing: Domestic Transport Inflation and Crude Oil Prices",
+        "key_findings": [
+          {
+            "finding": "The relationship between international crude oil prices and domestic transport inflation is not fully understood due to missing evidence.",
+            "claim_ids": [
+              "crude_oil->domestic_fuel (document_supported_mechanism)",
+              "domestic_fuel->transport_cost (document_supported_mechanism)",
+              "transport_cost->headline_inflation (unverified_event_effect)"
+            ]
+          },
+          {
+            "finding": "The pass-through from international crude oil prices to headline CPI cannot be quantified due to incomplete official evidence.",
+            "claim_ids": [
+              "revision",
+              "error: Both as-issued editions are required. No snapshot substitution was made."
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "aligned INR landed exposure",
+          "household pump price panel",
+          "tax and price-policy controls",
+          "continuous comparable national road-freight cost series",
+          "route and fuel exposure weights",
+          "event-level identification and confounder strategy",
+          "lagged downstream retail-price transmission"
+        ]
+      }
+    },
+    {
+      "id": "OBJ06",
+      "route": "conventional_agent",
+      "model": "llama3.1:8b",
+      "verified_claims_count": 1,
+      "tool_calls": 6,
+      "redundant_calls": 4,
+      "tool_failures": 1,
+      "recoveries": 1,
+      "model_calls": 7,
+      "input_tokens": 4402,
+      "output_tokens": 463,
+      "billed_usd": 0.0,
+      "elapsed_s": 27.809,
+      "verified_numbers": [
+        "0.550000",
+        "5.540000",
+        "6.090000"
+      ],
+      "claims_summary": {
+        "C1": {
+          "claim_id": "C1",
+          "operation": "comparison",
+          "period": "2026-10",
+          "comparison_period": "2026-09",
+          "geography": "All India",
+          "other_geography": null,
+          "sector": "Combined",
+          "other_sector": null,
+          "category": "GENERAL",
+          "series": "Current",
+          "measure": "yoy",
+          "result": {
+            "first": "6.090000",
+            "second": "5.540000",
+            "first_minus_second": "0.550000"
+          },
+          "rule": "axiom:cpi-yoy-comparison@1",
+          "verified": true,
+          "statuses": [
+            "final",
+            "provisional"
+          ],
+          "precision_limitation": "Difference between two published YoY rates. The output is in percentage points."
+        }
+      },
+      "history": [
+        {
+          "step": 1,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Check whether October 2026 figures are final",
+          "result": {
+            "ok": false,
+            "error": "Both as-issued editions are required. No snapshot substitution was made."
+          }
+        },
+        {
+          "step": 2,
+          "action": "contrast",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Compare Rural and Urban headline YoY rates for October 2026",
+          "result": {
+            "ok": true,
+            "claim_ids": [
+              "C1"
+            ],
+            "result": {
+              "first": "6.090000",
+              "second": "5.540000",
+              "first_minus_second": "0.550000"
+            },
+            "compared": [
+              "All India/Combined/2026-10",
+              "All India/Combined/2026-09"
+            ]
+          }
+        },
+        {
+          "step": 3,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Check whether October 2026 figures are final",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 4,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Check whether October 2026 figures are final",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 5,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Check whether October 2026 figures are final",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        },
+        {
+          "step": 6,
+          "action": "revision",
+          "args": {
+            "series": "Current",
+            "edition": "final",
+            "operation_for_rule": "comparison"
+          },
+          "rationale": "Check whether October 2026 figures are final",
+          "result": {
+            "ok": false,
+            "redundant": true,
+            "error": "Duplicate tool call with identical arguments. Choose a new angle or finish."
+          }
+        }
+      ],
+      "report": {
+        "summary": "Economic Briefing for Chandigarh, October 2026",
+        "key_findings": [
+          {
+            "finding": "Headline inflation rates for Rural and Urban areas in Chandigarh for October 2026",
+            "claim_ids": [
+              "C1"
+            ]
+          },
+          {
+            "finding": "Year-over-Year (YoY) rates for Rural and Urban headline inflation in Chandigarh for October 2026",
+            "claim_ids": [
+              "C1"
+            ]
+          }
+        ],
+        "limitations_and_gaps": [
+          "The finality of October 2026 figures could not be confirmed due to the absence of both as-issued editions."
+        ]
+      }
+    }
+  ]
+}

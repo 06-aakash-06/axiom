@@ -1,0 +1,22 @@
+{
+  "name": "verify2_kerala_onion_current_daily_download",
+  "requested_at_utc": "2026-12-07T14:53:11.830434+00:00",
+  "method": "GET",
+  "source_url": "https://ecostat.kerala.gov.in/subset-download/571",
+  "request_url": "https://ecostat.kerala.gov.in/subset-download/571",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "curl default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://ecostat.kerala.gov.in/subset-download/571",
+  "content_type": "text/csv; charset=UTF-8",
+  "response_bytes": 477,
+  "sha256": "a6c40a76971a54ed93165d37dde1b52c512391ac5f94862087923ba276854486",
+  "selected_headers": {
+    "Cache-Control": "must-revalidate, post-check=0, pre-check=0, private",
+    "Date": "Mon, 07 Dec 2026 14:53:12 GMT"
+  },
+  "capture": "complete",
+  "sample_path": "samples/verify2_kerala_onion_current_daily_download.csv"
+}

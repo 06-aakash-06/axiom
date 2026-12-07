@@ -1,0 +1,32 @@
+{
+  "name": "nhb3_chennai_2026_10_onion_varieties",
+  "retrieved_at_utc": "2026-12-07T14:36:23.261818+00:00",
+  "method": "POST",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "query": {
+    "center": "CHENNAI",
+    "center_id": "15",
+    "year": 2026,
+    "month": "10",
+    "crop": "ONION",
+    "crop_id": "122"
+  },
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 43391,
+  "response_sha256_before_redaction": "823e53f303eabe222ae024267fd6a1f6dcf23d61c9ba8105b2843c0f378afbc8",
+  "sample_path": "samples/nhb3_chennai_2026_10_onion_varieties.html",
+  "redacted_sha256": "d904bba72bf9780083d3a6e523d1cc0d03bdd336648e9851161a8af34350cee2",
+  "sha256": "d904bba72bf9780083d3a6e523d1cc0d03bdd336648e9851161a8af34350cee2",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATE",
+      "__VIEWSTATEGENERATOR",
+      "__EVENTVALIDATION",
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "redacted_hidden_fields_detected": 3,
+    "reason": "ephemeral ASP.NET form state removed from stored sample"
+  }
+}

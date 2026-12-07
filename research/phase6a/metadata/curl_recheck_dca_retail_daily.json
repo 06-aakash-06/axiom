@@ -1,0 +1,14 @@
+{
+  "name": "curl_recheck_dca_retail_daily",
+  "requested_at_utc": "2026-12-07T14:44:56.233159+00:00",
+  "method": "GET",
+  "source_url": "https://fcainfoweb.nic.in/Reports/DB/DBprices.aspx",
+  "request_url": "https://fcainfoweb.nic.in/Reports/DB/DBprices.aspx",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "curl default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "curl_exit_code": 28,
+  "error": "curl: (28) Operation timed out after 18003 milliseconds with 0 bytes received",
+  "capture": "failed"
+}

@@ -1,0 +1,23 @@
+{
+  "name": "mospi_iip_general_oct_2025_26",
+  "requested_at_utc": "2026-12-07T14:25:43.007905+00:00",
+  "method": "GET",
+  "source_url": "https://api.mospi.gov.in/api/iip/getIIPData",
+  "request_url": "https://api.mospi.gov.in/api/iip/getIIPData?base_year=2022-23&frequency=Monthly&year=2025%2C2026&month_code=10&type=General&Format=JSON&limit=10",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "requests default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://api.mospi.gov.in/api/iip/getIIPData?base_year=2022-23&frequency=Monthly&year=2025%2C2026&month_code=10&type=General&Format=JSON&limit=10",
+  "content_type": "application/json; charset=utf-8",
+  "response_bytes": 430,
+  "sha256": "3a80a07eb6680e6c869c7d50fd8d15a9a08758c2978c9315053ea169dd7fb16e",
+  "sample_path": "samples/mospi_iip_general_oct_2025_26.json",
+  "selected_headers": {
+    "Date": "Mon, 07 Dec 2026 14:25:52 GMT",
+    "ETag": "W/\"1ae-B3SEom/vQeJnBtdMC/+Qr5l7mHM\"",
+    "Cache-Control": "no-store, no-cache, must-revalidate"
+  },
+  "capture": "complete"
+}

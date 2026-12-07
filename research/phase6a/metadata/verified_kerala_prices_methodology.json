@@ -1,0 +1,22 @@
+{
+  "name": "verified_kerala_prices_methodology",
+  "requested_at_utc": "2026-12-07T14:49:41.729794+00:00",
+  "method": "GET",
+  "source_url": "https://www.ecostat.kerala.gov.in/page/Prices",
+  "request_url": "https://www.ecostat.kerala.gov.in/page/Prices",
+  "credential_state": "no credentials or API key supplied",
+  "tls_verification": "curl default certificate verification enabled",
+  "timeout_seconds": 18,
+  "response_byte_limit": 2097152,
+  "http_status": 200,
+  "final_url": "https://www.ecostat.kerala.gov.in/page/Prices",
+  "content_type": "text/html; charset=UTF-8",
+  "response_bytes": 213196,
+  "sha256": "0084aca1d41c5b808d945380a399910231a2642a55353aeee1e053fe93a07960",
+  "selected_headers": {
+    "Cache-Control": "no-cache, private",
+    "Date": "Mon, 07 Dec 2026 14:49:42 GMT"
+  },
+  "capture": "complete",
+  "sample_path": "samples/verified_kerala_prices_methodology.html"
+}

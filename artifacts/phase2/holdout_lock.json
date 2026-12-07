@@ -1,0 +1,1797 @@
+[
+  {
+    "task": "official_hierarchy",
+    "candidate": "mean",
+    "validation": {
+      "size": 756,
+      "pass": 300,
+      "fail": 456,
+      "inapplicable": 0,
+      "accuracy": 0.3968253968253968,
+      "mae": 1.2444275831825435,
+      "max_absolute_error": 27.73400000000001,
+      "example_failures": [
+        {
+          "id": "obs:1314282",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314282,
+            "children": [
+              1371243,
+              1371246
+            ],
+            "parent_weight": "0.0398270087876",
+            "period": "2026-08",
+            "geo": 26,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 104.82,
+          "predicted": 104.67,
+          "point_error": 0.14999999999999147,
+          "outside_envelope": 0.14000000000000057,
+          "predicted_interval": [
+            104.665,
+            104.675
+          ],
+          "target_interval": [
+            104.815,
+            104.82499999999999
+          ]
+        },
+        {
+          "id": "obs:1315285",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315285,
+            "children": [
+              1372998,
+              1373001
+            ],
+            "parent_weight": "0.00236296188679",
+            "period": "2026-08",
+            "geo": 30,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 110.63,
+          "predicted": 111.655,
+          "point_error": 1.0250000000000057,
+          "outside_envelope": 1.0150000000000103,
+          "predicted_interval": [
+            111.65,
+            111.66
+          ],
+          "target_interval": [
+            110.625,
+            110.63499999999999
+          ]
+        },
+        {
+          "id": "obs:1316911",
+          "stratum": "class:1",
+          "source": {
+            "target": 1316911,
+            "children": [
+              1375863,
+              1375866,
+              1375869
+            ],
+            "parent_weight": "0.00055256290444",
+            "period": "2026-08",
+            "geo": 36,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 106.71,
+          "predicted": 106.27666666666666,
+          "point_error": 0.4333333333333371,
+          "outside_envelope": 0.4233333333333462,
+          "predicted_interval": [
+            106.27166666666666,
+            106.28166666666665
+          ],
+          "target_interval": [
+            106.705,
+            106.71499999999999
+          ]
+        },
+        {
+          "id": "obs:1315032",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315032,
+            "children": [
+              1372550,
+              1372553
+            ],
+            "parent_weight": "0.05188426320535",
+            "period": "2026-08",
+            "geo": 29,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 107.69,
+          "predicted": 106.92500000000001,
+          "point_error": 0.7649999999999864,
+          "outside_envelope": 0.7549999999999955,
+          "predicted_interval": [
+            106.92000000000002,
+            106.93
+          ],
+          "target_interval": [
+            107.685,
+            107.695
+          ]
+        },
+        {
+          "id": "obs:1314321",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314321,
+            "children": [
+              1371312,
+              1371315
+            ],
+            "parent_weight": "0.0129899658421",
+            "period": "2026-08",
+            "geo": 26,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 105.48,
+          "predicted": 104.795,
+          "point_error": 0.6850000000000023,
+          "outside_envelope": 0.6750000000000114,
+          "predicted_interval": [
+            104.79,
+            104.8
+          ],
+          "target_interval": [
+            105.47500000000001,
+            105.485
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "official_hierarchy",
+    "candidate": "sum",
+    "validation": {
+      "size": 756,
+      "pass": 286,
+      "fail": 470,
+      "inapplicable": 0,
+      "accuracy": 0.3783068783068783,
+      "mae": 290.8963492063492,
+      "max_absolute_error": 1502.57,
+      "example_failures": [
+        {
+          "id": "obs:1314282",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314282,
+            "children": [
+              1371243,
+              1371246
+            ],
+            "parent_weight": "0.0398270087876",
+            "period": "2026-08",
+            "geo": 26,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 104.82,
+          "predicted": 209.34,
+          "point_error": 104.52000000000001,
+          "outside_envelope": 104.50500000000002,
+          "predicted_interval": [
+            209.33,
+            209.35
+          ],
+          "target_interval": [
+            104.815,
+            104.82499999999999
+          ]
+        },
+        {
+          "id": "obs:1315285",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315285,
+            "children": [
+              1372998,
+              1373001
+            ],
+            "parent_weight": "0.00236296188679",
+            "period": "2026-08",
+            "geo": 30,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 110.63,
+          "predicted": 223.31,
+          "point_error": 112.68,
+          "outside_envelope": 112.66500000000002,
+          "predicted_interval": [
+            223.3,
+            223.32
+          ],
+          "target_interval": [
+            110.625,
+            110.63499999999999
+          ]
+        },
+        {
+          "id": "obs:1316911",
+          "stratum": "class:1",
+          "source": {
+            "target": 1316911,
+            "children": [
+              1375863,
+              1375866,
+              1375869
+            ],
+            "parent_weight": "0.00055256290444",
+            "period": "2026-08",
+            "geo": 36,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 106.71,
+          "predicted": 318.83,
+          "point_error": 212.12,
+          "outside_envelope": 212.10000000000002,
+          "predicted_interval": [
+            318.815,
+            318.84499999999997
+          ],
+          "target_interval": [
+            106.705,
+            106.71499999999999
+          ]
+        },
+        {
+          "id": "obs:1315032",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315032,
+            "children": [
+              1372550,
+              1372553
+            ],
+            "parent_weight": "0.05188426320535",
+            "period": "2026-08",
+            "geo": 29,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 107.69,
+          "predicted": 213.85000000000002,
+          "point_error": 106.16000000000003,
+          "outside_envelope": 106.14500000000004,
+          "predicted_interval": [
+            213.84000000000003,
+            213.86
+          ],
+          "target_interval": [
+            107.685,
+            107.695
+          ]
+        },
+        {
+          "id": "obs:1314321",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314321,
+            "children": [
+              1371312,
+              1371315
+            ],
+            "parent_weight": "0.0129899658421",
+            "period": "2026-08",
+            "geo": 26,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 105.48,
+          "predicted": 209.59,
+          "point_error": 104.11,
+          "outside_envelope": 104.09500000000001,
+          "predicted_interval": [
+            209.58,
+            209.6
+          ],
+          "target_interval": [
+            105.47500000000001,
+            105.485
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "official_hierarchy",
+    "candidate": "weighted_mean",
+    "validation": {
+      "size": 756,
+      "pass": 756,
+      "fail": 0,
+      "inapplicable": 0,
+      "accuracy": 1.0,
+      "mae": 0.0018350462740965468,
+      "max_absolute_error": 0.009338664798505647,
+      "example_failures": []
+    }
+  },
+  {
+    "task": "official_hierarchy",
+    "candidate": "weighted_sum",
+    "validation": {
+      "size": 756,
+      "pass": 0,
+      "fail": 756,
+      "inapplicable": 0,
+      "accuracy": 0.0,
+      "mae": 121.78116525851837,
+      "max_absolute_error": 1275.7686036099992,
+      "example_failures": [
+        {
+          "id": "obs:1314282",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314282,
+            "children": [
+              1371243,
+              1371246
+            ],
+            "parent_weight": "0.0398270087876",
+            "period": "2026-08",
+            "geo": 26,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 104.82,
+          "predicted": 4.174523802801687,
+          "point_error": 100.6454761971983,
+          "outside_envelope": 100.64027706215437,
+          "predicted_interval": [
+            4.174324667757749,
+            4.174722937845624
+          ],
+          "target_interval": [
+            104.815,
+            104.82499999999999
+          ]
+        },
+        {
+          "id": "obs:1315285",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315285,
+            "children": [
+              1372998,
+              1373001
+            ],
+            "parent_weight": "0.00236296188679",
+            "period": "2026-08",
+            "geo": 30,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 110.63,
+          "predicted": 0.2614220342160727,
+          "point_error": 110.36857796578393,
+          "outside_envelope": 110.36356615097449,
+          "predicted_interval": [
+            0.2614102194066388,
+            0.26143384902550665
+          ],
+          "target_interval": [
+            110.625,
+            110.63499999999999
+          ]
+        },
+        {
+          "id": "obs:1315612",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315612,
+            "children": [
+              1373585
+            ],
+            "parent_weight": "0.05379601614372",
+            "period": "2026-08",
+            "geo": 31,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 104.99,
+          "predicted": 5.648043734929163,
+          "point_error": 99.34195626507083,
+          "outside_envelope": 99.33668728499012,
+          "predicted_interval": [
+            5.647774754848444,
+            5.648312715009881
+          ],
+          "target_interval": [
+            104.985,
+            104.99499999999999
+          ]
+        },
+        {
+          "id": "obs:1314691",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314691,
+            "children": [
+              1371908
+            ],
+            "parent_weight": "0.01156980568145",
+            "period": "2026-08",
+            "geo": 28,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 114.59,
+          "predicted": 1.3257840330373556,
+          "point_error": 113.26421596696265,
+          "outside_envelope": 113.25915811793425,
+          "predicted_interval": [
+            1.3257261840089483,
+            1.3258418820657627
+          ],
+          "target_interval": [
+            114.58500000000001,
+            114.595
+          ]
+        },
+        {
+          "id": "obs:1317265",
+          "stratum": "class:1",
+          "source": {
+            "target": 1317265,
+            "children": [
+              1376456
+            ],
+            "parent_weight": "0.00036200834085",
+            "period": "2026-08",
+            "geo": 37,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 104.56,
+          "predicted": 0.037851592119276,
+          "point_error": 104.52214840788072,
+          "outside_envelope": 104.51714659783903,
+          "predicted_interval": [
+            0.03784978207757175,
+            0.03785340216098025
+          ],
+          "target_interval": [
+            104.555,
+            104.565
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "official_temporal",
+    "candidate": "relative:12:1",
+    "validation": {
+      "size": 918,
+      "pass": 26,
+      "fail": 892,
+      "inapplicable": 0,
+      "accuracy": 0.02832244008714597,
+      "mae": 5.101445524610111,
+      "max_absolute_error": 74.77475612838009,
+      "example_failures": [
+        {
+          "id": "obs:1314282",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314282,
+            "lags": {
+              "12": 488634,
+              "9": 695046,
+              "6": 901458,
+              "4": 1039066,
+              "3": 1107870,
+              "2": 1176674,
+              "1": 1245478
+            },
+            "period": "2026-08",
+            "geo": 26,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 1.9,
+          "predicted": 0.01895596383785349,
+          "point_error": 1.8810440361621463,
+          "outside_envelope": 1.875945899965975,
+          "predicted_interval": [
+            0.018857837181044935,
+            0.019054100034024978
+          ],
+          "target_interval": [
+            1.895,
+            1.9049999999999998
+          ]
+        },
+        {
+          "id": "obs:1315285",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315285,
+            "lags": {
+              "12": 489637,
+              "9": 696049,
+              "6": 902461,
+              "4": 1040069,
+              "3": 1108873,
+              "2": 1177677,
+              "1": 1246481
+            },
+            "period": "2026-08",
+            "geo": 30,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 10.5,
+          "predicted": 0.10497403116260477,
+          "point_error": 10.395025968837395,
+          "outside_envelope": 10.389920841032811,
+          "predicted_interval": [
+            0.10486891385767791,
+            0.10507915896718754
+          ],
+          "target_interval": [
+            10.495,
+            10.505
+          ]
+        },
+        {
+          "id": "obs:1315612",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315612,
+            "lags": {
+              "12": 489964,
+              "9": 696376,
+              "6": 902788,
+              "4": 1040396,
+              "3": 1109200,
+              "2": 1178004,
+              "1": 1246808
+            },
+            "period": "2026-08",
+            "geo": 31,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 4.03,
+          "predicted": 0.04032897344431226,
+          "point_error": 3.989671026555688,
+          "outside_envelope": 3.9845699350938912,
+          "predicted_interval": [
+            0.04022789199900919,
+            0.04043006490610894
+          ],
+          "target_interval": [
+            4.025,
+            4.035
+          ]
+        },
+        {
+          "id": "obs:1314691",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314691,
+            "lags": {
+              "12": 489043,
+              "9": 695455,
+              "6": 901867,
+              "4": 1039475,
+              "3": 1108279,
+              "2": 1177083,
+              "1": 1245887
+            },
+            "period": "2026-08",
+            "geo": 28,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 18.52,
+          "predicted": 0.18525031030202727,
+          "point_error": 18.334749689697972,
+          "outside_envelope": 18.32963666925265,
+          "predicted_interval": [
+            0.18513730154625851,
+            0.1853633307473492
+          ],
+          "target_interval": [
+            18.515,
+            18.525
+          ]
+        },
+        {
+          "id": "obs:1317265",
+          "stratum": "class:1",
+          "source": {
+            "target": 1317265,
+            "lags": {
+              "12": 491617,
+              "9": 698029,
+              "6": 904441,
+              "4": 1042049,
+              "3": 1110853,
+              "2": 1179657,
+              "1": 1248461
+            },
+            "period": "2026-08",
+            "geo": 37,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 1.63,
+          "predicted": 0.01632970451010893,
+          "point_error": 1.613670295489891,
+          "outside_envelope": 1.6085722964763063,
+          "predicted_interval": [
+            0.016231715021626243,
+            0.01642770352369378
+          ],
+          "target_interval": [
+            1.625,
+            1.6349999999999998
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "official_temporal",
+    "candidate": "relative:12:100",
+    "validation": {
+      "size": 918,
+      "pass": 918,
+      "fail": 0,
+      "inapplicable": 0,
+      "accuracy": 1.0,
+      "mae": 0.003776829321882629,
+      "max_absolute_error": 0.013984551013832558,
+      "example_failures": []
+    }
+  },
+  {
+    "task": "official_temporal",
+    "candidate": "relative:1:1",
+    "validation": {
+      "size": 918,
+      "pass": 26,
+      "fail": 892,
+      "inapplicable": 0,
+      "accuracy": 0.02832244008714597,
+      "mae": 5.147307878904865,
+      "max_absolute_error": 75.65640714420476,
+      "example_failures": [
+        {
+          "id": "obs:1314282",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314282,
+            "lags": {
+              "12": 488634,
+              "9": 695046,
+              "6": 901458,
+              "4": 1039066,
+              "3": 1107870,
+              "2": 1176674,
+              "1": 1245478
+            },
+            "period": "2026-08",
+            "geo": 26,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 1.9,
+          "predicted": 0.0020074562661312853,
+          "point_error": 1.8979925437338687,
+          "outside_envelope": 1.8928968500549688,
+          "predicted_interval": [
+            0.0019117717344549333,
+            0.0021031499450311613
+          ],
+          "target_interval": [
+            1.895,
+            1.9049999999999998
+          ]
+        },
+        {
+          "id": "obs:1315285",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315285,
+            "lags": {
+              "12": 489637,
+              "9": 696049,
+              "6": 902461,
+              "4": 1040069,
+              "3": 1108873,
+              "2": 1177677,
+              "1": 1246481
+            },
+            "period": "2026-08",
+            "geo": 30,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 10.5,
+          "predicted": 0.016072740631888318,
+          "point_error": 10.483927259368112,
+          "outside_envelope": 10.478834672789896,
+          "predicted_interval": [
+            0.015980162556826095,
+            0.016165327210103247
+          ],
+          "target_interval": [
+            10.495,
+            10.505
+          ]
+        },
+        {
+          "id": "obs:1315612",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315612,
+            "lags": {
+              "12": 489964,
+              "9": 696376,
+              "6": 902788,
+              "4": 1040396,
+              "3": 1109200,
+              "2": 1178004,
+              "1": 1246808
+            },
+            "period": "2026-08",
+            "geo": 31,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 4.03,
+          "predicted": 0.004592861927088219,
+          "point_error": 4.025407138072912,
+          "outside_envelope": 4.020311229127794,
+          "predicted_interval": [
+            0.004496962158541825,
+            0.004688770872206886
+          ],
+          "target_interval": [
+            4.025,
+            4.035
+          ]
+        },
+        {
+          "id": "obs:1314691",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314691,
+            "lags": {
+              "12": 489043,
+              "9": 695455,
+              "6": 901867,
+              "4": 1039475,
+              "3": 1108279,
+              "2": 1177083,
+              "1": 1245887
+            },
+            "period": "2026-08",
+            "geo": 28,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 18.52,
+          "predicted": -0.0005233318796336875,
+          "point_error": 18.520523331879634,
+          "outside_envelope": 18.51543609088134,
+          "predicted_interval": [
+            -0.0006105804875920727,
+            -0.00043609088133977035
+          ],
+          "target_interval": [
+            18.515,
+            18.525
+          ]
+        },
+        {
+          "id": "obs:1317265",
+          "stratum": "class:1",
+          "source": {
+            "target": 1317265,
+            "lags": {
+              "12": 491617,
+              "9": 698029,
+              "6": 904441,
+              "4": 1042049,
+              "3": 1110853,
+              "2": 1179657,
+              "1": 1248461
+            },
+            "period": "2026-08",
+            "geo": 37,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 1.63,
+          "predicted": -0.0020043905698195453,
+          "point_error": 1.6320043905698194,
+          "outside_envelope": 1.6269088523025532,
+          "predicted_interval": [
+            -0.002099937956378415,
+            -0.0019088523025531173
+          ],
+          "target_interval": [
+            1.625,
+            1.6349999999999998
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "official_temporal",
+    "candidate": "symmetric:1:1",
+    "validation": {
+      "size": 918,
+      "pass": 26,
+      "fail": 892,
+      "inapplicable": 0,
+      "accuracy": 0.02832244008714597,
+      "mae": 5.150301057606255,
+      "max_absolute_error": 75.59746777658432,
+      "example_failures": [
+        {
+          "id": "obs:1314282",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314282,
+            "lags": {
+              "12": 488634,
+              "9": 695046,
+              "6": 901458,
+              "4": 1039066,
+              "3": 1107870,
+              "2": 1176674,
+              "1": 1245478
+            },
+            "period": "2026-08",
+            "geo": 26,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 1.9,
+          "predicted": 0.0010027216731127047,
+          "point_error": 1.8989972783268871,
+          "outside_envelope": 1.8939494795148506,
+          "predicted_interval": [
+            0.0009549274255156744,
+            0.0010505204851493871
+          ],
+          "target_interval": [
+            1.895,
+            1.9049999999999998
+          ]
+        },
+        {
+          "id": "obs:1315285",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315285,
+            "lags": {
+              "12": 489637,
+              "9": 696049,
+              "6": 902461,
+              "4": 1040069,
+              "3": 1108873,
+              "2": 1177677,
+              "1": 1246481
+            },
+            "period": "2026-08",
+            "geo": 30,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 10.5,
+          "predicted": 0.007972301945241674,
+          "point_error": 10.492027698054759,
+          "outside_envelope": 10.486981776765376,
+          "predicted_interval": [
+            0.007926384839650188,
+            0.008018223234624105
+          ],
+          "target_interval": [
+            10.495,
+            10.505
+          ]
+        },
+        {
+          "id": "obs:1315612",
+          "stratum": "class:1",
+          "source": {
+            "target": 1315612,
+            "lags": {
+              "12": 489964,
+              "9": 696376,
+              "6": 902788,
+              "4": 1040396,
+              "3": 1109200,
+              "2": 1178004,
+              "1": 1246808
+            },
+            "period": "2026-08",
+            "geo": 31,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 4.03,
+          "predicted": 0.002291169451073937,
+          "point_error": 4.027708830548926,
+          "outside_envelope": 4.022660986204593,
+          "predicted_interval": [
+            0.0022433296740012355,
+            0.002339013795407803
+          ],
+          "target_interval": [
+            4.025,
+            4.035
+          ]
+        },
+        {
+          "id": "obs:1314691",
+          "stratum": "class:1",
+          "source": {
+            "target": 1314691,
+            "lags": {
+              "12": 489043,
+              "9": 695455,
+              "6": 901867,
+              "4": 1039475,
+              "3": 1108279,
+              "2": 1177083,
+              "1": 1245887
+            },
+            "period": "2026-08",
+            "geo": 28,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 18.52,
+          "predicted": -0.0002617344268016152,
+          "point_error": 18.5202617344268,
+          "outside_envelope": 18.51521810250818,
+          "predicted_interval": [
+            -0.00030537015224880326,
+            -0.00021810250817889365
+          ],
+          "target_interval": [
+            18.515,
+            18.525
+          ]
+        },
+        {
+          "id": "obs:1317265",
+          "stratum": "class:1",
+          "source": {
+            "target": 1317265,
+            "lags": {
+              "12": 491617,
+              "9": 698029,
+              "6": 904441,
+              "4": 1042049,
+              "3": 1110853,
+              "2": 1179657,
+              "1": 1248461
+            },
+            "period": "2026-08",
+            "geo": 37,
+            "series": "Current"
+          },
+          "outcome": "fail",
+          "observed": 1.63,
+          "predicted": -0.0010032006879090133,
+          "point_error": 1.631003200687909,
+          "outside_envelope": 1.62595538358651,
+          "predicted_interval": [
+            -0.0010510223581119084,
+            -0.0009553835865099974
+          ],
+          "target_interval": [
+            1.625,
+            1.6349999999999998
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "candidate": "mean",
+    "validation": {
+      "size": 240,
+      "pass": 0,
+      "fail": 240,
+      "inapplicable": 0,
+      "accuracy": 0.0,
+      "mae": 10.63677771888188,
+      "max_absolute_error": 48.55794888448693,
+      "example_failures": [
+        {
+          "id": "sim:9281:b:0",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 0
+          },
+          "outcome": "fail",
+          "observed": 96.319,
+          "predicted": 91.35143433032754,
+          "point_error": 4.967565669672467,
+          "outside_envelope": 4.967515669672466,
+          "predicted_interval": [
+            91.35143433032754,
+            91.35143433032754
+          ],
+          "target_interval": [
+            96.31895,
+            96.31905
+          ]
+        },
+        {
+          "id": "sim:9281:b:1",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 1
+          },
+          "outcome": "fail",
+          "observed": 139.5512,
+          "predicted": 121.00743883765313,
+          "point_error": 18.54376116234687,
+          "outside_envelope": 18.54371116234688,
+          "predicted_interval": [
+            121.00743883765313,
+            121.00743883765313
+          ],
+          "target_interval": [
+            139.55115,
+            139.55124999999998
+          ]
+        },
+        {
+          "id": "sim:9281:b:2",
+          "stratum": "shift",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 2
+          },
+          "outcome": "fail",
+          "observed": 133.4974,
+          "predicted": 133.63076813110263,
+          "point_error": 0.13336813110262824,
+          "outside_envelope": 0.13331813110262825,
+          "predicted_interval": [
+            133.63076813110263,
+            133.63076813110263
+          ],
+          "target_interval": [
+            133.49735,
+            133.49745
+          ]
+        },
+        {
+          "id": "sim:9281:b:3",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 3
+          },
+          "outcome": "fail",
+          "observed": 83.7055,
+          "predicted": 92.58811756981066,
+          "point_error": 8.882617569810662,
+          "outside_envelope": 8.882567569810663,
+          "predicted_interval": [
+            92.58811756981066,
+            92.58811756981066
+          ],
+          "target_interval": [
+            83.70545,
+            83.70555
+          ]
+        },
+        {
+          "id": "sim:9281:b:4",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 4
+          },
+          "outcome": "fail",
+          "observed": 124.4674,
+          "predicted": 106.51698399528973,
+          "point_error": 17.950416004710263,
+          "outside_envelope": 17.95036600471026,
+          "predicted_interval": [
+            106.51698399528973,
+            106.51698399528973
+          ],
+          "target_interval": [
+            124.46735,
+            124.46745
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "candidate": "sum",
+    "validation": {
+      "size": 240,
+      "pass": 0,
+      "fail": 240,
+      "inapplicable": 0,
+      "accuracy": 0.0,
+      "mae": 482.4742762184985,
+      "max_absolute_error": 960.3135423316203,
+      "example_failures": [
+        {
+          "id": "sim:9281:b:0",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 0
+          },
+          "outcome": "fail",
+          "observed": 96.319,
+          "predicted": 548.1086059819652,
+          "point_error": 451.78960598196517,
+          "outside_envelope": 451.7895559819652,
+          "predicted_interval": [
+            548.1086059819652,
+            548.1086059819652
+          ],
+          "target_interval": [
+            96.31895,
+            96.31905
+          ]
+        },
+        {
+          "id": "sim:9281:b:1",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 1
+          },
+          "outcome": "fail",
+          "observed": 139.5512,
+          "predicted": 242.01487767530625,
+          "point_error": 102.46367767530626,
+          "outside_envelope": 102.46362767530626,
+          "predicted_interval": [
+            242.01487767530625,
+            242.01487767530625
+          ],
+          "target_interval": [
+            139.55115,
+            139.55124999999998
+          ]
+        },
+        {
+          "id": "sim:9281:b:2",
+          "stratum": "shift",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 2
+          },
+          "outcome": "fail",
+          "observed": 133.4974,
+          "predicted": 534.5230725244105,
+          "point_error": 401.02567252441054,
+          "outside_envelope": 401.02562252441055,
+          "predicted_interval": [
+            534.5230725244105,
+            534.5230725244105
+          ],
+          "target_interval": [
+            133.49735,
+            133.49745
+          ]
+        },
+        {
+          "id": "sim:9281:b:3",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 3
+          },
+          "outcome": "fail",
+          "observed": 83.7055,
+          "predicted": 370.35247027924265,
+          "point_error": 286.6469702792426,
+          "outside_envelope": 286.64692027924264,
+          "predicted_interval": [
+            370.35247027924265,
+            370.35247027924265
+          ],
+          "target_interval": [
+            83.70545,
+            83.70555
+          ]
+        },
+        {
+          "id": "sim:9281:b:4",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 4
+          },
+          "outcome": "fail",
+          "observed": 124.4674,
+          "predicted": 745.6188879670282,
+          "point_error": 621.1514879670282,
+          "outside_envelope": 621.1514379670282,
+          "predicted_interval": [
+            745.6188879670282,
+            745.6188879670282
+          ],
+          "target_interval": [
+            124.46735,
+            124.46745
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "candidate": "weighted_mean",
+    "validation": {
+      "size": 240,
+      "pass": 0,
+      "fail": 240,
+      "inapplicable": 0,
+      "accuracy": 0.0,
+      "mae": 4.221952331337769,
+      "max_absolute_error": 19.598359836387687,
+      "example_failures": [
+        {
+          "id": "sim:9281:b:0",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 0
+          },
+          "outcome": "fail",
+          "observed": 96.319,
+          "predicted": 93.29648099073925,
+          "point_error": 3.0225190092607477,
+          "outside_envelope": 3.022469009260746,
+          "predicted_interval": [
+            93.29648099073925,
+            93.29648099073925
+          ],
+          "target_interval": [
+            96.31895,
+            96.31905
+          ]
+        },
+        {
+          "id": "sim:9281:b:1",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 1
+          },
+          "outcome": "fail",
+          "observed": 139.5512,
+          "predicted": 130.5360125611961,
+          "point_error": 9.015187438803906,
+          "outside_envelope": 9.015137438803919,
+          "predicted_interval": [
+            130.5360125611961,
+            130.5360125611961
+          ],
+          "target_interval": [
+            139.55115,
+            139.55124999999998
+          ]
+        },
+        {
+          "id": "sim:9281:b:2",
+          "stratum": "shift",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 2
+          },
+          "outcome": "fail",
+          "observed": 133.4974,
+          "predicted": 133.5359031230976,
+          "point_error": 0.03850312309759829,
+          "outside_envelope": 0.03845312309759829,
+          "predicted_interval": [
+            133.5359031230976,
+            133.5359031230976
+          ],
+          "target_interval": [
+            133.49735,
+            133.49745
+          ]
+        },
+        {
+          "id": "sim:9281:b:3",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 3
+          },
+          "outcome": "fail",
+          "observed": 83.7055,
+          "predicted": 88.34503905527953,
+          "point_error": 4.639539055279528,
+          "outside_envelope": 4.639489055279528,
+          "predicted_interval": [
+            88.34503905527953,
+            88.34503905527953
+          ],
+          "target_interval": [
+            83.70545,
+            83.70555
+          ]
+        },
+        {
+          "id": "sim:9281:b:4",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 4
+          },
+          "outcome": "fail",
+          "observed": 124.4674,
+          "predicted": 118.95170550040791,
+          "point_error": 5.515694499592087,
+          "outside_envelope": 5.515644499592085,
+          "predicted_interval": [
+            118.95170550040791,
+            118.95170550040791
+          ],
+          "target_interval": [
+            124.46735,
+            124.46745
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "candidate": "weighted_square",
+    "validation": {
+      "size": 240,
+      "pass": 240,
+      "fail": 0,
+      "inapplicable": 0,
+      "accuracy": 1.0,
+      "mae": 2.6012420072962784e-05,
+      "max_absolute_error": 4.9869864881202375e-05,
+      "example_failures": []
+    }
+  },
+  {
+    "task": "synthetic_hierarchy",
+    "candidate": "weighted_sum",
+    "validation": {
+      "size": 240,
+      "pass": 0,
+      "fail": 240,
+      "inapplicable": 0,
+      "accuracy": 0.0,
+      "mae": 2452.245696330908,
+      "max_absolute_error": 6056.97211163576,
+      "example_failures": [
+        {
+          "id": "sim:9281:b:0",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 0
+          },
+          "outcome": "fail",
+          "observed": 96.319,
+          "predicted": 1751.6001939158382,
+          "point_error": 1655.2811939158382,
+          "outside_envelope": 1655.2811439158381,
+          "predicted_interval": [
+            1751.6001939158382,
+            1751.6001939158382
+          ],
+          "target_interval": [
+            96.31895,
+            96.31905
+          ]
+        },
+        {
+          "id": "sim:9281:b:1",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 1
+          },
+          "outcome": "fail",
+          "observed": 139.5512,
+          "predicted": 1698.8070793102756,
+          "point_error": 1559.2558793102758,
+          "outside_envelope": 1559.2558293102757,
+          "predicted_interval": [
+            1698.8070793102756,
+            1698.8070793102756
+          ],
+          "target_interval": [
+            139.55115,
+            139.55124999999998
+          ]
+        },
+        {
+          "id": "sim:9281:b:2",
+          "stratum": "shift",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 2
+          },
+          "outcome": "fail",
+          "observed": 133.4974,
+          "predicted": 1878.944732345249,
+          "point_error": 1745.447332345249,
+          "outside_envelope": 1745.4472823452488,
+          "predicted_interval": [
+            1878.944732345249,
+            1878.944732345249
+          ],
+          "target_interval": [
+            133.49735,
+            133.49745
+          ]
+        },
+        {
+          "id": "sim:9281:b:3",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 3
+          },
+          "outcome": "fail",
+          "observed": 83.7055,
+          "predicted": 1679.6401218237445,
+          "point_error": 1595.9346218237445,
+          "outside_envelope": 1595.9345718237444,
+          "predicted_interval": [
+            1679.6401218237445,
+            1679.6401218237445
+          ],
+          "target_interval": [
+            83.70545,
+            83.70555
+          ]
+        },
+        {
+          "id": "sim:9281:b:4",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 4
+          },
+          "outcome": "fail",
+          "observed": 124.4674,
+          "predicted": 1734.3131215457197,
+          "point_error": 1609.8457215457197,
+          "outside_envelope": 1609.8456715457196,
+          "predicted_interval": [
+            1734.3131215457197,
+            1734.3131215457197
+          ],
+          "target_interval": [
+            124.46735,
+            124.46745
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "synthetic_temporal",
+    "candidate": "relative:1:1",
+    "validation": {
+      "size": 240,
+      "pass": 0,
+      "fail": 240,
+      "inapplicable": 0,
+      "accuracy": 0.0,
+      "mae": 3.7012881555797685,
+      "max_absolute_error": 148.64868318094432,
+      "example_failures": [
+        {
+          "id": "sim:9281:a:0",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 0
+          },
+          "outcome": "fail",
+          "observed": 0.0222,
+          "predicted": 0.001419979010409037,
+          "point_error": 0.020780020989590964,
+          "outside_envelope": 0.020730020989590963,
+          "predicted_interval": [
+            0.001419979010409037,
+            0.001419979010409037
+          ],
+          "target_interval": [
+            0.02215,
+            0.022250000000000002
+          ]
+        },
+        {
+          "id": "sim:9281:a:1",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 1
+          },
+          "outcome": "fail",
+          "observed": 2.749,
+          "predicted": 0.051368074998419895,
+          "point_error": 2.69763192500158,
+          "outside_envelope": 2.6975819250015802,
+          "predicted_interval": [
+            0.051368074998419895,
+            0.051368074998419895
+          ],
+          "target_interval": [
+            2.7489500000000002,
+            2.74905
+          ]
+        },
+        {
+          "id": "sim:9281:a:2",
+          "stratum": "shift",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 2
+          },
+          "outcome": "fail",
+          "observed": 7.1545,
+          "predicted": 0.3342997194338732,
+          "point_error": 6.820200280566127,
+          "outside_envelope": 6.820150280566127,
+          "predicted_interval": [
+            0.3342997194338732,
+            0.3342997194338732
+          ],
+          "target_interval": [
+            7.15445,
+            7.1545499999999995
+          ]
+        },
+        {
+          "id": "sim:9281:a:3",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 3
+          },
+          "outcome": "fail",
+          "observed": -0.0054,
+          "predicted": -0.00012243277089533906,
+          "point_error": 0.005277567229104661,
+          "outside_envelope": 0.005227567229104661,
+          "predicted_interval": [
+            -0.00012243277089533906,
+            -0.00012243277089533906
+          ],
+          "target_interval": [
+            -0.00545,
+            -0.005350000000000001
+          ]
+        },
+        {
+          "id": "sim:9281:a:4",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 4
+          },
+          "outcome": "fail",
+          "observed": -0.3436,
+          "predicted": -0.05175972461768027,
+          "point_error": 0.29184027538231977,
+          "outside_envelope": 0.2917902753823198,
+          "predicted_interval": [
+            -0.05175972461768027,
+            -0.05175972461768027
+          ],
+          "target_interval": [
+            -0.34365,
+            -0.34355
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "synthetic_temporal",
+    "candidate": "symmetric:1:1",
+    "validation": {
+      "size": 240,
+      "pass": 0,
+      "fail": 240,
+      "inapplicable": 0,
+      "accuracy": 0.0,
+      "mae": 3.617667803249666,
+      "max_absolute_error": 148.51616694082486,
+      "example_failures": [
+        {
+          "id": "sim:9281:a:0",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 0
+          },
+          "outcome": "fail",
+          "observed": 0.0222,
+          "predicted": 0.0007094857777482253,
+          "point_error": 0.021490514222251775,
+          "outside_envelope": 0.021440514222251773,
+          "predicted_interval": [
+            0.0007094857777482253,
+            0.0007094857777482253
+          ],
+          "target_interval": [
+            0.02215,
+            0.022250000000000002
+          ]
+        },
+        {
+          "id": "sim:9281:a:1",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 1
+          },
+          "outcome": "fail",
+          "observed": 2.749,
+          "predicted": 0.02504088643305003,
+          "point_error": 2.72395911356695,
+          "outside_envelope": 2.72390911356695,
+          "predicted_interval": [
+            0.02504088643305003,
+            0.02504088643305003
+          ],
+          "target_interval": [
+            2.7489500000000002,
+            2.74905
+          ]
+        },
+        {
+          "id": "sim:9281:a:2",
+          "stratum": "shift",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 2
+          },
+          "outcome": "fail",
+          "observed": 7.1545,
+          "predicted": 0.143211994865402,
+          "point_error": 7.011288005134598,
+          "outside_envelope": 7.011238005134598,
+          "predicted_interval": [
+            0.143211994865402,
+            0.143211994865402
+          ],
+          "target_interval": [
+            7.15445,
+            7.1545499999999995
+          ]
+        },
+        {
+          "id": "sim:9281:a:3",
+          "stratum": "steady",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 3
+          },
+          "outcome": "fail",
+          "observed": -0.0054,
+          "predicted": -6.122013312293595e-05,
+          "point_error": 0.005338779866877064,
+          "outside_envelope": 0.0052887798668770645,
+          "predicted_interval": [
+            -6.122013312293595e-05,
+            -6.122013312293595e-05
+          ],
+          "target_interval": [
+            -0.00545,
+            -0.005350000000000001
+          ]
+        },
+        {
+          "id": "sim:9281:a:4",
+          "stratum": "varied",
+          "source": {
+            "synthetic": true,
+            "generator_seed": 9281,
+            "ordinal": 4
+          },
+          "outcome": "fail",
+          "observed": -0.3436,
+          "predicted": -0.02656742357280496,
+          "point_error": 0.31703257642719507,
+          "outside_envelope": 0.3169825764271951,
+          "predicted_interval": [
+            -0.02656742357280496,
+            -0.02656742357280496
+          ],
+          "target_interval": [
+            -0.34365,
+            -0.34355
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "synthetic_temporal",
+    "candidate": "symmetric:4:50",
+    "validation": {
+      "size": 240,
+      "pass": 240,
+      "fail": 0,
+      "inapplicable": 0,
+      "accuracy": 1.0,
+      "mae": 2.6406707635622863e-05,
+      "max_absolute_error": 4.972505887179679e-05,
+      "example_failures": []
+    }
+  }
+]

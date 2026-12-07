@@ -1,0 +1,624 @@
+{
+  "coverage_full_panel": {
+    "reported_yoy": 688040,
+    "missing_yoy": 825648,
+    "first_yoy_month": "2026-01",
+    "compatible_12_month_pairs": 688040
+  },
+  "granular_sample_no_rounding": {
+    "temporal_violations": 883,
+    "hierarchy_violations": 470
+  },
+  "round_to_displayed_point_violations": {
+    "temporal": 266,
+    "hierarchy": 73
+  },
+  "retrieved_existing_rule": "axiom:cpi-rate-reconciliation@1",
+  "candidate_refinements": {
+    "current_series": true,
+    "base_year_2024": false,
+    "exclude_one_sector": false,
+    "changed_precision_validates_back_discovery": true
+  },
+  "selected_condition": "current_series",
+  "legacy_alternative_new_precision_dev": {
+    "size": 288,
+    "pass": 288,
+    "fail": 0,
+    "inapplicable": 0,
+    "accuracy": 1.0,
+    "mae": 0.04844729545058776,
+    "max_absolute_error": 0.16776173285198315,
+    "example_failures": []
+  },
+  "legacy_alternative_new_precision_test": {
+    "size": 108,
+    "pass": 108,
+    "fail": 0,
+    "inapplicable": 0,
+    "accuracy": 1.0,
+    "mae": 0.03743269856658586,
+    "max_absolute_error": 0.12040189125297118,
+    "example_failures": []
+  },
+  "precision_decision": "Keep the narrow 0.01 Current rule. Legacy 0.1 precision is a separate evaluation contract.",
+  "initial_back_dev": {
+    "size": 288,
+    "pass": 75,
+    "fail": 213,
+    "inapplicable": 0,
+    "accuracy": 0.2604166666666667,
+    "mae": 0.04844729545058776,
+    "max_absolute_error": 0.16776173285198315,
+    "example_failures": [
+      {
+        "id": "obs:394",
+        "stratum": "general:1",
+        "source": {
+          "target": 394,
+          "period": "2014-01",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 8.66,
+        "predicted": 8.561020036429866,
+        "point_error": 0.09897996357013383,
+        "outside_envelope": 0.07498360506420276,
+        "predicted_interval": [
+          8.542027137783448,
+          8.580016394935797
+        ],
+        "target_interval": [
+          8.655,
+          8.665000000000001
+        ]
+      },
+      {
+        "id": "obs:395",
+        "stratum": "general:2",
+        "source": {
+          "target": 395,
+          "period": "2014-01",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 8.56,
+        "predicted": 8.679927667269439,
+        "point_error": 0.11992766726943849,
+        "outside_envelope": 0.09606138685471854,
+        "predicted_interval": [
+          8.661061386854719,
+          8.698797359616627
+        ],
+        "target_interval": [
+          8.555,
+          8.565000000000001
+        ]
+      },
+      {
+        "id": "obs:396",
+        "stratum": "general:3",
+        "source": {
+          "target": 396,
+          "period": "2014-01",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 8.6,
+        "predicted": 8.529945553539008,
+        "point_error": 0.07005444646099157,
+        "outside_envelope": 0.0461298665940717,
+        "predicted_interval": [
+          8.511024407948442,
+          8.548870133405927
+        ],
+        "target_interval": [
+          8.594999999999999,
+          8.605
+        ]
+      },
+      {
+        "id": "obs:391",
+        "stratum": "general:1",
+        "source": {
+          "target": 391,
+          "period": "2014-02",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 7.75,
+        "predicted": 7.789855072463769,
+        "point_error": 0.0398550724637694,
+        "outside_envelope": 0.01603523231590376,
+        "predicted_interval": [
+          7.771035232315904,
+          7.808678322311802
+        ],
+        "target_interval": [
+          7.745,
+          7.755
+        ]
+      },
+      {
+        "id": "obs:392",
+        "stratum": "general:2",
+        "source": {
+          "target": 392,
+          "period": "2014-02",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 8.02,
+        "predicted": 8.078994614003587,
+        "point_error": 0.05899461400358774,
+        "outside_envelope": 0.03531774526523435,
+        "predicted_interval": [
+          8.060317745265234,
+          8.09767483616124
+        ],
+        "target_interval": [
+          8.014999999999999,
+          8.025
+        ]
+      }
+    ]
+  },
+  "initial_back_test": {
+    "size": 108,
+    "pass": 34,
+    "fail": 74,
+    "inapplicable": 0,
+    "accuracy": 0.3148148148148148,
+    "mae": 0.03743269856658586,
+    "max_absolute_error": 0.12040189125297118,
+    "example_failures": [
+      {
+        "id": "obs:108",
+        "stratum": "general:3",
+        "source": {
+          "target": 108,
+          "period": "2022-01",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 6.01,
+        "predicted": 6.075334143377886,
+        "point_error": 0.06533414337788646,
+        "outside_envelope": 0.04781513881297162,
+        "predicted_interval": [
+          6.062815138812971,
+          6.087854669177939
+        ],
+        "target_interval": [
+          6.005,
+          6.015
+        ]
+      },
+      {
+        "id": "obs:103",
+        "stratum": "general:1",
+        "source": {
+          "target": 103,
+          "period": "2022-02",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 6.38,
+        "predicted": 6.479217603911969,
+        "point_error": 0.09921760391196877,
+        "outside_envelope": 0.08159739624717577,
+        "predicted_interval": [
+          6.466597396247176,
+          6.491839354483764
+        ],
+        "target_interval": [
+          6.375,
+          6.385
+        ]
+      },
+      {
+        "id": "obs:104",
+        "stratum": "general:2",
+        "source": {
+          "target": 104,
+          "period": "2022-02",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 5.75,
+        "predicted": 5.6422569027611,
+        "point_error": 0.10774309723889974,
+        "outside_envelope": 0.0903988834864089,
+        "predicted_interval": [
+          5.629914170818084,
+          5.654601116513591
+        ],
+        "target_interval": [
+          5.745,
+          5.755
+        ]
+      },
+      {
+        "id": "obs:100",
+        "stratum": "general:1",
+        "source": {
+          "target": 100,
+          "period": "2022-03",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 7.66,
+        "predicted": 7.701711491442542,
+        "point_error": 0.04171149144254205,
+        "outside_envelope": 0.024016563779737935,
+        "predicted_interval": [
+          7.689016563779738,
+          7.7144079711473745
+        ],
+        "target_interval": [
+          7.655,
+          7.665
+        ]
+      },
+      {
+        "id": "obs:102",
+        "stratum": "general:3",
+        "source": {
+          "target": 102,
+          "period": "2022-03",
+          "series": "Back",
+          "matched_dimensions": true,
+          "same_release": true
+        },
+        "outcome": "fail",
+        "observed": 6.95,
+        "predicted": 6.90072639225181,
+        "point_error": 0.049273607748189896,
+        "outside_envelope": 0.031748592529811326,
+        "predicted_interval": [
+          6.888202893287354,
+          6.913251407470189
+        ],
+        "target_interval": [
+          6.945,
+          6.955
+        ]
+      }
+    ]
+  },
+  "after_back_test": {
+    "size": 108,
+    "pass": 0,
+    "fail": 0,
+    "inapplicable": 108,
+    "accuracy": 0.0,
+    "mae": null,
+    "max_absolute_error": null,
+    "example_failures": []
+  },
+  "after_current_test": {
+    "size": 918,
+    "pass": 918,
+    "fail": 0,
+    "inapplicable": 0,
+    "accuracy": 1.0,
+    "mae": 0.003776829321882629,
+    "max_absolute_error": 0.013984551013832558,
+    "example_failures": []
+  },
+  "applicability_cases": [
+    {
+      "label": "official_compatible",
+      "case": "obs:1314282",
+      "source": {
+        "target": 1314282,
+        "lags": {
+          "12": 488634,
+          "9": 695046,
+          "6": 901458,
+          "4": 1039066,
+          "3": 1107870,
+          "2": 1176674,
+          "1": 1245478
+        },
+        "period": "2026-08",
+        "geo": 26,
+        "series": "Current",
+        "matched_dimensions": true,
+        "same_release": true
+      },
+      "applicable": true,
+      "before": {
+        "outcome": "pass",
+        "observed": 1.9,
+        "predicted": 1.8955963837853584,
+        "point_error": 0.00440361621464147,
+        "outside_envelope": 0,
+        "predicted_interval": [
+          1.8857837181044834,
+          1.9054100034024968
+        ],
+        "target_interval": [
+          1.895,
+          1.9049999999999998
+        ]
+      },
+      "after": {
+        "outcome": "pass",
+        "observed": 1.9,
+        "predicted": 1.8955963837853584,
+        "point_error": 0.00440361621464147,
+        "outside_envelope": 0,
+        "predicted_interval": [
+          1.8857837181044834,
+          1.9054100034024968
+        ],
+        "target_interval": [
+          1.895,
+          1.9049999999999998
+        ]
+      }
+    },
+    {
+      "label": "official_back",
+      "case": "obs:108",
+      "source": {
+        "target": 108,
+        "period": "2022-01",
+        "series": "Back",
+        "matched_dimensions": true,
+        "same_release": true
+      },
+      "applicable": false,
+      "before": {
+        "outcome": "fail",
+        "observed": 6.01,
+        "predicted": 6.075334143377886,
+        "point_error": 0.06533414337788646,
+        "outside_envelope": 0.04781513881297162,
+        "predicted_interval": [
+          6.062815138812971,
+          6.087854669177939
+        ],
+        "target_interval": [
+          6.005,
+          6.015
+        ]
+      },
+      "after": {
+        "outcome": "inapplicable",
+        "reason": "current_series"
+      }
+    },
+    {
+      "label": "mixed_geography_or_base",
+      "case": "stress:mixed-dimensions",
+      "source": {
+        "target": 1314282,
+        "lags": {
+          "12": 488634,
+          "9": 695046,
+          "6": 901458,
+          "4": 1039066,
+          "3": 1107870,
+          "2": 1176674,
+          "1": 1245478
+        },
+        "period": "2026-08",
+        "geo": 26,
+        "series": "Current",
+        "matched_dimensions": false,
+        "same_release": true
+      },
+      "applicable": false,
+      "before": {
+        "outcome": "inapplicable",
+        "reason": "matched_dimensions"
+      },
+      "after": {
+        "outcome": "inapplicable",
+        "reason": "matched_dimensions"
+      }
+    },
+    {
+      "label": "mixed_release",
+      "case": "stress:real-mixed-release",
+      "source": {
+        "series": "Current",
+        "matched_dimensions": true,
+        "same_release": false,
+        "release_provisional": [
+          "2026-08-12",
+          "provisional",
+          "107.94",
+          "4.45",
+          "july.pdf",
+          1
+        ],
+        "release_final": [
+          "2026-09-14",
+          "final",
+          "107.95",
+          "4.45",
+          "august.pdf",
+          1
+        ],
+        "description": "Deliberate mixed-edition query assembled from real release rows"
+      },
+      "applicable": false,
+      "before": {
+        "outcome": "inapplicable",
+        "reason": "same_release"
+      },
+      "after": {
+        "outcome": "inapplicable",
+        "reason": "same_release"
+      }
+    },
+    {
+      "label": "absent_lag",
+      "case": "stress:missing-lag",
+      "source": {
+        "target": 1314282,
+        "lags": {
+          "12": 488634,
+          "9": 695046,
+          "6": 901458,
+          "4": 1039066,
+          "3": 1107870,
+          "2": 1176674,
+          "1": 1245478
+        },
+        "period": "2026-08",
+        "geo": 26,
+        "series": "Current",
+        "matched_dimensions": true,
+        "same_release": true
+      },
+      "applicable": false,
+      "before": {
+        "outcome": "inapplicable",
+        "reason": "missing_lag_12"
+      },
+      "after": {
+        "outcome": "inapplicable",
+        "reason": "missing_lag_12"
+      }
+    },
+    {
+      "label": "closed_children",
+      "case": "obs:1314282",
+      "source": {
+        "target": 1314282,
+        "children": [
+          1371243,
+          1371246
+        ],
+        "parent_weight": "0.0398270087876",
+        "period": "2026-08",
+        "geo": 26,
+        "series": "Current",
+        "matched_dimensions": true,
+        "same_release": true
+      },
+      "applicable": true,
+      "before": {
+        "outcome": "pass",
+        "observed": 104.82,
+        "predicted": 104.81640298584037,
+        "point_error": 0.003597014159623768,
+        "outside_envelope": 0,
+        "predicted_interval": [
+          104.81140298584037,
+          104.82140298584035
+        ],
+        "target_interval": [
+          104.815,
+          104.82499999999999
+        ]
+      },
+      "after": {
+        "outcome": "pass",
+        "observed": 104.82,
+        "predicted": 104.81640298584037,
+        "point_error": 0.003597014159623768,
+        "outside_envelope": 0,
+        "predicted_interval": [
+          104.81140298584037,
+          104.82140298584035
+        ],
+        "target_interval": [
+          104.815,
+          104.82499999999999
+        ]
+      }
+    },
+    {
+      "label": "dropped_child",
+      "case": "stress:dropped-child",
+      "source": {
+        "target": 1314282,
+        "children": [
+          1371243,
+          1371246
+        ],
+        "parent_weight": "0.0398270087876",
+        "period": "2026-08",
+        "geo": 26,
+        "series": "Current",
+        "matched_dimensions": true,
+        "same_release": true
+      },
+      "applicable": false,
+      "before": {
+        "outcome": "fail",
+        "observed": 104.82,
+        "predicted": 105.50000000000001,
+        "point_error": 0.680000000000021,
+        "outside_envelope": 0.6700000000000114,
+        "predicted_interval": [
+          105.495,
+          105.505
+        ],
+        "target_interval": [
+          104.815,
+          104.82499999999999
+        ]
+      },
+      "after": {
+        "outcome": "inapplicable",
+        "reason": "closed_partition"
+      }
+    },
+    {
+      "label": "absent_target",
+      "case": "stress:absent-target",
+      "source": {
+        "target": 1314282,
+        "lags": {
+          "12": 488634,
+          "9": 695046,
+          "6": 901458,
+          "4": 1039066,
+          "3": 1107870,
+          "2": 1176674,
+          "1": 1245478
+        },
+        "period": "2026-08",
+        "geo": 26,
+        "series": "Current",
+        "matched_dimensions": true,
+        "same_release": true
+      },
+      "applicable": false,
+      "before": {
+        "outcome": "inapplicable",
+        "reason": "missing_target"
+      },
+      "after": {
+        "outcome": "inapplicable",
+        "reason": "missing_target"
+      }
+    }
+  ],
+  "applicability_correct_before": 6,
+  "applicability_correct_after": 8
+}

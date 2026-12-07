@@ -1,0 +1,34 @@
+{
+  "name": "nhb3_trivendrum_2026_10_brinjal_variety_11",
+  "retrieved_at_utc": "2026-12-07T14:36:48.450703+00:00",
+  "method": "POST",
+  "source_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "query": {
+    "center": "TRIVENDRUM",
+    "center_id": "20",
+    "year": 2026,
+    "month": "10",
+    "crop": "BRINJAL",
+    "crop_id": "115",
+    "variety": "BRINJAL LONG",
+    "variety_id": "11"
+  },
+  "http_status": 200,
+  "final_url": "https://www.nhb.gov.in/OnlineClient/MonthlyPriceAndArrivalReport.aspx",
+  "content_type": "text/html; charset=utf-8",
+  "response_bytes": 43395,
+  "response_sha256_before_redaction": "007555a250a77da0830b409dce8fb52b437ff0565158dbf7dfe8b84d7414f840",
+  "sample_path": "samples/nhb3_trivendrum_2026_10_brinjal_variety_11.html",
+  "redacted_sha256": "3b0c7e46c152d05aebf23800eb609cbf9db8aaa5f2ea69dbd1966c5852394c36",
+  "sha256": "3b0c7e46c152d05aebf23800eb609cbf9db8aaa5f2ea69dbd1966c5852394c36",
+  "redaction": {
+    "fields": [
+      "__VIEWSTATE",
+      "__VIEWSTATEGENERATOR",
+      "__EVENTVALIDATION",
+      "__VIEWSTATEENCRYPTED"
+    ],
+    "redacted_hidden_fields_detected": 3,
+    "reason": "ephemeral ASP.NET form state removed from stored sample"
+  }
+}

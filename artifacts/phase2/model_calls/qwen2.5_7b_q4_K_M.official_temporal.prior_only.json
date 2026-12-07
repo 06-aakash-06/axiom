@@ -1,0 +1,59 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "task": "official_temporal",
+  "condition": "prior_only",
+  "prompt": "Anonymous numeric relationship. Predict y from x and z_lag, selecting a lag k. Each mode times scale: difference=x-z; relative=(x-z)/z; current_denominator=(x-z)/x; symmetric=(x-z)/(x+z). z means z_lag[k]. Return one parsimonious candidate in the required JSON format. No observations are supplied. Choose a prior hypothesis.",
+  "schema": {
+    "type": "object",
+    "properties": {
+      "mode": {
+        "type": "string",
+        "enum": [
+          "difference",
+          "relative",
+          "current_denominator",
+          "symmetric"
+        ]
+      },
+      "lag": {
+        "type": "integer",
+        "enum": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          9,
+          12
+        ]
+      },
+      "scale": {
+        "type": "integer",
+        "enum": [
+          1,
+          50,
+          100,
+          200
+        ]
+      }
+    },
+    "required": [
+      "mode",
+      "lag",
+      "scale"
+    ],
+    "additionalProperties": false
+  },
+  "call": {
+    "response": "{\n  \"mode\": \"relative\",\n  \"lag\": 1,\n  \"scale\": 1\n}",
+    "input_tokens": 109,
+    "output_tokens": 24,
+    "elapsed_s": 7.233302042004652,
+    "billed_usd": 0.0
+  },
+  "proposal": {
+    "mode": "relative",
+    "lag": 1,
+    "scale": 1
+  }
+}

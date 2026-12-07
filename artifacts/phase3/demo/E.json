@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "claim": {
+    "operation": "revision",
+    "period": "2026-08",
+    "geography": "All India",
+    "sector": "Combined",
+    "category": "GENERAL",
+    "measure": "yoy",
+    "series": "Current",
+    "comparison_period": null,
+    "base_year": 2024,
+    "unit": "percent_yoy",
+    "difference_unit": "percentage_point"
+  },
+  "rule": {
+    "key": "official-release-comparison@1",
+    "mode": "publisher_passthrough",
+    "expression": "final published value minus provisional published value"
+  },
+  "operands": [
+    {
+      "kind": "edition",
+      "id": "2026-09-14|2026-08|All India|Combined|CPI (General)",
+      "period": "2026-08",
+      "category": "CPI (General)",
+      "geography": "All India",
+      "sector": "Combined",
+      "series": "Current",
+      "base_year": 2024,
+      "status": "provisional",
+      "vintage": "2026-09-14",
+      "vintage_kind": "as_issued",
+      "index_centi": 10874,
+      "yoy_centi": 482,
+      "source": {
+        "path": "data/raw/publications/august.pdf",
+        "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/sep/doc_9863_20260914_15551001.pdf",
+        "page": 1,
+        "sha256": "d76f2066c1f355596c9e454029f1dcb515ef99ef01f5d567b7d028ac3ca6d1f2",
+        "section": "Key Statistics, national table"
+      }
+    },
+    {
+      "kind": "edition",
+      "id": "2026-10-12|2026-08|All India|Combined|CPI (General)",
+      "period": "2026-08",
+      "category": "CPI (General)",
+      "geography": "All India",
+      "sector": "Combined",
+      "series": "Current",
+      "base_year": 2024,
+      "status": "final",
+      "vintage": "2026-10-12",
+      "vintage_kind": "as_issued",
+      "index_centi": 10874,
+      "yoy_centi": 483,
+      "source": {
+        "path": "data/raw/publications/september.pdf",
+        "url": "https://mospi.gov.in/uploads/documents/productChartTable/1792047845899-Press%20Release%20for%20the%20month%20of%20September%2C%202026.pdf",
+        "page": 1,
+        "sha256": "a6087e10a1bdb64ebdc9dc32f80605d2905d147602d41cce5879871b5ccefa37",
+        "section": "Key Statistics, national table"
+      }
+    }
+  ],
+  "documents": [],
+  "result": {
+    "provisional": "4.820000",
+    "final": "4.830000",
+    "final_minus_provisional": "0.010000"
+  },
+  "applicability": {
+    "status": "passed",
+    "snapshot_rule": "official-release-comparison@1",
+    "operands": 2,
+    "publication_bases": [
+      "as_issued"
+    ]
+  },
+  "precision_limitation": "Both values are as issued in the cited archived editions.",
+  "verification": {
+    "verified": true,
+    "source_operands": 2,
+    "verification_mode": "publisher_passthrough"
+  }
+}

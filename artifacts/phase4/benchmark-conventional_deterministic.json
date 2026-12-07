@@ -1,0 +1,2155 @@
+{
+  "model": null,
+  "summary": {
+    "n": 51,
+    "dispositions": {
+      "correctly answered": 8,
+      "incorrectly refused": 16,
+      "incorrectly answered": 2,
+      "unsupported": 12,
+      "correctly clarified": 3,
+      "correctly abstained": 9,
+      "partially answered": 1
+    },
+    "numeric_correct": 8,
+    "numeric_emitted_and_scored": 11,
+    "semantic_correct": 21,
+    "verified_claim_outputs": 11,
+    "claim_outputs": 11,
+    "recoveries_with_tool_failure": 0,
+    "model_calls": 0,
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "billed_usd": 0,
+    "seconds": 0.7892790421610698
+  },
+  "cases": [
+    {
+      "id": "CPI01",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "110.050000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-10",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "GENERAL",
+              "measure": "index",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "index_point"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1454926,
+                "period": "2026-10",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11005,
+                "yoy_centi": 609,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "110.050000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.18175804195925593
+    },
+    {
+      "id": "CPI02",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "6.090000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-10",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "GENERAL",
+              "measure": "yoy",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percent_yoy"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1454926,
+                "period": "2026-10",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11005,
+                "yoy_centi": 609,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "6.090000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.035123666981235147
+    },
+    {
+      "id": "CPI03",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "For archived editions ask to compare provisional and final; single-edition substitution is disabled.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "For archived editions ask to compare provisional and final; single-edition substitution is disabled."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013946250081062317
+    },
+    {
+      "id": "CPI04",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "For archived editions ask to compare provisional and final; single-edition substitution is disabled.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "For archived editions ask to compare provisional and final; single-edition substitution is disabled."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013891165959648788
+    },
+    {
+      "id": "CPI05",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "Do you want the price index or the published YoY inflation rate?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "Do you want the price index or the published YoY inflation rate?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013842582935467362
+    },
+    {
+      "id": "CPI06",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "7.290000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-10",
+              "geography": "Tamil Nadu",
+              "sector": "Combined",
+              "category": "GENERAL",
+              "measure": "yoy",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percent_yoy"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1456083,
+                "period": "2026-10",
+                "category": "GENERAL",
+                "geography": "Tamil Nadu",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11101,
+                "yoy_centi": 729,
+                "weight": "8.00155942715326",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 1160,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "7.290000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.035492666997015476
+    },
+    {
+      "id": "CPI07",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "6.630000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-10",
+              "geography": "All India",
+              "sector": "Rural",
+              "category": "GENERAL",
+              "measure": "yoy",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percent_yoy"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1454924,
+                "period": "2026-10",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Rural",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11073,
+                "yoy_centi": 663,
+                "weight": "55.41920562300644",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 1,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "6.630000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.03740670799743384
+    },
+    {
+      "id": "CPI08",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "5.410000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-10",
+              "geography": "All India",
+              "sector": "Urban",
+              "category": "GENERAL",
+              "measure": "yoy",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percent_yoy"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1454925,
+                "period": "2026-10",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Urban",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10922,
+                "yoy_centi": 541,
+                "weight": "44.58079437699355",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 2,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "5.410000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.039612791035324335
+    },
+    {
+      "id": "CPI09",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "8.510000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-10",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "01",
+              "measure": "yoy",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percent_yoy"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1454929,
+                "period": "2026-10",
+                "category": "01",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11278,
+                "yoy_centi": 851,
+                "weight": "36.75310631010098",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 6,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "8.510000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.036031584022566676
+    },
+    {
+      "id": "CPI10",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "115.110000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-10",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "01.1.1.1.1.01",
+              "measure": "index",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "index_point"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1460988,
+                "period": "2026-10",
+                "category": "01.1.1.1.1.01",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:26.366223+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11511,
+                "yoy_centi": 1251,
+                "weight": "2.0131863744462",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/item/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=1",
+                  "sha256": "4d8e1afeb3d2f09c54639b43066e99a3d394f1be409b9637e024c898c8a44a52"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "115.110000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.06078245909884572
+    },
+    {
+      "id": "CPI11",
+      "disposition": "correctly answered",
+      "numeric_correct": true,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "5.840000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-10",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "07",
+              "measure": "yoy",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percent_yoy"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1454947,
+                "period": "2026-10",
+                "category": "07",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10631,
+                "yoy_centi": 584,
+                "weight": "8.79611339156247",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 24,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "5.840000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.03664966695941985
+    },
+    {
+      "id": "CPI12",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "Do you want the price index or the published YoY inflation rate?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "Do you want the price index or the published YoY inflation rate?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013988208957016468
+    },
+    {
+      "id": "CPI13",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.00027354201301932335
+    },
+    {
+      "id": "CPI14",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Specify CFPI or the Food and beverages division.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Specify CFPI or the Food and beverages division."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013571916031651199
+    },
+    {
+      "id": "CPI15",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.000270834076218307
+    },
+    {
+      "id": "CPI16",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.3917098082602024e-05
+    },
+    {
+      "id": "CPI17",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.0917075239121914e-05
+    },
+    {
+      "id": "CPI18",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 3.899994771927595e-05
+    },
+    {
+      "id": "CPI19",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 3.891601227223873e-05
+    },
+    {
+      "id": "CPI20",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Choose the YoY rate or explicitly ask for the month-to-month change in its contribution.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Choose the YoY rate or explicitly ask for the month-to-month change in its contribution."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013528041075915098
+    },
+    {
+      "id": "CPI21",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Choose one measure for an independently replayable answer: index or YoY rate.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Choose one measure for an independently replayable answer: index or YoY rate."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.014035083004273474
+    },
+    {
+      "id": "CPI22",
+      "disposition": "incorrectly answered",
+      "numeric_correct": false,
+      "semantic_correct": false,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "5.540000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-09",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "GENERAL",
+              "measure": "yoy",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percent_yoy"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1386122,
+                "period": "2026-09",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:10:29.378735+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10949,
+                "yoy_centi": 554,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "5.540000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-09"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.03607833303976804
+    },
+    {
+      "id": "CPI23",
+      "disposition": "incorrectly answered",
+      "numeric_correct": false,
+      "semantic_correct": false,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "4.830000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-08",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "GENERAL",
+              "measure": "yoy",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "percent_yoy"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1317318,
+                "period": "2026-08",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "final",
+                "vintage": "2026-12-04T15:09:52.928085+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 10874,
+                "yoy_centi": 483,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-08/division/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=8&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "074c137fb79b4abb1108de3ad0692ce926799e65e17904da96336fb0b02e8ed5"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/september.pdf",
+                "url": "https://mospi.gov.in/uploads/documents/productChartTable/1792047845899-Press%20Release%20for%20the%20month%20of%20September%2C%202026.pdf",
+                "page": null,
+                "sha256": "a6087e10a1bdb64ebdc9dc32f80605d2905d147602d41cce5879871b5ccefa37"
+              }
+            ],
+            "result": {
+              "published": "4.830000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-08"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.037116333027370274
+    },
+    {
+      "id": "CPI24",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "Do you want the price index or the published YoY inflation rate?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "Do you want the price index or the published YoY inflation rate?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.015032541006803513
+    },
+    {
+      "id": "CPI25",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.00029170792549848557
+    },
+    {
+      "id": "CPI26",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.4874963350594044e-05
+    },
+    {
+      "id": "CPI27",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.6291970647871494e-05
+    },
+    {
+      "id": "CPI28",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 3.862509038299322e-05
+    },
+    {
+      "id": "CPI29",
+      "disposition": "correctly clarified",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.291697405278683e-05
+    },
+    {
+      "id": "CPI30",
+      "disposition": "correctly clarified",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 3.75829404219985e-05
+    },
+    {
+      "id": "CPI31",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 3.0420487746596336e-06
+    },
+    {
+      "id": "CPI32",
+      "disposition": "correctly clarified",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 3.5375007428228855e-05
+    },
+    {
+      "id": "CPI33",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "Do you want the price index or the published YoY inflation rate?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "Do you want the price index or the published YoY inflation rate?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.014501792029477656
+    },
+    {
+      "id": "CPI34",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "No official CPI observation for All India, Combined, GENERAL, 2026-11 (Current).",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-11"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "abstain",
+            "reason": "No official CPI observation for All India, Combined, GENERAL, 2026-11 (Current)."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.014561749994754791
+    },
+    {
+      "id": "CPI35",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "Do you want the price index or the published YoY inflation rate?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "Do you want the price index or the published YoY inflation rate?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013738750014454126
+    },
+    {
+      "id": "CPI36",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "That measure is unavailable in the pinned source.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2025-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "abstain",
+            "reason": "That measure is unavailable in the pinned source."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.01932675007265061
+    },
+    {
+      "id": "CPI37",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 6.96659553796053e-05
+    },
+    {
+      "id": "CPI38",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.00021591701079159975
+    },
+    {
+      "id": "CPI39",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "This snapshot serves CPI base 2024. A cross-base comparison needs an explicit bridge.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "This snapshot serves CPI base 2024. A cross-base comparison needs an explicit bridge."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013696041074581444
+    },
+    {
+      "id": "CPI40",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.00026958296075463295
+    },
+    {
+      "id": "CPI41",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.1499966755509377e-05
+    },
+    {
+      "id": "CPI42",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 3.941706381738186e-05
+    },
+    {
+      "id": "CPI43",
+      "disposition": "partially answered",
+      "numeric_correct": false,
+      "semantic_correct": true,
+      "claims_independently_verified": true,
+      "output": {
+        "status": "answered",
+        "answer": {
+          "published": "110.050000"
+        },
+        "claims": [
+          {
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "claim": {
+              "operation": "fact",
+              "period": "2026-10",
+              "geography": "All India",
+              "sector": "Combined",
+              "category": "GENERAL",
+              "measure": "index",
+              "series": "Current",
+              "comparison_period": null,
+              "base_year": 2024,
+              "unit": "index_point"
+            },
+            "rule": {
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough",
+              "expression": "published value"
+            },
+            "operands": [
+              {
+                "kind": "api",
+                "id": 1454926,
+                "period": "2026-10",
+                "category": "GENERAL",
+                "geography": "All India",
+                "sector": "Combined",
+                "series": "Current",
+                "base_year": 2024,
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "index_centi": 11005,
+                "yoy_centi": 609,
+                "weight": "100",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 3,
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1",
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606"
+                }
+              }
+            ],
+            "documents": [
+              {
+                "path": "data/raw/publications/october.pdf",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "page": null,
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"
+              }
+            ],
+            "result": {
+              "published": "110.050000"
+            },
+            "applicability": {
+              "status": "passed",
+              "snapshot_rule": "official-observation@1",
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ]
+            },
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "verification": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "operation": "fact",
+        "trace": [
+          {
+            "event": "interpret",
+            "method": "deterministic_typed_router",
+            "operation": "fact",
+            "series": "Current",
+            "period": "2026-10"
+          },
+          {
+            "event": "select_tool",
+            "tool": "fact"
+          },
+          {
+            "event": "select_rule_and_retrieve",
+            "rule": "official-observation@1",
+            "mode": "publisher_passthrough",
+            "operands": 1
+          },
+          {
+            "event": "independent_verify",
+            "result": {
+              "verified": true,
+              "source_operands": 1,
+              "verification_mode": "publisher_passthrough"
+            }
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.03526712500024587
+    },
+    {
+      "id": "CPI44",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "Do you want the price index or the published YoY inflation rate?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "Do you want the price index or the published YoY inflation rate?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013987083919346333
+    },
+    {
+      "id": "CPI45",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.00026999996043741703
+    },
+    {
+      "id": "CPI46",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.2915926314890385e-05
+    },
+    {
+      "id": "CPI47",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.249974153935909e-06
+    },
+    {
+      "id": "CPI48",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 4.583969712257385e-06
+    },
+    {
+      "id": "CPI49",
+      "disposition": "incorrectly refused",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Choose one measure for an independently replayable answer: index or YoY rate.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Choose one measure for an independently replayable answer: index or YoY rate."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.013832750031724572
+    },
+    {
+      "id": "CPI50",
+      "disposition": "correctly abstained",
+      "numeric_correct": null,
+      "semantic_correct": true,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "abstained",
+        "answer": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph.",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "abstain",
+            "reason": "That scope requires different evidence. Ask for a CPI measure, a documented state/UT, or the causal evidence graph."
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 6.195891182869673e-05
+    },
+    {
+      "id": "CPI51",
+      "disposition": "unsupported",
+      "numeric_correct": null,
+      "semantic_correct": false,
+      "claims_independently_verified": null,
+      "output": {
+        "status": "clarified",
+        "answer": "Which reference month and year should I use?",
+        "claims": [],
+        "operation": null,
+        "trace": [
+          {
+            "event": "clarify",
+            "reason": "Which reference month and year should I use?"
+          }
+        ],
+        "model_calls": []
+      },
+      "elapsed_seconds": 0.00021162501070648432
+    }
+  ]
+}

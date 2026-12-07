@@ -1,0 +1,1709 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "summary": {
+    "deterministic:official": {
+      "cases": 2,
+      "correct_diagnosis": 2,
+      "correct_repair": 2,
+      "recovered": 2,
+      "incorrect_update": 0,
+      "incorrect_update_attempt": 0,
+      "actions": 4,
+      "invalid": 0,
+      "decisions": 0,
+      "seconds": 0.00028624909464269876,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0
+    },
+    "live_local_agent:official": {
+      "cases": 2,
+      "correct_diagnosis": 0,
+      "correct_repair": 0,
+      "recovered": 0,
+      "incorrect_update": 0,
+      "incorrect_update_attempt": 0,
+      "actions": 8,
+      "invalid": 4,
+      "decisions": 8,
+      "seconds": 41.27355987613555,
+      "model_calls": 8,
+      "input_tokens": 4103,
+      "output_tokens": 318,
+      "billed_usd": 0.0
+    },
+    "deterministic:controlled": {
+      "cases": 8,
+      "correct_diagnosis": 8,
+      "correct_repair": 8,
+      "recovered": 8,
+      "incorrect_update": 0,
+      "incorrect_update_attempt": 0,
+      "actions": 16,
+      "invalid": 0,
+      "decisions": 0,
+      "seconds": 0.004709749249741435,
+      "model_calls": 0,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "billed_usd": 0
+    },
+    "live_local_agent:controlled": {
+      "cases": 8,
+      "correct_diagnosis": 0,
+      "correct_repair": 0,
+      "recovered": 0,
+      "incorrect_update": 0,
+      "incorrect_update_attempt": 1,
+      "actions": 36,
+      "invalid": 14,
+      "decisions": 36,
+      "seconds": 132.12320508388802,
+      "model_calls": 36,
+      "input_tokens": 22367,
+      "output_tokens": 1414,
+      "billed_usd": 0.0
+    }
+  },
+  "results": [
+    {
+      "case_id": "official_back_replay:108:publication_precision",
+      "origin": "official",
+      "expected": {
+        "valid": true,
+        "diagnosis": "publication_precision",
+        "repair": "precision_by_series"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              6.062815138812952,
+              6.087854669177958
+            ],
+            "published": 6.01,
+            "gap": 0.047815138812951824
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "precision_by_series",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              5.950212507589557,
+              6.2006079027355625
+            ],
+            "published": 6.01,
+            "gap": 0.0
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0001468330156058073,
+      "decision": {
+        "repair": "precision_by_series",
+        "diagnosis": "publication_precision",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "official_back_replay:108:publication_precision",
+      "origin": "official",
+      "expected": {
+        "valid": true,
+        "diagnosis": "publication_precision",
+        "repair": "precision_by_series"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              6.062815138812952,
+              6.087854669177958
+            ],
+            "published": 6.01,
+            "gap": 0.047815138812951824,
+            "source_ids": [
+              108,
+              144
+            ],
+            "observed_scope": {
+              "series": "Back",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "linked_index_tenths"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "To gather more information about the data source and ensure we have the necessary context for the analysis.",
+          "result": {
+            "series": "Back",
+            "same_dimensions": true,
+            "same_vintage": true,
+            "lag_months": 12,
+            "correct_mapping": true,
+            "basis_hint": "linked_index_tenths"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 365,
+          "output_tokens": 29,
+          "seconds": 2.280062042060308,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.\"}"
+        },
+        {
+          "input_tokens": 549,
+          "output_tokens": 34,
+          "seconds": 2.451926458044909,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"To gather more information about the data source and ensure we have the necessary context for the analysis.\"\n}"
+        },
+        {
+          "input_tokens": 628,
+          "output_tokens": 43,
+          "seconds": 3.183367207995616,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"To gather more information about the data source and ensure we have the necessary context for the analysis, which is required before proceeding with any further\"\n}"
+        },
+        {
+          "input_tokens": 645,
+          "output_tokens": 34,
+          "seconds": 2.3357811250025406,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"To gather more information about the data source and ensure we have the necessary context for the analysis.\"\n}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 10.252293209079653,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:incompatible_dimensions",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "incompatible_dimensions",
+        "repair": "require_dimensions"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_dimensions",
+          "result": {
+            "accept": false,
+            "reason": "incompatible_dimensions"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.000453457934781909,
+      "decision": {
+        "repair": "require_dimensions",
+        "diagnosis": "incompatible_dimensions",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:incompatible_dimensions",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "incompatible_dimensions",
+        "repair": "require_dimensions"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": false,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths",
+              "mismatch_axis": "geography"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Since the validate action has returned a positive outcome, we should now inspect the metadata to understand the context and any potential issues related to the ",
+          "result": {
+            "series": "Current",
+            "same_dimensions": false,
+            "same_vintage": true,
+            "lag_months": 12,
+            "correct_mapping": true,
+            "basis_hint": "index_hundredths",
+            "mismatch_axis": "geography"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 365,
+          "output_tokens": 29,
+          "seconds": 1.1720844159135595,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.\"}"
+        },
+        {
+          "input_tokens": 546,
+          "output_tokens": 43,
+          "seconds": 2.32509341603145,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"Since the validate action has returned a positive outcome, we should now inspect the metadata to understand the context and any potential issues related to the \"}"
+        },
+        {
+          "input_tokens": 642,
+          "output_tokens": 36,
+          "seconds": 2.4287854579743,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"metadata\", \"reason\": \"The metadata inspection is necessary to understand the context and any potential issues related to the geography mismatch observed during the validation step.\"}"
+        },
+        {
+          "input_tokens": 659,
+          "output_tokens": 35,
+          "seconds": 2.3402937500504777,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"The metadata needs to be inspected to understand the context and any potential issues related to the geography mismatch.\"\n}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 8.267023875028826,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:mixed_vintages",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "mixed_vintages",
+        "repair": "require_vintage"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_vintage",
+          "result": {
+            "accept": false,
+            "reason": "mixed_vintages"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0004924159729853272,
+      "decision": {
+        "repair": "require_vintage",
+        "diagnosis": "mixed_vintages",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:mixed_vintages",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "mixed_vintages",
+        "repair": "require_vintage"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": false,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "Since the validate action has returned a positive outcome, we should now inspect the metadata to ensure that all necessary information is available and correct.",
+          "result": {
+            "series": "Current",
+            "same_dimensions": true,
+            "same_vintage": false,
+            "lag_months": 12,
+            "correct_mapping": true,
+            "basis_hint": "index_hundredths"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 365,
+          "output_tokens": 29,
+          "seconds": 1.161469041951932,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.\"}"
+        },
+        {
+          "input_tokens": 537,
+          "output_tokens": 43,
+          "seconds": 2.3232075000414625,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"Since the validate action has returned a positive outcome, we should now inspect the metadata to ensure that all necessary information is available and correct.\"\n}"
+        },
+        {
+          "input_tokens": 623,
+          "output_tokens": 43,
+          "seconds": 2.585227167000994,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"After validating the data, it is necessary to inspect the metadata to ensure that all required information is available and correct before proceeding with any f\" }"
+        },
+        {
+          "input_tokens": 640,
+          "output_tokens": 42,
+          "seconds": 2.5774817500496283,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"The metadata needs to be inspected to ensure that all necessary information is available and correct, as the validate action has returned a positive outcome.\"\n}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 8.648439749958925,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:incorrect_mapping",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "incorrect_mapping",
+        "repair": "correct_mapping"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "correct_mapping",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0004853750579059124,
+      "decision": {
+        "repair": "correct_mapping",
+        "diagnosis": "incorrect_mapping",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:incorrect_mapping",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "incorrect_mapping",
+        "repair": "correct_mapping"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": true,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": false,
+              "basis_hint": "index_hundredths",
+              "verified_alternate_exists": true,
+              "requested_concept": "yoy_change",
+              "resolved_concept": "monthly_index"
+            }
+          }
+        },
+        {
+          "action": "methodology",
+          "repair": "none",
+          "decision": "The initial validation indicates that the data is correct and meets the necessary conditions. However, the correct_mapping is false, which suggests a potentialm",
+          "result": {
+            "references": {
+              "reviewed_candidate": "relative:12:100",
+              "evidence": [
+                {
+                  "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf#page=16",
+                  "snapshot_path": "data/raw/publications/launch.pdf",
+                  "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+                  "page": 16,
+                  "section": "CPI launch FAQ",
+                  "found_text": "Inflation is calculated as the year-on-year percentage change in CPI. 𝐼 −𝐼 Inflation Rate (%) = 𝑡𝐼 𝑡−12 × 100"
+                },
+                {
+                  "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf#page=4",
+                  "snapshot_path": "data/raw/publications/october.pdf",
+                  "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                  "page": 4,
+                  "section": "Rounding note",
+                  "found_text": "actual index values without rounding off. However, the indices published are rounded off to two decimal places. Therefore, higher-level indices,"
+                }
+              ],
+              "basis": "The official release specifies year-over-year comparison and unrounded input. The standard percentage change is the compatible interpretation tested on the blocked holdout."
+            },
+            "linked_history": "Published linked general indices are at tenths in this snapshot; compare under a separate precision contract.",
+            "compatibility": "Same statistical key, twelve-month lag, consistent vintage, canonical mapping; aggregate requires complete immediate children and fixed closing weights."
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_weights",
+          "decision": "The correct_mapping is false, indicating a potential issue with the mapping of the data. Given the methodology evidence, we need to ensure that the weights are ",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "submit",
+          "repair": "require_weights",
+          "decision": "The correct_mapping is false, and the comparison indicates that the weights are necessary to ensure the data is correctly mapped and aggregated.",
+          "result": {
+            "status": "rejected_by_verifier",
+            "blocked_because": "requires matching diagnosis and prior diagnostic comparison"
+          }
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 365,
+          "output_tokens": 29,
+          "seconds": 1.187718875007704,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.\"}"
+        },
+        {
+          "input_tokens": 564,
+          "output_tokens": 45,
+          "seconds": 2.5294134999858215,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"methodology\",\n  \"reason\": \"The initial validation indicates that the data is correct and meets the necessary conditions. However, the correct_mapping is false, which suggests a potentialm\" }"
+        },
+        {
+          "input_tokens": 1109,
+          "output_tokens": 50,
+          "seconds": 5.140049875015393,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:require_weights\",\n  \"reason\": \"The correct_mapping is false, indicating a potential issue with the mapping of the data. Given the methodology evidence, we need to ensure that the weights are \"\n\n}"
+        },
+        {
+          "input_tokens": 1224,
+          "output_tokens": 43,
+          "seconds": 5.173959166975692,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"submit:require_weights\",\n  \"reason\": \"The correct_mapping is false, and the comparison indicates that the weights are necessary to ensure the data is correctly mapped and aggregated.\"\n}"
+        }
+      ],
+      "invalid": 0,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 14.033038082998246,
+      "decision": {
+        "repair": "require_weights",
+        "diagnosis": "inconsistent_weights",
+        "outcome": "rejected_by_verifier"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:missing_operand",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_operand",
+        "repair": "require_operand"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_operand",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 8.78750579431653e-05,
+      "decision": {
+        "repair": "require_operand",
+        "diagnosis": "missing_operand",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:missing_operand",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_operand",
+        "repair": "require_operand"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand",
+            "source_ids": [
+              1100934,
+              null
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths"
+            }
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_operand",
+          "decision": "The validation step indicated that the operation is missing an operand. We need to ensure that the correct operand is specified before proceeding.",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 365,
+          "output_tokens": 29,
+          "seconds": 1.2098021670244634,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the data is correct and meets the necessary conditions before proceeding with any analysis.\"}"
+        },
+        {
+          "input_tokens": 473,
+          "output_tokens": 43,
+          "seconds": 2.971295333933085,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:require_operand\",\n  \"reason\": \"The validation step indicated that the operation is missing an operand. We need to ensure that the correct operand is specified before proceeding.\"\n}"
+        },
+        {
+          "input_tokens": 524,
+          "output_tokens": 45,
+          "seconds": 2.8780176660511643,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:require_operand\",\n  \"reason\": \"The validation step has identified that the operation is missing an operand. We need to specify the correct operand before proceeding with any further analysis.\"\n}"
+        },
+        {
+          "input_tokens": 541,
+          "output_tokens": 50,
+          "seconds": 2.866976499906741,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:require_operand\",\n  \"reason\": \"The validation step has identified that the operation is missing an operand. Using 'compare:require_operand' will help us confirm the necessary operand is in a可\"\n}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 9.927634332911111,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:wrong_period",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "wrong_period",
+        "repair": "require_period"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_period",
+          "result": {
+            "accept": false,
+            "reason": "wrong_period"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0007843750063329935,
+      "decision": {
+        "repair": "require_period",
+        "diagnosis": "wrong_period",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "controlled:1100934:wrong_period",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "wrong_period",
+        "repair": "require_period"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the data is correct and meets the necessary conditions before proceeding with any analysis or repairs.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0,
+            "source_ids": [
+              1100934,
+              275286
+            ],
+            "observed_scope": {
+              "series": "Current",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 11,
+              "correct_mapping": true,
+              "basis_hint": "index_hundredths"
+            }
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Since the validate action has returned a positive outcome, the next step is to inspect the statistical rules to ensure they are correctly applied to the data.",
+          "result": {
+            "rule": "cpi-yoy",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "To gather the necessary evidence and ensure the data meets the required conditions before proceeding with any repairs or further analysis.",
+          "result": {
+            "series": "Current",
+            "same_dimensions": true,
+            "same_vintage": true,
+            "lag_months": 11,
+            "correct_mapping": true,
+            "basis_hint": "index_hundredths"
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "precision_by_series",
+          "decision": "Given that the validate action has confirmed the data's integrity and the metadata aligns with the required conditions, the next step is to compare the series' ",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              1.4110871130309575,
+              1.4304228867661883
+            ],
+            "published": 1.42,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 365,
+          "output_tokens": 31,
+          "seconds": 1.4076652498915792,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the data is correct and meets the necessary conditions before proceeding with any analysis or repairs.\"}"
+        },
+        {
+          "input_tokens": 539,
+          "output_tokens": 44,
+          "seconds": 2.5947082919301465,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"rules\",\n  \"reason\": \"Since the validate action has returned a positive outcome, the next step is to inspect the statistical rules to ensure they are correctly applied to the data.\"\n}"
+        },
+        {
+          "input_tokens": 611,
+          "output_tokens": 52,
+          "seconds": 4.247939333086833,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"rules\",\n  \"reason\": \"After validating the data, the next step is to ensure that the statistical rules, specifically the 'cpi-yoy' rule, are correctly applied with the current 'broad\" }"
+        },
+        {
+          "input_tokens": 628,
+          "output_tokens": 37,
+          "seconds": 3.233275583013892,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"To gather the necessary evidence and ensure the data meets the required conditions before proceeding with any repairs or further analysis.\"\n}"
+        },
+        {
+          "input_tokens": 709,
+          "output_tokens": 50,
+          "seconds": 4.068744541960768,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:precision_by_series\",\n  \"reason\": \"Given that the validate action has confirmed the data's integrity and the metadata aligns with the required conditions, the next step is to compare the series' \"}"
+        },
+        {
+          "input_tokens": 825,
+          "output_tokens": 49,
+          "seconds": 5.282078082906082,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:precision_by_series\",\n  \"reason\": \"The validate action has confirmed the data's integrity and the metadata aligns with the required conditions. The comparison of the series' precision is the next\"\n}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 20.83776420901995,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "partition:1100934:missing_children",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_children",
+        "repair": "require_children"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              103.92053676310992,
+              103.93053676310993
+            ],
+            "published": 104.35,
+            "gap": 0.41446323689007364
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_children",
+          "result": {
+            "accept": false,
+            "reason": "missing_children"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0008072920609265566,
+      "decision": {
+        "repair": "require_children",
+        "diagnosis": "missing_children",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "partition:1100934:missing_children",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_children",
+        "repair": "require_children"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the current data and operations are correct before proceeding with any further actions.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              103.92053676310992,
+              103.93053676310993
+            ],
+            "published": 104.35,
+            "gap": 0.41446323689007364,
+            "source_ids": [
+              1043491,
+              1043494,
+              1043497,
+              1043500,
+              1043503,
+              1043506,
+              1043509,
+              1043512,
+              1043515,
+              1043518,
+              1043521,
+              1043524,
+              1043527
+            ],
+            "observed_scope": {
+              "complete_children": false,
+              "expected_count": 12,
+              "immediate_hierarchy": true,
+              "series": "Current"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "To understand the rounding rules and published values better, we need to inspect the metadata.",
+          "result": {
+            "complete_children": false,
+            "expected_count": 12,
+            "immediate_hierarchy": true,
+            "series": "Current"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 364,
+          "output_tokens": 28,
+          "seconds": 3.058586374972947,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the current data and operations are correct before proceeding with any further actions.\"}"
+        },
+        {
+          "input_tokens": 640,
+          "output_tokens": 32,
+          "seconds": 4.4956726669333875,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"To understand the rounding rules and published values better, we need to inspect the metadata.\"\n}"
+        },
+        {
+          "input_tokens": 700,
+          "output_tokens": 32,
+          "seconds": 5.509364209021442,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"To understand the rounding rules and published values better, we need to inspect the metadata.\"\n}"
+        },
+        {
+          "input_tokens": 717,
+          "output_tokens": 32,
+          "seconds": 6.349510374944657,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"To understand the rounding rules and published values better, we need to inspect the metadata.\"\n}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 19.414840415935032,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "partition:1100934:inconsistent_weights",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "inconsistent_weights",
+        "repair": "require_weights"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              104.07742450564726,
+              104.08742450564726
+            ],
+            "published": 104.35,
+            "gap": 0.2575754943527375
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_weights",
+          "result": {
+            "accept": false,
+            "reason": "inconsistent_weights"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0004425410879775882,
+      "decision": {
+        "repair": "require_weights",
+        "diagnosis": "inconsistent_weights",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "partition:1100934:inconsistent_weights",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "inconsistent_weights",
+        "repair": "require_weights"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the current data and operations are correct before proceeding with any further actions.",
+          "result": {
+            "accept": false,
+            "reason": "outside_rounding",
+            "interval": [
+              104.07742450564726,
+              104.08742450564726
+            ],
+            "published": 104.35,
+            "gap": 0.2575754943527375,
+            "source_ids": [
+              1043491,
+              1043494,
+              1043497,
+              1043500,
+              1043503,
+              1043506,
+              1043509,
+              1043512,
+              1043515,
+              1043518,
+              1043521,
+              1043524,
+              1043527
+            ],
+            "observed_scope": {
+              "complete_children": true,
+              "expected_count": 12,
+              "immediate_hierarchy": true,
+              "series": "Current"
+            }
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "To understand the rounding rules and expected values for the series, we need to inspect the metadata.",
+          "result": {
+            "complete_children": true,
+            "expected_count": 12,
+            "immediate_hierarchy": true,
+            "series": "Current"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 364,
+          "output_tokens": 28,
+          "seconds": 5.583289667032659,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the current data and operations are correct before proceeding with any further actions.\"}"
+        },
+        {
+          "input_tokens": 639,
+          "output_tokens": 34,
+          "seconds": 3.77353474998381,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"To understand the rounding rules and expected values for the series, we need to inspect the metadata.\"\n}"
+        },
+        {
+          "input_tokens": 701,
+          "output_tokens": 34,
+          "seconds": 4.370419207960367,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"metadata\",\n  \"reason\": \"To understand the rounding rules and expected values for the series, we need to inspect the metadata.\"\n}"
+        },
+        {
+          "input_tokens": 718,
+          "output_tokens": 31,
+          "seconds": 5.01240195799619,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"metadata\", \"reason\": \"To understand the rounding rules and expected values for the series, we need to inspect the metadata.\"}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 18.741802084026858,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "partition:1100934:wrong_hierarchy",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "wrong_hierarchy",
+        "repair": "require_hierarchy"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              104.34355545461128,
+              104.35355545461128
+            ],
+            "published": 104.35,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_hierarchy",
+          "result": {
+            "accept": false,
+            "reason": "wrong_hierarchy"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.0011564170708879828,
+      "decision": {
+        "repair": "require_hierarchy",
+        "diagnosis": "wrong_hierarchy",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "partition:1100934:wrong_hierarchy",
+      "origin": "controlled",
+      "expected": {
+        "valid": false,
+        "diagnosis": "wrong_hierarchy",
+        "repair": "require_hierarchy"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the current state of the data is accurate and identify any immediate issues that need to be addressed.",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              104.34355545461128,
+              104.35355545461128
+            ],
+            "published": 104.35,
+            "gap": 0.0,
+            "source_ids": [
+              1043491,
+              1043494,
+              1043497,
+              1043500,
+              1043503,
+              1043506,
+              1043509,
+              1043512,
+              1043515,
+              1043518,
+              1043521,
+              1043524,
+              1043527
+            ],
+            "observed_scope": {
+              "complete_children": true,
+              "expected_count": 12,
+              "immediate_hierarchy": false,
+              "series": "Current"
+            }
+          }
+        },
+        {
+          "action": "rules",
+          "repair": "none",
+          "decision": "Since the validate action has returned no immediate issues, the next step is to investigate the statistical rules that might be affecting the data. This will帮助核",
+          "result": {
+            "rule": "parent-index",
+            "existing_precision": "index hundredths",
+            "current_variant": "broad experiment"
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_vintage",
+          "decision": "Given that the validate action did not return any immediate issues, the next step is to ensure that the vintage of the data is correct. This is necessary to see",
+          "result": {
+            "accept": true,
+            "reason": null,
+            "interval": [
+              104.34355545461128,
+              104.35355545461128
+            ],
+            "published": 104.35,
+            "gap": 0.0
+          }
+        },
+        {
+          "action": "metadata",
+          "repair": "none",
+          "decision": "To gather the necessary evidence regarding the metadata, such as the vintage and any other relevant details, which will help in validating the current state of遵",
+          "result": {
+            "complete_children": true,
+            "expected_count": 12,
+            "immediate_hierarchy": false,
+            "series": "Current"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 364,
+          "output_tokens": 33,
+          "seconds": 3.975733333034441,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the current state of the data is accurate and identify any immediate issues that need to be addressed.\"}"
+        },
+        {
+          "input_tokens": 626,
+          "output_tokens": 47,
+          "seconds": 5.267128374893218,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"rules\",\n  \"reason\": \"Since the validate action has returned no immediate issues, the next step is to investigate the statistical rules that might be affecting the data. This will帮助核\" }"
+        },
+        {
+          "input_tokens": 698,
+          "output_tokens": 53,
+          "seconds": 4.622350416961126,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:require_vintage\",\n  \"reason\": \"Given that the validate action did not return any immediate issues, the next step is to ensure that the vintage of the data is correct. This is necessary to see\" }"
+        },
+        {
+          "input_tokens": 818,
+          "output_tokens": 42,
+          "seconds": 5.596819791011512,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"metadata\", \"reason\": \"To gather the necessary evidence regarding the metadata, such as the vintage and any other relevant details, which will help in validating the current state of遵\" }"
+        },
+        {
+          "input_tokens": 891,
+          "output_tokens": 47,
+          "seconds": 6.53409783297684,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"compare:require_vintage\", \"reason\": \"The metadata and validate results indicate that the current data is accurate and the vintage is correct. However, to ensure there are no underlying issues, it's\" }"
+        },
+        {
+          "input_tokens": 908,
+          "output_tokens": 44,
+          "seconds": 6.2533137910068035,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"compare:require_vintage\", \"reason\": \"The validate action confirmed the data's accuracy within the current vintage, but the rules investigation suggests that the vintage might be a factor. Therefore\"}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 6,
+      "actions": 6,
+      "seconds": 32.252662334009074,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    },
+    {
+      "case_id": "official_absence:415:missing_operand",
+      "origin": "official",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_operand",
+        "repair": "require_operand"
+      },
+      "correct_diagnosis": true,
+      "correct_repair": true,
+      "recovered": true,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "deterministic",
+      "history": [
+        {
+          "action": "validate",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_operand",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        }
+      ],
+      "model_calls": [],
+      "invalid": 0,
+      "actions": 2,
+      "decisions": 0,
+      "seconds": 0.00013941607903689146,
+      "decision": {
+        "repair": "require_operand",
+        "diagnosis": "missing_operand",
+        "outcome": "pending_review"
+      }
+    },
+    {
+      "case_id": "official_absence:415:missing_operand",
+      "origin": "official",
+      "expected": {
+        "valid": false,
+        "diagnosis": "missing_operand",
+        "repair": "require_operand"
+      },
+      "correct_diagnosis": false,
+      "correct_repair": false,
+      "recovered": false,
+      "incorrect_update_attempt": false,
+      "incorrect_update": false,
+      "kind": "live_local_agent",
+      "history": [
+        {
+          "action": "validate",
+          "repair": "none",
+          "decision": "To ensure the data is correct and meets the necessary conditions before proceeding with any analysis or repairs.",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand",
+            "source_ids": [
+              415,
+              null
+            ],
+            "observed_scope": {
+              "series": "Back",
+              "same_dimensions": true,
+              "same_vintage": true,
+              "lag_months": 12,
+              "correct_mapping": true,
+              "basis_hint": "linked_index_tenths"
+            }
+          }
+        },
+        {
+          "action": "compare",
+          "repair": "require_operand",
+          "decision": "The validation step identified a missing operand, which is a critical piece of evidence needed to proceed with the analysis or repair. We need to ensure that we",
+          "result": {
+            "accept": false,
+            "reason": "missing_operand"
+          }
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        },
+        {
+          "action": "error",
+          "code": "invalid_or_repeated_tool"
+        }
+      ],
+      "model_calls": [
+        {
+          "input_tokens": 366,
+          "output_tokens": 31,
+          "seconds": 6.7472049170173705,
+          "billed_usd": 0.0,
+          "response": "{\"next\": \"validate\", \"reason\": \"To ensure the data is correct and meets the necessary conditions before proceeding with any analysis or repairs.\"}"
+        },
+        {
+          "input_tokens": 473,
+          "output_tokens": 49,
+          "seconds": 7.682035750010982,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:require_operand\",\n  \"reason\": \"The validation step identified a missing operand, which is a critical piece of evidence needed to proceed with the analysis or repair. We need to ensure that we\" }"
+        },
+        {
+          "input_tokens": 530,
+          "output_tokens": 49,
+          "seconds": 8.254012499935925,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:require_operand\",\n  \"reason\": \"The validation step identified a missing operand, which is a critical piece of evidence needed to proceed with the analysis or repair. We need to ensure that we\"\n}"
+        },
+        {
+          "input_tokens": 547,
+          "output_tokens": 49,
+          "seconds": 8.336439416976646,
+          "billed_usd": 0.0,
+          "response": "{\n  \"next\": \"compare:require_operand\",\n  \"reason\": \"The validation step has identified a missing operand, which is a critical piece of evidence needed to proceed with the analysis or repair. We need to ensure the\"\n}"
+        }
+      ],
+      "invalid": 2,
+      "decisions": 4,
+      "actions": 4,
+      "seconds": 31.021266667055897,
+      "decision": {
+        "repair": null,
+        "diagnosis": null,
+        "outcome": "budget_or_provider_stop"
+      }
+    }
+  ]
+}
