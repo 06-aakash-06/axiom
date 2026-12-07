@@ -1,0 +1,47 @@
+test_frozen_results_and_precision (test_axiom_phase3.Audit.test_frozen_results_and_precision) ... ok
+test_invalid_agent_action_cannot_mutate_registry (test_axiom_phase3.Audit.test_invalid_agent_action_cannot_mutate_registry) ... ok
+test_abstain_on_unavailable_as_issued_pair_and_cross_base (test_axiom_phase3.Runtime.test_abstain_on_unavailable_as_issued_pair_and_cross_base) ... ok
+test_causal_traversal_carries_gaps (test_axiom_phase3.Runtime.test_causal_traversal_carries_gaps) ... ok
+test_experimental_replay_requires_explicit_flag (test_axiom_phase3.Runtime.test_experimental_replay_requires_explicit_flag) ... ok
+test_grounded_new_query_and_mapping (test_axiom_phase3.Runtime.test_grounded_new_query_and_mapping) ... ok
+test_hash_and_namespace_approval_gate (test_axiom_phase3.Runtime.test_hash_and_namespace_approval_gate) ... ok
+test_rejection_is_terminal_and_experiment_stays_labelled (test_axiom_phase3.Runtime.test_rejection_is_terminal_and_experiment_stays_labelled) ... ok
+test_reviewed_linked_rule_and_restore_change_runtime (test_axiom_phase3.Runtime.test_reviewed_linked_rule_and_restore_change_runtime) ... ok
+test_tampering_uses_independent_source_and_arithmetic (test_axiom_phase3.Runtime.test_tampering_uses_independent_source_and_arithmetic) ... ok
+test_unverified_legacy_period_keeps_published_value (test_axiom_phase3.Runtime.test_unverified_legacy_period_keeps_published_value) ... ok
+test_active_scope_and_historical_review (test_axiom_phase4.Integration.test_active_scope_and_historical_review) ... ok
+test_decomposition_summary_is_independently_replayed (test_axiom_phase4.Integration.test_decomposition_summary_is_independently_replayed) ... ok
+test_missing_final_cannot_fall_back_to_snapshot (test_axiom_phase4.Integration.test_missing_final_cannot_fall_back_to_snapshot) ... ok
+test_operand_compatibility (test_axiom_phase4.Integration.test_operand_compatibility) ... ok
+test_publication_impact_preserves_as_issued (test_axiom_phase4.Integration.test_publication_impact_preserves_as_issued) ... ok
+test_single_owner_runtime_and_numeric_tampering (test_axiom_phase4.Integration.test_single_owner_runtime_and_numeric_tampering) ... ok
+test_artifacts_capture_support_and_pending_review (test_discovery_phase2.DiscoveryAcceptance.test_artifacts_capture_support_and_pending_review) ... ok
+test_official_splits_remain_disjoint_and_hash_verified (test_discovery_phase2.DiscoveryAcceptance.test_official_splits_remain_disjoint_and_hash_verified) ... ok
+test_real_precision_boundary_is_detected_and_repaired (test_discovery_phase2.DiscoveryAcceptance.test_real_precision_boundary_is_detected_and_repaired) ... ok
+test_refinement_recovers_blinded_nonstandard_rule (test_discovery_phase2.DiscoveryAcceptance.test_refinement_recovers_blinded_nonstandard_rule) ... ok
+test_selector_choices_are_independent_of_target_values (test_discovery_phase2.DiscoveryAcceptance.test_selector_choices_are_independent_of_target_values) ... ok
+test_missing_vintage_and_lag_fail_closed (test_discovery_phase2.ExpressionTests.test_missing_vintage_and_lag_fail_closed) ... ok
+test_numeric_overlap_is_boolean (test_discovery_phase2.ExpressionTests.test_numeric_overlap_is_boolean) ... ok
+test_parse_rejects_unknown_ops_types_and_nonfinite_constants (test_discovery_phase2.ExpressionTests.test_parse_rejects_unknown_ops_types_and_nonfinite_constants) ... ok
+test_serialized_rate_expression (test_discovery_phase2.ExpressionTests.test_serialized_rate_expression) ... ok
+test_weighted_aggregation_enforces_partition (test_discovery_phase2.ExpressionTests.test_weighted_aggregation_enforces_partition) ... ok
+test_bad_scope_does_not_replace_context (test_factual_phase6b.Factual.test_bad_scope_does_not_replace_context) ... ok
+test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) ... ok
+test_independent_binding_and_render (test_factual_phase6b.Factual.test_independent_binding_and_render) ... ok
+test_monthly (test_factual_phase6b.Factual.test_monthly) ... ok
+test_question_constraints_reject_conflicting_model (test_factual_phase6b.Factual.test_question_constraints_reject_conflicting_model) ... ok
+test_resolver (test_factual_phase6b.Factual.test_resolver) ... ok
+test_time_override_and_archive_edition (test_factual_phase6b.Factual.test_time_override_and_archive_edition) ... ok
+test_all_india_october_food_and_beverages (test_references.ReferenceValidation.test_all_india_october_food_and_beverages) ... ok
+test_all_india_october_general (test_references.ReferenceValidation.test_all_india_october_general) ... ok
+test_all_india_september_general (test_references.ReferenceValidation.test_all_india_september_general) ... ok
+test_tamil_nadu_october_general (test_references.ReferenceValidation.test_tamil_nadu_october_general) ... ok
+test_benchmark_ids_and_evidence (test_snapshot.SnapshotValidation.test_benchmark_ids_and_evidence) ... ok
+test_chart_api_provenance_for_october_headline (test_snapshot.SnapshotValidation.test_chart_api_provenance_for_october_headline) ... ok
+test_completeness_and_unique_candidate_key (test_snapshot.SnapshotValidation.test_completeness_and_unique_candidate_key) ... ok
+test_weight_and_rounding_reconciliation (test_snapshot.SnapshotValidation.test_weight_and_rounding_reconciliation) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 37.577s
+
+OK

@@ -1,0 +1,6 @@
+127.0.0.1 - - [07/Dec/2026 21:29:51] "GET /?q=Tamil+Nadu+onion+inflation+in+October+2026 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:29:51] "GET /?q=What+about+Kerala%3F HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:29:51] "GET /?q=What+about+Kerala%3F HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:29:51] "GET /?reset=1 HTTP/1.1" 200 -
+127.0.0.1 - - [07/Dec/2026 21:29:51] "GET /?q=What+about+Kerala%3F HTTP/1.1" 200 -
+PASS: 5/5 HTTP checks with scripted planner.

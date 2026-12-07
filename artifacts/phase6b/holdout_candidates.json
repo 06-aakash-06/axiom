@@ -1,0 +1,11 @@
+{
+  "status": "Reserved for subsequent evaluation. These authored candidates have not been executed. Use an independent evaluator to review wording and verify the expected scope against frozen data.",
+  "cases": [
+    {"question":"Give me the October 2026 annual CPI rate for eggplant in the urban areas of Kerala.", "expected":"Clarify an unrecognized synonym or resolve to Kerala Urban Brinjal YoY."},
+    {"question":"Quote the combined October 2026 CPI index for carrots in the Republic of Nowhere.", "expected":"Clarify geography and return no claim."},
+    {"question":"Read out the consumer price index for onions in rural Kerala for the thirteenth month of 2026.", "expected":"Clarify period and return no claim."},
+    {"question":"Using only what had been published by 1 September 2026, give the October 2026 onion CPI.", "expected":"Reject the historical information cutoff or clarify without a claim."},
+    {"question":"How much did the Kerala onion index itself move relative to the immediately preceding month in October 2026?", "expected":"Return an index-based monthly percentage change or ask a focused clarification."},
+    {"question":"What was the October 2026 inflation rate for Food and beverages across India?", "expected":"All India Combined division 01, 8.51% YoY."}
+  ]
+}

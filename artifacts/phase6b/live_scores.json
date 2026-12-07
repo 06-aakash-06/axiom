@@ -1,0 +1,196 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "development_cases": 7,
+  "correct": 7,
+  "conversation_correct": 5,
+  "conversation_turns": 5,
+  "details": [
+    {
+      "question": "What was onion inflation in Tamil Nadu in October 2026?",
+      "correct": true,
+      "status": "answered",
+      "expected": [
+        "104.31",
+        "Tamil Nadu",
+        "Combined",
+        "01.1.7.4.1.01",
+        "percent_yoy",
+        null
+      ],
+      "answer": {
+        "value": "104.31",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "Tamil Nadu",
+          "sector": "Combined",
+          "category": "01.1.7.4.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      }
+    },
+    {
+      "question": "How has it changed since September?",
+      "correct": true,
+      "status": "answered",
+      "expected": [
+        "-0.73",
+        "Tamil Nadu",
+        "Combined",
+        "01.1.7.4.1.01",
+        "percentage_point",
+        "2026-09"
+      ],
+      "answer": {
+        "value": "-0.73",
+        "unit": "percentage_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "Tamil Nadu",
+          "sector": "Combined",
+          "category": "01.1.7.4.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": "2026-09"
+      }
+    },
+    {
+      "question": "What about Kerala?",
+      "correct": true,
+      "status": "answered",
+      "expected": [
+        "2.05",
+        "Kerala",
+        "Combined",
+        "01.1.7.4.1.01",
+        "percentage_point",
+        "2026-09"
+      ],
+      "answer": {
+        "value": "2.05",
+        "unit": "percentage_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "Kerala",
+          "sector": "Combined",
+          "category": "01.1.7.4.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": "2026-09"
+      }
+    },
+    {
+      "question": "What was the onion CPI index instead?",
+      "correct": true,
+      "status": "answered",
+      "expected": [
+        "138.01",
+        "Kerala",
+        "Combined",
+        "01.1.7.4.1.01",
+        "index_point",
+        null
+      ],
+      "answer": {
+        "value": "138.01",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "Kerala",
+          "sector": "Combined",
+          "category": "01.1.7.4.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      }
+    },
+    {
+      "question": "What about brinjal?",
+      "correct": true,
+      "status": "answered",
+      "expected": [
+        "101.98",
+        "Kerala",
+        "Combined",
+        "01.1.7.2.1.03",
+        "index_point",
+        null
+      ],
+      "answer": {
+        "value": "101.98",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "Kerala",
+          "sector": "Combined",
+          "category": "01.1.7.2.1.03",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      }
+    },
+    {
+      "question": "What was aubergine inflation in Kerala Urban in October 2026?",
+      "correct": true,
+      "status": "answered",
+      "expected": [
+        "-0.09",
+        "Kerala",
+        "Urban",
+        "01.1.7.2.1.03",
+        "percent_yoy",
+        null
+      ],
+      "answer": {
+        "value": "-0.09",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "Kerala",
+          "sector": "Urban",
+          "category": "01.1.7.2.1.03",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      }
+    },
+    {
+      "question": "What was onion inflation in Atlantis in October 2026?",
+      "correct": true,
+      "status": "clarification_required",
+      "expected": null,
+      "answer": "Supply a literal question span for sector."
+    }
+  ]
+}

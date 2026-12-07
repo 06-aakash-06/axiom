@@ -1,0 +1,72 @@
+{
+  "status": "answered",
+  "answer": {
+    "value": "110.05",
+    "unit": "index_point",
+    "scope": {
+      "operation": "fact",
+      "period": "2026-10",
+      "geography": "All India",
+      "sector": "Combined",
+      "category": "GENERAL",
+      "measure": "index",
+      "series": "Current",
+      "comparison_period": null,
+      "base_year": 2024,
+      "unit": "index_point"
+    },
+    "comparison_period": null
+  },
+  "trace": [
+    {
+      "stage": "proposal",
+      "intent": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "All India",
+        "sector": "combined",
+        "category": "headline",
+        "period": "October 2026",
+        "comparison_period": null,
+        "edition": null
+      },
+      "seconds": 3.0010572499595582
+    },
+    {
+      "stage": "accepted_plan",
+      "dataset": "CPI",
+      "operation": "lookup",
+      "scope": {
+        "operation": "fact",
+        "period": "2026-10",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "GENERAL",
+        "measure": "index",
+        "series": "Current",
+        "comparison_period": null,
+        "other_geography": null,
+        "other_sector": null,
+        "edition": null
+      },
+      "comparison_period": null,
+      "origins": {
+        "geography": "explicit",
+        "sector": "explicit",
+        "category": "explicit",
+        "period": "explicit",
+        "comparison_period": "absent",
+        "measure": "explicit",
+        "edition": "absent"
+      }
+    },
+    {
+      "stage": "verify_binding",
+      "result": {
+        "verified": true,
+        "source_operands": 1,
+        "verification_mode": "publisher_passthrough"
+      }
+    }
+  ]
+}

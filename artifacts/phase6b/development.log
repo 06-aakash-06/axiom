@@ -1,0 +1,80 @@
+test_bad_scope_does_not_replace_context (test_factual_phase6b.Factual.test_bad_scope_does_not_replace_context) ... ok
+test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) ... 
+  test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What was onion inflation in Tamil Nadu in October 2026?') ... FAIL
+  test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='How has it changed since September?') ... FAIL
+  test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What about Kerala?') ... FAIL
+  test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What was the onion CPI index instead?') ... FAIL
+  test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What about brinjal?') ... FAIL
+test_independent_binding_and_render (test_factual_phase6b.Factual.test_independent_binding_and_render) ... ok
+test_monthly (test_factual_phase6b.Factual.test_monthly) ... ok
+test_resolver (test_factual_phase6b.Factual.test_resolver) ... ok
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What was onion inflation in Tamil Nadu in October 2026?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aakash/Documents/Intern-2/tests/test_factual_phase6b.py", line 42, in test_conversation_and_isolation
+    self.assertEqual(result["answer"]["value"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '104.310000' != '104.31'
+- 104.310000
+?       ----
++ 104.31
+
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='How has it changed since September?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aakash/Documents/Intern-2/tests/test_factual_phase6b.py", line 42, in test_conversation_and_isolation
+    self.assertEqual(result["answer"]["value"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '-0.730000' != '-0.73'
+- -0.730000
+?      ----
++ -0.73
+
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What about Kerala?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aakash/Documents/Intern-2/tests/test_factual_phase6b.py", line 42, in test_conversation_and_isolation
+    self.assertEqual(result["answer"]["value"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '120.010000' != '120.01'
+- 120.010000
+?       ----
++ 120.01
+
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What was the onion CPI index instead?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aakash/Documents/Intern-2/tests/test_factual_phase6b.py", line 42, in test_conversation_and_isolation
+    self.assertEqual(result["answer"]["value"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '138.010000' != '138.01'
+- 138.010000
+?       ----
++ 138.01
+
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What about brinjal?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/aakash/Documents/Intern-2/tests/test_factual_phase6b.py", line 42, in test_conversation_and_isolation
+    self.assertEqual(result["answer"]["value"], expected)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '101.980000' != '101.98'
+- 101.980000
+?       ----
++ 101.98
+
+
+----------------------------------------------------------------------
+Ran 5 tests in 1.288s
+
+FAILED (failures=5)

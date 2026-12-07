@@ -1,0 +1,21 @@
+{
+  "status": "clarification_required",
+  "answer": "Supply a literal question span for sector.",
+  "claims": [],
+  "trace": [
+    {
+      "stage": "proposal",
+      "intent": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "Atlantis",
+        "sector": "combined",
+        "category": "headline",
+        "period": "October 2026",
+        "comparison_period": null,
+        "edition": null
+      },
+      "seconds": 2.5952772919554263
+    }
+  ]
+}

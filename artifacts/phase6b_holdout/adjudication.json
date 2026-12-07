@@ -1,0 +1,9 @@
+{
+  "H36": {
+    "reason": "Post-execution correction to benchmark labeling: CPI names the index, not an unspecified choice between index and inflation. Default national combined General scope follows the documented operational convention. Original preregistered classification and scores remain preserved; this correction was made after observing the response and must not be mistaken for prospective ground truth.",
+    "expected": {
+      "disposition": "answer", "geography": "All India", "sector": "Combined", "category_code": "GENERAL", "period": "2026-08", "measure": "index", "operation": "lookup", "comparison_period": null, "value": "108.74", "unit": "index_point",
+      "operands": [{"period": "2026-08", "observation_id": 1317318, "page_id": 308, "source_row": 3, "category_code": "GENERAL", "value": "108.74"}]
+    }
+  }
+}

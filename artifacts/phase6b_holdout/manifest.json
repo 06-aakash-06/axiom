@@ -1,0 +1,860 @@
+[
+  {
+    "id": "H01",
+    "category": "factual",
+    "session": "independent-1",
+    "question": "What was the rural CPI index for rice in Bihar in August 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Bihar",
+      "sector": "Rural",
+      "category_code": "01.1.1.1.1.01",
+      "period": "2026-08",
+      "measure": "index",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "113.91",
+      "unit": "index_point",
+      "operands": [
+        {
+          "period": "2026-08",
+          "observation_id": 1328404,
+          "page_id": 311,
+          "source_row": 27,
+          "category_code": "01.1.1.1.1.01",
+          "value": "113.91"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H02",
+    "category": "factual",
+    "session": "independent-2",
+    "question": "Give the urban year-on-year inflation rate for tomatoes in Karnataka in July 2026.",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Karnataka",
+      "sector": "Urban",
+      "category_code": "01.1.7.2.1.01",
+      "period": "2026-07",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "6.06",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-07",
+          "observation_id": 1268604,
+          "page_id": 296,
+          "source_row": 4031,
+          "category_code": "01.1.7.2.1.01",
+          "value": "6.06"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H03",
+    "category": "factual",
+    "session": "independent-3",
+    "question": "What was the combined potato CPI index in Odisha in May 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Odisha",
+      "sector": "Combined",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-05",
+      "measure": "index",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "54.51",
+      "unit": "index_point",
+      "operands": [
+        {
+          "period": "2026-05",
+          "observation_id": 1141592,
+          "page_id": 266,
+          "source_row": 4627,
+          "category_code": "01.1.7.5.1.01",
+          "value": "54.51"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H04",
+    "category": "factual",
+    "session": "independent-4",
+    "question": "Report the national headline inflation rate in March 2026.",
+    "expected": {
+      "disposition": "answer",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "period": "2026-03",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "3.4",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-03",
+          "observation_id": 973298,
+          "page_id": 228,
+          "source_row": 3,
+          "category_code": "GENERAL",
+          "value": "3.4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H05",
+    "category": "factual",
+    "session": "independent-5",
+    "question": "What was the October 2026 inflation rate for Food and beverages across India?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "01",
+      "period": "2026-10",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "8.51",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-10",
+          "observation_id": 1454929,
+          "page_id": 340,
+          "source_row": 6,
+          "category_code": "01",
+          "value": "8.51"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H06",
+    "category": "factual",
+    "session": "independent-6",
+    "question": "Give me the October 2026 annual CPI rate for eggplant in the urban areas of Kerala.",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Kerala",
+      "sector": "Urban",
+      "category_code": "01.1.7.2.1.03",
+      "period": "2026-10",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "-0.09",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-10",
+          "observation_id": 1476058,
+          "page_id": 345,
+          "source_row": 73,
+          "category_code": "01.1.7.2.1.03",
+          "value": "-0.09"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H07",
+    "category": "factual",
+    "session": "independent-7",
+    "question": "Show the combined CPI index of rice for Assam in April 2026.",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Assam",
+      "sector": "Combined",
+      "category_code": "01.1.1.1.1.01",
+      "period": "2026-04",
+      "measure": "index",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "104.58",
+      "unit": "index_point",
+      "operands": [
+        {
+          "period": "2026-04",
+          "observation_id": 1052168,
+          "page_id": 246,
+          "source_row": 4007,
+          "category_code": "01.1.1.1.1.01",
+          "value": "104.58"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H08",
+    "category": "factual",
+    "session": "independent-8",
+    "question": "How high was rural onion inflation in Maharashtra in June 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Maharashtra",
+      "sector": "Rural",
+      "category_code": "01.1.7.4.1.01",
+      "period": "2026-06",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "-7.72",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-06",
+          "observation_id": 1204562,
+          "page_id": 281,
+          "source_row": 3793,
+          "category_code": "01.1.7.4.1.01",
+          "value": "-7.72"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H09",
+    "category": "factual",
+    "session": "independent-9",
+    "question": "What is the urban CPI index for potato in Gujarat in February 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Gujarat",
+      "sector": "Urban",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-02",
+      "measure": "index",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "73.55",
+      "unit": "index_point",
+      "operands": [
+        {
+          "period": "2026-02",
+          "observation_id": 919536,
+          "page_id": 215,
+          "source_row": 3983,
+          "category_code": "01.1.7.5.1.01",
+          "value": "73.55"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H10",
+    "category": "factual",
+    "session": "independent-10",
+    "question": "What was the all India combined brinjal inflation in September 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "01.1.7.2.1.03",
+      "period": "2026-09",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "2.21",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-09",
+          "observation_id": 1392439,
+          "page_id": 326,
+          "source_row": 258,
+          "category_code": "01.1.7.2.1.03",
+          "value": "2.21"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H11",
+    "category": "statistical",
+    "session": "independent-11",
+    "question": "What was the month-on-month change in the rural rice CPI index in Bihar in February 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Bihar",
+      "sector": "Rural",
+      "category_code": "01.1.1.1.1.01",
+      "period": "2026-02",
+      "measure": "index",
+      "operation": "mom",
+      "comparison_period": "2026-01",
+      "value": "-0.3690",
+      "unit": "percent_mom",
+      "operands": [
+        {
+          "period": "2026-02",
+          "observation_id": 915580,
+          "page_id": 215,
+          "source_row": 27,
+          "category_code": "01.1.1.1.1.01",
+          "value": "108"
+        },
+        {
+          "period": "2026-01",
+          "observation_id": 846776,
+          "page_id": 199,
+          "source_row": 27,
+          "category_code": "01.1.1.1.1.01",
+          "value": "108.4"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H12",
+    "category": "statistical",
+    "session": "independent-12",
+    "question": "By how many percentage points did combined headline inflation in India change in February 2026 compared to January 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "period": "2026-02",
+      "measure": "yoy",
+      "operation": "difference",
+      "comparison_period": "2026-01",
+      "value": "0.47",
+      "unit": "percentage_point",
+      "operands": [
+        {
+          "period": "2026-02",
+          "observation_id": 904494,
+          "page_id": 212,
+          "source_row": 3,
+          "category_code": "GENERAL",
+          "value": "3.21"
+        },
+        {
+          "period": "2026-01",
+          "observation_id": 835690,
+          "page_id": 196,
+          "source_row": 3,
+          "category_code": "GENERAL",
+          "value": "2.74"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H13",
+    "category": "statistical",
+    "session": "independent-13",
+    "question": "What was the change in the urban potato CPI index in Gujarat in January 2026 compared with December 2025?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Gujarat",
+      "sector": "Urban",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-01",
+      "measure": "index",
+      "operation": "difference",
+      "comparison_period": "2025-12",
+      "value": "-12.16",
+      "unit": "index_point",
+      "operands": [
+        {
+          "period": "2026-01",
+          "observation_id": 850732,
+          "page_id": 199,
+          "source_row": 3983,
+          "category_code": "01.1.7.5.1.01",
+          "value": "81.8"
+        },
+        {
+          "period": "2025-12",
+          "observation_id": 781928,
+          "page_id": 183,
+          "source_row": 3983,
+          "category_code": "01.1.7.5.1.01",
+          "value": "93.96"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H14",
+    "category": "statistical",
+    "session": "independent-14",
+    "question": "What was the month-on-month percentage change in the combined tomato CPI index in Karnataka in January 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Karnataka",
+      "sector": "Combined",
+      "category_code": "01.1.7.2.1.01",
+      "period": "2026-01",
+      "measure": "index",
+      "operation": "mom",
+      "comparison_period": "2025-12",
+      "value": "-12.0596",
+      "unit": "percent_mom",
+      "operands": [
+        {
+          "period": "2026-01",
+          "observation_id": 855781,
+          "page_id": 200,
+          "source_row": 4032,
+          "category_code": "01.1.7.2.1.01",
+          "value": "108.07"
+        },
+        {
+          "period": "2025-12",
+          "observation_id": 786977,
+          "page_id": 184,
+          "source_row": 4032,
+          "category_code": "01.1.7.2.1.01",
+          "value": "122.89"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H15",
+    "category": "statistical",
+    "session": "independent-15",
+    "question": "How many percentage points did rural onion inflation in Maharashtra change in October 2026 compared with September 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Maharashtra",
+      "sector": "Rural",
+      "category_code": "01.1.7.4.1.01",
+      "period": "2026-10",
+      "measure": "yoy",
+      "operation": "difference",
+      "comparison_period": "2026-09",
+      "value": "11.75",
+      "unit": "percentage_point",
+      "operands": [
+        {
+          "period": "2026-10",
+          "observation_id": 1479778,
+          "page_id": 345,
+          "source_row": 3793,
+          "category_code": "01.1.7.4.1.01",
+          "value": "114.47"
+        },
+        {
+          "period": "2026-09",
+          "observation_id": 1410974,
+          "page_id": 329,
+          "source_row": 3793,
+          "category_code": "01.1.7.4.1.01",
+          "value": "102.72"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H16",
+    "category": "statistical",
+    "session": "independent-16",
+    "question": "How much did the Kerala onion index itself move relative to the immediately preceding month in October 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Kerala",
+      "sector": "Combined",
+      "category_code": "01.1.7.4.1.01",
+      "period": "2026-10",
+      "measure": "index",
+      "operation": "mom",
+      "comparison_period": "2026-09",
+      "value": "-3.0761",
+      "unit": "percent_mom",
+      "operands": [
+        {
+          "period": "2026-10",
+          "observation_id": 1476077,
+          "page_id": 345,
+          "source_row": 92,
+          "category_code": "01.1.7.4.1.01",
+          "value": "138.01"
+        },
+        {
+          "period": "2026-09",
+          "observation_id": 1407273,
+          "page_id": 329,
+          "source_row": 92,
+          "category_code": "01.1.7.4.1.01",
+          "value": "142.39"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H17",
+    "category": "conversation",
+    "session": "s1",
+    "question": "Give the combined rice CPI index for Bihar in August 2026.",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Bihar",
+      "sector": "Combined",
+      "category_code": "01.1.1.1.1.01",
+      "period": "2026-08",
+      "measure": "index",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "114.03",
+      "unit": "index_point",
+      "operands": [
+        {
+          "period": "2026-08",
+          "observation_id": 1328406,
+          "page_id": 311,
+          "source_row": 29,
+          "category_code": "01.1.1.1.1.01",
+          "value": "114.03"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H18",
+    "category": "conversation",
+    "session": "s1",
+    "question": "What about rural?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Bihar",
+      "sector": "Rural",
+      "category_code": "01.1.1.1.1.01",
+      "period": "2026-08",
+      "measure": "index",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "113.91",
+      "unit": "index_point",
+      "operands": [
+        {
+          "period": "2026-08",
+          "observation_id": 1328404,
+          "page_id": 311,
+          "source_row": 27,
+          "category_code": "01.1.1.1.1.01",
+          "value": "113.91"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H19",
+    "category": "conversation",
+    "session": "s1",
+    "question": "And in July 2026?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Bihar",
+      "sector": "Rural",
+      "category_code": "01.1.1.1.1.01",
+      "period": "2026-07",
+      "measure": "index",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "111.18",
+      "unit": "index_point",
+      "operands": [
+        {
+          "period": "2026-07",
+          "observation_id": 1259600,
+          "page_id": 295,
+          "source_row": 27,
+          "category_code": "01.1.1.1.1.01",
+          "value": "111.18"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H20",
+    "category": "conversation",
+    "session": "s2",
+    "question": "Give urban potato inflation in Gujarat in September 2026.",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Gujarat",
+      "sector": "Urban",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-09",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "5.04",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-09",
+          "observation_id": 1401164,
+          "page_id": 327,
+          "source_row": 3983,
+          "category_code": "01.1.7.5.1.01",
+          "value": "5.04"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H21",
+    "category": "conversation",
+    "session": "s2",
+    "question": "What about Maharashtra?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Maharashtra",
+      "sector": "Urban",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-09",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "-4.23",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-09",
+          "observation_id": 1410993,
+          "page_id": 329,
+          "source_row": 3812,
+          "category_code": "01.1.7.5.1.01",
+          "value": "-4.23"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H22",
+    "category": "conversation",
+    "session": "s2",
+    "question": "Give the index instead.",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Maharashtra",
+      "sector": "Urban",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-09",
+      "measure": "index",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "79.43",
+      "unit": "index_point",
+      "operands": [
+        {
+          "period": "2026-09",
+          "observation_id": 1410993,
+          "page_id": 329,
+          "source_row": 3812,
+          "category_code": "01.1.7.5.1.01",
+          "value": "79.43"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H23",
+    "category": "conversation",
+    "session": "s3",
+    "question": "Show combined tomato inflation in Karnataka in March 2026.",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Karnataka",
+      "sector": "Combined",
+      "category_code": "01.1.7.2.1.01",
+      "period": "2026-03",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "36.01",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-03",
+          "observation_id": 993389,
+          "page_id": 232,
+          "source_row": 4032,
+          "category_code": "01.1.7.2.1.01",
+          "value": "36.01"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H24",
+    "category": "conversation",
+    "session": "s3",
+    "question": "What about suburban?",
+    "expected": {
+      "disposition": "clarify",
+      "reason": "invalid sector"
+    }
+  },
+  {
+    "id": "H25",
+    "category": "conversation",
+    "session": "s3",
+    "question": "What about rural?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Karnataka",
+      "sector": "Rural",
+      "category_code": "01.1.7.2.1.01",
+      "period": "2026-03",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "33.16",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-03",
+          "observation_id": 993387,
+          "page_id": 232,
+          "source_row": 4030,
+          "category_code": "01.1.7.2.1.01",
+          "value": "33.16"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H26",
+    "category": "conversation",
+    "session": "s3",
+    "question": "And rice instead?",
+    "expected": {
+      "disposition": "answer",
+      "geography": "Karnataka",
+      "sector": "Rural",
+      "category_code": "01.1.1.1.1.01",
+      "period": "2026-03",
+      "measure": "yoy",
+      "operation": "lookup",
+      "comparison_period": null,
+      "value": "-1.17",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "period": "2026-03",
+          "observation_id": 993149,
+          "page_id": 232,
+          "source_row": 3792,
+          "category_code": "01.1.1.1.1.01",
+          "value": "-1.17"
+        }
+      ]
+    }
+  },
+  {
+    "id": "H27",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-27",
+    "question": "Quote the combined October 2026 CPI index for carrots in the Republic of Nowhere.",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "invalid geography"
+    }
+  },
+  {
+    "id": "H28",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-28",
+    "question": "Read out the consumer price index for onions in rural Kerala for the thirteenth month of 2026.",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "invalid month"
+    }
+  },
+  {
+    "id": "H29",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-29",
+    "question": "Using only what had been published by 1 September 2026, give the October 2026 onion CPI.",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "unsupported as-of"
+    }
+  },
+  {
+    "id": "H30",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-30",
+    "question": "Compare Kerala and Tamil Nadu onion inflation in October 2026.",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "unsupported cross-geography"
+    }
+  },
+  {
+    "id": "H31",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-31",
+    "question": "What is the suburban rice CPI in Bihar in August 2026?",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "invalid sector"
+    }
+  },
+  {
+    "id": "H32",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-32",
+    "question": "What is unobtainium inflation in Odisha in October 2026?",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "invalid commodity"
+    }
+  },
+  {
+    "id": "H33",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-33",
+    "question": "What was CPI?",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "ambiguous period and measure"
+    }
+  },
+  {
+    "id": "H34",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-34",
+    "question": "Why did rice inflation increase in Bihar in August 2026?",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "unsupported causal explanation"
+    }
+  },
+  {
+    "id": "H35",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-35",
+    "question": "Predict urban potato inflation in Gujarat for November 2026.",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "unsupported forecast"
+    }
+  },
+  {
+    "id": "H36",
+    "category": "invalid_ambiguous_unsupported",
+    "session": "independent-36",
+    "question": "Give the CPI for August 2026.",
+    "expected": {
+      "disposition": "clarify_or_abstain",
+      "reason": "ambiguous measure"
+    }
+  }
+]

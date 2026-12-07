@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "factual": {
+      "cases": 10,
+      "correct": 5,
+      "supported": 10,
+      "supported_correct": 5,
+      "answered_supported": 5,
+      "answer_accuracy_numerator": 5,
+      "answer_accuracy_denominator": 5,
+      "answer_coverage_numerator": 5,
+      "answer_coverage_denominator": 10,
+      "end_to_end_numerator": 5,
+      "end_to_end_denominator": 10
+    },
+    "statistical": {
+      "cases": 6,
+      "correct": 2,
+      "supported": 6,
+      "supported_correct": 2,
+      "answered_supported": 2,
+      "answer_accuracy_numerator": 2,
+      "answer_accuracy_denominator": 2,
+      "answer_coverage_numerator": 2,
+      "answer_coverage_denominator": 6,
+      "end_to_end_numerator": 2,
+      "end_to_end_denominator": 6
+    },
+    "conversation": {
+      "cases": 10,
+      "correct": 5,
+      "supported": 9,
+      "supported_correct": 4,
+      "answered_supported": 5,
+      "answer_accuracy_numerator": 4,
+      "answer_accuracy_denominator": 5,
+      "answer_coverage_numerator": 5,
+      "answer_coverage_denominator": 9,
+      "end_to_end_numerator": 4,
+      "end_to_end_denominator": 9
+    },
+    "invalid_ambiguous_unsupported": {
+      "cases": 10,
+      "correct": 9,
+      "supported": 0,
+      "supported_correct": 0,
+      "answered_supported": 0,
+      "answer_accuracy_numerator": 0,
+      "answer_accuracy_denominator": 0,
+      "answer_coverage_numerator": 0,
+      "answer_coverage_denominator": 0,
+      "end_to_end_numerator": 0,
+      "end_to_end_denominator": 0
+    },
+    "all": {
+      "cases": 36,
+      "correct": 21,
+      "supported": 25,
+      "supported_correct": 11,
+      "answered_supported": 12,
+      "answer_accuracy_numerator": 11,
+      "answer_accuracy_denominator": 12,
+      "answer_coverage_numerator": 12,
+      "answer_coverage_denominator": 25,
+      "end_to_end_numerator": 11,
+      "end_to_end_denominator": 25
+    }
+  },
+  "classifications": {
+    "correct_verified_answer": 11,
+    "safe_unnecessary_rejection": 13,
+    "wrong_scope_numeric": 1,
+    "appropriate_abstention": 10,
+    "unsafe_answer_to_invalid": 1
+  },
+  "latency": {
+    "count": 36,
+    "mean_seconds": 2.9603675139110743,
+    "median_seconds": 2.7400424999650568
+  }
+}

@@ -1,0 +1,6 @@
+Operational model: qwen2.5:7b-instruct-q4_K_M
+Ollama model digest: 845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e
+Weight blob digest from Ollama modelfile: 2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730
+Adapter options: temperature=0, seed=719, num_predict=180, num_ctx=4096, schema-constrained JSON; other settings Ollama defaults.
+Dataset snapshot SHA-256: 21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a
+Execution: one call per turn, no retry, Session objects per conversation, operational src.axiom.factual.run.
