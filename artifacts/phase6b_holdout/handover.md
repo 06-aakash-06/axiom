@@ -38,3 +38,13 @@ The original live execution was `PYTHONPATH=. .venv313/bin/python -u artifacts/p
 The local CLI chat prints the factual.run JSON object, which is the recorded final answer; no prompt or expected label is supplied to the operational model. Each independent case has its own Session, and the three conversations reuse their real Session. No manual correction, retry, paid call, or new model download was made.
 
 The operational review ledger and dependency metadata were hashed only after execution (ledger_after.sha256 and environment_after.sha256); their pre-run identity was not independently pinned, so preservation of those files across the live run is unproven. The observed claims here use the built-in publisher-passthrough rule; no reviewed calculation rule was used by those claims. Protected artifact and source checks above were pinned before execution.
+
+## Repository baseline and push
+
+GitHub repository: https://github.com/06-aakash-06/axiom (private). Retrospective setup commits, pushed to `origin/main` and tracking configured:
+
+- `28d133a` — `chore: establish Axiom project baseline`
+- `08d1777` — `research: preserve experimental evidence through Phase 6A`
+- `e6bdcb4` — `eval: preserve Phase 6B holdout results and limits`
+
+These are repository setup commits, not historical phase-date claims. Push status at handover: all three commits pushed successfully.
