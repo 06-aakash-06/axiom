@@ -309,10 +309,12 @@ def seed_ontology(datasets=None, *, scoped_target: Request | None = None):
         states = tuple(place for place in catalogue()["geographies"] if place != "All India")
         cities = CITY_PARENT
     node(geography_id("All India", "national"), Kind.GEOGRAPHY, "All India", granularity="national")
+    for places, level in ((states, "state"), (cities, "city")):
+        for place in places:
+            node(geography_id(place, level), Kind.GEOGRAPHY, place, granularity=level)
     for place, level, parent, parent_level in (
             *((city, "city", state, "state") for city, state in cities.items()),
             *((state, "state", "All India", "national") for state in states)):
-        node(geography_id(place, level), Kind.GEOGRAPHY, place, granularity=level)
         edge(geography_id(place, level), Relation.LOCATED_IN, geography_id(parent, parent_level),
              "Geographic containment.", limitations=("No statistical roll-up or substitution.",))
 

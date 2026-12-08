@@ -229,6 +229,24 @@ class InvestigationTools:
             raise QueryError("The observed relationship failed verification.")
         return result, "calculation_replayed"
 
+    def _reverify(self, call_id):
+        call = next((row for row in self.history.values()
+                     if row.id == call_id and row.success
+                     and row.verification in {"source_replayed", "calculation_replayed"}), None)
+        if call is None:
+            raise QueryError("Select a verified result in this investigation for replay.")
+        if call.action.startswith("relate "):
+            replayed, _ = self._relate(*call.dependencies)
+        else:
+            requests, spec = self._prepare(call.action)
+            # Check each source binding again before replaying the exact calculation.
+            if not all(self.data.verify(native, self.observations[native].result) for native in requests):
+                raise QueryError("Source verification failed during replay.")
+            replayed, _ = self._calculate(spec, requests)
+        if replayed != call.result:
+            raise QueryError("The result changed during verification.")
+        return {"result_id": call_id, "replayed": True}, "result_replayed"
+
     def actions(self):
         available = ["discover", "gaps"]
         for key, candidate in self.candidates().items():
@@ -246,6 +264,11 @@ class InvestigationTools:
                     and getattr(left, "operation", None) == getattr(right, "operation", None)
                     and self.data.series(left.reference) != self.data.series(right.reference)):
                 available.append(self._relation_action(a, b))
+        if self.history:
+            latest = next((row for row in reversed(self.history.values()) if row.success
+                           and row.verification in {"source_replayed", "calculation_replayed"}), None)
+            if latest is not None:
+                available.append(f"verify {latest.id}")
         return [action for action in available if action not in self.history]
 
     @staticmethod
@@ -259,6 +282,7 @@ class InvestigationTools:
         prepared = {}
         for action in actions:
             parts = action.split()
+            action = " ".join(parts)
             if len(parts) == 3 and parts[0] == "relate" and all(ref in self.movements for ref in parts[1:]):
                 action = self._relation_action(*parts[1:])
             if action in self.history or action in prepared:
@@ -270,6 +294,10 @@ class InvestigationTools:
             elif action == "gaps":
                 dependencies = tuple(c.id for c in self.trace)
                 self.history[action] = self._record(action, dependencies, lambda: (self.gaps(), "scoped_gaps"))
+            elif len(parts) == 2 and parts[0] == "verify":
+                call_id = parts[1]
+                deps = tuple(row.id for row in self.history.values() if row.id == call_id)
+                self.history[action] = self._record(action, deps, lambda: self._reverify(call_id))
             elif action.startswith("relate "):
                 left, right = (parts[1:] if len(parts) == 3 else ("", ""))
                 deps = tuple(ref for ref in (left, right) if ref in self.movements)

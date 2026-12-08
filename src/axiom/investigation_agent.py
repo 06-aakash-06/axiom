@@ -23,18 +23,35 @@ from src.discovery.model import MODELS, Ollama, ProposalProvider
 
 PLANS = ("discover_scope", "establish_movement", "test_context", "check_comparators",
          "examine_divergence", "inspect_gaps", "finish", "abstain")
-def schema(tools):
-    available = tools.actions()[:90]
+def offer(tools, remaining):
+    available = tools.actions()
+    reports = tuple(publishable(tools))
+    if tools.discovery is None and "discover" in available:
+        return ("discover",), ()
+    if remaining == 1 and reports:
+        return tuple(f"report {ref}" for ref in preferred_findings(tools)), ()
+    if tools.request.objective != Objective.GAPS:
+        headline = "annual c0" if (tools.request.objective == Objective.DIVERGENCE
+                                   and tools.request.target.unit == "percent_yoy") else "compare c0"
+        if headline in available:
+            return (headline,), tuple(item for item in available if item != headline)
+        diagnostic = next((item for item in available if item.startswith("decompose ")), None)
+        if (diagnostic and tools.request.target.unit == "percent_yoy"
+                and tools.request.objective in {Objective.MOVEMENT, Objective.MECHANISM}):
+            return (diagnostic,), tuple(item for item in available if item != diagnostic)
+    return (*available, *(f"report {ref}" for ref in preferred_findings(tools)), "abstain"), tuple(available)
+
+
+def schema(tools, remaining):
+    primary, extra = offer(tools, remaining)
     findings = publishable(tools)
-    choices = (["discover"] if tools.discovery is None and "discover" in available
-               else [*available, *(f"report {ref}" for ref in findings), "abstain"])
     return {
         "type": "object",
         "properties": {
             "plan": {"type": "string", "enum": list(PLANS)},
-            "first": {"type": "string", "enum": choices},
-            "parallel": {"type": "array", "maxItems": tools.budget.batch - 1,
-                         "items": {"type": "string", "enum": available or ["gaps"]}},
+            "first": {"type": "string", "enum": list(primary[:100])},
+            "parallel": {"type": "array", "maxItems": min(len(extra), tools.budget.batch - 1),
+                         "items": {"type": "string", "enum": list(extra[:90]) or ["none"]}},
             "findings": {"type": "array", "maxItems": 12,
                          "items": {"type": "string", "enum": list(findings) or ["no_findings"]}},
         },
@@ -78,16 +95,18 @@ def prompt(tools, remaining, error):
             if isinstance(value, Fraction):
                 value = float(value)
             attempts.append([call.id, action, "verified", value])
+    primary, extra = offer(tools, remaining)
     context = {
         "scope": {**asdict(r), "label": tools.target.label}, "rounds_remaining": remaining,
-        "candidates": candidates, "available_actions": tools.actions()[:90], "prior_results": attempts,
+        "candidates": candidates, "primary_actions": primary[:100], "available_actions": extra[:90],
+        "prior_results": attempts,
         "gaps": {key: messages[:2] for key, messages in tools.gaps().items()
                  if not key.startswith("c") or key in {"complementary", "constraints"}},
         "last_error": error,
     }
     return (
         "You plan one round of an official economic investigation. The JSON fields are plan, first, "
-        "parallel, findings. first names one exact action. Use discover before making calculations. "
+        "parallel, findings. first names one exact action from primary_actions. Use discover before calculations. "
         "When multiple complementary series and the native movement are relevant, put their independent "
         "actions together in first and parallel, up to six total. Use an empty findings array when calling tools. "
         "For example: first=compare c0, parallel=[compare c2, decompose c8]. "
@@ -96,11 +115,12 @@ def prompt(tools, remaining, error):
         "annual gives the change between annual rates, derived when the source provides levels. "
         "decompose calculates the mechanical current and prior-year index effects on CPI annual rates. "
         "relate describes alignment or divergence between two completed movements of the same family. "
+        "verify replays a result. gaps lists missing evidence and rejected candidates. "
         "For a divergence objective, use annual for both a published annual headline and a complementary "
         "level series, or compare for both index levels, then relate the verified results. "
         "For mechanisms, inspect qualified context and consider decomposition for annual CPI. "
         "If a tool fails, use available scope, results and gaps to revise your strategy. "
-        "Reserve the final round for first=report tN, where tN is the strongest verified headline result. "
+        "When the primary actions offer only report tN, select a verified headline if present. "
         "Use parallel=[] and put other relevant verified result IDs in findings. Report the headline, "
         "relevant mathematical results and selected contextual results. "
         "If no relevant evidence can be published, use first=abstain with empty arrays. "
@@ -169,6 +189,33 @@ def render_finding(result):
 def publishable(tools):
     return {call.id: call for call in tools.history.values()
             if call.success and call.verification in {"source_replayed", "calculation_replayed"}}
+
+
+def preferred_findings(tools):
+    """Keep one scoped result per series/calculation family for a bounded report."""
+    by_family = {}
+    rank = {"headline": 0, "mathematical": 1, "relationships": 2, "complementary": 3, "component": 4}
+    for ref, call in publishable(tools).items():
+        kind, body, rows = render_finding(call.result)
+        if kind == "native":
+            kind = ("headline" if rows[0].series == tools.target else
+                    "component" if rows[0].series.dataset == "cpi" else "complementary")
+            family = (rows[0].series, "movement")
+            if body["operation"] == "observations" and family in by_family:
+                continue
+            if body.get("rate_kind") == "derived_from_native_levels":
+                family = (rows[0].series, "annual")
+        elif kind == "relationships":
+            if tools.target not in (rows[0].series, call.result.right.reference.series):
+                kind = "component"
+            family = (call.result.left.reference.series, call.result.right.reference.series,
+                      call.result.left.operation)
+        else:
+            family = ("mechanical",)
+        current = by_family.get(family)
+        if current is None or body.get("operation") != "observations":
+            by_family[family] = (rank[kind], ref)
+    return [ref for _, ref in sorted(by_family.values(), key=lambda item: item[0])][:12]
 
 
 def bind_findings(tools, references):
@@ -240,7 +287,7 @@ def investigate(request: InvestigationRequest, *, provider: ProposalProvider | N
             rounds.append(entry)
             try:
                 asked = perf_counter_ns()
-                call = model.propose(prompt(tools, budget.rounds - index, error), schema(tools))
+                call = model.propose(prompt(tools, budget.rounds - index, error), schema(tools, budget.rounds - index))
                 entry["model"] = asdict(call)
             except (OSError, ValueError, KeyError, TimeoutError) as exc:
                 entry["error"] = str(exc)
@@ -259,6 +306,8 @@ def investigate(request: InvestigationRequest, *, provider: ProposalProvider | N
                 if not decision["calls"] and decision["plan"] == "abstain":
                     termination = "model_abstained"
                     break
+                if index + 1 == budget.rounds and publishable(tools):
+                    raise QueryError("The final round must select verified results for reporting.")
                 tools.execute(decision["calls"], executor)
             except QueryError as exc:
                 error = entry["error"] = str(exc)
@@ -277,11 +326,14 @@ def investigate(request: InvestigationRequest, *, provider: ProposalProvider | N
             if stagnant >= 2:
                 termination = "no_progress"
                 break
+    model_references = tuple(references)
+    if termination in {"model_finished", "round_budget", "tool_budget", "no_progress", "model_unavailable"}:
+        references = list(dict.fromkeys((*references, *preferred_findings(tools))))[:12]
     findings, sources = bind_findings(tools, references)
     hypotheses = assess_hypotheses(tools, references)
     result = {
         "status": ("bounded_abstention" if not sources else
-                   "supported_findings" if findings["headline"] else "partial_findings"),
+                   "supported_findings" if findings["headline"] and termination == "model_finished" else "partial_findings"),
         "request": request, "validated_target": tools.target, "findings": findings,
         "hypotheses": hypotheses, "gaps": tools.gaps(), "sources": sources,
         "limitations": [
@@ -290,6 +342,8 @@ def investigate(request: InvestigationRequest, *, provider: ProposalProvider | N
             "This investigation uses the frozen catalogue and the requested publication policy.",
         ],
         "discovery": tools.discovery, "trace": tuple(tools.trace), "model_rounds": rounds,
+        "model_finding_ids": model_references,
+        "retained_verified_result_ids": [ref for ref in references if ref not in model_references],
         "model_calls": len(rounds), "tool_calls": len(tools.trace),
         "latency_ns": perf_counter_ns() - started, "termination": termination, "budget": budget,
     }
