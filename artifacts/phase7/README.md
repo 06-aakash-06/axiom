@@ -10,6 +10,8 @@
 
 Read [EXECUTIVE_HANDOVER.md](EXECUTIVE_HANDOVER.md) for the model comparison, acceptance verdict, recommended runtime, unresolved risks, and direct answers to the fifteen review questions. Detailed scores are in [stage-d-results.md](stage-d-results.md).
 
+Publication details and verified commit status are in [publication.md](publication.md).
+
 ## Evidence map
 
 - Hardware and model inventory: [hardware_inventory.md](hardware_inventory.md), [installed_models.json](installed_models.json), [downloads.json](downloads.json)
