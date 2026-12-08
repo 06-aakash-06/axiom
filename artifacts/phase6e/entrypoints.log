@@ -1,0 +1,4 @@
+PASS natural-language CLI displays scope and exits before execution without confirmation
+PASS existing platform capabilities command
+PASS existing local UI home over loopback HTTP 200
+PASS confirmation-gated CLI with local Qwen: 7 model calls, 25 tool calls, model_finished
