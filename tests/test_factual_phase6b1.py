@@ -47,7 +47,7 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual((answer["unit"], answer["comparison_period"]), ("percent_mom", "2025-12"))
         accepted = next(event for event in result["trace"] if event["stage"] == "accepted_plan")
         self.assertEqual(accepted["origins"]["comparison_period"], "derived")
-        explicit = self.turn("Change in potato CPI index from December 2025 to January 2026 in Gujarat Urban")
+        explicit = self.turn("Index-point change in potato CPI from December 2025 to January 2026 in Gujarat Urban")
         self.assertEqual(explicit["status"], "answered", explicit)
         self.assertEqual((explicit["answer"]["unit"], explicit["answer"]["scope"]["period"],
                           explicit["answer"]["comparison_period"]), ("index_point", "2026-01", "2025-12"))
@@ -67,13 +67,12 @@ class Reconciliation(unittest.TestCase):
         self.assertEqual(next_month["status"], "answered", next_month)
         self.assertEqual(next_month["answer"]["scope"]["sector"], "Urban")
 
-    def test_model_can_interpret_a_grounded_comparison(self):
+    def test_model_cannot_select_units_for_a_grounded_comparison(self):
         question = "How much higher was the potato CPI in Gujarat in June 2026 than May 2026?"
         result = self.turn(question, operation="difference", period="June 2026", comparison_period="May 2026")
-        self.assertEqual(result["status"], "answered", result)
-        plan = next(event for event in result["trace"] if event["stage"] == "accepted_plan")
-        self.assertEqual(plan["origins"]["operation"], "model_interpreted")
-        self.assertEqual(self.turn(question)["status"], "clarification_required")
+        self.assertEqual(result["status"], "clarification_required")
+        self.assertIn("index-point difference or a percentage change", result["answer"])
+        self.assertEqual(result["claims"], [])
 
     def test_pending_override_blocks_then_recovers_without_losing_evidence(self):
         session = Session()

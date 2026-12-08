@@ -41,8 +41,15 @@ MOM = re.compile(r"\b(month[- ]on[- ]month|mom|monthly\s+(?:price\s+)?movement|"
 YOY = re.compile(r"\b(yoy|year[- ](?:on|over)[- ]year|annual (?:cpi )?rate|"
                  r"annual inflation|inflation)\b")
 CPI = re.compile(r"\b(cpi|consumer price index)\b")
-COMPARISON = re.compile(r"\b(since|versus|vs|compared (?:with|to)|relative to|minus|"
-                        r"difference|(?:percentage|index)[ -]points?)\b")
+DIRECTION = re.compile(
+    r"\b(?:compared (?:with|to)|relative to|versus|vs|minus|from|than)\s*$"
+)
+SUBTRACTION = re.compile(r"\b(?:subtract|minus|difference)\b")
+PERCENT_CHANGE = re.compile(r"\b(?:percent(?:age)? change|change in percent|by what percent)\b")
+CONTEXT_REFERENCE = re.compile(
+    r"\b(?:the )?(?:same|previous|established) "
+    r"(?:series|statistic|measure|category|commodity|scope|geography|sector|edition)\b"
+)
 POINTS = re.compile(r"\b(percentage|index)[ -]points?\b")
 INVALID_SECTOR = re.compile(r"\b(suburban|semi[- ]urban|metropolitan)\b")
 FOLLOW_UP = re.compile(r"^(?:and\b|what about\b|how about\b|instead\b|same\b|"
@@ -174,7 +181,6 @@ def observe(question):
         evidence.set("edition", edition, [edition])
 
     mom, yoy, index, points = MOM.search(text), YOY.search(text), re.search(r"\bindex\b", text), POINTS.search(text)
-    compare = COMPARISON.search(text)
     named_months = len(evidence.dates)
     if mom and (yoy or points):
         evidence.issue("measure", "Do you want adjacent-month index change in percent or a difference between published rates?")
@@ -187,14 +193,12 @@ def observe(question):
     if mom:
         evidence.set("operation", "mom", [mom[0]])
         evidence.set("measure", "index", [mom[0]])
-    elif compare:
-        evidence.set("operation", "difference", [compare[0]])
     if not mom:
         if yoy or (points and points[1] == "percentage"):
             evidence.set("measure", "yoy", [(yoy or points)[0]])
-        elif index or CPI.search(text):
-            evidence.set("measure", "index", [(index or CPI.search(text))[0]])
-    if re.search(r"\b(?:percent(?:age)? change|change in percent|by what percent)\b", text) and not mom:
+        elif index or CPI.search(text) or points:
+            evidence.set("measure", "index", [(index or CPI.search(text) or points)[0]])
+    if PERCENT_CHANGE.search(text) and not mom:
         evidence.issue("operation", "Specify month-on-month percentage change or a difference in points.")
     if re.search(r"\bbetween\b", text) and named_months >= 2:
         evidence.issue("comparison_period", "Which month should be the reference, and which should be subtracted?")
@@ -205,6 +209,7 @@ def observe(question):
         evidence.issue("sector", "Choose a supported sector: Rural, Urban or Combined.")
     # Mask trusted labels to expose unrecognized explicit scope, including a model omission.
     mask = list(text)
+    all_hits.extend(CONTEXT_REFERENCE.finditer(text))
     for hit in all_hits:
         mask[hit.start():hit.end()] = "@" * (hit.end() - hit.start())
     residual = "".join(mask)
@@ -235,12 +240,57 @@ def observe(question):
     anchored = any(m["year"] or m["name_year"] for m in evidence.dates)
     full_target = any(k in evidence.values for k in ("geography", "category"))
     evidence.independent = bool(anchored and "measure" in evidence.values and full_target
-                                and not FOLLOW_UP.search(text))
+                                and not FOLLOW_UP.search(text) and not CONTEXT_REFERENCE.search(text))
     return evidence
 
 
+def comparison_roles(text, hits):
+    """Identify reference and baseline by their grammatical links, in mention indices."""
+    first, second = hits
+    prefix = text[:first.start()]
+    link = text[first.end():second.start()]
+    if re.search(r"\bfrom\s*$", prefix) and re.search(r"\bto\s*$", link):
+        return 1, 0
+    marker = DIRECTION.search(link)
+    if marker:
+        if marker[0].strip() == "from" and re.search(r"\bsubtract\b", prefix):
+            return 1, 0
+        if marker[0].strip() == "than" and not re.search(r"\b(?:higher|lower|greater|smaller)\b", prefix):
+            return None
+        return 0, 1
+    leading = DIRECTION.search(prefix)
+    if leading and leading[0].strip() not in {"from", "minus", "than"}:
+        return 1, 0
+    return None
+
+
+def bind_statistics(evidence, previous):
+    """Resolve mathematical intent separately from temporal roles."""
+    if evidence.values.get("operation") == "mom":
+        if POINTS.search(evidence.text):
+            evidence.issue("operation", "Choose percentage change or a difference in points.")
+        return
+    text = evidence.text
+    points = POINTS.search(text)
+    subtraction = SUBTRACTION.search(text)
+    if points and PERCENT_CHANGE.search(text):
+        evidence.issue("operation", "Choose percentage change or a difference in points.")
+    if points or subtraction:
+        evidence.set("operation", "difference", [(points or subtraction)[0]])
+        return
+    since = len(evidence.dates) == 1 and re.search(
+        r"\bsince\s*$", text[:evidence.dates[0].start()]
+    )
+    if len(evidence.dates) >= 2 or since:
+        measure = evidence.values.get("measure", previous.measure if previous else None)
+        if measure == "yoy":
+            evidence.set("operation", "difference", ["published rate comparison"])
+        else:
+            evidence.issue("operation", "Do you want an index-point difference or a percentage change?")
+
+
 def bind_periods(evidence, previous):
-    """Associate a month with a stated year or the applicable conversation year."""
+    """Bind dates to roles without relying on mention order or chronology."""
     if any(issue.field == "period" for issue in evidence.issues):
         return
     hits = evidence.dates
@@ -264,35 +314,29 @@ def bind_periods(evidence, previous):
         parsed.append((f"{own_year or year}-{month}", hit[0]))
     if len(parsed) > 2:
         return
-    since = re.search(r"\b(?:since|from)\s*$", evidence.text[:hits[0].start()])
-    to = len(hits) > 1 and re.search(r"\bto\s*$", evidence.text[:hits[1].start()])
-    marker_first = re.search(r"\b(?:compared (?:with|to)|relative to|versus)\s*$",
-                             evidence.text[:hits[0].start()])
-    if marker_first and len(parsed) == 2:
-        parsed.reverse()
-    if since and to:
-        parsed.reverse()
-        evidence.set("operation", "difference", ["from … to"])
-    elif since and len(parsed) == 1:
+    if len(parsed) == 1:
         value, span = parsed[0]
-        if previous and value > previous.period and len(years) == 0:
-            evidence.issue("comparison_period", "Specify the comparison year for the earlier month.")
+        if re.search(r"\bsince\s*$", evidence.text[:hits[0].start()]):
+            if previous and value > previous.period and not years:
+                evidence.issue("comparison_period", "Specify the comparison year for the earlier month.")
+            else:
+                evidence.set("comparison_period", value, [span])
         else:
-            evidence.set("comparison_period", value, [span])
+            evidence.set("period", value, [span])
         return
-    elif since:
-        evidence.issue("comparison_period", "Which month should be the reference, and which should be subtracted?")
+
+    roles = comparison_roles(evidence.text, hits)
+    if roles is None:
+        evidence.issue("comparison_period", "Which month is the reference, and which is the baseline to be subtracted?")
         return
-    value, span = parsed[0]
-    evidence.set("period", value, [span])
-    if len(parsed) == 2:
-        reference = value
-        value, span = parsed[1]
-        if operation == "mom" and not re.search(r"\b20\d{2}\b", span):
-            adjacent = shift(reference, -1)
-            if value[-2:] == adjacent[-2:]:
-                value = adjacent
-        evidence.set("comparison_period", value, [span])
+    reference, span = parsed[roles[0]]
+    evidence.set("period", reference, [span])
+    comparison, span = parsed[roles[1]]
+    if operation == "mom" and not re.search(r"\b20\d{2}\b", span):
+        adjacent = shift(reference, -1)
+        if comparison[-2:] == adjacent[-2:]:
+            comparison = adjacent
+    evidence.set("comparison_period", comparison, [span])
 
 
 def request_issue(values):

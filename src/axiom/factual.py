@@ -9,8 +9,8 @@ from time import perf_counter
 
 from src.axiom.data import Plan, QueryError, shift
 from src.axiom.factual_semantics import (
-    ABANDON, DEFAULTS, ENTITIES, FIELDS, INVALID_SECTOR, OPERATIONS, Issue, aliases,
-    bind_periods, normalize, observe, request_issue,
+    ABANDON, CONTEXT_REFERENCE, DEFAULTS, ENTITIES, FIELDS, INVALID_SECTOR, OPERATIONS, Issue, aliases,
+    bind_periods, bind_statistics, normalize, observe, request_issue,
 )
 from src.axiom.registry import RegistryError
 from src.axiom.runtime import claim_metadata, execute_plan
@@ -57,6 +57,18 @@ class Request:
     comparison_period: str | None
     origins: dict
 
+    @property
+    def statistics(self):
+        operator, unit = {
+            ("lookup", "index"): ("identity", "index_point"),
+            ("lookup", "yoy"): ("identity", "percent_yoy"),
+            ("difference", "index"): ("subtract", "index_point"),
+            ("difference", "yoy"): ("subtract", "percentage_point"),
+            ("mom", "index"): ("relative_change", "percent_mom"),
+        }[self.operation, self.scope.measure]
+        return {"reference_period": self.scope.period, "baseline_period": self.comparison_period,
+                "operator": operator, "input_measure": self.scope.measure, "output_unit": unit}
+
 
 @dataclass
 class Pending:
@@ -93,6 +105,8 @@ def inspect_proposal(evidence, intent):
         span = normalize(candidate)
         if not span or not re.search(rf"(?<!\w){re.escape(span)}(?!\w)", evidence.text):
             reasons.append({"field": name, "reason": "discarded_nonliteral_span", "proposal": candidate})
+        elif name in ENTITIES and CONTEXT_REFERENCE.fullmatch(span):
+            reasons.append({"field": name, "reason": "contextual_reference", "proposal": candidate})
         elif name in ENTITIES and (INVALID_SECTOR.fullmatch(span) or any(
                 span in hits for field, hits in evidence.spans.items() if field in ENTITIES and field != name)):
             reasons.append({"field": name, "reason": "resolved_in_catalogue_dimension", "proposal": candidate})
@@ -116,7 +130,7 @@ def inspect_proposal(evidence, intent):
     return reasons
 
 
-def compose(evidence, intent, previous, previous_result, pending):
+def compose(evidence, previous, previous_result, pending):
     candidate_context = None if evidence.independent or (pending and pending.independent) else previous
     values, origins = {}, {}
     if candidate_context:
@@ -144,12 +158,6 @@ def compose(evidence, intent, previous, previous_result, pending):
             values.update(operation=previous_result["operation"],
                           comparison_period=previous_result["comparison_period"])
             origins.update(operation="inherited", comparison_period="inherited")
-        elif ("comparison_period" in evidence.values and intent and intent.operation == "difference"
-              and re.search(r"\b(?:higher|lower|greater|smaller)\b.*\bthan\b", evidence.text)
-              and "period" in evidence.spans
-              and all(getattr(intent, name) and normalize(getattr(intent, name)) == evidence.spans[name][0]
-                      for name in ("period", "comparison_period"))):
-            values["operation"], origins["operation"] = "difference", "model_interpreted"
         elif "operation" not in values:
             values["operation"], origins["operation"] = "lookup", "defaulted"
     # A prior comparison target only persists within the same comparison.
@@ -167,13 +175,14 @@ def compose(evidence, intent, previous, previous_result, pending):
 def clear_follow_up(evidence, previous):
     if not previous or evidence.independent or not evidence.values:
         return False
-    text = evidence.text
+    text = CONTEXT_REFERENCE.sub(" ", evidence.text)
     for span in sorted({span for spans in evidence.spans.values() for span in spans}, key=len, reverse=True):
         text = re.sub(rf"(?<!\w){re.escape(span)}(?!\w)", " ", text)
     return not set(re.findall(r"\w+", text)) - {
         "what", "how", "about", "and", "in", "for", "instead", "please",
         "give", "me", "use", "the", "cpi", "same", "one", "of", "sector",
-        "actually", "rather", "show", "switch", "to", "it", "edition",
+        "actually", "rather", "show", "switch", "to", "it", "edition", "now",
+        "as", "state", "commodity", "category", "statistic", "measure", "rate",
     }
 
 
@@ -184,7 +193,9 @@ def unresolved(evidence, pending, values, intent, previous):
             if issue.field not in evidence.values and not any(item.field == issue.field for item in conflicts):
                 conflicts.append(issue)
     if not conflicts:
-        if not evidence.values and not evidence.dates:
+        if CONTEXT_REFERENCE.search(evidence.text) and not clear_follow_up(evidence, previous):
+            conflicts.append(Issue("request", "Specify the change to the established CPI scope."))
+        elif not evidence.values and not evidence.dates:
             conflicts.append(Issue("request", "Which CPI scope or statistic should I use?"))
         elif intent and intent.operation in ("unsupported", "clarify") and "operation" not in evidence.values:
             # A model veto is overruled only by independently clear lookup evidence.
@@ -196,48 +207,66 @@ def unresolved(evidence, pending, values, intent, previous):
     return conflicts
 
 
-def verify_semantics(evidence, request, previous, previous_result, pending):
+def bind_question(question, previous, pending):
+    evidence = observe(question)
+    live_pending = pending if not evidence.independent else None
+    context = previous if not evidence.independent and not (live_pending and live_pending.independent) else None
+    year_context = context
+    pending_period = live_pending.values.get("period") if live_pending else None
+    if pending_period:
+        year_context = Plan("fact", pending_period)
+    if live_pending and any(issue.field == "period" for issue in live_pending.issues):
+        year_context = None
+    if CONTEXT_REFERENCE.search(evidence.text) and context is None:
+        evidence.issue("request", "Establish the CPI scope before referring to the same series or statistic.")
+    bind_statistics(evidence, context)
+    bind_periods(evidence, year_context)
+    return evidence
+
+
+def verify_semantics(question, request, previous, previous_result, pending):
     """Check the plan against observed constraints and unresolved context without trusting model slots."""
+    # Reparse the original text, including date links. Never use the
+    # reconciler's assigned roles or the proposal as verification evidence.
+    evidence = bind_question(question if isinstance(question, str) else question.text, previous, pending)
     actual = {**asdict(request.scope), "operation": request.operation, "comparison_period": request.comparison_period}
     if request.dataset != "CPI" or request.scope.series != "Current" or request.scope.operation != "fact":
         return False
     if evidence.issues or any(actual.get(k) != v for k, v in evidence.values.items()):
         return False
-    if not evidence.independent:
-        if pending and any(issue.field not in evidence.values for issue in pending.issues):
-            return False
-        for field in (*ENTITIES, "period", "measure", "edition"):
-            if field in evidence.values:
-                continue
-            if pending and field in pending.values:
-                expected = pending.values[field]
-            elif previous and not (pending and pending.independent):
-                expected = getattr(previous, field)
-            elif field in DEFAULTS:
-                expected = DEFAULTS[field]
-            else:
-                continue
+    live_pending = pending if not evidence.independent else None
+    context = previous if not evidence.independent and not (live_pending and live_pending.independent) else None
+    if live_pending and any(issue.field not in evidence.values for issue in live_pending.issues):
+        return False
+    saved = live_pending.values if live_pending else {}
+    for field in (*ENTITIES, "period", "measure", "edition"):
+        if field not in evidence.values:
+            expected = saved.get(field, getattr(context, field) if context else DEFAULTS.get(field))
             if actual[field] != expected:
                 return False
-        if request.origins["operation"] == "inherited" and (
-                not previous_result or request.operation != previous_result["operation"]
-                or request.comparison_period != previous_result["comparison_period"]):
-            return False
+    operation = evidence.values.get("operation", saved.get("operation"))
+    baseline = evidence.values.get("comparison_period", saved.get("comparison_period"))
+    if operation is None:
+        is_scope_override = any(name in evidence.values for name in (*ENTITIES, "edition"))
+        new_statistic = any(name in evidence.values for name in ("measure", "period", "comparison_period"))
+        if context and previous_result and is_scope_override and not new_statistic:
+            operation = previous_result["operation"]
+            baseline = previous_result["comparison_period"]
+        else:
+            operation = "lookup"
+    if operation == "mom" and baseline is None:
+        baseline = shift(actual["period"], -1)
+    if operation == "lookup" and "comparison_period" not in evidence.values:
+        baseline = None
+    if (request.operation, request.comparison_period) != (operation, baseline):
+        return False
     return request_issue(actual) is None
 
 
 def reconcile(question, intent, previous=None, previous_result=None, pending=None):
-    evidence = observe(question)
-    live_pending = pending if not evidence.independent else None
-    pending_period = live_pending.values.get("period") if live_pending else None
-    year_context = previous if not evidence.independent and not (live_pending and live_pending.independent) else None
-    if pending_period:
-        year_context = Plan("fact", pending_period)
-    if live_pending and any(issue.field == "period" for issue in live_pending.issues):
-        year_context = None
-    bind_periods(evidence, year_context)
+    evidence = bind_question(question, previous, pending)
     reasons = inspect_proposal(evidence, intent)
-    values, origins = compose(evidence, intent, previous, previous_result, pending)
+    values, origins = compose(evidence, previous, previous_result, pending)
     issues = unresolved(evidence, pending, values, intent, previous)
     if issues:
         raise SemanticError(issues, evidence, origins, reasons)
@@ -273,15 +302,20 @@ def operand_plans(request):
 
 
 def render(request, records):
-    a = Decimal(records[0]["result"]["published"])
-    if request.operation == "lookup":
-        return {"value": format(a, ".2f"), "unit": records[0]["claim"]["unit"]}
-    b = Decimal(records[1]["result"]["published"])
-    if request.operation == "mom":
-        if b <= 0:
-            raise ArithmeticError("Nonpositive prior index.")
-        return {"value": str(round((a / b - 1) * 100, 4)), "unit": "percent_mom"}
-    return {"value": format(a - b, ".2f"), "unit": "percentage_point" if request.scope.measure == "yoy" else "index_point"}
+    contract = request.statistics
+    operator = contract["operator"]
+    reference = Decimal(records[0]["result"]["published"])
+    if operator == "identity":
+        value = format(reference, ".2f")
+    else:
+        baseline = Decimal(records[1]["result"]["published"])
+        if operator == "relative_change":
+            if baseline <= 0:
+                raise ArithmeticError("Nonpositive prior index.")
+            value = str(round((reference / baseline - 1) * 100, 4))
+        else:
+            value = format(reference - baseline, ".2f")
+    return {"value": value, "unit": contract["output_unit"]}
 
 
 def validate_answer(request, records, answer):
@@ -380,13 +414,13 @@ def run(question, registry, *, session=None, provider=None):
 
     trace.append({"stage": "reconciliation", "corrections": reasons, "evidence": evidence.spans,
                   "independent": evidence.independent, "seconds": perf_counter() - started})
-    semantic_verdict = verify_semantics(evidence, request, session.scope, session.previous, session.pending)
+    semantic_verdict = verify_semantics(question, request, session.scope, session.previous, session.pending)
     trace.append({"stage": "verify_semantics", "verified": semantic_verdict})
     if not semantic_verdict:
         remember_failure(session, evidence.values, [Issue("request",
                          "Restate the requested statistic and scope.")], evidence.independent)
         return stop("verification_failed", "The request could not be verified against the stated scope.")
-    trace.append({"stage": "accepted_plan", **asdict(request)})
+    trace.append({"stage": "accepted_plan", **asdict(request), "statistics": request.statistics})
 
     records = []
     for plan in operand_plans(request):
