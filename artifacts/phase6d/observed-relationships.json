@@ -1,0 +1,543 @@
+{
+  "brinjal_kerala_annual": {
+    "alignment": "directional_divergence",
+    "edge": {
+      "evidence_requirements": [
+        "3a3eeb3d49dad85f597c26532e9502ecdffafcc62c8312369da5991ac00669ef",
+        "286758b886c971771ea12b39bddf995bb0616b77d2bae14bb393bb1133e6e5c6",
+        "9efbd541a35d6f543447b862ddde7be64186c9ad6b7dfc949135858e83a22c64",
+        "467d8f087b5be633cb29820d43f588d2beedc3e4c95c0c5d85f7d10e5ee0a7fe",
+        "2402e7db881f8337b69addd54a25cdbafe050c0bbf529910227aeca6a3364b57",
+        "72c540dcb0e82ba35832c08e6bfc98213bb53c75ad35258b339c3a5621b290cf"
+      ],
+      "id": "edge:57ed50b4da28bb8196ee5392",
+      "limitations": [
+        "Directional evidence is descriptive and does not establish causal support or contradiction.",
+        "Retain all geography, population, market stage and measure differences."
+      ],
+      "object": "comparison:8f36a7a6a06f2f39e96e13ea72ec2bea0530d982d770902a22413e6fc39a5c0c",
+      "preconditions": [
+        "Native comparisons use complete same-series operands."
+      ],
+      "provenance": "FrozenDatasets.compare",
+      "rationale": "Comparison directions over the same reference window.",
+      "relation": "observed_comparison",
+      "scope": {
+        "commodities": [
+          "brinjal"
+        ],
+        "geographies": [
+          "geo:state_or_ut:kerala"
+        ],
+        "periods": [
+          "2026-09",
+          "2026-10"
+        ],
+        "populations": [
+          "Combined",
+          "unknown"
+        ]
+      },
+      "semantics": "evidence",
+      "status": "accepted",
+      "subject": "comparison:063f05d04f8e6ac7c678fcef8cd01aac74f0ae8c41aeead283e429a564a004ec",
+      "version": 1
+    },
+    "evidence": [
+      {
+        "change": "21/20",
+        "observation_id_sha256": [
+          "3a3eeb3d49dad85f597c26532e9502ecdffafcc62c8312369da5991ac00669ef",
+          "286758b886c971771ea12b39bddf995bb0616b77d2bae14bb393bb1133e6e5c6"
+        ],
+        "rate_kind": "published",
+        "unit": "percentage_point"
+      },
+      {
+        "change": "-12279100/2445367",
+        "observation_id_sha256": [
+          "9efbd541a35d6f543447b862ddde7be64186c9ad6b7dfc949135858e83a22c64",
+          "467d8f087b5be633cb29820d43f588d2beedc3e4c95c0c5d85f7d10e5ee0a7fe",
+          "2402e7db881f8337b69addd54a25cdbafe050c0bbf529910227aeca6a3364b57",
+          "72c540dcb0e82ba35832c08e6bfc98213bb53c75ad35258b339c3a5621b290cf"
+        ],
+        "rate_kind": "derived_from_native_levels",
+        "unit": "percentage_point"
+      }
+    ],
+    "inputs": [
+      {
+        "baseline": {
+          "code": "01.1.7.2.1.03",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "Kerala",
+          "period": "2026-09",
+          "population": "Combined",
+          "unit": "percent_yoy"
+        },
+        "reference": {
+          "code": "01.1.7.2.1.03",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "Kerala",
+          "period": "2026-10",
+          "population": "Combined",
+          "unit": "percent_yoy"
+        }
+      },
+      {
+        "baseline": {
+          "code": "4501",
+          "dataset": "kerala_des",
+          "frequency": "monthly",
+          "geography": "Kerala",
+          "period": "2026-09",
+          "population": "not_applicable",
+          "unit": "INR/kg"
+        },
+        "reference": {
+          "code": "4501",
+          "dataset": "kerala_des",
+          "frequency": "monthly",
+          "geography": "Kerala",
+          "period": "2026-10",
+          "population": "not_applicable",
+          "unit": "INR/kg"
+        }
+      }
+    ]
+  },
+  "brinjal_kerala_cpi_and_national_wpi_monthly": {
+    "alignment": "directional_alignment",
+    "edge": {
+      "evidence_requirements": [
+        "0edd42f9a3dd6b7a3d8bd5d941d0d510e3eb6afe9bef3fc26259678b7b1c6904",
+        "d574eda7ebb0638a550b4bcfb088727f1d52fcf300253de42dfa5aaf8c861e2e",
+        "49ca90b4ddc2341383b4ad41e0d1f993efe089675bd40e3dd81a0037ff81a5ce",
+        "dfc56874084610cf47f65fa08f8f1f12a4a512a0803e9627e67b12c99341dfc5"
+      ],
+      "id": "edge:7af834ec9c616c4a2532087e",
+      "limitations": [
+        "Directional evidence is descriptive and does not establish causal support or contradiction.",
+        "Retain all geography, population, market stage and measure differences."
+      ],
+      "object": "comparison:057c30de6888fb1a94e29a59ee0c42d874d3219f21b70f9bd2d36a471930ade5",
+      "preconditions": [
+        "Native comparisons use complete same-series operands."
+      ],
+      "provenance": "FrozenDatasets.compare",
+      "rationale": "Comparison directions over the same reference window.",
+      "relation": "observed_comparison",
+      "scope": {
+        "commodities": [
+          "brinjal"
+        ],
+        "geographies": [
+          "geo:state_or_ut:kerala",
+          "geo:national:all-india"
+        ],
+        "periods": [
+          "2026-09",
+          "2026-10"
+        ],
+        "populations": [
+          "Combined",
+          "not_applicable"
+        ]
+      },
+      "semantics": "evidence",
+      "status": "accepted",
+      "subject": "comparison:d41ef85586b40ea5c0aff25806761573cacdc755fe87763b536afbb8c3d58f54",
+      "version": 1
+    },
+    "evidence": [
+      {
+        "change": "-4225/1317",
+        "observation_id_sha256": [
+          "0edd42f9a3dd6b7a3d8bd5d941d0d510e3eb6afe9bef3fc26259678b7b1c6904",
+          "d574eda7ebb0638a550b4bcfb088727f1d52fcf300253de42dfa5aaf8c861e2e"
+        ],
+        "rate_kind": "native_monthly_change",
+        "unit": "percent"
+      },
+      {
+        "change": "-8600/1219",
+        "observation_id_sha256": [
+          "49ca90b4ddc2341383b4ad41e0d1f993efe089675bd40e3dd81a0037ff81a5ce",
+          "dfc56874084610cf47f65fa08f8f1f12a4a512a0803e9627e67b12c99341dfc5"
+        ],
+        "rate_kind": "native_monthly_change",
+        "unit": "percent"
+      }
+    ],
+    "inputs": [
+      {
+        "baseline": {
+          "code": "01.1.7.2.1.03",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "Kerala",
+          "period": "2026-09",
+          "population": "Combined",
+          "unit": "index_point"
+        },
+        "operation": "percent_change",
+        "reference": {
+          "code": "01.1.7.2.1.03",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "Kerala",
+          "period": "2026-10",
+          "population": "Combined",
+          "unit": "index_point"
+        }
+      },
+      {
+        "baseline": {
+          "code": "1101020104",
+          "dataset": "wpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-09",
+          "population": "not_applicable",
+          "unit": "index_point"
+        },
+        "operation": "percent_change",
+        "reference": {
+          "code": "1101020104",
+          "dataset": "wpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-10",
+          "population": "not_applicable",
+          "unit": "index_point"
+        }
+      }
+    ]
+  },
+  "crude_wpi_and_chennai_petrol_monthly": {
+    "alignment": "one_flat",
+    "edge": {
+      "evidence_requirements": [
+        "ced870cd80e593eaa6185a3e99e1dd88b7a2a33b59f34cb455b28dd719692d50",
+        "71508009f8f0908339d82713666615fcf5371e7dee66d8e3094729d4131efe97",
+        "22e18e59f6d23803e307d3b5da283d4bcc15f0fadf6d8b412822738937521e97",
+        "d1bc9107ef4a7997b9797543aa9329b068518ef570e423dd8aba3aaaaf113a3b"
+      ],
+      "id": "edge:50e7ec328675a3e5f9974ebf",
+      "limitations": [
+        "Directional evidence is descriptive and does not establish causal support or contradiction.",
+        "Retain all geography, population, market stage and measure differences."
+      ],
+      "object": "comparison:a062aa2d91e578cc535de378cadaf42dcb4ff7eec1f5ee52885276defe00226a",
+      "preconditions": [
+        "Native comparisons use complete same-series operands."
+      ],
+      "provenance": "FrozenDatasets.compare",
+      "rationale": "Comparison directions over the same reference window.",
+      "relation": "observed_comparison",
+      "scope": {
+        "commodities": [
+          "crude_petroleum",
+          "petrol"
+        ],
+        "geographies": [
+          "geo:national:all-india",
+          "geo:city:chennai"
+        ],
+        "periods": [
+          "2026-09",
+          "2026-10"
+        ],
+        "populations": [
+          "not_applicable"
+        ]
+      },
+      "semantics": "evidence",
+      "status": "accepted",
+      "subject": "comparison:43f49ff7a636c19f0971d94ad82aafce80cf1eb1d9da31b93e66aaf87a50c608",
+      "version": 1
+    },
+    "evidence": [
+      {
+        "change": "352/57",
+        "observation_id_sha256": [
+          "ced870cd80e593eaa6185a3e99e1dd88b7a2a33b59f34cb455b28dd719692d50",
+          "71508009f8f0908339d82713666615fcf5371e7dee66d8e3094729d4131efe97"
+        ],
+        "rate_kind": "native_monthly_change",
+        "unit": "percent"
+      },
+      {
+        "change": "0",
+        "observation_id_sha256": [
+          "22e18e59f6d23803e307d3b5da283d4bcc15f0fadf6d8b412822738937521e97",
+          "d1bc9107ef4a7997b9797543aa9329b068518ef570e423dd8aba3aaaaf113a3b"
+        ],
+        "rate_kind": "native_monthly_change",
+        "unit": "percent"
+      }
+    ],
+    "inputs": [
+      {
+        "baseline": {
+          "code": "1204010001",
+          "dataset": "wpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-09",
+          "population": "not_applicable",
+          "unit": "index_point"
+        },
+        "operation": "percent_change",
+        "reference": {
+          "code": "1204010001",
+          "dataset": "wpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-10",
+          "population": "not_applicable",
+          "unit": "index_point"
+        }
+      },
+      {
+        "baseline": {
+          "code": "petrol",
+          "dataset": "ppac",
+          "frequency": "monthly",
+          "geography": "Chennai",
+          "period": "2026-09",
+          "population": "not_applicable",
+          "unit": "INR/litre"
+        },
+        "operation": "percent_change",
+        "reference": {
+          "code": "petrol",
+          "dataset": "ppac",
+          "frequency": "monthly",
+          "geography": "Chennai",
+          "period": "2026-10",
+          "population": "not_applicable",
+          "unit": "INR/litre"
+        }
+      }
+    ]
+  },
+  "onion_national_annual": {
+    "alignment": "directional_divergence",
+    "edge": {
+      "evidence_requirements": [
+        "6dc1d63383fd674241c39747991aad0ea5e1df0317d1d96b76b93a7cfbbe5012",
+        "719f7a329d18d0cef980dc6e25651694ddd1e12f5cbd439c089e174e0a69b0d8",
+        "ab13ce4291e690a76e220db22c83bebb448b0ecb0365a5eb0b60c84d2a514e8a",
+        "5fb22c6cc1625fcf783bf7b43131f4d91a1e017d108e5073ccc6bc64422dbabc",
+        "5e7d070cab7dae9aaa08f3a2dfc0c8a5112b3419b633c257075457145c05d08c",
+        "2bba510317a1dffc94b3b071bf695b724ad35d81c474c534f06634db781da3c9"
+      ],
+      "id": "edge:40dcfd0b9013e310bb33e29d",
+      "limitations": [
+        "Directional evidence is descriptive and does not establish causal support or contradiction.",
+        "Retain all geography, population, market stage and measure differences."
+      ],
+      "object": "comparison:1397b5d86ad4650c554c2ab09e7dcf9bfdf5fcf52a2a2bda09cbd4b9b46f5007",
+      "preconditions": [
+        "Native comparisons use complete same-series operands."
+      ],
+      "provenance": "FrozenDatasets.compare",
+      "rationale": "Comparison directions over the same reference window.",
+      "relation": "observed_comparison",
+      "scope": {
+        "commodities": [
+          "onion"
+        ],
+        "geographies": [
+          "geo:national:all-india"
+        ],
+        "periods": [
+          "2026-09",
+          "2026-10"
+        ],
+        "populations": [
+          "Combined",
+          "not_applicable"
+        ]
+      },
+      "semantics": "evidence",
+      "status": "accepted",
+      "subject": "comparison:b16d5c894b902fa8633ac33ea56beb4fe85f3eb11ebabfec58e632b387c580b8",
+      "version": 1
+    },
+    "evidence": [
+      {
+        "change": "809/100",
+        "observation_id_sha256": [
+          "6dc1d63383fd674241c39747991aad0ea5e1df0317d1d96b76b93a7cfbbe5012",
+          "719f7a329d18d0cef980dc6e25651694ddd1e12f5cbd439c089e174e0a69b0d8"
+        ],
+        "rate_kind": "published",
+        "unit": "percentage_point"
+      },
+      {
+        "change": "-326825/29884",
+        "observation_id_sha256": [
+          "ab13ce4291e690a76e220db22c83bebb448b0ecb0365a5eb0b60c84d2a514e8a",
+          "5fb22c6cc1625fcf783bf7b43131f4d91a1e017d108e5073ccc6bc64422dbabc",
+          "5e7d070cab7dae9aaa08f3a2dfc0c8a5112b3419b633c257075457145c05d08c",
+          "2bba510317a1dffc94b3b071bf695b724ad35d81c474c534f06634db781da3c9"
+        ],
+        "rate_kind": "derived_from_native_levels",
+        "unit": "percentage_point"
+      }
+    ],
+    "inputs": [
+      {
+        "baseline": {
+          "code": "01.1.7.4.1.01",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-09",
+          "population": "Combined",
+          "unit": "percent_yoy"
+        },
+        "reference": {
+          "code": "01.1.7.4.1.01",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-10",
+          "population": "Combined",
+          "unit": "percent_yoy"
+        }
+      },
+      {
+        "baseline": {
+          "code": "1101020103",
+          "dataset": "wpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-09",
+          "population": "not_applicable",
+          "unit": "index_point"
+        },
+        "reference": {
+          "code": "1101020103",
+          "dataset": "wpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-10",
+          "population": "not_applicable",
+          "unit": "index_point"
+        }
+      }
+    ]
+  },
+  "onion_national_monthly": {
+    "alignment": "directional_divergence",
+    "edge": {
+      "evidence_requirements": [
+        "6d081f6bbc2bac0d4b6b10718a64d509a41e072a6c0872facd78541836666723",
+        "224b9698d7800f806f7899c7cf4bd97ce7ac1120f4315973243181ef1b1a5ab9",
+        "ab13ce4291e690a76e220db22c83bebb448b0ecb0365a5eb0b60c84d2a514e8a",
+        "5fb22c6cc1625fcf783bf7b43131f4d91a1e017d108e5073ccc6bc64422dbabc"
+      ],
+      "id": "edge:5825fe8a34c872b7fb24da65",
+      "limitations": [
+        "Directional evidence is descriptive and does not establish causal support or contradiction.",
+        "Retain all geography, population, market stage and measure differences."
+      ],
+      "object": "comparison:1b79110e49f32426e84a137e44f81364119ef2ce698f1b264d76b116ce2aae67",
+      "preconditions": [
+        "Native comparisons use complete same-series operands."
+      ],
+      "provenance": "FrozenDatasets.compare",
+      "rationale": "Comparison directions over the same reference window.",
+      "relation": "observed_comparison",
+      "scope": {
+        "commodities": [
+          "onion"
+        ],
+        "geographies": [
+          "geo:national:all-india"
+        ],
+        "periods": [
+          "2026-09",
+          "2026-10"
+        ],
+        "populations": [
+          "Combined",
+          "not_applicable"
+        ]
+      },
+      "semantics": "evidence",
+      "status": "accepted",
+      "subject": "comparison:0bb242c2ebfcf2f18b8843028b619a8675630eb73fcc76156cc84e9cf020bed4",
+      "version": 1
+    },
+    "evidence": [
+      {
+        "change": "10800/14291",
+        "observation_id_sha256": [
+          "6d081f6bbc2bac0d4b6b10718a64d509a41e072a6c0872facd78541836666723",
+          "224b9698d7800f806f7899c7cf4bd97ce7ac1120f4315973243181ef1b1a5ab9"
+        ],
+        "rate_kind": "native_monthly_change",
+        "unit": "percent"
+      },
+      {
+        "change": "-110/17",
+        "observation_id_sha256": [
+          "ab13ce4291e690a76e220db22c83bebb448b0ecb0365a5eb0b60c84d2a514e8a",
+          "5fb22c6cc1625fcf783bf7b43131f4d91a1e017d108e5073ccc6bc64422dbabc"
+        ],
+        "rate_kind": "native_monthly_change",
+        "unit": "percent"
+      }
+    ],
+    "inputs": [
+      {
+        "baseline": {
+          "code": "01.1.7.4.1.01",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-09",
+          "population": "Combined",
+          "unit": "index_point"
+        },
+        "operation": "percent_change",
+        "reference": {
+          "code": "01.1.7.4.1.01",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-10",
+          "population": "Combined",
+          "unit": "index_point"
+        }
+      },
+      {
+        "baseline": {
+          "code": "1101020103",
+          "dataset": "wpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-09",
+          "population": "not_applicable",
+          "unit": "index_point"
+        },
+        "operation": "percent_change",
+        "reference": {
+          "code": "1101020103",
+          "dataset": "wpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "period": "2026-10",
+          "population": "not_applicable",
+          "unit": "index_point"
+        }
+      }
+    ]
+  }
+}

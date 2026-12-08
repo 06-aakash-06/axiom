@@ -1,0 +1,39 @@
+PASS 314/314 baseline-source-and-evidence.sha256
+PASS 967/967 baseline-data.sha256
+PASS 5/5 baseline-environment.sha256
+PASS 7/7 preserved.sha256
+PASS 1/1 holdout.sha256
+PASS 7/7 freeze.sha256
+PASS 30/30 source.sha256
+PASS 10/10 final-runtime.sha256
+PASS 28/28 freeze.sha256
+PASS 5/5 frozen-inputs.sha256
+PASS 967/967 raw-evidence.sha256
+PASS 7/7 application.sha256
+PASS 4/4 documentation.sha256
+PASS 1/1 snapshot.sha256
+PASS 40/40 raw-evidence.sha256
+PASS 1/1 ledger.sha256
+PASS 3/3 dependencies.sha256
+PASS 11/11 scoring-history.sha256
+manifest.json: OK
+ground_truth.json: OK
+protocol.json: OK
+configuration.json: OK
+application.sha256: OK
+documentation.sha256: OK
+snapshot.sha256: OK
+raw-evidence.sha256: OK
+ledger.sha256: OK
+dependencies.sha256: OK
+dependencies.txt: OK
+prepare.py: OK
+run.py: OK
+score.py: OK
+check_preservation.py: OK
+manifest.sha256: OK
+manifest.json: OK
+PASS protected worktree paths match b298f27 including the Phase 6B.2 formatting and policy commit
+PASS 234 Phase 6A capture and sidecar hashes
+PASS 2/2 source-captures.sha256
+PASS SQLite quick_check (read-only)

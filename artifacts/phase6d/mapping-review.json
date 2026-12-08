@@ -1,0 +1,1624 @@
+{
+  "daily_query": {
+    "candidates": [
+      {
+        "id": "candidate:188de459c847d840fd7c1b26",
+        "obligation": "native_movement",
+        "path": [],
+        "permitted_use": "direct_native_calculation",
+        "qualification": {
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "reason": "Same publisher dataset and statistical construct.",
+              "status": "directly_applicable"
+            },
+            {
+              "dimension": "commodity_mapping",
+              "reason": "Same native series code.",
+              "status": "directly_applicable"
+            },
+            {
+              "dimension": "geography",
+              "reason": "Same geographic scope.",
+              "status": "directly_applicable"
+            },
+            {
+              "dimension": "sector_or_population",
+              "reason": "Same population designation.",
+              "status": "directly_applicable"
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "reason": "Same reference frequency; each native aggregation is retained.",
+              "status": "directly_applicable"
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "reason": "Same native measure, unit and index base.",
+              "status": "directly_applicable"
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "reason": "All requested observations exist; any calendar mean has every required day.",
+              "status": "directly_applicable"
+            },
+            {
+              "dimension": "publication_vintage",
+              "reason": "Policy permits the captured observation with unknown publication metadata.",
+              "status": "directly_applicable"
+            }
+          ],
+          "status": "directly_applicable",
+          "vintage": "unknown_accepted_by_policy"
+        },
+        "requests": [
+          {
+            "code": "petrol",
+            "dataset": "ppac",
+            "frequency": "daily",
+            "geography": "Chennai",
+            "period": "2026-10-01",
+            "population": "not_applicable",
+            "unit": "INR/litre"
+          },
+          {
+            "code": "petrol",
+            "dataset": "ppac",
+            "frequency": "daily",
+            "geography": "Chennai",
+            "period": "2026-10-02",
+            "population": "not_applicable",
+            "unit": "INR/litre"
+          }
+        ],
+        "series": "series:ppac:petrol:chennai:not_applicable:daily:INR/litre"
+      },
+      {
+        "id": "candidate:f5202df59b6c6376b18eff95",
+        "obligation": "native_movement",
+        "path": [
+          {
+            "edge": {
+              "evidence_requirements": [
+                "Verify the frozen PPAC PDF row and source hash."
+              ],
+              "id": "edge:b4d7e37a506a0b710889a6de",
+              "limitations": [
+                "Chennai pump prices only."
+              ],
+              "object": "series:ppac:petrol:chennai:not_applicable:daily:INR/litre",
+              "preconditions": [
+                "Exact daily dates."
+              ],
+              "provenance": "Phase 6C PPAC dataset contract",
+              "rationale": "Existing native PPAC daily retrieval.",
+              "relation": "measured_by",
+              "scope": {
+                "commodities": [
+                  "petrol"
+                ],
+                "geographies": [
+                  "geo:city:chennai"
+                ],
+                "periods": [],
+                "populations": [
+                  "not_applicable"
+                ]
+              },
+              "semantics": "measurement",
+              "status": "accepted",
+              "subject": "concept:petrol",
+              "version": 1
+            },
+            "forward": false
+          },
+          {
+            "edge": {
+              "evidence_requirements": [
+                "Retrieve and verify source-bound observations."
+              ],
+              "id": "edge:f67da0b364748d7f0081618d",
+              "limitations": [
+                "City reference prices",
+                "Calendar means are unweighted by sales"
+              ],
+              "object": "series:ppac:petrol:chennai:not_applicable:monthly:INR/litre",
+              "preconditions": [
+                "Use native typed scope and complete required periods."
+              ],
+              "provenance": "Phase 6C adapter and Phase 6A dataset compatibility report",
+              "rationale": "Mapping to the native statistical construct.",
+              "relation": "measured_by",
+              "scope": {
+                "commodities": [
+                  "petrol"
+                ],
+                "geographies": [
+                  "geo:city:chennai"
+                ],
+                "periods": [],
+                "populations": [
+                  "not_applicable"
+                ]
+              },
+              "semantics": "measurement",
+              "status": "accepted",
+              "subject": "concept:petrol",
+              "version": 1
+            },
+            "forward": true
+          }
+        ],
+        "permitted_use": "rejected",
+        "qualification": {
+          "findings": [
+            {
+              "dimension": "frequency_and_aggregation",
+              "reason": "Native frequency differs; this query requests no frequency conversion.",
+              "status": "insufficient_coverage"
+            }
+          ],
+          "status": "insufficient_coverage",
+          "vintage": "required_vintage_unverified"
+        },
+        "requests": [],
+        "series": "series:ppac:petrol:chennai:not_applicable:monthly:INR/litre"
+      }
+    ],
+    "dependencies": [],
+    "hypotheses": [],
+    "ontology_version": "1.0.0",
+    "query": {
+      "comparators": false,
+      "direction": "upstream",
+      "max_depth": 8,
+      "periods": [
+        "2026-10-01",
+        "2026-10-02"
+      ],
+      "start": null,
+      "target": {
+        "code": "petrol",
+        "dataset": "ppac",
+        "frequency": "daily",
+        "geography": "Chennai",
+        "period": "2026-10-01",
+        "population": "not_applicable",
+        "unit": "INR/litre"
+      },
+      "vintage": {
+        "allow_unknown": true,
+        "edition": null,
+        "require_final": false,
+        "vintage": null
+      }
+    },
+    "start": "series:ppac:petrol:chennai:not_applicable:daily:INR/litre",
+    "structure": [
+      {
+        "evidence_requirements": [],
+        "id": "edge:07590210b55ff8818a19d33e",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "diesel"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.1.1.01:tamil-nadu:rural:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:07ddefdd7b02151306169ec3",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "onion"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.4.1.01:tamil-nadu:combined:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:0854b0bb95ddfea1c8e0b901",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "petrol"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.2.1.01:tamil-nadu:urban:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:0a008e1d3a5a062dc4af14f5",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "transport"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07:tamil-nadu:combined:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:0ceadfc16a89108119ddcbde",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "fuels and lubricants for personal transport equipment"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2:tamil-nadu:combined:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:146f5441155a8a9313c736d4",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "passenger transport services"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.3:tamil-nadu:urban:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:17fcbde5f0d079e7f0779928",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "brinjal"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.2.1.03:tamil-nadu:combined:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:18218b3471259e8e8f70be82",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "onion"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.4.1.01:tamil-nadu:urban:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:1c03a07b4ddb26ec3fd97aad",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "brinjal"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.2.1.03:tamil-nadu:combined:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:3dcd3a148ccedc4ee48ba6a3",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "onion"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.4.1.01:tamil-nadu:rural:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:4afb682c64444d2aab57ba5f",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "petrol"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.2.1.01:tamil-nadu:combined:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:4d85372cdf0648fc14621648",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "diesel"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.1.1.01:tamil-nadu:urban:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:5294c089ca44e9c806794c81",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "passenger transport services"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.3:tamil-nadu:combined:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:5380be914b9b5aaef01e3864",
+        "limitations": [],
+        "object": "concept:transport_fuels",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Economic concept classification.",
+        "relation": "is_a",
+        "scope": {
+          "commodities": [],
+          "geographies": [],
+          "periods": [],
+          "populations": []
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "concept:petrol",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:563b96db74a44773fa94126a",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "passenger transport services"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.3:tamil-nadu:rural:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:5a9e5142f66d424e373510df",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "fuels and lubricants for personal transport equipment"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2:tamil-nadu:rural:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:6106a36c6ecfafe7eb808027",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "transport"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07:tamil-nadu:urban:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:6856bafec63aa0eea9f0fa13",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "diesel"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.1.1.01:tamil-nadu:combined:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:6c897cca66ffbb2762416d95",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "transport"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07:tamil-nadu:rural:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:6e4f1ce5de3e9ef3f64065e4",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "passenger transport services"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.3:tamil-nadu:rural:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:6ee9fa5da26a347f82b68f68",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "fuels and lubricants for personal transport equipment"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2:tamil-nadu:urban:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:7729a305260e10392c0c423f",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "diesel"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.1.1.01:tamil-nadu:urban:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:77e747cf3636b62c588ac0ca",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "passenger transport services"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.3:tamil-nadu:combined:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:787a8b4675b52145162cf5d8",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "diesel"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.1.1.01:tamil-nadu:combined:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:804962110cb61c2a948f3bf8",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "petrol"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.2.1.01:tamil-nadu:rural:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:85633d106183d95413982514",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "brinjal"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.2.1.03:tamil-nadu:urban:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:86253acd0c50a37eca2afa51",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "transport"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07:tamil-nadu:urban:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:86711a234b8cb38ee88b0ef5",
+        "limitations": [
+          "Hierarchy conveys membership; partial children cannot reproduce a parent index."
+        ],
+        "object": "cpi:category:07.2.2.2",
+        "preconditions": [],
+        "provenance": "Frozen MoSPI CPI category.parent_code",
+        "rationale": "Official immediate CPI parent.",
+        "relation": "component_of",
+        "scope": {
+          "commodities": [],
+          "geographies": [],
+          "periods": [],
+          "populations": []
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "cpi:category:07.2.2.2.1.01",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:89bb74aec67ab1794fbf58fa",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "onion"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.4.1.01:tamil-nadu:rural:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:8b161f5f9b78ee5a5192564e",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "fuels and lubricants for personal transport equipment"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2:tamil-nadu:urban:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:93d2b95b8da2b16f64decd9b",
+        "limitations": [
+          "CPI item retains its index basket and sampling frame."
+        ],
+        "object": "concept:petrol",
+        "preconditions": [],
+        "provenance": "Frozen MoSPI CPI labels and Phase 6A compatibility report",
+        "rationale": "Scoped CPI item denotes this commodity.",
+        "relation": "is_a",
+        "scope": {
+          "commodities": [],
+          "geographies": [],
+          "periods": [],
+          "populations": []
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "cpi:category:07.2.2.2.1.01",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:9865ec8cfa49e87229923507",
+        "limitations": [
+          "No statistical roll-up or substitution."
+        ],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Geographic containment.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [],
+          "geographies": [],
+          "periods": [],
+          "populations": []
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "geo:city:chennai",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:9b1bae5655a16745e3205dd0",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "diesel"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.1.1.01:tamil-nadu:rural:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:9d5921d688953bd4e4e0f9b4",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "fuels and lubricants for personal transport equipment"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2:tamil-nadu:rural:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:9f3cdd708299a55ab9354523",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "fuels and lubricants for personal transport equipment"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2:tamil-nadu:combined:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:9f865b49f248065d01aeeb46",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "brinjal"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.2.1.03:tamil-nadu:rural:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:a1215fe4929bded7fd1ab50b",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "transport"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07:tamil-nadu:combined:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:a8a028d29150c3319285eb6b",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "petrol"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.2.1.01:tamil-nadu:combined:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:b041d9ffc4c6ed35cbabce62",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "brinjal"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.2.1.03:tamil-nadu:urban:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:bb81a84b744fc74619287671",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "petrol"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.2.1.01:tamil-nadu:urban:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:c4c049501dfa5bf51f514ea4",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "onion"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.4.1.01:tamil-nadu:urban:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:c8fe995e7eb1a0f02ae72b4f",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "petrol"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.2.2.2.1.01:tamil-nadu:rural:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:d0d609552a449a8569ae7299",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "brinjal"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.2.1.03:tamil-nadu:rural:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:d3aa2cb341527774085f448a",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "onion"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Combined"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:01.1.7.4.1.01:tamil-nadu:combined:monthly:index_point",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:d607b5404e944d698a774bba",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "transport"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Rural"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07:tamil-nadu:rural:monthly:percent_yoy",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:e2686cd3cc105de3e5c8d9f6",
+        "limitations": [],
+        "object": "geo:city:chennai",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "petrol"
+          ],
+          "geographies": [
+            "geo:city:chennai"
+          ],
+          "periods": [],
+          "populations": [
+            "not_applicable"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:ppac:petrol:chennai:not_applicable:monthly:INR/litre",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:ee89f8c643a389395d1d6bbb",
+        "limitations": [
+          "No statistical roll-up or substitution."
+        ],
+        "object": "geo:national:all-india",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Geographic containment.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [],
+          "geographies": [],
+          "periods": [],
+          "populations": []
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "geo:state_or_ut:tamil-nadu",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:f8d9a85165eb856ce4096984",
+        "limitations": [],
+        "object": "geo:city:chennai",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "diesel"
+          ],
+          "geographies": [
+            "geo:city:chennai"
+          ],
+          "periods": [],
+          "populations": [
+            "not_applicable"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:ppac:diesel:chennai:not_applicable:monthly:INR/litre",
+        "version": 1
+      },
+      {
+        "evidence_requirements": [],
+        "id": "edge:fda28752aaf261147f5bb254",
+        "limitations": [],
+        "object": "geo:state_or_ut:tamil-nadu",
+        "preconditions": [],
+        "provenance": "Phase 6C native dataset catalogue",
+        "rationale": "Native catalogue metadata.",
+        "relation": "located_in",
+        "scope": {
+          "commodities": [
+            "passenger transport services"
+          ],
+          "geographies": [
+            "geo:state_or_ut:tamil-nadu"
+          ],
+          "periods": [],
+          "populations": [
+            "Urban"
+          ]
+        },
+        "semantics": "structural",
+        "status": "accepted",
+        "subject": "series:cpi:07.3:tamil-nadu:urban:monthly:index_point",
+        "version": 1
+      }
+    ]
+  },
+  "decisions": [
+    {
+      "note": "Native code and scope verified.",
+      "proposal_digest": "300b0a0b5ac60b45270baf54c3f8a29199b0450913ffeefd1201d17a65725ea0",
+      "reviewer": "simulated reviewer",
+      "status": "reviewed"
+    },
+    {
+      "note": "Accept same-series context only.",
+      "proposal_digest": "300b0a0b5ac60b45270baf54c3f8a29199b0450913ffeefd1201d17a65725ea0",
+      "reviewer": "simulated reviewer",
+      "status": "accepted"
+    },
+    {
+      "note": "Petrol cannot be mapped to diesel.",
+      "proposal_digest": "5f7758c270776dd9de854f8f992f3705f1ef08b2f894b375226ccc45063787b5",
+      "reviewer": "simulated reviewer",
+      "status": "rejected"
+    }
+  ],
+  "namespace": "simulated review demonstration",
+  "outcomes": [
+    {
+      "decisions": [
+        {
+          "note": "Native code and scope verified.",
+          "proposal_digest": "300b0a0b5ac60b45270baf54c3f8a29199b0450913ffeefd1201d17a65725ea0",
+          "reviewer": "simulated reviewer",
+          "status": "reviewed"
+        },
+        {
+          "note": "Accept same-series context only.",
+          "proposal_digest": "300b0a0b5ac60b45270baf54c3f8a29199b0450913ffeefd1201d17a65725ea0",
+          "reviewer": "simulated reviewer",
+          "status": "accepted"
+        }
+      ],
+      "proposal_digest": "300b0a0b5ac60b45270baf54c3f8a29199b0450913ffeefd1201d17a65725ea0",
+      "status": "accepted",
+      "validation_error": null
+    },
+    {
+      "decisions": [
+        {
+          "note": "Petrol cannot be mapped to diesel.",
+          "proposal_digest": "5f7758c270776dd9de854f8f992f3705f1ef08b2f894b375226ccc45063787b5",
+          "reviewer": "simulated reviewer",
+          "status": "rejected"
+        }
+      ],
+      "proposal_digest": "5f7758c270776dd9de854f8f992f3705f1ef08b2f894b375226ccc45063787b5",
+      "status": "rejected",
+      "validation_error": "Native statistical construct does not measure the mapped endpoint."
+    }
+  ],
+  "pending": [
+    {
+      "decisions": [],
+      "proposal_digest": "300b0a0b5ac60b45270baf54c3f8a29199b0450913ffeefd1201d17a65725ea0",
+      "status": "proposed",
+      "validation_error": null
+    },
+    {
+      "decisions": [],
+      "proposal_digest": "5f7758c270776dd9de854f8f992f3705f1ef08b2f894b375226ccc45063787b5",
+      "status": "proposed",
+      "validation_error": "Native statistical construct does not measure the mapped endpoint."
+    }
+  ],
+  "proposals": [
+    {
+      "author": "demonstration proposal author",
+      "edge": {
+        "evidence_requirements": [
+          "Verify the frozen PPAC PDF row and source hash."
+        ],
+        "id": "edge:b4d7e37a506a0b710889a6de",
+        "limitations": [
+          "Chennai pump prices only."
+        ],
+        "object": "series:ppac:petrol:chennai:not_applicable:daily:INR/litre",
+        "preconditions": [
+          "Exact daily dates."
+        ],
+        "provenance": "Phase 6C PPAC dataset contract",
+        "rationale": "Existing native PPAC daily retrieval.",
+        "relation": "measured_by",
+        "scope": {
+          "commodities": [
+            "petrol"
+          ],
+          "geographies": [
+            "geo:city:chennai"
+          ],
+          "periods": [],
+          "populations": [
+            "not_applicable"
+          ]
+        },
+        "semantics": "measurement",
+        "status": "proposed",
+        "subject": "concept:petrol",
+        "version": 1
+      },
+      "node": {
+        "attributes": [],
+        "id": "series:ppac:petrol:chennai:not_applicable:daily:INR/litre",
+        "kind": "statistical_series",
+        "label": "PPAC Chennai daily petrol",
+        "request": {
+          "code": "petrol",
+          "dataset": "ppac",
+          "frequency": "daily",
+          "geography": "Chennai",
+          "period": "2026-10-01",
+          "population": "not_applicable",
+          "unit": "INR/litre"
+        }
+      }
+    },
+    {
+      "author": "demonstration proposal author",
+      "edge": {
+        "evidence_requirements": [
+          "Verify the frozen PPAC PDF row and source hash."
+        ],
+        "id": "edge:ec86b180be53828268631703",
+        "limitations": [
+          "Chennai pump prices only."
+        ],
+        "object": "series:ppac:petrol:chennai:not_applicable:daily:INR/litre",
+        "preconditions": [
+          "Exact daily dates."
+        ],
+        "provenance": "Phase 6C PPAC dataset contract",
+        "rationale": "Existing native PPAC daily retrieval.",
+        "relation": "measured_by",
+        "scope": {
+          "commodities": [
+            "petrol"
+          ],
+          "geographies": [
+            "geo:city:chennai"
+          ],
+          "periods": [],
+          "populations": [
+            "not_applicable"
+          ]
+        },
+        "semantics": "measurement",
+        "status": "proposed",
+        "subject": "concept:diesel",
+        "version": 1
+      },
+      "node": {
+        "attributes": [],
+        "id": "series:ppac:petrol:chennai:not_applicable:daily:INR/litre",
+        "kind": "statistical_series",
+        "label": "PPAC Chennai daily petrol",
+        "request": {
+          "code": "petrol",
+          "dataset": "ppac",
+          "frequency": "daily",
+          "geography": "Chennai",
+          "period": "2026-10-01",
+          "population": "not_applicable",
+          "unit": "INR/litre"
+        }
+      }
+    }
+  ]
+}

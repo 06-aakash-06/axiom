@@ -1,0 +1,84 @@
+{
+  "cases": {
+    "brinjal_kerala": {
+      "dependencies": 2,
+      "hypotheses": 0,
+      "uses": {
+        "contextual_same_series_calculation": 3,
+        "direct_native_calculation": 2
+      }
+    },
+    "onion_all_india": {
+      "dependencies": 2,
+      "hypotheses": 1,
+      "uses": {
+        "contextual_same_series_calculation": 2,
+        "direct_native_calculation": 2,
+        "rejected": 2
+      }
+    },
+    "onion_kerala": {
+      "dependencies": 2,
+      "hypotheses": 1,
+      "uses": {
+        "contextual_same_series_calculation": 4,
+        "direct_native_calculation": 2
+      }
+    },
+    "onion_tamil_nadu_urban": {
+      "dependencies": 2,
+      "hypotheses": 1,
+      "uses": {
+        "contextual_same_series_calculation": 2,
+        "direct_native_calculation": 2,
+        "rejected": 2
+      }
+    },
+    "transport_tamil_nadu": {
+      "dependencies": 2,
+      "hypotheses": 6,
+      "uses": {
+        "contextual_same_series_calculation": 12,
+        "direct_native_calculation": 2
+      }
+    }
+  },
+  "descriptive_relationship_replays": 5,
+  "edge_types": {
+    "available_from": 78,
+    "component_of": 15,
+    "depends_on": 4,
+    "has_coverage": 74,
+    "has_measure": 74,
+    "is_a": 10,
+    "located_in": 77,
+    "market_stage": 74,
+    "measured_by": 74,
+    "potentially_influences": 7,
+    "supported_by": 4
+  },
+  "node_kinds": {
+    "commodity_family": 2,
+    "commodity_grade": 2,
+    "concept": 6,
+    "cpi_category": 16,
+    "dataset": 4,
+    "geography": 4,
+    "market_stage": 4,
+    "measure": 3,
+    "population_and_sampling": 6,
+    "publisher": 4,
+    "source_evidence": 4,
+    "statistical_rule": 2,
+    "statistical_series": 74
+  },
+  "ontology_edges": 491,
+  "ontology_nodes": 131,
+  "verification": {
+    "comparator_replays": 5,
+    "comparison_replays": 28,
+    "independently_extracted_operands": 60,
+    "independently_reproduced_changes": 22,
+    "source_replays": 76
+  }
+}
