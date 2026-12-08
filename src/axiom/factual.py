@@ -144,6 +144,8 @@ def compose(evidence, previous, previous_result, pending):
             values[name], origins[name] = default, "defaulted"
     for name, value in evidence.values.items():
         values[name], origins[name] = value, "explicit"
+    if evidence.default_measure:
+        origins["measure"] = "defaulted"
     if values.get("measure") == "index" and evidence.values.get("operation") == "mom":
         origins["measure"] = "derived"
     for name in ("period", "comparison_period"):

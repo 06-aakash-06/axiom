@@ -41,6 +41,11 @@ MOM = re.compile(r"\b(month[- ]on[- ]month|mom|monthly\s+(?:price\s+)?movement|"
 YOY = re.compile(r"\b(yoy|year[- ](?:on|over)[- ]year|annual (?:cpi )?rate|"
                  r"annual inflation|inflation)\b")
 CPI = re.compile(r"\b(cpi|consumer price index)\b")
+RATE = re.compile(r"\brates?\b")
+CPI_RATE = re.compile(
+    r"\b(?:cpi|consumer price index) rate\b|"
+    r"\brate (?:from|in) [^.!?]*\b(?:cpi|consumer price index) release\b"
+)
 DIRECTION = re.compile(
     r"\b(?:compared (?:with|to)|relative to|versus|vs|minus|from|than)\s*$"
 )
@@ -118,6 +123,7 @@ class Evidence:
     issues: list[Issue] = field(default_factory=list)
     dates: tuple = ()
     independent: bool = False
+    default_measure: bool = False
 
     def set(self, name, value, spans):
         self.values[name] = value
@@ -180,13 +186,20 @@ def observe(question):
         edition = editions.pop()
         evidence.set("edition", edition, [edition])
 
-    mom, yoy, index, points = MOM.search(text), YOY.search(text), re.search(r"\bindex\b", text), POINTS.search(text)
+    mom = MOM.search(text)
+    rate = RATE.search(text)
+    yoy = YOY.search(text) or CPI_RATE.search(text)
+    points = POINTS.search(text)
+    # The full dataset name contains “index” even when requesting inflation.
+    index = re.search(r"\bindex\b", re.sub(r"\bconsumer price index\b", "consumer price series", text))
+    if rate and not (mom or yoy or points):
+        evidence.issue("measure", "Which rate do you mean: published year-on-year inflation or month-on-month index change?")
     named_months = len(evidence.dates)
     if mom and (yoy or points):
         evidence.issue("measure", "Do you want adjacent-month index change in percent or a difference between published rates?")
     if re.search(r"\bmonthly inflation\b", text) and not mom and not re.search(r"\byoy\b|year[- ]", text):
         evidence.issue("measure", "Do you want month-on-month index change or the published year-on-year inflation rate?")
-    if index and yoy and not mom and not re.search(r"\bconsumer price index inflation\b", text):
+    if index and yoy and not mom:
         evidence.issue("measure", "Choose the CPI index or the published year-on-year inflation rate.")
     if points and ((points[1] == "percentage" and index) or (points[1] == "index" and yoy)):
         evidence.issue("measure", "Percentage points compare rates. Index points compare index levels. Which do you want?")
@@ -196,8 +209,11 @@ def observe(question):
     if not mom:
         if yoy or (points and points[1] == "percentage"):
             evidence.set("measure", "yoy", [(yoy or points)[0]])
-        elif index or CPI.search(text) or points:
-            evidence.set("measure", "index", [(index or CPI.search(text) or points)[0]])
+        elif index or points:
+            evidence.set("measure", "index", [(index or points)[0]])
+        elif not rate and (dataset := CPI.search(text)):
+            evidence.set("measure", "index", [dataset[0]])
+            evidence.default_measure = True
     if PERCENT_CHANGE.search(text) and not mom:
         evidence.issue("operation", "Specify month-on-month percentage change or a difference in points.")
     if re.search(r"\bbetween\b", text) and named_months >= 2:
@@ -210,6 +226,7 @@ def observe(question):
     # Mask trusted labels to expose unrecognized explicit scope, including a model omission.
     mask = list(text)
     all_hits.extend(CONTEXT_REFERENCE.finditer(text))
+    all_hits.extend(POINTS.finditer(text))
     for hit in all_hits:
         mask[hit.start():hit.end()] = "@" * (hit.end() - hit.start())
     residual = "".join(mask)
@@ -251,6 +268,13 @@ def comparison_roles(text, hits):
     link = text[first.end():second.start()]
     if re.search(r"\bfrom\s*$", prefix) and re.search(r"\bto\s*$", link):
         return 1, 0
+    roles = r"\s+(?:as (?:the )?)?(starting (?:level|point)|baseline|end(?:ing)?[ -]?(?:level|point))\b"
+    first_role = re.match(roles, link)
+    second_role = re.match(roles, text[second.end():])
+    if first_role and second_role:
+        first_is_end, second_is_end = (match[1].startswith("end") for match in (first_role, second_role))
+        if first_is_end != second_is_end:
+            return (0, 1) if first_is_end else (1, 0)
     marker = DIRECTION.search(link)
     if marker:
         if marker[0].strip() == "from" and re.search(r"\bsubtract\b", prefix):
