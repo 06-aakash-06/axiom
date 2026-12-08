@@ -1,0 +1,1508 @@
+{
+  "totals": {
+    "observations": 72,
+    "comparisons": 66,
+    "missing": 12
+  },
+  "investigations": {
+    "A": [
+      {
+        "dataset": "cpi",
+        "code": "07",
+        "unit": "index_point",
+        "geography": "Tamil Nadu",
+        "qualification": {
+          "status": "directly_applicable",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "directly_applicable",
+              "reason": "Same native series code."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "directly_applicable",
+              "reason": "Same native measure, unit and index base."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 100.68,
+          "2025-10": 100.13,
+          "2026-09": 105.3,
+          "2026-10": 105.45
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": -0.5463,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": 0.1425,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 4.5888,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 5.3131,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "cpi",
+        "code": "07",
+        "unit": "percent_yoy",
+        "geography": "Tamil Nadu",
+        "qualification": {
+          "status": "insufficient_coverage",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "directly_applicable",
+              "reason": "Same native series code."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "insufficient_coverage",
+              "reason": "The publisher's CPI measure is missing in the frozen snapshot.; The publisher's CPI measure is missing in the frozen snapshot."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2026-09": 4.59,
+          "2026-10": 5.31
+        },
+        "changes": {
+          "2026-10/2026-09": {
+            "value": 0.72,
+            "unit": "percentage_point"
+          }
+        }
+      },
+      {
+        "dataset": "cpi",
+        "code": "07.2.2",
+        "unit": "index_point",
+        "geography": "Tamil Nadu",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "directly_applicable",
+              "reason": "Same native measure, unit and index base."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 99.74,
+          "2025-10": 99.74,
+          "2026-09": 106.6,
+          "2026-10": 106.6
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": 0.0,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": 0.0,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 6.8779,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 6.8779,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "cpi",
+        "code": "07.2.2",
+        "unit": "percent_yoy",
+        "geography": "Tamil Nadu",
+        "qualification": {
+          "status": "insufficient_coverage",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "insufficient_coverage",
+              "reason": "The publisher's CPI measure is missing in the frozen snapshot.; The publisher's CPI measure is missing in the frozen snapshot."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2026-09": 6.88,
+          "2026-10": 6.88
+        },
+        "changes": {
+          "2026-10/2026-09": {
+            "value": 0.0,
+            "unit": "percentage_point"
+          }
+        }
+      },
+      {
+        "dataset": "cpi",
+        "code": "07.3",
+        "unit": "index_point",
+        "geography": "Tamil Nadu",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "directly_applicable",
+              "reason": "Same native measure, unit and index base."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 101.88,
+          "2025-10": 102.08,
+          "2026-09": 104.92,
+          "2026-10": 105.26
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": 0.1963,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": 0.3241,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 2.9839,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 3.1152,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "cpi",
+        "code": "07.3",
+        "unit": "percent_yoy",
+        "geography": "Tamil Nadu",
+        "qualification": {
+          "status": "insufficient_coverage",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "insufficient_coverage",
+              "reason": "The publisher's CPI measure is missing in the frozen snapshot.; The publisher's CPI measure is missing in the frozen snapshot."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2026-09": 2.99,
+          "2026-10": 3.11
+        },
+        "changes": {
+          "2026-10/2026-09": {
+            "value": 0.12,
+            "unit": "percentage_point"
+          }
+        }
+      },
+      {
+        "dataset": "wpi",
+        "code": "1204010001",
+        "unit": "index_point",
+        "geography": "All India",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "contextual_evidence_only",
+              "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "contextual_evidence_only",
+              "reason": "All India (national) cannot measure Tamil Nadu (state_or_ut)."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "contextual_evidence_only",
+              "reason": "Sampling or population coverage differs or is unknown."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 79.7,
+          "2025-10": 75.8,
+          "2026-09": 142.5,
+          "2026-10": 151.3
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": -4.8934,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": 6.1754,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 78.7955,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 99.6042,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "ppac",
+        "code": "petrol",
+        "unit": "INR/litre",
+        "geography": "Chennai",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "contextual_evidence_only",
+              "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "contextual_evidence_only",
+              "reason": "Chennai (city) cannot measure Tamil Nadu (state_or_ut)."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "contextual_evidence_only",
+              "reason": "Sampling or population coverage differs or is unknown."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 100.8,
+          "2025-10": 100.8,
+          "2026-09": 107.77,
+          "2026-10": 107.77
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": 0.0,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": 0.0,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 6.9147,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 6.9147,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "ppac",
+        "code": "diesel",
+        "unit": "INR/litre",
+        "geography": "Chennai",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "contextual_evidence_only",
+              "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "contextual_evidence_only",
+              "reason": "Chennai (city) cannot measure Tamil Nadu (state_or_ut)."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "contextual_evidence_only",
+              "reason": "Sampling or population coverage differs or is unknown."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 92.39,
+          "2025-10": 92.39,
+          "2026-09": 99.55,
+          "2026-10": 99.55
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": 0.0,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": 0.0,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 7.7498,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 7.7498,
+            "unit": "percent"
+          }
+        }
+      }
+    ],
+    "B": [
+      {
+        "dataset": "cpi",
+        "code": "01.1.7.4.1.01",
+        "unit": "index_point",
+        "geography": "Kerala",
+        "qualification": {
+          "status": "directly_applicable",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "directly_applicable",
+              "reason": "Same native series code."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "directly_applicable",
+              "reason": "Same native measure, unit and index base."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 65.33,
+          "2025-10": 62.73,
+          "2026-09": 142.39,
+          "2026-10": 138.01
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": -3.9798,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": -3.0761,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 117.955,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 120.0064,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "cpi",
+        "code": "01.1.7.4.1.01",
+        "unit": "percent_yoy",
+        "geography": "Kerala",
+        "qualification": {
+          "status": "insufficient_coverage",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "directly_applicable",
+              "reason": "Same native series code."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "insufficient_coverage",
+              "reason": "The publisher's CPI measure is missing in the frozen snapshot.; The publisher's CPI measure is missing in the frozen snapshot."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2026-09": 117.96,
+          "2026-10": 120.01
+        },
+        "changes": {
+          "2026-10/2026-09": {
+            "value": 2.05,
+            "unit": "percentage_point"
+          }
+        }
+      },
+      {
+        "dataset": "kerala_des",
+        "code": "4500",
+        "unit": "INR/kg",
+        "geography": "Kerala",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "contextual_evidence_only",
+              "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "contextual_evidence_only",
+              "reason": "Kerala (state) cannot measure Kerala (state_or_ut)."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "contextual_evidence_only",
+              "reason": "Sampling or population coverage differs or is unknown."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 26.39,
+          "2025-10": 25.4,
+          "2026-09": 61.46,
+          "2026-10": 59.8
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": -3.7514,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": -2.7009,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 132.8912,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 135.4331,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "kerala_des",
+        "code": "4487",
+        "unit": "INR/kg",
+        "geography": "Kerala",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "contextual_evidence_only",
+              "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "contextual_evidence_only",
+              "reason": "Kerala (state) cannot measure Kerala (state_or_ut)."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "contextual_evidence_only",
+              "reason": "Sampling or population coverage differs or is unknown."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 57.81,
+          "2025-10": 65.76,
+          "2026-09": 102.9,
+          "2026-10": 119.62
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": 13.7519,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": 16.2488,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 77.9969,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 81.9039,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "wpi",
+        "code": "1101020103",
+        "unit": "index_point",
+        "geography": "All India",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "contextual_evidence_only",
+              "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "contextual_evidence_only",
+              "reason": "All India (national) cannot measure Kerala (state_or_ut)."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "contextual_evidence_only",
+              "reason": "Sampling or population coverage differs or is unknown."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 99.2,
+          "2025-10": 96.4,
+          "2026-09": 289.0,
+          "2026-10": 270.3
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": -2.8226,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": -6.4706,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 191.3306,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 180.3942,
+            "unit": "percent"
+          }
+        }
+      }
+    ],
+    "C": [
+      {
+        "dataset": "cpi",
+        "code": "01.1.7.2.1.03",
+        "unit": "index_point",
+        "geography": "Kerala",
+        "qualification": {
+          "status": "directly_applicable",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "directly_applicable",
+              "reason": "Same native series code."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "directly_applicable",
+              "reason": "Same native measure, unit and index base."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 103.89,
+          "2025-10": 99.52,
+          "2026-09": 105.36,
+          "2026-10": 101.98
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": -4.2064,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": -3.208,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 1.415,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 2.4719,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "cpi",
+        "code": "01.1.7.2.1.03",
+        "unit": "percent_yoy",
+        "geography": "Kerala",
+        "qualification": {
+          "status": "insufficient_coverage",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "directly_applicable",
+              "reason": "Same native series code."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "insufficient_coverage",
+              "reason": "The publisher's CPI measure is missing in the frozen snapshot.; The publisher's CPI measure is missing in the frozen snapshot."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2026-09": 1.42,
+          "2026-10": 2.47
+        },
+        "changes": {
+          "2026-10/2026-09": {
+            "value": 1.05,
+            "unit": "percentage_point"
+          }
+        }
+      },
+      {
+        "dataset": "kerala_des",
+        "code": "4501",
+        "unit": "INR/kg",
+        "geography": "Kerala",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "contextual_evidence_only",
+              "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "contextual_evidence_only",
+              "reason": "Kerala (state) cannot measure Kerala (state_or_ut)."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "contextual_evidence_only",
+              "reason": "Sampling or population coverage differs or is unknown."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 46.11,
+          "2025-10": 47.73,
+          "2026-09": 46.87,
+          "2026-10": 46.12
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": 3.5133,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": -1.6002,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 1.6482,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": -3.3731,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "wpi",
+        "code": "1101020104",
+        "unit": "index_point",
+        "geography": "All India",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "contextual_evidence_only",
+              "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "contextual_evidence_only",
+              "reason": "All India (national) cannot measure Kerala (state_or_ut)."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "contextual_evidence_only",
+              "reason": "Sampling or population coverage differs or is unknown."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 142.1,
+          "2025-10": 141.3,
+          "2026-09": 121.9,
+          "2026-10": 113.3
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": -0.563,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": -7.055,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": -14.2153,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": -19.816,
+            "unit": "percent"
+          }
+        }
+      }
+    ],
+    "C_national": [
+      {
+        "dataset": "cpi",
+        "code": "01.1.7.4.1.01",
+        "unit": "index_point",
+        "geography": "All India",
+        "qualification": {
+          "status": "directly_applicable",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "directly_applicable",
+              "reason": "Same native series code."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "directly_applicable",
+              "reason": "Same native measure, unit and index base."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 68.66,
+          "2025-10": 66.6,
+          "2026-09": 142.91,
+          "2026-10": 143.99
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": -3.0003,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": 0.7557,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 108.1416,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 116.2012,
+            "unit": "percent"
+          }
+        }
+      },
+      {
+        "dataset": "cpi",
+        "code": "01.1.7.4.1.01",
+        "unit": "percent_yoy",
+        "geography": "All India",
+        "qualification": {
+          "status": "insufficient_coverage",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "directly_applicable",
+              "reason": "Same publisher dataset and statistical construct."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "directly_applicable",
+              "reason": "Same native series code."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "directly_applicable",
+              "reason": "Same population designation."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "insufficient_coverage",
+              "reason": "The publisher's CPI measure is missing in the frozen snapshot.; The publisher's CPI measure is missing in the frozen snapshot."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2026-09": 108.13,
+          "2026-10": 116.22
+        },
+        "changes": {
+          "2026-10/2026-09": {
+            "value": 8.09,
+            "unit": "percentage_point"
+          }
+        }
+      },
+      {
+        "dataset": "wpi",
+        "code": "1101020103",
+        "unit": "index_point",
+        "geography": "All India",
+        "qualification": {
+          "status": "contextual_evidence_only",
+          "findings": [
+            {
+              "dimension": "conceptual_compatibility",
+              "status": "contextual_evidence_only",
+              "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+            },
+            {
+              "dimension": "commodity_mapping",
+              "status": "contextual_evidence_only",
+              "reason": "Native codes differ; retain the component, grade or market stage."
+            },
+            {
+              "dimension": "geography",
+              "status": "directly_applicable",
+              "reason": "Same geographic scope."
+            },
+            {
+              "dimension": "sector_or_population",
+              "status": "contextual_evidence_only",
+              "reason": "Sampling or population coverage differs or is unknown."
+            },
+            {
+              "dimension": "frequency_and_aggregation",
+              "status": "directly_applicable",
+              "reason": "Same reference frequency; each native aggregation is retained."
+            },
+            {
+              "dimension": "measure_unit_and_base",
+              "status": "contextual_evidence_only",
+              "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+            },
+            {
+              "dimension": "temporal_coverage_and_completeness",
+              "status": "directly_applicable",
+              "reason": "All requested observations exist; any calendar mean has every required day."
+            },
+            {
+              "dimension": "publication_vintage",
+              "status": "directly_applicable",
+              "reason": "The question allows captured editions with unknown status."
+            }
+          ]
+        },
+        "observations": {
+          "2025-09": 99.2,
+          "2025-10": 96.4,
+          "2026-09": 289.0,
+          "2026-10": 270.3
+        },
+        "changes": {
+          "2025-10/2025-09": {
+            "value": -2.8226,
+            "unit": "percent"
+          },
+          "2026-10/2026-09": {
+            "value": -6.4706,
+            "unit": "percent"
+          },
+          "2026-09/2025-09": {
+            "value": 191.3306,
+            "unit": "percent"
+          },
+          "2026-10/2025-10": {
+            "value": 180.3942,
+            "unit": "percent"
+          }
+        }
+      }
+    ]
+  }
+}
