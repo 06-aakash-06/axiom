@@ -39,7 +39,56 @@ def offer(tools, remaining):
         if (diagnostic and tools.request.target.unit == "percent_yoy"
                 and tools.request.objective in {Objective.MOVEMENT, Objective.MECHANISM}):
             return (diagnostic,), tuple(item for item in available if item != diagnostic)
+        priority = evidence_priority(tools, available)
+        if priority:
+            return tuple(priority), tuple(available)
     return (*available, *(f"report {ref}" for ref in preferred_findings(tools)), "abstain"), tuple(available)
+
+
+def evidence_priority(tools, available):
+    """Keep the next round focused on the pending evidence obligation."""
+    request = tools.request
+    if request.objective == Objective.DIVERGENCE:
+        operation = "annual" if request.target.unit == "percent_yoy" else "compare"
+        relationships = []
+        for action in available:
+            if not action.startswith("relate "):
+                continue
+            _, left, right = action.split()
+            series = tuple(tools.data.series(tools.movements[ref].reference) for ref in (left, right))
+            if tools.target in series and any(item.dataset != tools.target.dataset for item in series):
+                relationships.append(action)
+        if relationships and not any(call.success and call.action.startswith("relate ")
+                                     for call in tools.history.values()):
+            return relationships
+        if not any(tools.data.series(spec.reference).dataset != tools.target.dataset
+                   and call.action.startswith(operation + " ")
+                   for call in tools.history.values() if (spec := tools.movements.get(call.id)) is not None):
+            candidates = [(f"{operation} {key}", item.requests[0]) for key, item in tools.candidates().items()
+                          if item.requests and item.requests[0].dataset != tools.target.dataset
+                          and f"{operation} {key}" in available]
+            return [action for action, native in candidates if native.geography == tools.target.geography] or [
+                action for action, _ in candidates]
+    if request.objective == Objective.MECHANISM and tools.discovery is not None:
+        # Proposed mechanism endpoints identify statistical constructs to
+        # inspect. They confer no new mappings or causal authority.
+        hypotheses = [hypothesis.path[-1].edge for hypothesis in tools.discovery.hypotheses]
+        subjects = {endpoint.removeprefix("concept:") for edge in hypotheses
+                    for endpoint in (edge.subject, edge.object) if endpoint.startswith("concept:")}
+        categories = {edge.object.removeprefix("cpi:category:") for edge in hypotheses
+                      if edge.object.startswith("cpi:category:")}
+        complementary, components = [], []
+        for key, item in tools.candidates().items():
+            action = f"compare {key}"
+            if action not in available:
+                continue
+            native = tools.data.series(item.requests[0])
+            if native.dataset != tools.target.dataset and native.concept in subjects:
+                complementary.append(action)
+            if native.dataset == "cpi" and native.code in categories and native.unit == "index_point":
+                components.append(action)
+        return complementary or components
+    return []
 
 
 def schema(tools, remaining):

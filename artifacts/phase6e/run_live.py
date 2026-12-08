@@ -92,7 +92,7 @@ def metrics(result, case):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New JSONL file, never overwritten.")
-    parser.add_argument("--manifest", default="development-v3.json", choices=("development.json", "development-v2.json", "development-v3.json"))
+    parser.add_argument("--manifest", default="development-v3.json", choices=("development.json", "development-v2.json", "development-v3.json", "development-followup.json"))
     args = parser.parse_args()
     manifest_bytes = (HERE / args.manifest).read_bytes()
     digest = sha256(manifest_bytes).hexdigest()
