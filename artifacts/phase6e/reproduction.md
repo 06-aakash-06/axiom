@@ -8,6 +8,7 @@ Run from the repository root using Python 3.13, the original authorized frozen b
 PYTHONPATH=. .venv313/bin/python artifacts/phase6e/check_preservation.py
 .venv313/bin/python -m unittest discover -s tests -v
 PYTHONPATH=. .venv313/bin/python artifacts/phase6e/coverage.py
+.venv313/bin/python artifacts/phase6e/check_traces.py
 ```
 
 ## Investigations

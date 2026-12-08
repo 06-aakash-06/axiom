@@ -23,9 +23,9 @@
 | `03f07d0a08568235a91e808129fd385771de0af4` | Reporting round, verified result retention, replay, Phase 6D serialization preservation and 11 Phase 6E tests. |
 | `21995d91c3c1279ea07edfc2971f6a30f6b7fae7` | Objective-specific prioritisation and frozen follow-up manifest. |
 | `94743d9da42f36233c8946f43abe123541cf608b` | Coverage census, V3 traces, diagrams, contract, reproduction and validation logs. |
-| `git log -1 --format=%H -- artifacts/phase6e/README.md` | Executive handover, follow-up traces, and binding audit. |
+| `969298965820e7df7f93169df497fb1d4c40dad0` | Executive handover, follow-up traces, and binding audit. |
 
-The verified starting revision was `3fa8feef2bfe8ae086225b20501f13bc22143425`. GitHub reported the repository public on its existing `main` branch. The first fast-forward push was verified remotely at `94743d9da42f36233c8946f43abe123541cf608b`. The outgoing review checked each changed blob version and the public evidence exports. The publication contains code, reports, compact source references and derived evidence. Raw captures, restricted documents, local credentials, caches and weights are excluded. [GitHub main](https://github.com/06-aakash-06/axiom/tree/main/artifacts/phase6e)
+The verified starting revision was `3fa8feef2bfe8ae086225b20501f13bc22143425`. GitHub reported the repository public on its existing `main` branch. The first fast-forward push was verified remotely at `94743d9da42f36233c8946f43abe123541cf608b`. The complete Phase 6E handover and follow-up evidence were then pushed and verified on GitHub main at `969298965820e7df7f93169df497fb1d4c40dad0`. The outgoing review checked each changed blob version and the public evidence exports. The publication contains code, reports, compact source references and derived evidence. Raw captures, restricted documents, local credentials, caches and weights are excluded. [GitHub main](https://github.com/06-aakash-06/axiom/tree/main/artifacts/phase6e)
 
 ## Phase 6F readiness
 
