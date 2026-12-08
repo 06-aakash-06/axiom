@@ -53,7 +53,7 @@ SUBTRACTION = re.compile(r"\b(?:subtract|minus|difference)\b")
 PERCENT_CHANGE = re.compile(r"\b(?:percent(?:age)? change|change in percent|by what percent)\b")
 CONTEXT_REFERENCE = re.compile(
     r"\b(?:the )?(?:same|previous|established) "
-    r"(?:series|statistic|measure|category|commodity|scope|geography|sector|edition)\b"
+    r"(?:(?:cpi )?index|series|statistic|measure|category|commodity|scope|geography|sector|edition)\b"
 )
 POINTS = re.compile(r"\b(percentage|index)[ -]points?\b")
 INVALID_SECTOR = re.compile(r"\b(suburban|semi[- ]urban|metropolitan)\b")
@@ -74,6 +74,51 @@ def plural(word):
     if word.endswith(("o", "s", "x", "ch", "sh")):
         return word + "es"
     return word + "s"
+
+
+@lru_cache(maxsize=1)
+def official_labels():
+    labels = {}
+    for code, label, level in catalogue()["categories"]:
+        labels.setdefault(normalize(label), []).append((code, level))
+    return labels
+
+
+def category_codes(label):
+    exact = official_labels().get(label, ())
+    items = [code for code, level in exact if level == "item"]
+    # A leaf is the ordinary commodity lookup when its own ancestors repeat
+    # its complete label. Unrelated homonyms still need clarification.
+    if len(items) == 1 and all(code == items[0] or items[0].startswith(code + ".")
+                               for code, _ in exact):
+        return {items[0]}
+    return aliases()["category"][label]
+
+
+def scope_coverage(question):
+    """Check geography modifiers directly, without the reconciler's span mask."""
+    text = normalize(question)
+    sectors = entity_patterns()["sector"]
+    for geography in entity_patterns()["geography"].finditer(text):
+        # Some official names include conjunctions and spaces. Match the full
+        # catalogue name first, then inspect material next to its boundary.
+        tail = text[geography.end():].lstrip()
+        if sector := sectors.match(tail):
+            tail = tail[sector.end():].lstrip()
+        if tail.startswith("("):
+            qualifier = re.match(r"\(([^()]*)\)", tail)
+            if not qualifier or not sectors.fullmatch(qualifier[1].strip()):
+                return Issue("geography", "Specify a supported CPI geography and population scope.")
+            tail = tail[qualifier.end():].lstrip()
+        if tail.startswith(("-", "/")):
+            tail = tail[1:].lstrip()
+        if re.match(r"[a-z]", tail) and not (
+            entity_patterns()["category"].match(tail) or DATE.match(tail) or re.match(
+                r"(?:in|during|for|as|at|on|since|from|to|and|or|versus|vs|instead|"
+                r"compared|relative|minus|was|is|of|index|cpi|inflation|rate|only|please)\b", tail)
+        ):
+            return Issue("geography", "Specify a supported CPI geography and population scope.")
+    return None
 
 
 @lru_cache(maxsize=1)
@@ -170,7 +215,8 @@ def observe(question):
         if name == "category" and len(labels) > 1 and "food inflation" in labels:
             if "food and beverages" in labels:
                 labels.remove("food inflation")
-        codes = {code for label in labels for code in aliases()[name][label]}
+        codes = {code for label in labels for code in (category_codes(label) if name == "category"
+                                                       else aliases()[name][label])}
         if len(codes) > 1:
             evidence.issue(name, f"Choose one CPI {name}. Comparisons across {name} values are unsupported.",
                            "unsupported" if name == "geography" else "clarification_required")
@@ -227,12 +273,16 @@ def observe(question):
     mask = list(text)
     all_hits.extend(CONTEXT_REFERENCE.finditer(text))
     all_hits.extend(POINTS.finditer(text))
+    all_hits.extend(MOM.finditer(text))
     for hit in all_hits:
         mask[hit.start():hit.end()] = "@" * (hit.end() - hit.start())
     residual = "".join(mask)
     # Strip grammatical links before checking locative complements. A matched
     # entity or date remains masked, so an unknown location cannot borrow its validity.
     location_text = re.sub(r"\b(?:change|movement|rise|fall) in\b|\bthe\b", " ", residual)
+    location_text = re.sub(
+        r"\bin\s+(?:(?:published\s+)?(?:annual\s+)?inflation|(?:the\s+)?cpi\s+"
+        r"(?:data|index\b|@+)|(?:the\s+)?cpi\s*@+|percentage\s+points?)", " ", location_text)
     location_text = re.sub(r"@+\s+areas? of\s+@+", "@", location_text)
     if re.search(r"\b(?:in|across|areas? of|state of|territory of)\s+"
                  r"(?!areas?\b|both\b|percent\b|points?\b|index\b|which\b)[a-z]", location_text) or (
@@ -256,7 +306,7 @@ def observe(question):
     # Require a self-contained target. An explicit year alone cannot make an elliptical turn independent.
     anchored = any(m["year"] or m["name_year"] for m in evidence.dates)
     full_target = any(k in evidence.values for k in ("geography", "category"))
-    evidence.independent = bool(anchored and "measure" in evidence.values and full_target
+    evidence.independent = bool(anchored and ("measure" in evidence.values or RATE.search(text)) and full_target
                                 and not FOLLOW_UP.search(text) and not CONTEXT_REFERENCE.search(text))
     return evidence
 

@@ -10,7 +10,7 @@ from time import perf_counter
 from src.axiom.data import Plan, QueryError, shift
 from src.axiom.factual_semantics import (
     ABANDON, CONTEXT_REFERENCE, DEFAULTS, ENTITIES, FIELDS, INVALID_SECTOR, OPERATIONS, Issue, aliases,
-    bind_periods, bind_statistics, normalize, observe, request_issue,
+    bind_periods, bind_statistics, normalize, observe, request_issue, scope_coverage,
 )
 from src.axiom.registry import RegistryError
 from src.axiom.runtime import claim_metadata, execute_plan
@@ -184,7 +184,7 @@ def clear_follow_up(evidence, previous):
         "what", "how", "about", "and", "in", "for", "instead", "please",
         "give", "me", "use", "the", "cpi", "same", "one", "of", "sector",
         "actually", "rather", "show", "switch", "to", "it", "edition", "now",
-        "as", "state", "commodity", "category", "statistic", "measure", "rate",
+        "as", "state", "commodity", "category", "statistic", "measure", "rate", "minus", "difference", "index", "was",
     }
 
 
@@ -194,15 +194,17 @@ def unresolved(evidence, pending, values, intent, previous):
         for issue in pending.issues:
             if issue.field not in evidence.values and not any(item.field == issue.field for item in conflicts):
                 conflicts.append(issue)
+    reference = previous or (pending and "period" in pending.values and
+                             any(field in pending.values for field in ENTITIES))
     if not conflicts:
-        if CONTEXT_REFERENCE.search(evidence.text) and not clear_follow_up(evidence, previous):
+        if CONTEXT_REFERENCE.search(evidence.text) and not clear_follow_up(evidence, reference):
             conflicts.append(Issue("request", "Specify the change to the established CPI scope."))
         elif not evidence.values and not evidence.dates:
             conflicts.append(Issue("request", "Which CPI scope or statistic should I use?"))
         elif intent and intent.operation in ("unsupported", "clarify") and "operation" not in evidence.values:
             # A model veto is overruled only by independently clear lookup evidence.
             clear_lookup = "measure" in evidence.values and bool(evidence.dates or "edition" in evidence.values)
-            if not clear_lookup and not clear_follow_up(evidence, previous):
+            if not clear_lookup and not clear_follow_up(evidence, reference):
                 conflicts.append(Issue("request", "Specify the factual CPI statistic and scope to use."))
         if not conflicts and (issue := request_issue(values)):
             conflicts.append(issue)
@@ -219,7 +221,8 @@ def bind_question(question, previous, pending):
         year_context = Plan("fact", pending_period)
     if live_pending and any(issue.field == "period" for issue in live_pending.issues):
         year_context = None
-    if CONTEXT_REFERENCE.search(evidence.text) and context is None:
+    if CONTEXT_REFERENCE.search(evidence.text) and context is None and not (
+            pending_period and any(field in live_pending.values for field in ENTITIES)):
         evidence.issue("request", "Establish the CPI scope before referring to the same series or statistic.")
     bind_statistics(evidence, context)
     bind_periods(evidence, year_context)
@@ -230,7 +233,10 @@ def verify_semantics(question, request, previous, previous_result, pending):
     """Check the plan against observed constraints and unresolved context without trusting model slots."""
     # Reparse the original text, including date links. Never use the
     # reconciler's assigned roles or the proposal as verification evidence.
-    evidence = bind_question(question if isinstance(question, str) else question.text, previous, pending)
+    original = question if isinstance(question, str) else question.text
+    if scope_coverage(original):
+        return False
+    evidence = bind_question(original, previous, pending)
     actual = {**asdict(request.scope), "operation": request.operation, "comparison_period": request.comparison_period}
     if request.dataset != "CPI" or request.scope.series != "Current" or request.scope.operation != "fact":
         return False
@@ -267,6 +273,8 @@ def verify_semantics(question, request, previous, previous_result, pending):
 
 def reconcile(question, intent, previous=None, previous_result=None, pending=None):
     evidence = bind_question(question, previous, pending)
+    if issue := scope_coverage(question):
+        evidence.issue(issue.field, issue.message)
     reasons = inspect_proposal(evidence, intent)
     values, origins = compose(evidence, previous, previous_result, pending)
     issues = unresolved(evidence, pending, values, intent, previous)
