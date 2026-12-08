@@ -1,0 +1,53 @@
+{
+  "cpi": {
+    "levels_by_catalogue_kind": {
+      "general": 1,
+      "class": 92,
+      "division": 12,
+      "group": 43,
+      "item": 358,
+      "sub_class": 162
+    },
+    "geographies": 37,
+    "population_designations": [
+      "Combined",
+      "Rural",
+      "Urban"
+    ],
+    "observed_scopes": 68804,
+    "index_observations": 1513688,
+    "yoy_observations": 688040,
+    "observed_index_scopes": 68804,
+    "observed_yoy_scopes": 68804,
+    "measure_spans": {
+      "index": [
+        "2025-01",
+        "2026-10"
+      ],
+      "yoy": [
+        "2026-01",
+        "2026-10"
+      ]
+    }
+  },
+  "des_extensions": {
+    "4496": {
+      "subject": "potato",
+      "label": "Potato (Kg.)",
+      "unit": "INR/kg",
+      "months": 31,
+      "first": "2024-05",
+      "last": "2026-11"
+    },
+    "4513": {
+      "subject": "tomato",
+      "label": "Tomato (Kg.)",
+      "unit": "INR/kg",
+      "months": 31,
+      "first": "2024-05",
+      "last": "2026-11"
+    }
+  },
+  "des_metadata_sha256": "4ff8f1514882f85159f2f4b9dfb95eb24ec319dca7711fcb4587483256a2cbef",
+  "des_csv_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104"
+}

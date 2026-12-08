@@ -1,0 +1,14 @@
+{
+  "target": {
+    "dataset": "cpi",
+    "code": "03",
+    "geography": "Maharashtra",
+    "period": "2026-10",
+    "unit": "percent_yoy",
+    "population": "Urban"
+  },
+  "baseline": "2026-09",
+  "objective": "explain_movement",
+  "purpose": "native_statistical_evidence",
+  "mechanism": null
+}

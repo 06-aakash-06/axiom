@@ -1,0 +1,40 @@
+digraph Axiom {
+  graph [rankdir=TB, bgcolor="#f7f9fc", pad=0.30, nodesep=0.35, ranksep=0.65,
+         fontname="Helvetica", fontsize=22, fontcolor="#16283c",
+         label="Axiom Phase 6E  |  Economic investigation", labelloc=t, labeljust=l];
+  node [shape=box, style="filled,rounded", fillcolor="white", color="#c4d1e1",
+        fontname="Helvetica", fontsize=12, fontcolor="#16283c", margin="0.18,0.14"];
+  edge [color="#607b96", fontcolor="#415b73", fontname="Helvetica", fontsize=10, arrowsize=0.70];
+  input [label="Typed request\nor confirmed question"];
+  scope [label="Validate native target\nIsolate investigation state", fillcolor="#e9f0f8"];
+  subgraph cluster_semantic {
+    label="Layer B   ·   SEMANTIC INTELLIGENCE";
+    style="rounded,filled"; color="#b3cde4"; fillcolor="#eaf3fb"; fontname="Helvetica";
+    graph [fontsize=11, fontcolor="#173f64", labeljust=l];
+    planner [label="Local Qwen planner\nChoose eligible tools and evidence"];
+    graphq [label="Scoped catalogue graph\nOfficial hierarchy and reviewed mappings"];
+    guards [label="Qualification and budgets\nScope, periods, purpose and vintage"];
+    {rank=same; planner; graphq; guards;}
+
+    planner -> graphq [label="discover"];
+    graphq -> guards [label="candidates"];
+  }
+  subgraph cluster_evidence {
+    label="Layer C   ·   RETRIEVAL AND VERIFICATION";
+    style="rounded,filled"; color="#afd7cb"; fillcolor="#ebf7f3"; fontname="Helvetica";
+    graph [fontsize=11, fontcolor="#24675b", labeljust=l];
+    pool [label="Bounded worker pool\nIndependent source reads"];
+    verifier [label="Verified operands\nReplay typed calculations"];
+    {rank=same; pool; verifier;}
+
+    pool -> verifier [label="observation IDs"];
+  }
+  frozen [label="Layer A   ·   FROZEN INPUTS\nMoSPI CPI, WPI, PPAC, Kerala DES", fillcolor="#f1eee4", color="#d8caac"];
+  result [label="Structured result\nFindings, hypotheses, gaps and sources", fillcolor="#d9eafa", color="#93b6d6"];
+  input -> scope;
+  scope -> planner [label="validated scope"];
+  guards -> pool [label="qualified requests"];
+  frozen -> pool [label="read only"];
+  verifier -> planner [label="results and failures guide next round", style=dashed, constraint=false];
+  verifier -> result [label="verified result IDs"];
+}
