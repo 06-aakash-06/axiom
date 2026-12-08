@@ -1,0 +1,22 @@
+{
+  "baseline_commit": "4ca899575600deac62ddfb7abb5451e841a4989b",
+  "repository": "06-aakash-06/axiom",
+  "branch": "main",
+  "manifest_sha256": "424f9793d38cba4aa880be20c362725c86f38119613d372d7f63a59991b508af",
+  "ground_truth_sha256": "9fa24efa6f2382a738e7a70cc94c75d6271ee3f7e25f19d3f324710126c7b2ea",
+  "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+  "ledger_sha256": "59b31f6415b9925e65eb7df44ad50b33331b280e332fba8757ce8d8e16d8b289",
+  "frozen_at_utc": "2026-12-08T04:35:59.704816+00:00",
+  "python": "3.13.11 (main, Dec  5 2025, 16:06:33) [Clang 17.0.0 (clang-1700.4.4.1)]",
+  "platform": "macOS-27.2-arm64-arm-64bit-Mach-O",
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "latest_current_period": "2026-10",
+  "model_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "ollama_version": "0.33.0",
+  "model_parameters": {
+    "temperature": 0,
+    "seed": 719,
+    "num_predict": 180,
+    "num_ctx": 4096
+  }
+}

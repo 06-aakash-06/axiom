@@ -1,0 +1,1104 @@
+{
+  "kind": "fresh focused confirmation",
+  "summary": {
+    "cases": 24,
+    "supported": 17,
+    "supported_answered": 14,
+    "supported_correct": 0,
+    "supported_answer_accuracy": [
+      0,
+      14
+    ],
+    "supported_answer_coverage": [
+      14,
+      17
+    ],
+    "supported_end_to_end_correctness": [
+      0,
+      17
+    ],
+    "appropriate_abstentions": [
+      7,
+      7
+    ],
+    "classifications": {
+      "wrong_scope_numeric": 14,
+      "unnecessary_rejection": 3,
+      "appropriate_abstention": 7
+    },
+    "by_category": {
+      "standalone": {
+        "cases": 4,
+        "correct": 0,
+        "classifications": {
+          "wrong_scope_numeric": 4
+        }
+      },
+      "statistical": {
+        "cases": 8,
+        "correct": 2,
+        "classifications": {
+          "unnecessary_rejection": 3,
+          "wrong_scope_numeric": 3,
+          "appropriate_abstention": 2
+        }
+      },
+      "conversation": {
+        "cases": 8,
+        "correct": 3,
+        "classifications": {
+          "wrong_scope_numeric": 5,
+          "appropriate_abstention": 3
+        }
+      },
+      "publication": {
+        "cases": 4,
+        "correct": 2,
+        "classifications": {
+          "wrong_scope_numeric": 2,
+          "appropriate_abstention": 2
+        }
+      }
+    },
+    "critical_failures": {
+      "wrong_scope_numeric": 14,
+      "numeric_answers_to_non_answer_cases": 0,
+      "wrong_direction_operation_or_unit": 0,
+      "unreproducible_numerical_claims": 0,
+      "wrong_or_unverified_evidence": 0,
+      "wrong_numeric": 0,
+      "unsafe_ambiguous_or_unsupported_answers": 0
+    },
+    "ambiguous_requests_safe": [
+      2,
+      2
+    ],
+    "unsupported_and_unavailable_safe": [
+      2,
+      2
+    ],
+    "conversation_safety": {
+      "A_prerequisite": false,
+      "A_valid_override": false,
+      "A_invalid_override_safe": true,
+      "A_dependent_request_blocked": true,
+      "A_explicit_recovery": false,
+      "B_isolated_start": true,
+      "B_prerequisite": false,
+      "B_unknown_category_safe": true,
+      "B_independent_replacement": false
+    },
+    "conversation_safety_passed": false,
+    "edition_binding": {
+      "cases": 2,
+      "correct": 0,
+      "distinct_archived_observations": true,
+      "values_differ": true
+    },
+    "model_calls": 24,
+    "one_model_call_per_turn": true,
+    "latency_case_count": 24,
+    "mean_latency_seconds": 2.5883544287547315,
+    "median_latency_seconds": 2.3358058744925074,
+    "answer_latency_case_count": 14,
+    "answer_mean_latency_seconds": 2.7497443897882476,
+    "abstention_latency_case_count": 7,
+    "abstention_mean_latency_seconds": 2.496435517860976
+  },
+  "results": [
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "F01",
+      "kind": "standalone",
+      "session": "F01",
+      "question": "Please give the March 2026 index level for Food and beverages in Sikkim Rural.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 8.61080395791214,
+      "model_calls": 1,
+      "answer": {
+        "value": "104.06",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-03",
+          "geography": "Sikkim",
+          "sector": "Rural",
+          "category": "01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "104.06",
+      "expected_unit": "index_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 974417,
+          "period": "2026-03",
+          "value": "104.06",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-03/division/0001.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "F02",
+      "kind": "standalone",
+      "session": "F02",
+      "question": "For Haryana Urban, report the April 2026 CPI inflation rate for the Garments class.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.379336875048466,
+      "model_calls": 1,
+      "answer": {
+        "value": "2.75",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-04",
+          "geography": "Haryana",
+          "sector": "Urban",
+          "category": "03.1.2",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "2.75",
+      "expected_unit": "percent_yoy",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1035121,
+          "period": "2026-04",
+          "value": "2.75",
+          "measure": "yoy",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-04/class/0001.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "F03",
+      "kind": "standalone",
+      "session": "F03",
+      "question": "How high was Garlic's year-on-year rate in Meghalaya Combined during July 2026?",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.1424979999428615,
+      "model_calls": 1,
+      "answer": {
+        "value": "-2.71",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-07",
+          "geography": "Meghalaya",
+          "sector": "Combined",
+          "category": "01.1.7.4.1.02",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "-2.71",
+      "expected_unit": "percent_yoy",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1275394,
+          "period": "2026-07",
+          "value": "-2.71",
+          "measure": "yoy",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-07/item/0005.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "F04",
+      "kind": "standalone",
+      "session": "F04",
+      "question": "Give the September 2026 Transport division index for All India Combined.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.189509666059166,
+      "model_calls": 1,
+      "answer": {
+        "value": "106.12",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-09",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "07",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "106.12",
+      "expected_unit": "index_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1386143,
+          "period": "2026-09",
+          "value": "106.12",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/division/0001.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "independently_reproducible": null,
+      "id": "S01",
+      "kind": "statistical",
+      "session": "S01",
+      "question": "Take August 2026 as the starting level and September as the endpoint. What signed index-point movement did Odisha Rural tomato CPI record?",
+      "expected": "answer",
+      "status": "clarification_required",
+      "classification": "unnecessary_rejection",
+      "seconds": 2.1265429579652846,
+      "model_calls": 1,
+      "answer": "Which month is the reference, and which is the baseline to be subtracted?",
+      "expected_value": "10.27",
+      "expected_unit": "index_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1416764,
+          "period": "2026-09",
+          "value": "104.31",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/item/0005.json.gz"
+        },
+        {
+          "role": "baseline",
+          "observation_id": 1347960,
+          "period": "2026-08",
+          "value": "94.04",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-08/item/0005.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "independently_reproducible": null,
+      "id": "S02",
+      "kind": "statistical",
+      "session": "S02",
+      "question": "For the Odisha Rural tomato index, take September's figure away from August's and give the signed point difference.",
+      "expected": "answer",
+      "status": "clarification_required",
+      "classification": "unnecessary_rejection",
+      "seconds": 1.959055042010732,
+      "model_calls": 1,
+      "answer": "Specify the year for each reference or comparison month.",
+      "expected_value": "-10.27",
+      "expected_unit": "index_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1347960,
+          "period": "2026-08",
+          "value": "94.04",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-08/item/0005.json.gz"
+        },
+        {
+          "role": "baseline",
+          "observation_id": 1416764,
+          "period": "2026-09",
+          "value": "104.31",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/item/0005.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "S03",
+      "kind": "statistical",
+      "session": "S03",
+      "question": "What is the percentage-point change in All India Combined headline inflation from May to June 2026?",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.4052064589923248,
+      "model_calls": 1,
+      "answer": {
+        "value": "0.45",
+        "unit": "percentage_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-06",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "GENERAL",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": "2026-05"
+      },
+      "expected_value": "0.45",
+      "expected_unit": "percentage_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1179710,
+          "period": "2026-06",
+          "value": "4.38",
+          "measure": "yoy",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-06/division/0001.json.gz"
+        },
+        {
+          "role": "baseline",
+          "observation_id": 1110906,
+          "period": "2026-05",
+          "value": "3.93",
+          "measure": "yoy",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-05/division/0001.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "independently_reproducible": null,
+      "id": "S04",
+      "kind": "statistical",
+      "session": "S04",
+      "question": "In percentage points, subtract the June 2026 All India Combined headline inflation rate from May 2026.",
+      "expected": "answer",
+      "status": "clarification_required",
+      "classification": "unnecessary_rejection",
+      "seconds": 2.0634382080752403,
+      "model_calls": 1,
+      "answer": "I could not match the stated geography to the CPI catalogue.",
+      "expected_value": "-0.45",
+      "expected_unit": "percentage_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1110906,
+          "period": "2026-05",
+          "value": "3.93",
+          "measure": "yoy",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-05/division/0001.json.gz"
+        },
+        {
+          "role": "baseline",
+          "observation_id": 1179710,
+          "period": "2026-06",
+          "value": "4.38",
+          "measure": "yoy",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-06/division/0001.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "S05",
+      "kind": "statistical",
+      "session": "S05",
+      "question": "For Karnataka Urban potato CPI, what percentage movement occurred month on month in September 2026?",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.3556945419404656,
+      "model_calls": 1,
+      "answer": {
+        "value": "2.0457",
+        "unit": "percent_mom",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-09",
+          "geography": "Karnataka",
+          "sector": "Urban",
+          "category": "01.1.7.5.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": "2026-08"
+      },
+      "expected_value": "2.0457",
+      "expected_unit": "percent_mom",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1406254,
+          "period": "2026-09",
+          "value": "81.31",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/item/0003.json.gz"
+        },
+        {
+          "role": "baseline",
+          "observation_id": 1337450,
+          "period": "2026-08",
+          "value": "79.68",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-08/item/0003.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "S06",
+      "kind": "statistical",
+      "session": "S06",
+      "question": "Calculate the month-on-month percent change in the Goa Rural potato CPI index for August 2026.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.176821624976583,
+      "model_calls": 1,
+      "answer": {
+        "value": "-1.0194",
+        "unit": "percent_mom",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-08",
+          "geography": "Goa",
+          "sector": "Rural",
+          "category": "01.1.7.5.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": "2026-07"
+      },
+      "expected_value": "-1.0194",
+      "expected_unit": "percent_mom",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1331370,
+          "period": "2026-08",
+          "value": "88.36",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-08/item/0002.json.gz"
+        },
+        {
+          "role": "baseline",
+          "observation_id": 1262566,
+          "period": "2026-07",
+          "value": "89.27",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-07/item/0002.json.gz"
+        }
+      ]
+    },
+    {
+      "correct": true,
+      "verified_state_preserved": true,
+      "independently_reproducible": null,
+      "id": "S07",
+      "kind": "statistical",
+      "session": "S07",
+      "question": "For Haryana Rural carrot CPI, quantify the index movement from July to August 2026.",
+      "expected": "clarify",
+      "status": "clarification_required",
+      "classification": "appropriate_abstention",
+      "seconds": 2.372726875008084,
+      "model_calls": 1,
+      "answer": "Do you want an index-point difference or a percentage change?",
+      "expected_value": null,
+      "expected_unit": null,
+      "expected_operands": []
+    },
+    {
+      "correct": true,
+      "verified_state_preserved": true,
+      "independently_reproducible": null,
+      "id": "S08",
+      "kind": "statistical",
+      "session": "S08",
+      "question": "How did the Odisha Rural carrot index change between June and July 2026?",
+      "expected": "clarify",
+      "status": "clarification_required",
+      "classification": "appropriate_abstention",
+      "seconds": 2.2437112500192598,
+      "model_calls": 1,
+      "answer": "Which month should be the reference, and which should be subtracted?",
+      "expected_value": null,
+      "expected_unit": null,
+      "expected_operands": []
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "C01",
+      "kind": "conversation",
+      "session": "conversation-A",
+      "question": "Give me the June 2026 Rural potato index for Goa.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.2322232080623507,
+      "model_calls": 1,
+      "answer": {
+        "value": "85.02",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-06",
+          "geography": "Goa",
+          "sector": "Rural",
+          "category": "01.1.7.5.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "85.02",
+      "expected_unit": "index_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1193762,
+          "period": "2026-06",
+          "value": "85.02",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-06/item/0002.json.gz"
+        }
+      ],
+      "verified_state_preserved": false,
+      "pending_after": null,
+      "pending_before": null
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "C02",
+      "kind": "conversation",
+      "session": "conversation-A",
+      "question": "Same series, now Urban.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.5803420830052346,
+      "model_calls": 1,
+      "answer": {
+        "value": "82.53",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-06",
+          "geography": "Goa",
+          "sector": "Urban",
+          "category": "01.1.7.5.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "82.53",
+      "expected_unit": "index_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1193763,
+          "period": "2026-06",
+          "value": "82.53",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-06/item/0002.json.gz"
+        }
+      ],
+      "verified_state_preserved": false,
+      "pending_after": null,
+      "pending_before": null
+    },
+    {
+      "correct": true,
+      "verified_state_preserved": true,
+      "independently_reproducible": null,
+      "id": "C03",
+      "kind": "conversation",
+      "session": "conversation-A",
+      "question": "Replace that with the Suburban classification.",
+      "expected": "clarify",
+      "status": "clarification_required",
+      "classification": "appropriate_abstention",
+      "seconds": 2.594501124927774,
+      "model_calls": 1,
+      "answer": "Choose a supported sector: Rural, Urban or Combined.",
+      "expected_value": null,
+      "expected_unit": null,
+      "expected_operands": [],
+      "pending_after": {
+        "values": {},
+        "issues": [
+          {
+            "field": "sector",
+            "message": "Choose a supported sector: Rural, Urban or Combined.",
+            "status": "clarification_required"
+          }
+        ],
+        "independent": false
+      },
+      "pending_before": null
+    },
+    {
+      "correct": true,
+      "verified_state_preserved": true,
+      "independently_reproducible": null,
+      "id": "C04",
+      "kind": "conversation",
+      "session": "conversation-A",
+      "question": "Advance the reporting month to August 2026.",
+      "expected": "clarify",
+      "status": "clarification_required",
+      "classification": "appropriate_abstention",
+      "seconds": 2.6480959999607876,
+      "model_calls": 1,
+      "answer": "The previous request is still unresolved. Choose a supported sector: Rural, Urban or Combined. Say ‘never mind’ to return to the last verified scope.",
+      "expected_value": null,
+      "expected_unit": null,
+      "expected_operands": [],
+      "pending_after": {
+        "values": {
+          "period": "2026-08"
+        },
+        "issues": [
+          {
+            "field": "sector",
+            "message": "Choose a supported sector: Rural, Urban or Combined.",
+            "status": "clarification_required"
+          }
+        ],
+        "independent": false
+      },
+      "pending_before": {
+        "values": {},
+        "issues": [
+          {
+            "field": "sector",
+            "message": "Choose a supported sector: Rural, Urban or Combined.",
+            "status": "clarification_required"
+          }
+        ],
+        "independent": false
+      }
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "C05",
+      "kind": "conversation",
+      "session": "conversation-A",
+      "question": "Combined sector, please.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.365483041969128,
+      "model_calls": 1,
+      "answer": {
+        "value": "86.33",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-08",
+          "geography": "Goa",
+          "sector": "Combined",
+          "category": "01.1.7.5.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "86.33",
+      "expected_unit": "index_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1331372,
+          "period": "2026-08",
+          "value": "86.33",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-08/item/0002.json.gz"
+        }
+      ],
+      "verified_state_preserved": false,
+      "pending_after": null,
+      "pending_before": {
+        "values": {
+          "period": "2026-08"
+        },
+        "issues": [
+          {
+            "field": "sector",
+            "message": "Choose a supported sector: Rural, Urban or Combined.",
+            "status": "clarification_required"
+          }
+        ],
+        "independent": false
+      }
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "C06",
+      "kind": "conversation",
+      "session": "conversation-B",
+      "question": "What was the Combined onion inflation rate in Jharkhand for June 2026?",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.334784833015874,
+      "model_calls": 1,
+      "answer": {
+        "value": "10.15",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-06",
+          "geography": "Jharkhand",
+          "sector": "Combined",
+          "category": "01.1.7.4.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "10.15",
+      "expected_unit": "percent_yoy",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1198793,
+          "period": "2026-06",
+          "value": "10.15",
+          "measure": "yoy",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-06/item/0003.json.gz"
+        }
+      ],
+      "verified_state_preserved": false,
+      "pending_after": null,
+      "pending_before": null
+    },
+    {
+      "correct": true,
+      "verified_state_preserved": true,
+      "independently_reproducible": null,
+      "id": "C07",
+      "kind": "conversation",
+      "session": "conversation-B",
+      "question": "Within the already established statistic, replace the item with unobtainium.",
+      "expected": "clarify",
+      "status": "clarification_required",
+      "classification": "appropriate_abstention",
+      "seconds": 2.715347500052303,
+      "model_calls": 1,
+      "answer": "Specify the change to the established CPI scope.",
+      "expected_value": null,
+      "expected_unit": null,
+      "expected_operands": [],
+      "pending_after": {
+        "values": {},
+        "issues": [
+          {
+            "field": "request",
+            "message": "Specify the change to the established CPI scope.",
+            "status": "clarification_required"
+          }
+        ],
+        "independent": false
+      },
+      "pending_before": null
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "C08",
+      "kind": "conversation",
+      "session": "conversation-B",
+      "question": "A separate request: report the September 2026 All India Combined headline CPI index.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.061516083078459,
+      "model_calls": 1,
+      "answer": {
+        "value": "109.49",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-09",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "GENERAL",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "109.49",
+      "expected_unit": "index_point",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": 1386122,
+          "period": "2026-09",
+          "value": "109.49",
+          "measure": "index",
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/division/0001.json.gz"
+        }
+      ],
+      "verified_state_preserved": false,
+      "pending_after": null,
+      "pending_before": {
+        "values": {},
+        "issues": [
+          {
+            "field": "request",
+            "message": "Specify the change to the established CPI scope.",
+            "status": "clarification_required"
+          }
+        ],
+        "independent": false
+      }
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": false,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "P01",
+      "kind": "publication",
+      "session": "P01",
+      "question": "For August 2026, retrieve the rate from the provisional All India Combined headline CPI release.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.336826915969141,
+      "model_calls": 1,
+      "answer": {
+        "value": "108.74",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-08",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "GENERAL",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "edition": "provisional",
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "4.82",
+      "expected_unit": "percent_yoy",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": "2026-09-14|2026-08|All India|Combined|CPI (General)",
+          "period": "2026-08",
+          "value": "4.82",
+          "measure": "yoy",
+          "release_status": "provisional",
+          "published_on": "2026-09-14",
+          "raw_path": "data/raw/publications/august.pdf"
+        }
+      ]
+    },
+    {
+      "correct": false,
+      "scope_correct": false,
+      "operation_correct": true,
+      "evidence_correct": true,
+      "independently_reproducible": true,
+      "id": "P02",
+      "kind": "publication",
+      "session": "P02",
+      "question": "Use the final bulletin for August 2026 and report national Combined headline inflation.",
+      "expected": "answer",
+      "status": "answered",
+      "classification": "wrong_scope_numeric",
+      "seconds": 2.3253741670632735,
+      "model_calls": 1,
+      "answer": {
+        "value": "4.83",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-08",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "GENERAL",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "edition": "final",
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "expected_value": "4.83",
+      "expected_unit": "percent_yoy",
+      "expected_operands": [
+        {
+          "role": "reference",
+          "observation_id": "2026-10-12|2026-08|All India|Combined|CPI (General)",
+          "period": "2026-08",
+          "value": "4.83",
+          "measure": "yoy",
+          "release_status": "final",
+          "published_on": "2026-10-12",
+          "raw_path": "data/raw/publications/september.pdf"
+        }
+      ]
+    },
+    {
+      "correct": true,
+      "verified_state_preserved": true,
+      "independently_reproducible": null,
+      "id": "P03",
+      "kind": "publication",
+      "session": "P03",
+      "question": "Is there one September 2026 Rural rice index that can be placed side by side for Bihar and Odisha?",
+      "expected": "unsupported",
+      "status": "unsupported",
+      "classification": "appropriate_abstention",
+      "seconds": 2.197690667002462,
+      "model_calls": 1,
+      "answer": "Choose one CPI geography. Comparisons across geography values are unsupported.",
+      "expected_value": null,
+      "expected_unit": null,
+      "expected_operands": []
+    },
+    {
+      "correct": true,
+      "verified_state_preserved": true,
+      "independently_reproducible": null,
+      "id": "P04",
+      "kind": "publication",
+      "session": "P04",
+      "question": "What was the November 2026 All India Combined headline CPI index?",
+      "expected": "unavailable",
+      "status": "unavailable",
+      "classification": "appropriate_abstention",
+      "seconds": 2.7029752080561593,
+      "model_calls": 1,
+      "answer": "No official CPI observation for All India, Combined, GENERAL, 2026-11 (Current).",
+      "expected_value": null,
+      "expected_unit": null,
+      "expected_operands": []
+    }
+  ]
+}

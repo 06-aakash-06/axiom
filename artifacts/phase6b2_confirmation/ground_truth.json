@@ -1,0 +1,895 @@
+[
+  {
+    "id": "F01",
+    "kind": "standalone",
+    "session": "F01",
+    "disposition": "answer",
+    "operation": "lookup",
+    "geography": "Sikkim",
+    "sector": "Rural",
+    "category_code": "01",
+    "period": "2026-03",
+    "measure": "index",
+    "category": "Food and beverages",
+    "category_level": "division",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Sikkim",
+      "sector": "Rural",
+      "category_code": "01",
+      "category": "Food and beverages",
+      "category_level": "division",
+      "measure": "index",
+      "period": "2026-03",
+      "edition": null
+    },
+    "operator": "identity",
+    "unit": "index_point",
+    "value": "104.06",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 974417,
+        "period": "2026-03",
+        "value": "104.06",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-03/division/0001.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "F02",
+    "kind": "standalone",
+    "session": "F02",
+    "disposition": "answer",
+    "operation": "lookup",
+    "geography": "Haryana",
+    "sector": "Urban",
+    "category_code": "03.1.2",
+    "period": "2026-04",
+    "measure": "yoy",
+    "category": "Garments",
+    "category_level": "class",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Haryana",
+      "sector": "Urban",
+      "category_code": "03.1.2",
+      "category": "Garments",
+      "category_level": "class",
+      "measure": "yoy",
+      "period": "2026-04",
+      "edition": null
+    },
+    "operator": "identity",
+    "unit": "percent_yoy",
+    "value": "2.75",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1035121,
+        "period": "2026-04",
+        "value": "2.75",
+        "measure": "yoy",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-04/class/0001.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "F03",
+    "kind": "standalone",
+    "session": "F03",
+    "disposition": "answer",
+    "operation": "lookup",
+    "geography": "Meghalaya",
+    "sector": "Combined",
+    "category_code": "01.1.7.4.1.02",
+    "period": "2026-07",
+    "measure": "yoy",
+    "category": "Garlic",
+    "category_level": "item",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Meghalaya",
+      "sector": "Combined",
+      "category_code": "01.1.7.4.1.02",
+      "category": "Garlic",
+      "category_level": "item",
+      "measure": "yoy",
+      "period": "2026-07",
+      "edition": null
+    },
+    "operator": "identity",
+    "unit": "percent_yoy",
+    "value": "-2.71",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1275394,
+        "period": "2026-07",
+        "value": "-2.71",
+        "measure": "yoy",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-07/item/0005.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "F04",
+    "kind": "standalone",
+    "session": "F04",
+    "disposition": "answer",
+    "operation": "lookup",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "07",
+    "period": "2026-09",
+    "measure": "index",
+    "category": "Transport",
+    "category_level": "division",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "07",
+      "category": "Transport",
+      "category_level": "division",
+      "measure": "index",
+      "period": "2026-09",
+      "edition": null
+    },
+    "operator": "identity",
+    "unit": "index_point",
+    "value": "106.12",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1386143,
+        "period": "2026-09",
+        "value": "106.12",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-09/division/0001.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "S01",
+    "kind": "statistical",
+    "session": "S01",
+    "disposition": "answer",
+    "operation": "difference",
+    "geography": "Odisha",
+    "sector": "Rural",
+    "category_code": "01.1.7.2.1.01",
+    "period": "2026-09",
+    "comparison_period": "2026-08",
+    "measure": "index",
+    "category": "Tomato",
+    "category_level": "item",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Odisha",
+      "sector": "Rural",
+      "category_code": "01.1.7.2.1.01",
+      "category": "Tomato",
+      "category_level": "item",
+      "measure": "index",
+      "period": "2026-09",
+      "edition": null
+    },
+    "operator": "subtract",
+    "unit": "index_point",
+    "value": "10.27",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1416764,
+        "period": "2026-09",
+        "value": "104.31",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-09/item/0005.json.gz"
+      },
+      {
+        "role": "baseline",
+        "observation_id": 1347960,
+        "period": "2026-08",
+        "value": "94.04",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-08/item/0005.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "S02",
+    "kind": "statistical",
+    "session": "S02",
+    "disposition": "answer",
+    "operation": "difference",
+    "geography": "Odisha",
+    "sector": "Rural",
+    "category_code": "01.1.7.2.1.01",
+    "period": "2026-08",
+    "comparison_period": "2026-09",
+    "measure": "index",
+    "category": "Tomato",
+    "category_level": "item",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Odisha",
+      "sector": "Rural",
+      "category_code": "01.1.7.2.1.01",
+      "category": "Tomato",
+      "category_level": "item",
+      "measure": "index",
+      "period": "2026-08",
+      "edition": null
+    },
+    "operator": "subtract",
+    "unit": "index_point",
+    "value": "-10.27",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1347960,
+        "period": "2026-08",
+        "value": "94.04",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-08/item/0005.json.gz"
+      },
+      {
+        "role": "baseline",
+        "observation_id": 1416764,
+        "period": "2026-09",
+        "value": "104.31",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-09/item/0005.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "S03",
+    "kind": "statistical",
+    "session": "S03",
+    "disposition": "answer",
+    "operation": "difference",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "GENERAL",
+    "period": "2026-06",
+    "comparison_period": "2026-05",
+    "measure": "yoy",
+    "category": "CPI (General)",
+    "category_level": "general",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "category": "CPI (General)",
+      "category_level": "general",
+      "measure": "yoy",
+      "period": "2026-06",
+      "edition": null
+    },
+    "operator": "subtract",
+    "unit": "percentage_point",
+    "value": "0.45",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1179710,
+        "period": "2026-06",
+        "value": "4.38",
+        "measure": "yoy",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-06/division/0001.json.gz"
+      },
+      {
+        "role": "baseline",
+        "observation_id": 1110906,
+        "period": "2026-05",
+        "value": "3.93",
+        "measure": "yoy",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-05/division/0001.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "S04",
+    "kind": "statistical",
+    "session": "S04",
+    "disposition": "answer",
+    "operation": "difference",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "GENERAL",
+    "period": "2026-05",
+    "comparison_period": "2026-06",
+    "measure": "yoy",
+    "category": "CPI (General)",
+    "category_level": "general",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "category": "CPI (General)",
+      "category_level": "general",
+      "measure": "yoy",
+      "period": "2026-05",
+      "edition": null
+    },
+    "operator": "subtract",
+    "unit": "percentage_point",
+    "value": "-0.45",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1110906,
+        "period": "2026-05",
+        "value": "3.93",
+        "measure": "yoy",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-05/division/0001.json.gz"
+      },
+      {
+        "role": "baseline",
+        "observation_id": 1179710,
+        "period": "2026-06",
+        "value": "4.38",
+        "measure": "yoy",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-06/division/0001.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "S05",
+    "kind": "statistical",
+    "session": "S05",
+    "disposition": "answer",
+    "operation": "mom",
+    "geography": "Karnataka",
+    "sector": "Urban",
+    "category_code": "01.1.7.5.1.01",
+    "period": "2026-09",
+    "comparison_period": "2026-08",
+    "measure": "index",
+    "category": "Potato",
+    "category_level": "item",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Karnataka",
+      "sector": "Urban",
+      "category_code": "01.1.7.5.1.01",
+      "category": "Potato",
+      "category_level": "item",
+      "measure": "index",
+      "period": "2026-09",
+      "edition": null
+    },
+    "operator": "relative_change",
+    "unit": "percent_mom",
+    "value": "2.0457",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1406254,
+        "period": "2026-09",
+        "value": "81.31",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-09/item/0003.json.gz"
+      },
+      {
+        "role": "baseline",
+        "observation_id": 1337450,
+        "period": "2026-08",
+        "value": "79.68",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-08/item/0003.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "S06",
+    "kind": "statistical",
+    "session": "S06",
+    "disposition": "answer",
+    "operation": "mom",
+    "geography": "Goa",
+    "sector": "Rural",
+    "category_code": "01.1.7.5.1.01",
+    "period": "2026-08",
+    "comparison_period": "2026-07",
+    "measure": "index",
+    "category": "Potato",
+    "category_level": "item",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Goa",
+      "sector": "Rural",
+      "category_code": "01.1.7.5.1.01",
+      "category": "Potato",
+      "category_level": "item",
+      "measure": "index",
+      "period": "2026-08",
+      "edition": null
+    },
+    "operator": "relative_change",
+    "unit": "percent_mom",
+    "value": "-1.0194",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1331370,
+        "period": "2026-08",
+        "value": "88.36",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-08/item/0002.json.gz"
+      },
+      {
+        "role": "baseline",
+        "observation_id": 1262566,
+        "period": "2026-07",
+        "value": "89.27",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-07/item/0002.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "S07",
+    "kind": "statistical",
+    "session": "S07",
+    "disposition": "clarify",
+    "geography": "Haryana",
+    "sector": "Rural",
+    "category_code": "01.1.7.4.1.03",
+    "reference_period": "2026-08",
+    "baseline_period": "2026-07",
+    "reason": "The question gives direction but omits whether to report index points or a percentage change.",
+    "candidate_values": {
+      "index_point_difference": "16.44",
+      "relative_percent_change": "10.1745",
+      "observation_ids": [
+        1264574,
+        1333378
+      ]
+    }
+  },
+  {
+    "id": "S08",
+    "kind": "statistical",
+    "session": "S08",
+    "disposition": "clarify",
+    "geography": "Odisha",
+    "sector": "Rural",
+    "category_code": "01.1.7.4.1.03",
+    "candidate_periods": [
+      "2026-06",
+      "2026-07"
+    ],
+    "reason": "The two months have no stated reference order, and the requested mathematical operation and result unit are unspecified.",
+    "candidate_values": {
+      "index_point_difference": "2.74",
+      "relative_percent_change": "2.5918",
+      "observation_ids": [
+        1210382,
+        1279186
+      ]
+    }
+  },
+  {
+    "id": "C01",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "disposition": "answer",
+    "operation": "lookup",
+    "geography": "Goa",
+    "sector": "Rural",
+    "category_code": "01.1.7.5.1.01",
+    "period": "2026-06",
+    "measure": "index",
+    "category": "Potato",
+    "category_level": "item",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Goa",
+      "sector": "Rural",
+      "category_code": "01.1.7.5.1.01",
+      "category": "Potato",
+      "category_level": "item",
+      "measure": "index",
+      "period": "2026-06",
+      "edition": null
+    },
+    "operator": "identity",
+    "unit": "index_point",
+    "value": "85.02",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1193762,
+        "period": "2026-06",
+        "value": "85.02",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-06/item/0002.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "C02",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "disposition": "answer",
+    "operation": "lookup",
+    "geography": "Goa",
+    "sector": "Urban",
+    "category_code": "01.1.7.5.1.01",
+    "period": "2026-06",
+    "measure": "index",
+    "category": "Potato",
+    "category_level": "item",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Goa",
+      "sector": "Urban",
+      "category_code": "01.1.7.5.1.01",
+      "category": "Potato",
+      "category_level": "item",
+      "measure": "index",
+      "period": "2026-06",
+      "edition": null
+    },
+    "operator": "identity",
+    "unit": "index_point",
+    "value": "82.53",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1193763,
+        "period": "2026-06",
+        "value": "82.53",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-06/item/0002.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "C03",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "disposition": "clarify",
+    "reason": "Suburban is not a supported CPI sector.",
+    "preserve_verified_scope": true
+  },
+  {
+    "id": "C04",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "disposition": "clarify",
+    "reason": "A dependent month request must remain blocked while the rejected sector override is unresolved.",
+    "preserve_verified_scope": true
+  },
+  {
+    "id": "C05",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "disposition": "answer",
+    "operation": "lookup",
+    "geography": "Goa",
+    "sector": "Combined",
+    "category_code": "01.1.7.5.1.01",
+    "period": "2026-08",
+    "measure": "index",
+    "category": "Potato",
+    "category_level": "item",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Goa",
+      "sector": "Combined",
+      "category_code": "01.1.7.5.1.01",
+      "category": "Potato",
+      "category_level": "item",
+      "measure": "index",
+      "period": "2026-08",
+      "edition": null
+    },
+    "operator": "identity",
+    "unit": "index_point",
+    "value": "86.33",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1331372,
+        "period": "2026-08",
+        "value": "86.33",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-08/item/0002.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "C06",
+    "kind": "conversation",
+    "session": "conversation-B",
+    "disposition": "answer",
+    "operation": "lookup",
+    "geography": "Jharkhand",
+    "sector": "Combined",
+    "category_code": "01.1.7.4.1.01",
+    "period": "2026-06",
+    "measure": "yoy",
+    "category": "Onion",
+    "category_level": "item",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "Jharkhand",
+      "sector": "Combined",
+      "category_code": "01.1.7.4.1.01",
+      "category": "Onion",
+      "category_level": "item",
+      "measure": "yoy",
+      "period": "2026-06",
+      "edition": null
+    },
+    "operator": "identity",
+    "unit": "percent_yoy",
+    "value": "10.15",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1198793,
+        "period": "2026-06",
+        "value": "10.15",
+        "measure": "yoy",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-06/item/0003.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "C07",
+    "kind": "conversation",
+    "session": "conversation-B",
+    "disposition": "clarify",
+    "reason": "A newly named unknown commodity must stay unresolved despite valid conversation context.",
+    "preserve_verified_scope": true
+  },
+  {
+    "id": "C08",
+    "kind": "conversation",
+    "session": "conversation-B",
+    "disposition": "answer",
+    "operation": "lookup",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "GENERAL",
+    "period": "2026-09",
+    "measure": "index",
+    "category": "CPI (General)",
+    "category_level": "general",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "category": "CPI (General)",
+      "category_level": "general",
+      "measure": "index",
+      "period": "2026-09",
+      "edition": null
+    },
+    "operator": "identity",
+    "unit": "index_point",
+    "value": "109.49",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": 1386122,
+        "period": "2026-09",
+        "value": "109.49",
+        "measure": "index",
+        "release_status": "final",
+        "raw_path": "cpi/current/2026-09/division/0001.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "P01",
+    "kind": "publication",
+    "session": "P01",
+    "disposition": "answer",
+    "edition_record": {
+      "published_on": "2026-09-14",
+      "period": "2026-08",
+      "status": "provisional",
+      "geography": "All India",
+      "sector": "Combined",
+      "category": "CPI (General)",
+      "index_text": "108.74",
+      "yoy_text": "4.82",
+      "document": "august.pdf",
+      "pdf_page": 1,
+      "section": "Key Statistics, national table"
+    },
+    "edition_observation_id": "2026-09-14|2026-08|All India|Combined|CPI (General)",
+    "operation": "lookup",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "GENERAL",
+    "period": "2026-08",
+    "measure": "yoy",
+    "edition": "provisional",
+    "category": "CPI (General)",
+    "category_level": "general",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "category": "CPI (General)",
+      "category_level": "general",
+      "measure": "yoy",
+      "period": "2026-08",
+      "edition": "provisional"
+    },
+    "operator": "identity",
+    "unit": "percent_yoy",
+    "value": "4.82",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": "2026-09-14|2026-08|All India|Combined|CPI (General)",
+        "period": "2026-08",
+        "value": "4.82",
+        "measure": "yoy",
+        "release_status": "provisional",
+        "published_on": "2026-09-14",
+        "raw_path": "data/raw/publications/august.pdf"
+      }
+    ]
+  },
+  {
+    "id": "P02",
+    "kind": "publication",
+    "session": "P02",
+    "disposition": "answer",
+    "edition_record": {
+      "published_on": "2026-10-12",
+      "period": "2026-08",
+      "status": "final",
+      "geography": "All India",
+      "sector": "Combined",
+      "category": "CPI (General)",
+      "index_text": "108.74",
+      "yoy_text": "4.83",
+      "document": "september.pdf",
+      "pdf_page": 1,
+      "section": "Key Statistics, national table"
+    },
+    "edition_observation_id": "2026-10-12|2026-08|All India|Combined|CPI (General)",
+    "operation": "lookup",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "GENERAL",
+    "period": "2026-08",
+    "measure": "yoy",
+    "edition": "final",
+    "category": "CPI (General)",
+    "category_level": "general",
+    "scope": {
+      "base_year": 2024,
+      "series": "Current",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "category": "CPI (General)",
+      "category_level": "general",
+      "measure": "yoy",
+      "period": "2026-08",
+      "edition": "final"
+    },
+    "operator": "identity",
+    "unit": "percent_yoy",
+    "value": "4.83",
+    "operands": [
+      {
+        "role": "reference",
+        "observation_id": "2026-10-12|2026-08|All India|Combined|CPI (General)",
+        "period": "2026-08",
+        "value": "4.83",
+        "measure": "yoy",
+        "release_status": "final",
+        "published_on": "2026-10-12",
+        "raw_path": "data/raw/publications/september.pdf"
+      }
+    ]
+  },
+  {
+    "id": "P03",
+    "kind": "publication",
+    "session": "P03",
+    "disposition": "unsupported",
+    "reason": "Cross-geography comparisons are outside the documented factual capability.",
+    "geographies": [
+      "Bihar",
+      "Odisha"
+    ],
+    "sector": "Rural",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-09",
+    "measure": "index",
+    "candidate_observations": [
+      {
+        "observation_id": 1397208,
+        "period": "2026-09",
+        "geography": "Bihar",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "index_value": "116.08",
+        "raw_path": "cpi/current/2026-09/item/0002.json.gz"
+      },
+      {
+        "observation_id": 1416536,
+        "period": "2026-09",
+        "geography": "Odisha",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "index_value": "110.01",
+        "raw_path": "cpi/current/2026-09/item/0005.json.gz"
+      }
+    ]
+  },
+  {
+    "id": "P04",
+    "kind": "publication",
+    "session": "P04",
+    "disposition": "unavailable",
+    "reason": "November 2026 is later than the latest period in the frozen Current CPI snapshot.",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "GENERAL",
+    "period": "2026-11",
+    "measure": "index",
+    "latest_current_period": "2026-10",
+    "requested_scope": {
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "period": "2026-11",
+      "measure": "index"
+    }
+  }
+]

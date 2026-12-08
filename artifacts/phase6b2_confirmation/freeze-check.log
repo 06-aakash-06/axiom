@@ -1,0 +1,16 @@
+manifest.json: OK
+ground_truth.json: OK
+protocol.json: OK
+configuration.json: OK
+application.sha256: OK
+documentation.sha256: OK
+snapshot.sha256: OK
+raw-evidence.sha256: OK
+ledger.sha256: OK
+dependencies.sha256: OK
+dependencies.txt: OK
+prepare.py: OK
+run.py: OK
+score.py: OK
+check_preservation.py: OK
+manifest.sha256: OK

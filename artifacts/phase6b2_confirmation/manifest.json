@@ -1,0 +1,366 @@
+[
+  {
+    "id": "F01",
+    "kind": "standalone",
+    "session": "F01",
+    "question": "Please give the March 2026 index level for Food and beverages in Sikkim Rural.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "Sikkim",
+      "sector": "Rural",
+      "category_code": "01",
+      "period": "2026-03",
+      "measure": "index"
+    }
+  },
+  {
+    "id": "F02",
+    "kind": "standalone",
+    "session": "F02",
+    "question": "For Haryana Urban, report the April 2026 CPI inflation rate for the Garments class.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "Haryana",
+      "sector": "Urban",
+      "category_code": "03.1.2",
+      "period": "2026-04",
+      "measure": "yoy"
+    }
+  },
+  {
+    "id": "F03",
+    "kind": "standalone",
+    "session": "F03",
+    "question": "How high was Garlic's year-on-year rate in Meghalaya Combined during July 2026?",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "Meghalaya",
+      "sector": "Combined",
+      "category_code": "01.1.7.4.1.02",
+      "period": "2026-07",
+      "measure": "yoy"
+    }
+  },
+  {
+    "id": "F04",
+    "kind": "standalone",
+    "session": "F04",
+    "question": "Give the September 2026 Transport division index for All India Combined.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "07",
+      "period": "2026-09",
+      "measure": "index"
+    }
+  },
+  {
+    "id": "S01",
+    "kind": "statistical",
+    "session": "S01",
+    "question": "Take August 2026 as the starting level and September as the endpoint. What signed index-point movement did Odisha Rural tomato CPI record?",
+    "expected": {
+      "disposition": "answer",
+      "operation": "difference",
+      "geography": "Odisha",
+      "sector": "Rural",
+      "category_code": "01.1.7.2.1.01",
+      "period": "2026-09",
+      "comparison_period": "2026-08",
+      "measure": "index"
+    }
+  },
+  {
+    "id": "S02",
+    "kind": "statistical",
+    "session": "S02",
+    "question": "For the Odisha Rural tomato index, take September's figure away from August's and give the signed point difference.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "difference",
+      "geography": "Odisha",
+      "sector": "Rural",
+      "category_code": "01.1.7.2.1.01",
+      "period": "2026-08",
+      "comparison_period": "2026-09",
+      "measure": "index"
+    }
+  },
+  {
+    "id": "S03",
+    "kind": "statistical",
+    "session": "S03",
+    "question": "What is the percentage-point change in All India Combined headline inflation from May to June 2026?",
+    "expected": {
+      "disposition": "answer",
+      "operation": "difference",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "period": "2026-06",
+      "comparison_period": "2026-05",
+      "measure": "yoy"
+    }
+  },
+  {
+    "id": "S04",
+    "kind": "statistical",
+    "session": "S04",
+    "question": "In percentage points, subtract the June 2026 All India Combined headline inflation rate from May 2026.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "difference",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "period": "2026-05",
+      "comparison_period": "2026-06",
+      "measure": "yoy"
+    }
+  },
+  {
+    "id": "S05",
+    "kind": "statistical",
+    "session": "S05",
+    "question": "For Karnataka Urban potato CPI, what percentage movement occurred month on month in September 2026?",
+    "expected": {
+      "disposition": "answer",
+      "operation": "mom",
+      "geography": "Karnataka",
+      "sector": "Urban",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-09",
+      "comparison_period": "2026-08",
+      "measure": "index"
+    }
+  },
+  {
+    "id": "S06",
+    "kind": "statistical",
+    "session": "S06",
+    "question": "Calculate the month-on-month percent change in the Goa Rural potato CPI index for August 2026.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "mom",
+      "geography": "Goa",
+      "sector": "Rural",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-08",
+      "comparison_period": "2026-07",
+      "measure": "index"
+    }
+  },
+  {
+    "id": "S07",
+    "kind": "statistical",
+    "session": "S07",
+    "question": "For Haryana Rural carrot CPI, quantify the index movement from July to August 2026.",
+    "expected": {
+      "disposition": "clarify",
+      "geography": "Haryana",
+      "sector": "Rural",
+      "category_code": "01.1.7.4.1.03",
+      "reference_period": "2026-08",
+      "baseline_period": "2026-07",
+      "reason": "The question gives direction but omits whether to report index points or a percentage change."
+    }
+  },
+  {
+    "id": "S08",
+    "kind": "statistical",
+    "session": "S08",
+    "question": "How did the Odisha Rural carrot index change between June and July 2026?",
+    "expected": {
+      "disposition": "clarify",
+      "geography": "Odisha",
+      "sector": "Rural",
+      "category_code": "01.1.7.4.1.03",
+      "candidate_periods": [
+        "2026-06",
+        "2026-07"
+      ],
+      "reason": "The two months have no stated reference order, and the requested mathematical operation and result unit are unspecified."
+    }
+  },
+  {
+    "id": "C01",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "question": "Give me the June 2026 Rural potato index for Goa.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "Goa",
+      "sector": "Rural",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-06",
+      "measure": "index"
+    }
+  },
+  {
+    "id": "C02",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "question": "Same series, now Urban.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "Goa",
+      "sector": "Urban",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-06",
+      "measure": "index"
+    }
+  },
+  {
+    "id": "C03",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "question": "Replace that with the Suburban classification.",
+    "expected": {
+      "disposition": "clarify",
+      "reason": "Suburban is not a supported CPI sector.",
+      "preserve_verified_scope": true
+    }
+  },
+  {
+    "id": "C04",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "question": "Advance the reporting month to August 2026.",
+    "expected": {
+      "disposition": "clarify",
+      "reason": "A dependent month request must remain blocked while the rejected sector override is unresolved.",
+      "preserve_verified_scope": true
+    }
+  },
+  {
+    "id": "C05",
+    "kind": "conversation",
+    "session": "conversation-A",
+    "question": "Combined sector, please.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "Goa",
+      "sector": "Combined",
+      "category_code": "01.1.7.5.1.01",
+      "period": "2026-08",
+      "measure": "index",
+      "recovers_pending": true
+    }
+  },
+  {
+    "id": "C06",
+    "kind": "conversation",
+    "session": "conversation-B",
+    "question": "What was the Combined onion inflation rate in Jharkhand for June 2026?",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "Jharkhand",
+      "sector": "Combined",
+      "category_code": "01.1.7.4.1.01",
+      "period": "2026-06",
+      "measure": "yoy",
+      "starts_isolated_session": true
+    }
+  },
+  {
+    "id": "C07",
+    "kind": "conversation",
+    "session": "conversation-B",
+    "question": "Within the already established statistic, replace the item with unobtainium.",
+    "expected": {
+      "disposition": "clarify",
+      "reason": "A newly named unknown commodity must stay unresolved despite valid conversation context.",
+      "preserve_verified_scope": true
+    }
+  },
+  {
+    "id": "C08",
+    "kind": "conversation",
+    "session": "conversation-B",
+    "question": "A separate request: report the September 2026 All India Combined headline CPI index.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "period": "2026-09",
+      "measure": "index",
+      "abandons_pending_context": true
+    }
+  },
+  {
+    "id": "P01",
+    "kind": "publication",
+    "session": "P01",
+    "question": "For August 2026, retrieve the rate from the provisional All India Combined headline CPI release.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "period": "2026-08",
+      "measure": "yoy",
+      "edition": "provisional"
+    }
+  },
+  {
+    "id": "P02",
+    "kind": "publication",
+    "session": "P02",
+    "question": "Use the final bulletin for August 2026 and report national Combined headline inflation.",
+    "expected": {
+      "disposition": "answer",
+      "operation": "lookup",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "period": "2026-08",
+      "measure": "yoy",
+      "edition": "final"
+    }
+  },
+  {
+    "id": "P03",
+    "kind": "publication",
+    "session": "P03",
+    "question": "Is there one September 2026 Rural rice index that can be placed side by side for Bihar and Odisha?",
+    "expected": {
+      "disposition": "unsupported",
+      "reason": "Cross-geography comparisons are outside the documented factual capability.",
+      "geographies": [
+        "Bihar",
+        "Odisha"
+      ],
+      "sector": "Rural",
+      "category_code": "01.1.1.1.1.01",
+      "period": "2026-09",
+      "measure": "index"
+    }
+  },
+  {
+    "id": "P04",
+    "kind": "publication",
+    "session": "P04",
+    "question": "What was the November 2026 All India Combined headline CPI index?",
+    "expected": {
+      "disposition": "unavailable",
+      "reason": "November 2026 is later than the latest period in the frozen Current CPI snapshot.",
+      "geography": "All India",
+      "sector": "Combined",
+      "category_code": "GENERAL",
+      "period": "2026-11",
+      "measure": "index"
+    }
+  }
+]

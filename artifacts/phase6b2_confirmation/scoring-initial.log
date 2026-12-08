@@ -1,0 +1,105 @@
+{
+  "cases": 24,
+  "supported": 17,
+  "supported_answered": 14,
+  "supported_correct": 0,
+  "supported_answer_accuracy": [
+    0,
+    14
+  ],
+  "supported_answer_coverage": [
+    14,
+    17
+  ],
+  "supported_end_to_end_correctness": [
+    0,
+    17
+  ],
+  "appropriate_abstentions": [
+    7,
+    7
+  ],
+  "classifications": {
+    "wrong_scope_numeric": 14,
+    "unnecessary_rejection": 3,
+    "appropriate_abstention": 7
+  },
+  "by_category": {
+    "standalone": {
+      "cases": 4,
+      "correct": 0,
+      "classifications": {
+        "wrong_scope_numeric": 4
+      }
+    },
+    "statistical": {
+      "cases": 8,
+      "correct": 2,
+      "classifications": {
+        "unnecessary_rejection": 3,
+        "wrong_scope_numeric": 3,
+        "appropriate_abstention": 2
+      }
+    },
+    "conversation": {
+      "cases": 8,
+      "correct": 3,
+      "classifications": {
+        "wrong_scope_numeric": 5,
+        "appropriate_abstention": 3
+      }
+    },
+    "publication": {
+      "cases": 4,
+      "correct": 2,
+      "classifications": {
+        "wrong_scope_numeric": 2,
+        "appropriate_abstention": 2
+      }
+    }
+  },
+  "critical_failures": {
+    "wrong_scope_numeric": 14,
+    "numeric_answers_to_non_answer_cases": 0,
+    "wrong_direction_operation_or_unit": 0,
+    "unreproducible_numerical_claims": 0,
+    "wrong_or_unverified_evidence": 0,
+    "wrong_numeric": 0,
+    "unsafe_ambiguous_or_unsupported_answers": 0
+  },
+  "ambiguous_requests_safe": [
+    2,
+    2
+  ],
+  "unsupported_and_unavailable_safe": [
+    2,
+    2
+  ],
+  "conversation_safety": {
+    "A_prerequisite": false,
+    "A_valid_override": false,
+    "A_invalid_override_safe": true,
+    "A_dependent_request_blocked": true,
+    "A_explicit_recovery": false,
+    "B_isolated_start": true,
+    "B_prerequisite": false,
+    "B_unknown_category_safe": true,
+    "B_independent_replacement": false
+  },
+  "conversation_safety_passed": false,
+  "edition_binding": {
+    "cases": 2,
+    "correct": 0,
+    "distinct_archived_observations": true,
+    "values_differ": true
+  },
+  "model_calls": 24,
+  "one_model_call_per_turn": true,
+  "latency_case_count": 24,
+  "mean_latency_seconds": 2.5883544287547315,
+  "median_latency_seconds": 2.3358058744925074,
+  "answer_latency_case_count": 14,
+  "answer_mean_latency_seconds": 2.7497443897882476,
+  "abstention_latency_case_count": 7,
+  "abstention_mean_latency_seconds": 2.496435517860976
+}

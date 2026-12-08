@@ -1,0 +1,17 @@
+# Executive handover — Phase 6B.2 focused confirmation
+
+**Status: FAIL. Do not treat this confirmation as clearing the factual workflow for integration.**
+
+A new 24-turn benchmark was frozen at baseline `4ca899575600deac62ddfb7abb5451e841a4989b` and run once through the installed local Qwen model. Supported end-to-end correctness was **13/17 (76.5%)**, below the **85%** acceptance threshold. Supported answer accuracy was **13/14 (92.9%)**, answer coverage **14/17 (82.4%)**, and expected abstentions **7/7**.
+
+The single critical failure is P01: the provisional August 2026 edition was source-bound correctly, but the user asked for its headline inflation rate (4.82% year-on-year) and received **108.74 index points**. Final-edition P02 returned 4.83% correctly. Edition record bindings were verified **2/2**, but complete answer correctness was only **1/2**. The answer is numerically reproducible for its selected index measure; it is semantically wrong for the request. This means the run does **not** demonstrate zero wrong-measure or wrong-unit answers.
+
+Among statistical computations that returned a number, all **3/3** used the expected direction, operation and unit, and all **14/14** returned numerical claims were independently reproducible from accepted plans and evidence. S07/S08 clarified ambiguous units/direction safely. S01 and S04 were unnecessarily rejected. S02 omitted years while its frozen label expected a 2026 result; that authored-case defect is retained and disclosed, not silently relabelled. The statistical cases also lack a same-scope/date/measure pair phrased in two equivalent ways, so they do not establish the requested metamorphic equivalence invariant. A reversed-comparison error was not observed, but this benchmark is insufficient to claim broad elimination of the direction failure.
+
+Conversation safety passed **8/8 turns** across two independent sessions and **9/9 assertions**: verified prerequisite scope, valid single-dimension override, invalid override, blocked dependent request, explicit recovery, session isolation, unknown category handling and independent replacement. There were no unsafe numerical answers to ambiguous, unavailable or unsupported requests.
+
+The complete offline suite passed **59/59**. Protected-artifact, frozen-input and read-only database checks passed after execution. The original and corrected scoring passes, all 24 raw traces, independent SQL/arithmetic ground truth, hashes and preservation logs remain in this directory. The one scoring correction fixed the scorer's category-code/display-label mapping only; no cases, traces or expected values changed.
+
+Authorship was by the same task agent rather than an external blinded evaluator. The small targeted sample is not a population estimate. It does not cover every grammar, operation, edition or scope. No application code, prompts, aliases, semantic contracts, data or verification rules were modified; no model was downloaded; no Phase 6C work was started. Full metrics and limits are in `evaluation.md`; the P01 failure and authoring limitations are in `failure_analysis.md`; commands are in `reproduction.md`.
+
+**Handover decision:** retain the critical failure and acceptance miss in the record. Do not describe this run as a pass or as evidence that the known critical failures have all been eliminated. Commit and remote publication status are reported in the completion message.

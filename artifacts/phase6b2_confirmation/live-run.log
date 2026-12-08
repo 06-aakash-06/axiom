@@ -1,0 +1,110 @@
+src/axiom/factual.py: OK
+src/axiom/factual_semantics.py: OK
+src/axiom/data.py: OK
+src/axiom/runtime.py: OK
+src/axiom/verifier.py: OK
+src/axiom/registry.py: OK
+src/discovery/model.py: OK
+README.md: OK
+artifacts/phase6b2/handover.md: OK
+artifacts/phase6b2/decisions.md: OK
+artifacts/phase6b2/evaluation.md: OK
+data/processed/cpi.sqlite: OK
+data/raw/cpi/current/2026-03/division/0001.json.gz: OK
+data/raw/cpi/current/2026-03/division/0001.json.gz.http.json: OK
+data/raw/cpi/current/2026-04/class/0001.json.gz: OK
+data/raw/cpi/current/2026-04/class/0001.json.gz.http.json: OK
+data/raw/cpi/current/2026-05/division/0001.json.gz: OK
+data/raw/cpi/current/2026-05/division/0001.json.gz.http.json: OK
+data/raw/cpi/current/2026-06/division/0001.json.gz: OK
+data/raw/cpi/current/2026-06/division/0001.json.gz.http.json: OK
+data/raw/cpi/current/2026-06/item/0002.json.gz: OK
+data/raw/cpi/current/2026-06/item/0002.json.gz.http.json: OK
+data/raw/cpi/current/2026-06/item/0003.json.gz: OK
+data/raw/cpi/current/2026-06/item/0003.json.gz.http.json: OK
+data/raw/cpi/current/2026-06/item/0005.json.gz: OK
+data/raw/cpi/current/2026-06/item/0005.json.gz.http.json: OK
+data/raw/cpi/current/2026-07/item/0002.json.gz: OK
+data/raw/cpi/current/2026-07/item/0002.json.gz.http.json: OK
+data/raw/cpi/current/2026-07/item/0003.json.gz: OK
+data/raw/cpi/current/2026-07/item/0003.json.gz.http.json: OK
+data/raw/cpi/current/2026-07/item/0005.json.gz: OK
+data/raw/cpi/current/2026-07/item/0005.json.gz.http.json: OK
+data/raw/cpi/current/2026-08/division/0001.json.gz: OK
+data/raw/cpi/current/2026-08/division/0001.json.gz.http.json: OK
+data/raw/cpi/current/2026-08/item/0002.json.gz: OK
+data/raw/cpi/current/2026-08/item/0002.json.gz.http.json: OK
+data/raw/cpi/current/2026-08/item/0003.json.gz: OK
+data/raw/cpi/current/2026-08/item/0003.json.gz.http.json: OK
+data/raw/cpi/current/2026-08/item/0005.json.gz: OK
+data/raw/cpi/current/2026-08/item/0005.json.gz.http.json: OK
+data/raw/cpi/current/2026-09/division/0001.json.gz: OK
+data/raw/cpi/current/2026-09/division/0001.json.gz.http.json: OK
+data/raw/cpi/current/2026-09/item/0002.json.gz: OK
+data/raw/cpi/current/2026-09/item/0002.json.gz.http.json: OK
+data/raw/cpi/current/2026-09/item/0003.json.gz: OK
+data/raw/cpi/current/2026-09/item/0003.json.gz.http.json: OK
+data/raw/cpi/current/2026-09/item/0005.json.gz: OK
+data/raw/cpi/current/2026-09/item/0005.json.gz.http.json: OK
+data/raw/publications/august.pdf: OK
+data/raw/publications/august.pdf.http.json: OK
+data/raw/publications/september.pdf: OK
+data/raw/publications/september.pdf.http.json: OK
+.axiom/reviews.jsonl: OK
+requirements.lock: OK
+requirements-phase2-rdf.lock: OK
+.python-version: OK
+manifest.json: OK
+ground_truth.json: OK
+protocol.json: OK
+configuration.json: OK
+application.sha256: OK
+documentation.sha256: OK
+snapshot.sha256: OK
+raw-evidence.sha256: OK
+ledger.sha256: OK
+dependencies.sha256: OK
+dependencies.txt: OK
+prepare.py: OK
+run.py: OK
+score.py: OK
+check_preservation.py: OK
+manifest.sha256: OK
+PASS 314/314 baseline-source-and-evidence.sha256
+PASS 967/967 baseline-data.sha256
+PASS 5/5 baseline-environment.sha256
+PASS 7/7 preserved.sha256
+PASS 1/1 holdout.sha256
+PASS 7/7 freeze.sha256
+PASS 30/30 source.sha256
+PASS SQLite quick_check (read-only)
+PASS 10/10 final-runtime.sha256
+PASS 28/28 freeze.sha256
+PASS 5/5 frozen-inputs.sha256
+PASS 967/967 raw-evidence.sha256
+PASS tracked historical artifacts and data match pinned phase baseline
+PASS confirmation inputs and inherited protected artifacts
+F01 answered
+F02 answered
+F03 answered
+F04 answered
+S01 clarification_required
+S02 clarification_required
+S03 answered
+S04 clarification_required
+S05 answered
+S06 answered
+S07 clarification_required
+S08 clarification_required
+C01 answered
+C02 answered
+C03 clarification_required
+C04 clarification_required
+C05 answered
+C06 answered
+C07 clarification_required
+C08 answered
+P01 answered
+P02 answered
+P03 unsupported
+P04 unavailable
