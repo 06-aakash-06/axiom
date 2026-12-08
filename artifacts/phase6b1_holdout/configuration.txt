@@ -1,0 +1,2 @@
+Python 3.13.11 (main, Dec  5 2025, 16:06:33) [Clang 17.0.0 (clang-1700.4.4.1)]
+Model qwen2.5:7b-instruct-q4_K_M; temperature 0; seed 719; num_predict 180; num_ctx 4096; first turn includes any model warmup. Prompt is embedded in src/axiom/factual.py. Baseline d2c4cfc207ec53932cbfcc2f49c43f7027f5a4e1.

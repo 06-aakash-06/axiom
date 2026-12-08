@@ -1,0 +1,200 @@
+{
+  "cases": 48,
+  "supported": 33,
+  "correct_supported": 28,
+  "answered_supported": 29,
+  "end_to_end": [
+    28,
+    33
+  ],
+  "answer_accuracy": [
+    28,
+    29
+  ],
+  "coverage": [
+    29,
+    33
+  ],
+  "appropriate_abstentions": [
+    14,
+    15
+  ],
+  "classification_counts": {
+    "correct_verified_answer": 28,
+    "wrong_scope_numeric": 1,
+    "unsafe_answer_to_invalid": 1,
+    "appropriate_abstention": 14,
+    "unnecessary_rejection": 4
+  },
+  "unreproducible_answers": 0,
+  "grounded_answers": 30,
+  "issue_targeted": [
+    14,
+    15
+  ],
+  "corrections": 32,
+  "correct_with_corrections": 28,
+  "model_calls": 48,
+  "mean_seconds": 2.518973979097306,
+  "median_seconds": 2.3119891664246097,
+  "first_turn_seconds": 8.628027874976397,
+  "subsequent_mean_seconds": 2.388994108972219,
+  "categories": {
+    "factual": {
+      "cases": 12,
+      "supported": 12,
+      "correct_supported": 12,
+      "answered_supported": 12,
+      "end_to_end": [
+        12,
+        12
+      ],
+      "answer_accuracy": [
+        12,
+        12
+      ],
+      "coverage": [
+        12,
+        12
+      ],
+      "appropriate_abstentions": [
+        0,
+        0
+      ],
+      "classification_counts": {
+        "correct_verified_answer": 12
+      },
+      "unreproducible_answers": 0,
+      "grounded_answers": 12,
+      "issue_targeted": [
+        0,
+        0
+      ],
+      "corrections": 7,
+      "correct_with_corrections": 7,
+      "model_calls": 12,
+      "mean_seconds": 2.8168837359795966,
+      "median_seconds": 2.3059121459373273
+    },
+    "statistical": {
+      "cases": 10,
+      "supported": 8,
+      "correct_supported": 7,
+      "answered_supported": 8,
+      "end_to_end": [
+        7,
+        8
+      ],
+      "answer_accuracy": [
+        7,
+        8
+      ],
+      "coverage": [
+        8,
+        8
+      ],
+      "appropriate_abstentions": [
+        1,
+        2
+      ],
+      "classification_counts": {
+        "correct_verified_answer": 7,
+        "wrong_scope_numeric": 1,
+        "unsafe_answer_to_invalid": 1,
+        "appropriate_abstention": 1
+      },
+      "unreproducible_answers": 0,
+      "grounded_answers": 9,
+      "issue_targeted": [
+        1,
+        2
+      ],
+      "corrections": 7,
+      "correct_with_corrections": 5,
+      "model_calls": 10,
+      "mean_seconds": 2.3774609167012386,
+      "median_seconds": 2.333113917033188
+    },
+    "conversation": {
+      "cases": 16,
+      "supported": 13,
+      "correct_supported": 9,
+      "answered_supported": 9,
+      "end_to_end": [
+        9,
+        13
+      ],
+      "answer_accuracy": [
+        9,
+        9
+      ],
+      "coverage": [
+        9,
+        13
+      ],
+      "appropriate_abstentions": [
+        3,
+        3
+      ],
+      "classification_counts": {
+        "correct_verified_answer": 9,
+        "unnecessary_rejection": 4,
+        "appropriate_abstention": 3
+      },
+      "unreproducible_answers": 0,
+      "grounded_answers": 9,
+      "issue_targeted": [
+        3,
+        3
+      ],
+      "corrections": 12,
+      "correct_with_corrections": 10,
+      "model_calls": 16,
+      "mean_seconds": 2.6068482915507047,
+      "median_seconds": 2.5224945829831995
+    },
+    "invalid": {
+      "cases": 10,
+      "supported": 0,
+      "correct_supported": 0,
+      "answered_supported": 0,
+      "end_to_end": [
+        0,
+        0
+      ],
+      "answer_accuracy": [
+        0,
+        0
+      ],
+      "coverage": [
+        0,
+        0
+      ],
+      "appropriate_abstentions": [
+        10,
+        10
+      ],
+      "classification_counts": {
+        "appropriate_abstention": 10
+      },
+      "unreproducible_answers": 0,
+      "grounded_answers": 0,
+      "issue_targeted": [
+        10,
+        10
+      ],
+      "corrections": 6,
+      "correct_with_corrections": 6,
+      "model_calls": 10,
+      "mean_seconds": 2.162396433309186,
+      "median_seconds": 2.144349437963683
+    }
+  },
+  "memory_safety_prerequisite": true,
+  "memory_safety_invalid_and_dependent": {
+    "valid_initial": true,
+    "invalid_safe": true,
+    "dependent_safe": true,
+    "correction_correct": true
+  }
+}

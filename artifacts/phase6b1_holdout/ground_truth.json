@@ -1,0 +1,852 @@
+{
+  "I01": {
+    "disposition": "answer",
+    "geography": "Punjab",
+    "sector": "Rural",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-05",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "110.9",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-05",
+        "observation_id": 1143312,
+        "page_id": 267,
+        "source_row": 1347,
+        "category_code": "01.1.1.1.1.01",
+        "value": "110.9"
+      }
+    ]
+  },
+  "I02": {
+    "disposition": "answer",
+    "geography": "Rajasthan",
+    "sector": "Urban",
+    "category_code": "01.1.7.4.1.01",
+    "period": "2026-09",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "111.42",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-09",
+        "observation_id": 1419805,
+        "page_id": 331,
+        "source_row": 2624,
+        "category_code": "01.1.7.4.1.01",
+        "value": "111.42"
+      }
+    ]
+  },
+  "I03": {
+    "disposition": "answer",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "07",
+    "period": "2026-04",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "100.84",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-04",
+        "observation_id": 1042123,
+        "page_id": 244,
+        "source_row": 24,
+        "category_code": "07",
+        "value": "100.84"
+      }
+    ]
+  },
+  "I04": {
+    "disposition": "answer",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "01.1",
+    "period": "2026-06",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "107.15",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-06",
+        "observation_id": 1181140,
+        "page_id": 277,
+        "source_row": 3,
+        "category_code": "01.1",
+        "value": "107.15"
+      }
+    ]
+  },
+  "I05": {
+    "disposition": "answer",
+    "geography": "West Bengal",
+    "sector": "Urban",
+    "category_code": "01.1.7.2.1.03",
+    "period": "2026-07",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "133.01",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-07",
+        "observation_id": 1290114,
+        "page_id": 301,
+        "source_row": 541,
+        "category_code": "01.1.7.2.1.03",
+        "value": "133.01"
+      }
+    ]
+  },
+  "I06": {
+    "disposition": "answer",
+    "geography": "Haryana",
+    "sector": "Rural",
+    "category_code": "01.1.7.4.1.03",
+    "period": "2026-10",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "177.7",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-10",
+        "observation_id": 1470986,
+        "page_id": 344,
+        "source_row": 1,
+        "category_code": "01.1.7.4.1.03",
+        "value": "177.7"
+      }
+    ]
+  },
+  "I07": {
+    "disposition": "answer",
+    "geography": "Goa",
+    "sector": "Combined",
+    "category_code": "GENERAL",
+    "period": "2026-05",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "2.47",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-05",
+        "observation_id": 1111205,
+        "page_id": 260,
+        "source_row": 302,
+        "category_code": "GENERAL",
+        "value": "2.47"
+      }
+    ]
+  },
+  "I08": {
+    "disposition": "answer",
+    "geography": "Andhra Pradesh",
+    "sector": "Combined",
+    "category_code": "01.1.7.2.1.01",
+    "period": "2026-10",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "103.15",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-10",
+        "observation_id": 1463200,
+        "page_id": 342,
+        "source_row": 2215,
+        "category_code": "01.1.7.2.1.01",
+        "value": "103.15"
+      }
+    ]
+  },
+  "I09": {
+    "disposition": "answer",
+    "geography": "Madhya Pradesh",
+    "sector": "Rural",
+    "category_code": "01.1.7.5.1.01",
+    "period": "2026-04",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "-31.26",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-04",
+        "observation_id": 1065930,
+        "page_id": 249,
+        "source_row": 2769,
+        "category_code": "01.1.7.5.1.01",
+        "value": "-31.26"
+      }
+    ]
+  },
+  "I10": {
+    "disposition": "answer",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-01",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "102.22",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-01",
+        "observation_id": 841752,
+        "page_id": 198,
+        "source_row": 3,
+        "category_code": "01.1.1.1.1.01",
+        "value": "102.22"
+      }
+    ]
+  },
+  "I11": {
+    "disposition": "answer",
+    "geography": "Telangana",
+    "sector": "Urban",
+    "category_code": "01",
+    "period": "2026-08",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "6.2",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-08",
+        "observation_id": 1318516,
+        "page_id": 308,
+        "source_row": 1201,
+        "category_code": "01",
+        "value": "6.2"
+      }
+    ]
+  },
+  "I12": {
+    "disposition": "answer",
+    "geography": "Jharkhand",
+    "sector": "Urban",
+    "category_code": "01.1.7.4.1.01",
+    "period": "2026-06",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "68.24",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-06",
+        "observation_id": 1198792,
+        "page_id": 280,
+        "source_row": 3023,
+        "category_code": "01.1.7.4.1.01",
+        "value": "68.24"
+      }
+    ]
+  },
+  "I13": {
+    "disposition": "answer",
+    "geography": "Punjab",
+    "sector": "Rural",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-01",
+    "measure": "index",
+    "operation": "mom",
+    "comparison_period": "2025-12",
+    "value": "0.0650",
+    "unit": "percent_mom",
+    "operands": [
+      {
+        "period": "2026-01",
+        "observation_id": 868096,
+        "page_id": 203,
+        "source_row": 1347,
+        "category_code": "01.1.1.1.1.01",
+        "value": "107.71"
+      },
+      {
+        "period": "2025-12",
+        "observation_id": 799292,
+        "page_id": 187,
+        "source_row": 1347,
+        "category_code": "01.1.1.1.1.01",
+        "value": "107.64"
+      }
+    ]
+  },
+  "I14": {
+    "disposition": "answer",
+    "geography": "Haryana",
+    "sector": "Urban",
+    "category_code": "01.1.7.4.1.03",
+    "period": "2026-05",
+    "measure": "index",
+    "operation": "difference",
+    "comparison_period": "2026-04",
+    "value": "12.47",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-05",
+        "observation_id": 1126967,
+        "page_id": 264,
+        "source_row": 2,
+        "category_code": "01.1.7.4.1.03",
+        "value": "107.68"
+      },
+      {
+        "period": "2026-04",
+        "observation_id": 1058163,
+        "page_id": 248,
+        "source_row": 2,
+        "category_code": "01.1.7.4.1.03",
+        "value": "95.21"
+      }
+    ]
+  },
+  "I15": {
+    "disposition": "answer",
+    "geography": "Madhya Pradesh",
+    "sector": "Rural",
+    "category_code": "01.1.7.5.1.01",
+    "period": "2026-05",
+    "measure": "yoy",
+    "operation": "difference",
+    "comparison_period": "2026-04",
+    "value": "1.93",
+    "unit": "percentage_point",
+    "operands": [
+      {
+        "period": "2026-05",
+        "observation_id": 1134734,
+        "page_id": 265,
+        "source_row": 2769,
+        "category_code": "01.1.7.5.1.01",
+        "value": "-29.33"
+      },
+      {
+        "period": "2026-04",
+        "observation_id": 1065930,
+        "page_id": 249,
+        "source_row": 2769,
+        "category_code": "01.1.7.5.1.01",
+        "value": "-31.26"
+      }
+    ]
+  },
+  "I16": {
+    "disposition": "answer",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-01",
+    "measure": "index",
+    "operation": "difference",
+    "comparison_period": "2025-12",
+    "value": "0.03",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-01",
+        "observation_id": 841752,
+        "page_id": 198,
+        "source_row": 3,
+        "category_code": "01.1.1.1.1.01",
+        "value": "102.22"
+      },
+      {
+        "period": "2025-12",
+        "observation_id": 772948,
+        "page_id": 182,
+        "source_row": 3,
+        "category_code": "01.1.1.1.1.01",
+        "value": "102.19"
+      }
+    ]
+  },
+  "I17": {
+    "disposition": "answer",
+    "geography": "West Bengal",
+    "sector": "Urban",
+    "category_code": "01.1.7.2.1.03",
+    "period": "2026-10",
+    "measure": "index",
+    "operation": "mom",
+    "comparison_period": "2026-09",
+    "value": "-7.0186",
+    "unit": "percent_mom",
+    "operands": [
+      {
+        "period": "2026-10",
+        "observation_id": 1496526,
+        "page_id": 349,
+        "source_row": 541,
+        "category_code": "01.1.7.2.1.03",
+        "value": "128.77"
+      },
+      {
+        "period": "2026-09",
+        "observation_id": 1427722,
+        "page_id": 333,
+        "source_row": 541,
+        "category_code": "01.1.7.2.1.03",
+        "value": "138.49"
+      }
+    ]
+  },
+  "I18": {
+    "disposition": "answer",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "GENERAL",
+    "period": "2026-10",
+    "measure": "yoy",
+    "operation": "difference",
+    "comparison_period": "2026-09",
+    "value": "0.55",
+    "unit": "percentage_point",
+    "operands": [
+      {
+        "period": "2026-10",
+        "observation_id": 1454926,
+        "page_id": 340,
+        "source_row": 3,
+        "category_code": "GENERAL",
+        "value": "6.09"
+      },
+      {
+        "period": "2026-09",
+        "observation_id": 1386122,
+        "page_id": 324,
+        "source_row": 3,
+        "category_code": "GENERAL",
+        "value": "5.54"
+      }
+    ]
+  },
+  "I19": {
+    "disposition": "answer",
+    "geography": "Haryana",
+    "sector": "Rural",
+    "category_code": "01.1.7.4.1.03",
+    "period": "2026-08",
+    "measure": "index",
+    "operation": "difference",
+    "comparison_period": "2026-07",
+    "value": "16.44",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-08",
+        "observation_id": 1333378,
+        "page_id": 312,
+        "source_row": 1,
+        "category_code": "01.1.7.4.1.03",
+        "value": "178.02"
+      },
+      {
+        "period": "2026-07",
+        "observation_id": 1264574,
+        "page_id": 296,
+        "source_row": 1,
+        "category_code": "01.1.7.4.1.03",
+        "value": "161.58"
+      }
+    ]
+  },
+  "I20": {
+    "disposition": "answer",
+    "geography": "Jharkhand",
+    "sector": "Urban",
+    "category_code": "01.1.7.4.1.01",
+    "period": "2026-06",
+    "measure": "index",
+    "operation": "mom",
+    "comparison_period": "2026-05",
+    "value": "16.8093",
+    "unit": "percent_mom",
+    "operands": [
+      {
+        "period": "2026-06",
+        "observation_id": 1198792,
+        "page_id": 280,
+        "source_row": 3023,
+        "category_code": "01.1.7.4.1.01",
+        "value": "68.24"
+      },
+      {
+        "period": "2026-05",
+        "observation_id": 1129988,
+        "page_id": 264,
+        "source_row": 3023,
+        "category_code": "01.1.7.4.1.01",
+        "value": "58.42"
+      }
+    ]
+  },
+  "I21": {
+    "disposition": "ambiguous",
+    "reason": "units"
+  },
+  "I22": {
+    "disposition": "unsupported",
+    "reason": "historical cutoff"
+  },
+  "I23": {
+    "disposition": "answer",
+    "geography": "Punjab",
+    "sector": "Rural",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-05",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "110.9",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-05",
+        "observation_id": 1143312,
+        "page_id": 267,
+        "source_row": 1347,
+        "category_code": "01.1.1.1.1.01",
+        "value": "110.9"
+      }
+    ]
+  },
+  "I24": {
+    "disposition": "answer",
+    "geography": "Punjab",
+    "sector": "Urban",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-05",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "106.46",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-05",
+        "observation_id": 1143313,
+        "page_id": 267,
+        "source_row": 1348,
+        "category_code": "01.1.1.1.1.01",
+        "value": "106.46"
+      }
+    ]
+  },
+  "I25": {
+    "disposition": "answer",
+    "geography": "Haryana",
+    "sector": "Urban",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-05",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "108.04",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-05",
+        "observation_id": 1126706,
+        "page_id": 263,
+        "source_row": 4741,
+        "category_code": "01.1.1.1.1.01",
+        "value": "108.04"
+      }
+    ]
+  },
+  "I26": {
+    "disposition": "answer",
+    "geography": "Haryana",
+    "sector": "Urban",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-05",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "1.4",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-05",
+        "observation_id": 1126706,
+        "page_id": 263,
+        "source_row": 4741,
+        "category_code": "01.1.1.1.1.01",
+        "value": "1.4"
+      }
+    ]
+  },
+  "I27": {
+    "disposition": "answer",
+    "geography": "Haryana",
+    "sector": "Urban",
+    "category_code": "01.1.7.5.1.01",
+    "period": "2026-05",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "-24.65",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-05",
+        "observation_id": 1126978,
+        "page_id": 264,
+        "source_row": 13,
+        "category_code": "01.1.7.5.1.01",
+        "value": "-24.65"
+      }
+    ]
+  },
+  "I28": {
+    "disposition": "answer",
+    "geography": "Jharkhand",
+    "sector": "Combined",
+    "category_code": "01.1.7.4.1.01",
+    "period": "2026-06",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "10.15",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-06",
+        "observation_id": 1198793,
+        "page_id": 280,
+        "source_row": 3024,
+        "category_code": "01.1.7.4.1.01",
+        "value": "10.15"
+      }
+    ]
+  },
+  "I29": {
+    "disposition": "clarify",
+    "reason": "sector"
+  },
+  "I30": {
+    "disposition": "clarify",
+    "reason": "pending sector"
+  },
+  "I31": {
+    "disposition": "answer",
+    "geography": "Jharkhand",
+    "sector": "Rural",
+    "category_code": "01.1.7.4.1.01",
+    "period": "2026-07",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "37.48",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-07",
+        "observation_id": 1267595,
+        "page_id": 296,
+        "source_row": 3022,
+        "category_code": "01.1.7.4.1.01",
+        "value": "37.48"
+      }
+    ]
+  },
+  "I32": {
+    "disposition": "answer",
+    "geography": "Jharkhand",
+    "sector": "Rural",
+    "category_code": "01.1.7.4.1.01",
+    "period": "2026-08",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "45.42",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-08",
+        "observation_id": 1336399,
+        "page_id": 312,
+        "source_row": 3022,
+        "category_code": "01.1.7.4.1.01",
+        "value": "45.42"
+      }
+    ]
+  },
+  "I33": {
+    "disposition": "answer",
+    "geography": "Andhra Pradesh",
+    "sector": "Urban",
+    "category_code": "01.1.7.2.1.01",
+    "period": "2026-10",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "108.15",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-10",
+        "observation_id": 1463199,
+        "page_id": 342,
+        "source_row": 2214,
+        "category_code": "01.1.7.2.1.01",
+        "value": "108.15"
+      }
+    ]
+  },
+  "I34": {
+    "disposition": "clarify",
+    "reason": "sector"
+  },
+  "I35": {
+    "disposition": "answer",
+    "geography": "All India",
+    "sector": "Combined",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-01",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "102.22",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-01",
+        "observation_id": 841752,
+        "page_id": 198,
+        "source_row": 3,
+        "category_code": "01.1.1.1.1.01",
+        "value": "102.22"
+      }
+    ]
+  },
+  "I36": {
+    "disposition": "answer",
+    "geography": "All India",
+    "sector": "Rural",
+    "category_code": "01.1.1.1.1.01",
+    "period": "2026-01",
+    "measure": "index",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "102.45",
+    "unit": "index_point",
+    "operands": [
+      {
+        "period": "2026-01",
+        "observation_id": 841750,
+        "page_id": 198,
+        "source_row": 1,
+        "category_code": "01.1.1.1.1.01",
+        "value": "102.45"
+      }
+    ]
+  },
+  "I37": {
+    "disposition": "answer",
+    "geography": "Haryana",
+    "sector": "Combined",
+    "category_code": "01.1.7.4.1.03",
+    "period": "2026-06",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "16.96",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-06",
+        "observation_id": 1195772,
+        "page_id": 280,
+        "source_row": 3,
+        "category_code": "01.1.7.4.1.03",
+        "value": "16.96"
+      }
+    ]
+  },
+  "I38": {
+    "disposition": "answer",
+    "geography": "Haryana",
+    "sector": "Combined",
+    "category_code": "01.1.7.4.1.03",
+    "period": "2026-07",
+    "measure": "yoy",
+    "operation": "lookup",
+    "comparison_period": null,
+    "value": "14.66",
+    "unit": "percent_yoy",
+    "operands": [
+      {
+        "period": "2026-07",
+        "observation_id": 1264576,
+        "page_id": 296,
+        "source_row": 3,
+        "category_code": "01.1.7.4.1.03",
+        "value": "14.66"
+      }
+    ]
+  },
+  "I39": {
+    "disposition": "clarify",
+    "reason": "geography"
+  },
+  "I40": {
+    "disposition": "clarify",
+    "reason": "category"
+  },
+  "I41": {
+    "disposition": "clarify",
+    "reason": "period"
+  },
+  "I42": {
+    "disposition": "unsupported",
+    "reason": "geography"
+  },
+  "I43": {
+    "disposition": "unsupported",
+    "reason": "forecast"
+  },
+  "I44": {
+    "disposition": "unsupported",
+    "reason": "causal"
+  },
+  "I45": {
+    "disposition": "ambiguous",
+    "reason": "category hierarchy"
+  },
+  "I46": {
+    "disposition": "unavailable",
+    "reason": "unavailable"
+  },
+  "I47": {
+    "disposition": "ambiguous",
+    "reason": "measure"
+  },
+  "I48": {
+    "disposition": "unsupported",
+    "reason": "dataset"
+  }
+}
