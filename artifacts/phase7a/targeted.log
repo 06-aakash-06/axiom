@@ -1,0 +1,305 @@
+.FFFFFEFFF..EFFFFFF.FFEEEE.F.FF..F....
+======================================================================
+ERROR: test_independent_binding_and_render (test_factual_phase6b.Factual.test_independent_binding_and_render)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 90, in test_independent_binding_and_render
+    request = resolve(q, Intent(**payload))
+  File "src/axiom/factual.py", line 298, in resolve
+    return reconcile(question, intent, previous, previous_result)[0]
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/axiom/factual.py", line 282, in reconcile
+    raise SemanticError(issues, evidence, origins, reasons)
+src.axiom.factual.SemanticError: Specify a supported CPI geography and population scope.
+
+======================================================================
+ERROR: test_boundary_rejects_valid_data_in_wrong_conversational_scope (test_factual_phase6b1.Reconciliation.test_boundary_rejects_valid_data_in_wrong_conversational_scope)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 179, in test_boundary_rejects_valid_data_in_wrong_conversational_scope
+    request, _, _ = reconcile("MoM potato CPI in urban Gujarat in January 2026", candidate)
+                    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/axiom/factual.py", line 282, in reconcile
+    raise SemanticError(issues, evidence, origins, reasons)
+src.axiom.factual.SemanticError: Specify a supported CPI geography and population scope.
+
+======================================================================
+ERROR: test_malformed_proposals_leave_no_claims_or_old_scope_fallback (test_factual_phase6b1.Reconciliation.test_malformed_proposals_leave_no_claims_or_old_scope_fallback) (response='not JSON')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 167, in test_malformed_proposals_leave_no_claims_or_old_scope_fallback
+    self.assertEqual(session.scope.sector, "Combined")
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'sector'
+
+======================================================================
+ERROR: test_malformed_proposals_leave_no_claims_or_old_scope_fallback (test_factual_phase6b1.Reconciliation.test_malformed_proposals_leave_no_claims_or_old_scope_fallback) (response='null')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 167, in test_malformed_proposals_leave_no_claims_or_old_scope_fallback
+    self.assertEqual(session.scope.sector, "Combined")
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'sector'
+
+======================================================================
+ERROR: test_malformed_proposals_leave_no_claims_or_old_scope_fallback (test_factual_phase6b1.Reconciliation.test_malformed_proposals_leave_no_claims_or_old_scope_fallback) (response='[]')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 167, in test_malformed_proposals_leave_no_claims_or_old_scope_fallback
+    self.assertEqual(session.scope.sector, "Combined")
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'sector'
+
+======================================================================
+ERROR: test_malformed_proposals_leave_no_claims_or_old_scope_fallback (test_factual_phase6b1.Reconciliation.test_malformed_proposals_leave_no_claims_or_old_scope_fallback) (response='{"operation":"lookup"}')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 167, in test_malformed_proposals_leave_no_claims_or_old_scope_fallback
+    self.assertEqual(session.scope.sector, "Combined")
+                     ^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'NoneType' object has no attribute 'sector'
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What was onion inflation in Tamil Nadu in October 2026?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 41, in test_conversation_and_isolation
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": "yoy", "geography": "Tamil Nadu", "sector": null, "category": "onion", "period": "October 2026", "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': 'yoy', 'geography': 'Tamil Nadu', 'sector': None, 'category': 'onion', 'period': 'October 2026', 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [], 'origins': {'geography': 'explicit', 'sector': 'defaulted', 'category': 'explicit', 'edition': 'defaulted', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['tamil nadu'], 'category': ['onion'], 'measure': ['inflation'], 'period': ['october 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 0.00033487495966255665}]}
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='How has it changed since September?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 41, in test_conversation_and_isolation
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Do you want an index-point difference or a percentage change?', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "difference", "measure": null, "geography": null, "sector": null, "category": null, "period": null, "comparison_period": "September", "edition": null}', 'seconds': 0, 'intent': {'operation': 'difference', 'measure': None, 'geography': None, 'sector': None, 'category': None, 'period': None, 'comparison_period': 'September', 'edition': None}}, {'stage': 'reconciliation', 'corrections': [], 'origins': {'category': 'inherited_pending', 'measure': 'inherited_pending', 'period': 'inherited_pending', 'geography': 'defaulted', 'sector': 'defaulted', 'edition': 'defaulted', 'comparison_period': 'derived', 'operation': 'defaulted'}, 'evidence': {'comparison_period': ['september']}, 'unresolved': [{'field': 'operation', 'message': 'Do you want an index-point difference or a percentage change?', 'status': 'clarification_required'}, {'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 0.00012612505815923214}]}
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What about Kerala?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 41, in test_conversation_and_isolation
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'The previous request is still unresolved. Do you want an index-point difference or a percentage change? Say ‘never mind’ to return to the last verified scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": null, "geography": "Kerala", "sector": null, "category": null, "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': None, 'geography': 'Kerala', 'sector': None, 'category': None, 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [], 'origins': {'category': 'inherited_pending', 'measure': 'inherited_pending', 'period': 'inherited_pending', 'geography': 'explicit', 'sector': 'defaulted', 'edition': 'defaulted', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['kerala']}, 'unresolved': [{'field': 'operation', 'message': 'Do you want an index-point difference or a percentage change?', 'status': 'clarification_required'}], 'seconds': 9.183399379253387e-05}]}
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What was the onion CPI index instead?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 41, in test_conversation_and_isolation
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'The previous request is still unresolved. Do you want an index-point difference or a percentage change? Say ‘never mind’ to return to the last verified scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": "index", "geography": null, "sector": null, "category": "onion", "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': 'index', 'geography': None, 'sector': None, 'category': 'onion', 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [], 'origins': {'category': 'explicit', 'measure': 'explicit', 'period': 'inherited_pending', 'geography': 'inherited_pending', 'sector': 'defaulted', 'edition': 'defaulted', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'category': ['onion'], 'measure': ['index']}, 'unresolved': [{'field': 'operation', 'message': 'Do you want an index-point difference or a percentage change?', 'status': 'clarification_required'}], 'seconds': 7.558299694210291e-05}]}
+
+======================================================================
+FAIL: test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) (question='What about brinjal?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 41, in test_conversation_and_isolation
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'The previous request is still unresolved. Do you want an index-point difference or a percentage change? Say ‘never mind’ to return to the last verified scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": null, "geography": null, "sector": null, "category": "brinjal", "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': None, 'geography': None, 'sector': None, 'category': 'brinjal', 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [], 'origins': {'category': 'explicit', 'measure': 'inherited_pending', 'period': 'inherited_pending', 'geography': 'inherited_pending', 'sector': 'defaulted', 'edition': 'defaulted', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'category': ['brinjal']}, 'unresolved': [{'field': 'operation', 'message': 'Do you want an index-point difference or a percentage change?', 'status': 'clarification_required'}], 'seconds': 8.587492629885674e-05}]}
+
+======================================================================
+FAIL: test_monthly (test_factual_phase6b.Factual.test_monthly)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 79, in test_monthly
+    self.assertEqual(response["status"], "answered", response)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "mom", "measure": "index", "geography": null, "sector": null, "category": null, "period": "October 2026", "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'mom', 'measure': 'index', 'geography': None, 'sector': None, 'category': None, 'period': 'October 2026', 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [], 'origins': {'geography': 'explicit', 'sector': 'defaulted', 'category': 'explicit', 'edition': 'defaulted', 'operation': 'explicit', 'measure': 'derived', 'period': 'explicit', 'comparison_period': 'derived'}, 'evidence': {'geography': ['kerala'], 'category': ['onion'], 'operation': ['month-on-month'], 'measure': ['month-on-month'], 'period': ['october 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 0.00010466703679412603}]}
+
+======================================================================
+FAIL: test_question_constraints_reconcile_conflicting_model (test_factual_phase6b.Factual.test_question_constraints_reconcile_conflicting_model) (question='What was onion inflation in Kerala in October 2026?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 105, in test_question_constraints_reconcile_conflicting_model
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": "yoy", "geography": "Tamil Nadu", "sector": null, "category": null, "period": "October 2026", "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': 'yoy', 'geography': 'Tamil Nadu', 'sector': None, 'category': None, 'period': 'October 2026', 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'geography', 'reason': 'discarded_nonliteral_span', 'proposal': 'Tamil Nadu'}], 'origins': {'geography': 'explicit', 'sector': 'defaulted', 'category': 'explicit', 'edition': 'defaulted', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['kerala'], 'category': ['onion'], 'measure': ['inflation'], 'period': ['october 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 9.891693480312824e-05}]}
+
+======================================================================
+FAIL: test_question_constraints_reconcile_conflicting_model (test_factual_phase6b.Factual.test_question_constraints_reconcile_conflicting_model) (question='What was onion CPI index in Kerala in October 2026?')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 105, in test_question_constraints_reconcile_conflicting_model
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": "yoy", "geography": null, "sector": null, "category": null, "period": "October 2026", "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': 'yoy', 'geography': None, 'sector': None, 'category': None, 'period': 'October 2026', 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'measure', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'yoy'}], 'origins': {'geography': 'explicit', 'sector': 'defaulted', 'category': 'explicit', 'edition': 'defaulted', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['kerala'], 'category': ['onion'], 'measure': ['index'], 'period': ['october 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 9.341700933873653e-05}]}
+
+======================================================================
+FAIL: test_clear_follow_up_survives_model_clarification (test_factual_phase6b1.Reconciliation.test_clear_follow_up_survives_model_clarification)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 65, in test_clear_follow_up_survives_model_clarification
+    self.assertEqual(override["status"], "answered", override)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'The previous request is still unresolved. Specify a supported CPI geography and population scope. Say ‘never mind’ to return to the last verified scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "clarify", "measure": "yoy", "geography": null, "sector": "Urban", "category": null, "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'clarify', 'measure': 'yoy', 'geography': None, 'sector': 'Urban', 'category': None, 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [], 'origins': {'sector': 'explicit', 'category': 'inherited_pending', 'measure': 'inherited_pending', 'period': 'inherited_pending', 'geography': 'defaulted', 'edition': 'defaulted', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'sector': ['urban']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 0.00011491600889712572}]}
+
+======================================================================
+FAIL: test_comparison_contract_and_calendar_boundary (test_factual_phase6b1.Reconciliation.test_comparison_contract_and_calendar_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 45, in test_comparison_contract_and_calendar_boundary
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "difference", "measure": "yoy", "geography": null, "sector": null, "category": null, "period": null, "comparison_period": "December 2025", "edition": null}', 'seconds': 0, 'intent': {'operation': 'difference', 'measure': 'yoy', 'geography': None, 'sector': None, 'category': None, 'period': None, 'comparison_period': 'December 2025', 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'comparison_period', 'reason': 'discarded_nonliteral_span', 'proposal': 'December 2025'}, {'field': 'operation', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'difference'}, {'field': 'measure', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'yoy'}], 'origins': {'geography': 'explicit', 'sector': 'explicit', 'category': 'explicit', 'edition': 'defaulted', 'operation': 'explicit', 'measure': 'derived', 'period': 'explicit', 'comparison_period': 'derived'}, 'evidence': {'geography': ['gujarat'], 'sector': ['urban'], 'category': ['potato'], 'operation': ['mom'], 'measure': ['mom'], 'period': ['january 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 0.0001360839232802391}]}
+
+======================================================================
+FAIL: test_dimensions_aliases_and_nonliteral_defaults (test_factual_phase6b1.Reconciliation.test_dimensions_aliases_and_nonliteral_defaults) (question='Published onion inflation in rural Odisha in July 2026')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 36, in test_dimensions_aliases_and_nonliteral_defaults
+    self.assertEqual(output["status"], "answered", output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": "index", "geography": "rural", "sector": "Combined", "category": null, "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': 'index', 'geography': 'rural', 'sector': 'Combined', 'category': None, 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'geography', 'reason': 'resolved_in_catalogue_dimension', 'proposal': 'rural'}, {'field': 'sector', 'reason': 'discarded_nonliteral_span', 'proposal': 'Combined'}, {'field': 'measure', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'index'}], 'origins': {'geography': 'explicit', 'sector': 'explicit', 'category': 'explicit', 'edition': 'defaulted', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['odisha'], 'sector': ['rural'], 'category': ['onion'], 'measure': ['inflation'], 'period': ['july 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 0.00017058290541172028}]}
+
+======================================================================
+FAIL: test_dimensions_aliases_and_nonliteral_defaults (test_factual_phase6b1.Reconciliation.test_dimensions_aliases_and_nonliteral_defaults) (question='Annual CPI rate for aubergines in Maharashtra in October 2026')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 36, in test_dimensions_aliases_and_nonliteral_defaults
+    self.assertEqual(output["status"], "answered", output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": "yoy", "geography": null, "sector": "Combined", "category": "eggplants", "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': 'yoy', 'geography': None, 'sector': 'Combined', 'category': 'eggplants', 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'sector', 'reason': 'discarded_nonliteral_span', 'proposal': 'Combined'}, {'field': 'category', 'reason': 'discarded_nonliteral_span', 'proposal': 'eggplants'}], 'origins': {'geography': 'explicit', 'sector': 'defaulted', 'category': 'explicit', 'edition': 'defaulted', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['maharashtra'], 'category': ['aubergines'], 'measure': ['annual cpi rate'], 'period': ['october 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 0.00024795904755592346}]}
+
+======================================================================
+FAIL: test_dimensions_aliases_and_nonliteral_defaults (test_factual_phase6b1.Reconciliation.test_dimensions_aliases_and_nonliteral_defaults) (question='Eggplant inflation in Kerala in October 2026')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 36, in test_dimensions_aliases_and_nonliteral_defaults
+    self.assertEqual(output["status"], "answered", output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": "index", "geography": null, "sector": null, "category": null, "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': 'index', 'geography': None, 'sector': None, 'category': None, 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'measure', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'index'}], 'origins': {'geography': 'explicit', 'sector': 'defaulted', 'category': 'explicit', 'edition': 'defaulted', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['kerala'], 'category': ['eggplant'], 'measure': ['inflation'], 'period': ['october 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 9.362504351884127e-05}]}
+
+======================================================================
+FAIL: test_dimensions_aliases_and_nonliteral_defaults (test_factual_phase6b1.Reconciliation.test_dimensions_aliases_and_nonliteral_defaults) (question='Transport inflation across India in August 2026')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 36, in test_dimensions_aliases_and_nonliteral_defaults
+    self.assertEqual(output["status"], "answered", output)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": "yoy", "geography": null, "sector": null, "category": "headline", "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': 'yoy', 'geography': None, 'sector': None, 'category': 'headline', 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'category', 'reason': 'discarded_nonliteral_span', 'proposal': 'headline'}], 'origins': {'geography': 'explicit', 'sector': 'defaulted', 'category': 'explicit', 'edition': 'defaulted', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['india'], 'category': ['transport'], 'measure': ['inflation'], 'period': ['august 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 0.00013220799155533314}]}
+
+======================================================================
+FAIL: test_independent_question_cancel_reset_and_isolation (test_factual_phase6b1.Reconciliation.test_independent_question_cancel_reset_and_isolation)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 118, in test_independent_question_cancel_reset_and_isolation
+    self.assertEqual(independent["status"], "answered", independent)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "lookup", "measure": "yoy", "geography": null, "sector": null, "category": null, "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'lookup', 'measure': 'yoy', 'geography': None, 'sector': None, 'category': None, 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'measure', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'yoy'}], 'origins': {'geography': 'explicit', 'sector': 'explicit', 'category': 'explicit', 'edition': 'defaulted', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['karnataka'], 'sector': ['combined'], 'category': ['tomato'], 'measure': ['index'], 'period': ['march 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 0.00011312495917081833}]}
+
+======================================================================
+FAIL: test_known_override_survives_failed_retrieval (test_factual_phase6b1.Reconciliation.test_known_override_survives_failed_retrieval)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 97, in test_known_override_survives_failed_retrieval
+    self.assertEqual(rejected["status"], "unavailable")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'unavailable'
+- clarification_required
++ unavailable
+
+
+======================================================================
+FAIL: test_pending_override_blocks_then_recovers_without_losing_evidence (test_factual_phase6b1.Reconciliation.test_pending_override_blocks_then_recovers_without_losing_evidence)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 79, in test_pending_override_blocks_then_recovers_without_losing_evidence
+    self.assertEqual(self.turn("Urban rice index in Assam in August 2026", session)["status"], "answered")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+
+
+======================================================================
+FAIL: test_ambiguous_operation_clarifies_before_retrieval_and_resolves (test_factual_phase6b2.TargetedHardening.test_ambiguous_operation_clarifies_before_retrieval_and_resolves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b2.py", line 78, in test_ambiguous_operation_clarifies_before_retrieval_and_resolves
+    self.assertEqual(resolved["status"], "answered", resolved)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'The previous request is still unresolved. Specify a supported CPI geography and population scope. Say ‘never mind’ to return to the last verified scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "clarify", "measure": "yoy", "geography": null, "sector": null, "category": null, "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'clarify', 'measure': 'yoy', 'geography': None, 'sector': None, 'category': None, 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'operation', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'clarify'}, {'field': 'measure', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'yoy'}], 'origins': {'category': 'inherited_pending', 'measure': 'explicit', 'period': 'inherited_pending', 'comparison_period': 'inherited_pending', 'geography': 'defaulted', 'sector': 'defaulted', 'edition': 'defaulted', 'operation': 'explicit'}, 'evidence': {'measure': ['index'], 'operation': ['index points']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 5.2165938541293144e-05}]}
+
+======================================================================
+FAIL: test_edition_binding_distinguishes_as_issued_observations (test_factual_phase6b2.TargetedHardening.test_edition_binding_distinguishes_as_issued_observations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b2.py", line 129, in test_edition_binding_distinguishes_as_issued_observations
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "clarify", "measure": "yoy", "geography": null, "sector": null, "category": null, "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'clarify', 'measure': 'yoy', 'geography': None, 'sector': None, 'category': None, 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [], 'origins': {'geography': 'explicit', 'sector': 'defaulted', 'category': 'explicit', 'edition': 'explicit', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['all india'], 'category': ['headline'], 'edition': ['final'], 'measure': ['inflation'], 'period': ['september 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 9.537499863654375e-05}]}
+
+======================================================================
+FAIL: test_reference_overrides_and_pending_category_safety (test_factual_phase6b2.TargetedHardening.test_reference_overrides_and_pending_category_safety)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b2.py", line 109, in test_reference_overrides_and_pending_category_safety
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "clarify", "measure": "yoy", "geography": null, "sector": null, "category": "same series", "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'clarify', 'measure': 'yoy', 'geography': None, 'sector': None, 'category': 'same series', 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'category', 'reason': 'discarded_nonliteral_span', 'proposal': 'same series'}], 'origins': {'geography': 'explicit', 'sector': 'inherited', 'category': 'inherited', 'period': 'inherited', 'measure': 'inherited', 'edition': 'inherited', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['haryana']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 8.862500544637442e-05}]}
+
+----------------------------------------------------------------------
+Ran 27 tests in 1.761s
+
+FAILED (failures=20, errors=6)

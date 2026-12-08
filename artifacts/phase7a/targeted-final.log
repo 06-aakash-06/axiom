@@ -1,0 +1,51 @@
+..E......E........FF.......
+======================================================================
+ERROR: test_independent_binding_and_render (test_factual_phase6b.Factual.test_independent_binding_and_render)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b.py", line 90, in test_independent_binding_and_render
+    request = resolve(q, Intent(**payload))
+  File "src/axiom/factual.py", line 298, in resolve
+    return reconcile(question, intent, previous, previous_result)[0]
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "src/axiom/factual.py", line 282, in reconcile
+    raise SemanticError(issues, evidence, origins, reasons)
+src.axiom.factual.SemanticError: Specify a supported CPI geography and population scope.
+
+======================================================================
+ERROR: test_comparison_contract_and_calendar_boundary (test_factual_phase6b1.Reconciliation.test_comparison_contract_and_calendar_boundary)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b1.py", line 56, in test_comparison_contract_and_calendar_boundary
+    self.assertEqual((rates["status"], rates["answer"]["unit"]), ("answered", "percentage_point"))
+                                       ~~~~~~~~~~~~~~~^^^^^^^^
+TypeError: string indices must be integers, not 'str'
+
+======================================================================
+FAIL: test_ambiguous_operation_clarifies_before_retrieval_and_resolves (test_factual_phase6b2.TargetedHardening.test_ambiguous_operation_clarifies_before_retrieval_and_resolves)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b2.py", line 78, in test_ambiguous_operation_clarifies_before_retrieval_and_resolves
+    self.assertEqual(resolved["status"], "answered", resolved)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'The previous request is still unresolved. Specify a supported CPI geography and population scope. Say ‘never mind’ to return to the last verified scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "clarify", "measure": "yoy", "geography": null, "sector": null, "category": null, "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'clarify', 'measure': 'yoy', 'geography': None, 'sector': None, 'category': None, 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [{'field': 'operation', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'clarify'}, {'field': 'measure', 'reason': 'used_explicit_statistical_semantics', 'proposal': 'yoy'}], 'origins': {'category': 'inherited_pending', 'measure': 'explicit', 'period': 'inherited_pending', 'comparison_period': 'inherited_pending', 'geography': 'defaulted', 'sector': 'defaulted', 'edition': 'defaulted', 'operation': 'explicit'}, 'evidence': {'measure': ['index'], 'operation': ['index points']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 5.366699770092964e-05}]}
+
+======================================================================
+FAIL: test_edition_binding_distinguishes_as_issued_observations (test_factual_phase6b2.TargetedHardening.test_edition_binding_distinguishes_as_issued_observations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_factual_phase6b2.py", line 129, in test_edition_binding_distinguishes_as_issued_observations
+    self.assertEqual(result["status"], "answered", result)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'clarification_required' != 'answered'
+- clarification_required
++ answered
+ : {'status': 'clarification_required', 'answer': 'Specify a supported CPI geography and population scope.', 'claims': [], 'trace': [{'stage': 'proposal', 'response': '{"operation": "clarify", "measure": "yoy", "geography": null, "sector": null, "category": null, "period": null, "comparison_period": null, "edition": null}', 'seconds': 0, 'intent': {'operation': 'clarify', 'measure': 'yoy', 'geography': None, 'sector': None, 'category': None, 'period': None, 'comparison_period': None, 'edition': None}}, {'stage': 'reconciliation', 'corrections': [], 'origins': {'geography': 'explicit', 'sector': 'defaulted', 'category': 'explicit', 'edition': 'explicit', 'measure': 'explicit', 'period': 'explicit', 'operation': 'defaulted', 'comparison_period': 'absent'}, 'evidence': {'geography': ['all india'], 'category': ['headline'], 'edition': ['final'], 'measure': ['inflation'], 'period': ['september 2026']}, 'unresolved': [{'field': 'geography', 'message': 'Specify a supported CPI geography and population scope.', 'status': 'clarification_required'}], 'seconds': 8.716597221791744e-05}]}
+
+----------------------------------------------------------------------
+Ran 27 tests in 2.632s
+
+FAILED (failures=2, errors=2)

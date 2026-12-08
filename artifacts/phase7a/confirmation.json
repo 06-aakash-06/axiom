@@ -1,0 +1,6 @@
+[
+  {"question":"CPI index for Rice PDS in Assam (Rural) in September 2026?", "scope":{"geography":"Assam","sector":"Rural","category":"01.1.1.1.1.11","period":"2026-09","measure":"index"}},
+  {"question":"CPI index for Rice in Assam (Rural) in September 2026?", "scope":{"geography":"Assam","sector":"Rural","category":"01.1.1.1.1.01","period":"2026-09","measure":"index"}},
+  {"question":"CPI index for Rice in Assam (Tea Estate Workers) in September 2026?", "scope":null},
+  {"question":"CPI index for Rice in Punjab Canal Command in September 2026?", "scope":null}
+]
