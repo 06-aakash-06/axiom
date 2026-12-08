@@ -175,7 +175,8 @@ class AgentInvestigations(unittest.TestCase):
                 return super().retrieve(request)
 
         result = investigate(target(), provider=compare_native(), source_factory=MissingCapture)
-        self.assertEqual(result["status"], "supported_findings")
+        self.assertEqual(result["status"], "partial_findings")
+        self.assertIn("mechanical_comparators", result["completeness"]["missing_obligations"])
         self.assertIn("complementary", result["gaps"])
         self.assertTrue(any("DES capture" in " ".join(messages) for messages in result["gaps"].values()))
 

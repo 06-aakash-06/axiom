@@ -10,13 +10,47 @@ from urllib.parse import parse_qs, urlsplit
 
 from src.axiom.impact import ClaimStore, impact
 from src.axiom.factual import Session, run
+from src.axiom.investigation_agent import confirm, encode, stage_question
+from src.axiom.investigation_contracts import InvestigationSession
 from src.axiom.platform import DEMO
 from src.axiom.registry import DEFAULT, Registry
 
-VIEWS={"/":"Ask Axiom","/discovery":"Discovery laboratory","/registry":"Knowledge registry","/impact":"Impact analysis"}
+VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/registry":"Knowledge registry","/impact":"Impact analysis"}
+
+
+
+INVESTIGATION_EXAMPLE = ("Explain Tomato CPI annual inflation in Kerala (Rural) from "
+                         "2026-09 to 2026-10 with qualified context.")
+
+
+def investigation_view(parameters, session):
+    form = ('<form method="post"><label for="scope">Scoped CPI question</label>'
+            f'<input id="scope" name="scope" maxlength="500" placeholder="{INVESTIGATION_EXAMPLE}">'
+            '<button>Preview scope</button></form>'
+            '<form method="post"><button name="reset" value="1">Reset investigation</button></form>')
+    if "reset" in parameters:
+        session.reset()
+    elif "scope" in parameters:
+        stage_question(session, parameters["scope"][0][:500])
+    elif "confirm" in parameters:
+        confirm(session, parameters["confirm"][0])
+    if session.pending:
+        pending = session.pending
+        if pending.token:
+            form += ('<form method="post"><p>Review the proposed scope below before running.</p>'
+                     f'<button name="confirm" value="{escape(pending.token)}">Confirm and run</button></form>')
+        return form, {"status": "confirmation_required" if pending.request else "clarification_required",
+                      "scope": pending.request, "issues": pending.issues}
+    if session.current:
+        result = session.current
+        return form, {key: result[key] for key in (
+            "status", "request", "completeness", "findings", "hypotheses", "sources", "termination")}
+    return form, {"example": INVESTIGATION_EXAMPLE}
 
 
 def view(path,parameters,registry,session=None):
+    if path=="/investigation":
+        return investigation_view(parameters, session if session is not None else InvestigationSession())
     if path=="/":
         question=parameters.get("q",[""])[0]
         form='<form><label for="q">Statistical question</label><input id="q" name="q" maxlength="500" value="'+escape(question)+'"><button>Investigate</button></form>'
@@ -45,7 +79,7 @@ def view(path,parameters,registry,session=None):
 def page(path,params,registry,session=None):
     form,result=view(path,params,registry,session)
     nav=" ".join(f'<a href="{url}">{title}</a>' for url,title in VIEWS.items())
-    content=escape(json.dumps(result,ensure_ascii=False,indent=2))
+    content=escape(json.dumps(result,ensure_ascii=False,indent=2,default=encode))
     if path=="/" and "answer" in result:
         answer=result["answer"]
         summary=escape(answer if isinstance(answer,str) else json.dumps(answer,ensure_ascii=False,indent=2))
@@ -69,6 +103,23 @@ def make_server(registry,port=0):
     sessions={}
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
+            self.render()
+
+        def do_POST(self):
+            if self.path != "/investigation":
+                self.send_error(404)
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 4096:
+                    raise ValueError("Invalid form length.")
+                form = parse_qs(self.rfile.read(length).decode(), keep_blank_values=True)
+            except ValueError:
+                self.send_error(400)
+                return
+            self.render(form)
+
+        def render(self, form=None):
             url=urlsplit(self.path)
             if url.path not in VIEWS:
                 self.send_error(404)
@@ -81,8 +132,12 @@ def make_server(registry,port=0):
                 if key not in sessions:
                     if len(sessions)>=128:
                         sessions.pop(next(iter(sessions)))
-                    sessions[key]=Session()
-                body=page(url.path,parse_qs(url.query),registry,sessions[key]).encode()
+                    sessions[key]=(Session(), InvestigationSession())
+                factual, investigation = sessions[key]
+                if url.path == "/investigation":
+                    body = page(url.path, form or {}, registry, investigation).encode()
+                else:
+                    body = page(url.path, parse_qs(url.query), registry, factual).encode()
             except (OSError,ValueError,KeyError) as error:
                 self.send_error(422,explain=str(error))
                 return

@@ -17,8 +17,16 @@ from src.axiom.investigation_contracts import (
     Budget, InvestigationRequest, InvestigationSession, Objective, Purpose, parse_request, resolve_native,
 )
 from src.axiom.investigation_tools import AvailableSources, InvestigationTools
+from src.axiom.investigation_verification import assess_completeness, verify_result
 from src.axiom.semantic_evidence import AnnualChange, ComparatorResult, ObservedRelationship
 from src.discovery.model import MODELS, Ollama, ProposalProvider
+
+
+# Each rule checks a descriptive implication of a proposed edge.
+DIRECTIONAL_IMPLICATIONS = {
+    ("wpi", "concept:crude_petroleum", "ppac"):
+        "Rising national crude WPI accompanies a rise in the qualified local pump series.",
+}
 
 
 PLANS = ("discover_scope", "establish_movement", "test_context", "check_comparators",
@@ -169,7 +177,7 @@ def prompt(tools, remaining, error):
         "level series, or compare for both index levels, then relate the verified results. "
         "For mechanisms, inspect qualified context and consider decomposition for annual CPI. "
         "If a tool fails, use available scope, results and gaps to revise your strategy. "
-        "When the primary actions offer only report tN, select a verified headline if present. "
+        "When the primary actions offer only report actions, select a verified headline if present. "
         "Use parallel=[] and put other relevant verified result IDs in findings. Report the headline, "
         "relevant mathematical results and selected contextual results. "
         "If no relevant evidence can be published, use first=abstain with empty arrays. "
@@ -269,7 +277,7 @@ def preferred_findings(tools):
 
 def bind_findings(tools, references):
     verified = publishable(tools)
-    if any(ref not in verified for ref in references):
+    if any(ref not in verified or not verify_result(tools, verified[ref]) for ref in references):
         raise QueryError("Findings must reference successful verified publishable tool results.")
     findings = {name: [] for name in ("headline", "mathematical", "contextual", "relationships")}
     sources = {}
@@ -278,7 +286,8 @@ def bind_findings(tools, references):
         kind, body, observations = render_finding(call.result)
         if kind == "native":
             kind = "headline" if observations[0].series == tools.target else "contextual"
-        findings[kind].append({"result_id": ref, **body, "observation_ids": [row.id for row in observations]})
+        findings[kind].append({"result_id": ref, "verification": "scope_and_operands_replayed", **body,
+                               "observation_ids": [row.id for row in observations]})
         sources.update((row.id, observation_record(row)) for row in observations)
     return findings, tuple(sources.values())
 
@@ -294,19 +303,19 @@ def assess_hypotheses(tools, references):
         record = {"id": edge.id, "proposal": edge.rationale, "status": "insufficient_mechanism_evidence",
                   "remaining_evidence": hypothesis.missing_evidence, "limitations": edge.limitations,
                   "result_ids": []}
-        # The graph already constrained the path and geographical authority.
-        # Compare only a descriptive contemporaneous implication of its native
-        # upstream crude and downstream pump series, never the wider mechanism.
-        if edge.subject == "concept:crude_petroleum":
-            upstream = [c for s, c in comparisons.items() if s.dataset == "wpi" and s.concept == "crude_petroleum"]
+        for (upstream_dataset, subject, downstream_dataset), implication in DIRECTIONAL_IMPLICATIONS.items():
+            if edge.subject != subject:
+                continue
+            upstream = [c for s, c in comparisons.items()
+                        if s.dataset == upstream_dataset and "concept:" + s.concept == subject]
             downstream = [c for s, c in comparisons.items()
-                          if s.dataset == "ppac" and "concept:" + s.concept == edge.object]
+                          if s.dataset == downstream_dataset and "concept:" + s.concept == edge.object]
             if len(upstream) == len(downstream) == 1:
                 a, b = upstream[0], downstream[0]
                 if a.result.value > 0:
                     record["status"] = ("consistent_with_simple_contemporaneous_implication"
                                         if b.result.value > 0 else "simple_contemporaneous_increase_unsupported")
-                    record["implication"] = "Rising national crude WPI accompanies a rise in the qualified local pump series."
+                    record["implication"] = implication
                     record["result_ids"] = [a.id, b.id]
         assessments.append(record)
     if tools.request.mechanism:
@@ -378,13 +387,19 @@ def investigate(request: InvestigationRequest, *, provider: ProposalProvider | N
     model_references = tuple(references)
     if termination in {"model_finished", "round_budget", "tool_budget", "no_progress", "model_unavailable"}:
         references = list(dict.fromkeys((*references, *preferred_findings(tools))))[:12]
+    verified = publishable(tools)
+    rejected = [ref for ref in references if ref not in verified or not verify_result(tools, verified[ref])]
+    references = [ref for ref in references if ref not in rejected]
     findings, sources = bind_findings(tools, references)
+    gaps = tools.gaps()
+    if rejected:
+        gaps.update({ref: ["Result failed investigation scope or operand verification."] for ref in rejected})
+    completeness = assess_completeness(request, findings, tools.discovery, gaps, termination)
     hypotheses = assess_hypotheses(tools, references)
     result = {
-        "status": ("bounded_abstention" if not sources else
-                   "supported_findings" if findings["headline"] and termination == "model_finished" else "partial_findings"),
+        "status": completeness["status"], "run_id": tools.run_id, "completeness": completeness,
         "request": request, "validated_target": tools.target, "findings": findings,
-        "hypotheses": hypotheses, "gaps": tools.gaps(), "sources": sources,
+        "hypotheses": hypotheses, "gaps": gaps, "sources": sources,
         "limitations": [
             "Complementary comparisons retain native construct, scope, frequency and publication metadata.",
             "Observed directions and mechanical index effects do not identify economic causes.",
@@ -494,7 +509,7 @@ def main():
                 file.write(rendered)
         else:
             print(rendered, end="")
-        return 0 if result["status"] != "bounded_abstention" else 3
+        return 3 if result["status"] in {"bounded_abstention", "execution_failure"} else 0
     except (QueryError, OSError, ValueError, EOFError) as error:
         print(json.dumps({"status": "error", "message": str(error)}))
         return 2

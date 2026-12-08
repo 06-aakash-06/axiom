@@ -5,6 +5,7 @@ from itertools import combinations
 from subprocess import SubprocessError
 from threading import local
 from time import perf_counter_ns
+from secrets import token_hex
 
 from src.axiom.data import QueryError, shift
 from src.axiom.dataset_qualification import Status, qualify
@@ -72,12 +73,24 @@ class InvestigationTools:
         self.movements = {}
         self.local = local()
         self.started = perf_counter_ns()
+        self.run_id = token_hex(6)
         self._record("resolve", (), lambda: (self.target, "native_identity"))
+
+    def call_id(self, index):
+        return f"t{index}-{self.run_id}"
+
+    @property
+    def graph_query(self):
+        r = self.request
+        return GraphQuery(
+            r.target, (r.baseline, r.target.period), max_depth=8 if r.target.dataset == "cpi" else 0,
+            comparators=r.target.dataset == "cpi", vintage=r.vintage, start=r.concept,
+        )
 
     def _record(self, action, dependencies, execute):
         if len(self.trace) >= self.budget.tools:
             raise QueryError("Tool budget exhausted.")
-        call = self._execute(f"t{len(self.trace)}", action, dependencies, execute)
+        call = self._execute(self.call_id(len(self.trace)), action, dependencies, execute)
         self.trace.append(call)
         return call
 
@@ -94,10 +107,7 @@ class InvestigationTools:
     def _discover(self):
         r = self.request
         self.graph = CatalogueGraph(r.target, self.data)
-        self.discovery = self.graph.query(GraphQuery(
-            r.target, (r.baseline, r.target.period), max_depth=8 if r.target.dataset == "cpi" else 0,
-            comparators=r.target.dataset == "cpi", vintage=r.vintage, start=r.concept,
-        ))
+        self.discovery = self.graph.query(self.graph_query)
         return self.discovery, "qualified"
 
     def candidates(self):
@@ -146,7 +156,8 @@ class InvestigationTools:
             self.local.data = self.source_factory()
         source = self.local.data
         observation = source.retrieve(native)
-        if not source.verify(native, observation):
+        if (observation.series != source.series(native) or observation.period != native.period
+                or observation.observed != observation.expected or not source.verify(native, observation)):
             raise QueryError("The observation failed source verification.")
         return observation, "source_replayed"
 
@@ -159,7 +170,7 @@ class InvestigationTools:
             raise QueryError("Tool budget cannot accommodate the verified observation dependencies.")
         futures = []
         for i, native in enumerate(requests):
-            identity = f"t{len(self.trace) + i}"
+            identity = self.call_id(len(self.trace) + i)
             futures.append((native, executor.submit(
                 self._execute, identity, f"retrieve {series_id(native)} {native.period}",
                 (self.history["discover"].id,), lambda native=native: self._source(native),
@@ -273,7 +284,7 @@ class InvestigationTools:
 
     @staticmethod
     def _relation_action(left, right):
-        return "relate " + " ".join(sorted((left, right), key=lambda id_: int(id_[1:])))
+        return "relate " + " ".join(sorted((left, right), key=lambda id_: int(id_.split("-", 1)[0][1:])))
 
     def execute(self, actions, executor: ThreadPoolExecutor):
         if (not isinstance(actions, list) or not 1 <= len(actions) <= self.budget.batch
@@ -290,7 +301,7 @@ class InvestigationTools:
             if len(self.trace) >= self.budget.tools:
                 break
             if action == "discover":
-                self.history[action] = self._record(action, ("t0",), self._discover)
+                self.history[action] = self._record(action, (self.call_id(0),), self._discover)
             elif action == "gaps":
                 dependencies = tuple(c.id for c in self.trace)
                 self.history[action] = self._record(action, dependencies, lambda: (self.gaps(), "scoped_gaps"))
@@ -308,7 +319,7 @@ class InvestigationTools:
                 except TOOL_ERRORS as error:
                     def invalid():
                         raise QueryError(str(error))
-                    deps = (self.history["discover"].id,) if "discover" in self.history else ("t0",)
+                    deps = (self.history["discover"].id,) if "discover" in self.history else (self.call_id(0),)
                     self.history[action] = self._record(action, deps, invalid)
         if not prepared:
             return
