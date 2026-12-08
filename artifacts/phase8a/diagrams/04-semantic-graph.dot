@@ -1,0 +1,38 @@
+digraph SemanticEvidence {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.24", ranksep="0.34",
+         fontname="Helvetica", fontsize=17, label="Semantic graph and evidence qualification", labelloc=t];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+        color="#42617c", fillcolor="#f3f7fb", margin="0.12,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#42617c", arrowsize=0.7];
+
+  cpi [label="CPI category\nTransport", fillcolor="#e6f1fb"];
+  concept [label="Economic concept\ntransport"];
+  cpi_series [label="Native CPI series\nTamil Nadu · Combined"];
+  wpi [label="WPI series\nAll India · Crude Petroleum"];
+  ppac [label="PPAC series\nChennai · Petrol / Diesel"];
+  des [label="Kerala DES series\nBrinjal · INR/kg"];
+  hypothesis [label="Mechanism hypothesis\nwith missing obligations", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+  query [label="Typed graph query\nperiods + evidence purpose"];
+  traversal [label="Deterministic scoped traversal\nstructural + accepted mappings"];
+  candidate [label="Candidate native request"];
+  qualify [label="Qualification\nmeasure · geography · unit\nfrequency · coverage · vintage"];
+  reject [label="Rejected / unknown /\ninsufficient coverage", fillcolor="#fff0ee", color="#a55348"];
+  source [label="Frozen source adapter\nvalue + hash + locator"];
+  verify [label="Replay exact observation\nand calculation"];
+  result [label="Qualified result handle\nwith native construct retained", fillcolor="#e8f5eb"];
+
+  cpi -> concept [label="measured concept"];
+  cpi_series -> cpi [label="measures"];
+  wpi -> concept [label="curated context; different stage", color="#60826d"];
+  ppac -> concept [label="curated context; city scope", color="#60826d"];
+  des -> concept [label="curated context; grade retained", color="#60826d"];
+  concept -> hypothesis [style=dashed, label="proposed pathway"];
+  query -> traversal;
+  cpi -> traversal [label="target"];
+  concept -> traversal [style=dashed, label="hypothesis edges are optional"];
+  traversal -> candidate;
+  candidate -> qualify;
+  qualify -> reject [label="fails policy / coverage"];
+  qualify -> source [label="eligible only"];
+  source -> verify -> result;
+}

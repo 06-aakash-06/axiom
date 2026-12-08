@@ -1,0 +1,38 @@
+digraph AxiomArchitecture {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.28", ranksep="0.38",
+         fontname="Helvetica", fontsize=18, label="Axiom — current implemented architecture", labelloc=t];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+        color="#42617c", fillcolor="#f3f7fb", margin="0.12,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#42617c", arrowsize=0.7];
+
+  user [label="User question", fillcolor="#e6f1fb"];
+  factual_model [label="Local Ollama\nQwen proposal", fillcolor="#fff3d6"];
+  factual [label="Factual route\nreconcile scope → typed Plan", fillcolor="#eaf4ff"];
+  investigation [label="Investigation route\npreview → confirm typed scope", fillcolor="#eaf4ff"];
+  agent [label="Bounded tool loop\nmodel selects offered actions", fillcolor="#fff3d6"];
+  ontology [label="Scoped semantic graph\nand candidate qualification"];
+  adapters [label="Native adapters\nCPI · WPI · PPAC · Kerala DES", fillcolor="#e8f5eb"];
+  store [label="Frozen evidence\nSQLite · source captures · hashes", fillcolor="#e8f5eb"];
+  verify [label="Deterministic checks\nsource · operands · units · claims", fillcolor="#e8f5eb"];
+  answer [label="Verified answer or\nexplicit gap / abstention", fillcolor="#e6f1fb"];
+  rules [label="Versioned rule registry\nhuman approve / reject / restore", fillcolor="#f3f7fb"];
+  research [label="Phase 2–3 rule discovery\nresearch and evaluation only", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+  platform [label="Larger AI-first platform\nproposed integration", style="rounded,dashed,filled", color="#7a7a7a", fillcolor="#fafafa"];
+
+  user -> factual_model [label="factual question"];
+  factual_model -> factual [label="structured JSON"];
+  user -> investigation [label="investigation question"];
+  investigation -> agent [label="confirmed request"];
+  agent -> ontology [label="candidate discovery"];
+  agent -> factual_model [label="bounded action proposal"];
+  factual -> adapters [label="exact native CPI request"];
+  ontology -> adapters [label="qualified typed requests"];
+  adapters -> store [label="retrieve and bind source"];
+  store -> verify [label="observations + provenance"];
+  factual -> verify [label="claim and calculation"];
+  agent -> verify [label="selected result handles"];
+  verify -> answer;
+  rules -> verify [label="approved operation version"];
+  research -> rules [label="proposal; human decision required", style=dashed];
+  answer -> platform [label="evidence service", style=dashed];
+}

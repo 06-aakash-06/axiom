@@ -1,0 +1,28 @@
+digraph RuleGovernance {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.24", ranksep="0.34",
+         fontname="Helvetica", fontsize=17, label="Bounded rule discovery and human governance", labelloc=t];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+        color="#42617c", fillcolor="#f3f7fb", margin="0.12,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#42617c", arrowsize=0.7];
+
+  data [label="Frozen observations\n+ labels + methodology", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+  grammar [label="Finite typed expression\ngrammar and candidates", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+  search [label="Symbolic search\nscore development rows", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+  counter [label="Counterexample-guided\nrefinement", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+  scope [label="Applicability, precision\nand invariant checks", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+  heldout [label="Locked evaluation\n+ independent source checks", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+  proposal [label="Research candidate\nnot an active runtime rule", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+  rule_spec [label="Manually staged typed\nrule specification"];
+  review [label="Human owner review\napprove / reject / restore", fillcolor="#e6f1fb"];
+  ledger [label="Append-only local\nreview ledger"];
+  runtime [label="Deterministic runtime\nactive rule + exact inputs"];
+  verifier [label="Source and calculation\nreplay before claim", fillcolor="#e8f5eb"];
+  claim [label="Verified claim"];
+  novel [label="Novel economic law\ndiscovery claim", style="rounded,dashed,filled", color="#a55348", fillcolor="#fff0ee"];
+
+  data -> grammar -> search -> counter -> scope -> heldout -> proposal [style=dashed];
+  counter -> search [label="counterexample", color="#957b39", style=dashed];
+  rule_spec -> review -> ledger -> runtime -> verifier -> claim;
+  proposal -> review [style=dashed, label="manual transfer + review; not automatic"];
+  heldout -> novel [style=dashed, label="not established"];
+}

@@ -1,0 +1,32 @@
+digraph AgenticInvestigation {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.24", ranksep="0.34",
+         fontname="Helvetica", fontsize=17, label="Bounded agentic investigation — model choice inside deterministic control", labelloc=t];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+        color="#42617c", fillcolor="#f3f7fb", margin="0.12,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#42617c", arrowsize=0.7];
+
+  question [label="Investigation question"];
+  stage [label="Resolve native target\nand show preview"];
+  confirm [label="User confirms\ncurrent scoped request", fillcolor="#e6f1fb"];
+  discover [label="Deterministic graph discovery\nqualified candidate + gaps"];
+  menu [label="Orchestrator builds\nallowed typed action menu"];
+  model [label="Local model selects\nfirst + parallel actions", fillcolor="#fff3d6"];
+  obligations [label="Deterministic mandatory\nobjective obligations", fillcolor="#e8f5eb"];
+  schedule [label="Validate actions\nresolve dependencies + budgets"];
+  execute [label="Fetch / compare / annual\ndecompose / relate / verify"];
+  parallel [label="Parallelize independent\nreads; deduplicate requests", fillcolor="#e8f5eb"];
+  results [label="Source-replayed results\nrun-scoped handles"];
+  replan [label="Model sees verified results\nand may replan", fillcolor="#fff3d6"];
+  bind [label="Bind selected handles\nreverify claims"];
+  complete [label="Deterministic objective\ncompleteness + evidence gaps", fillcolor="#e8f5eb"];
+  end [label="Supported / partial /\nunresolved / abstain", fillcolor="#e6f1fb"];
+
+  question -> stage -> confirm -> discover -> menu -> model -> schedule -> execute;
+  discover -> obligations -> complete;
+  obligations -> schedule [label="hard constraints"];
+  execute -> parallel -> results -> replan;
+  replan -> menu [label="next bounded round"];
+  replan -> bind [label="finish / budget / abstain"];
+  results -> bind [label="eligible handles"];
+  bind -> complete -> end;
+}

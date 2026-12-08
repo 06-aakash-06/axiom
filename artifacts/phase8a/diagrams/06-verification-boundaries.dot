@@ -1,0 +1,31 @@
+digraph VerificationBoundaries {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.24", ranksep="0.34",
+         fontname="Helvetica", fontsize=17, label="Verification boundaries from intent to answer", labelloc=t];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+        color="#42617c", fillcolor="#f3f7fb", margin="0.12,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#42617c", arrowsize=0.7];
+
+  question [label="Question"];
+  intent [label="Question → request\nliteral spans · scope guard\nperiod roles · pending fields"];
+  plan [label="Request → plan\ntyped dimensions · operation\nmeasure · unit · direction"];
+  evidence [label="Plan → evidence\nnative adapter · hash · status\nperiod coverage · source locator"];
+  calc [label="Evidence → calculation\nexact operands · arithmetic\ncompleteness · native identity"];
+  claim [label="Calculation → claim\nrule/version · result handle\nsource and operand replay"];
+  display [label="Claim → displayed factual answer\nrendered value · unit · scope"];
+  bind [label="Findings → objective\nselected handles · obligations\nmissing evidence · partial status"];
+  objective [label="Deterministic objective\ncompleteness assessment", fillcolor="#e8f5eb"];
+  answer [label="Verified factual answer", fillcolor="#e8f5eb"];
+  findings [label="Supported / partial /\nunresolved investigation", fillcolor="#e6f1fb"];
+  fail [label="Clarify / reject / abstain\nno unsupported number", fillcolor="#fff0ee", color="#a55348"];
+  risk [label="Residual common-mode risk\nshared vocabulary, adapters\nand source interpretation", style="rounded,dashed,filled", color="#957b39", fillcolor="#fff8e7"];
+
+  question -> intent -> plan -> evidence -> calc -> claim;
+  claim -> display -> answer;
+  claim -> bind -> objective -> findings;
+  intent -> fail [style=dashed, label="scope or intent unresolved"];
+  evidence -> fail [style=dashed, label="missing / incompatible"];
+  calc -> fail [style=dashed, label="replay mismatch"];
+  objective -> fail [style=dashed, label="incomplete evidence"];
+  risk -> intent [style=dashed, arrowhead=none];
+  risk -> evidence [style=dashed, arrowhead=none];
+}

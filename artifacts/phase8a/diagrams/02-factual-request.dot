@@ -1,0 +1,30 @@
+digraph FactualRequest {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.24", ranksep="0.34",
+         fontname="Helvetica", fontsize=17, label="Factual CPI request — deterministic verification path", labelloc=t];
+  node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=10,
+        color="#42617c", fillcolor="#f3f7fb", margin="0.12,0.08"];
+  edge [fontname="Helvetica", fontsize=9, color="#42617c", arrowsize=0.7];
+
+  q [label="User question"];
+  model [label="Local model\nstructured intent proposal", fillcolor="#fff3d6"];
+  bind [label="Parse original spans\nresolve catalogue + context"];
+  scope [label="Check explicit scope,\nmeasure, dates, direction"];
+  reject [label="Clarification / unsupported\nno retrieval, no claim", fillcolor="#fff0ee", color="#a55348"];
+  plan [label="Typed CPI Request + Plan"];
+  retrieve [label="Read pinned CPI row(s)\nfrom frozen source"];
+  replay [label="Replay source, operands,\nrule and calculation"];
+  render [label="Render and validate\nvalue + unit + scope"];
+  answer [label="Verified answer", fillcolor="#e8f5eb"];
+
+  q -> model;
+  model -> bind [label="JSON proposal"];
+  bind -> scope;
+  scope -> reject [label="unresolved / unsupported"];
+  scope -> plan [label="all required fields resolved"];
+  plan -> retrieve;
+  retrieve -> replay;
+  replay -> reject [label="missing / mismatch"];
+  replay -> render [label="verified evidence"];
+  render -> reject [label="display mismatch"];
+  render -> answer [label="checks pass"];
+}
