@@ -1,0 +1,5 @@
+The initial manifest runner wrote two records before stopping at delhi-housing.
+Frozen target geography: Delhi. Typed CPI catalogue geography: NCT of Delhi.
+src.axiom.data.QueryError: Dataset, commodity, geography, population, frequency or unit is unsupported.
+The exception occurred at resolve_native -> FrozenDatasets.series before the first model call.
+The initial housing request was left unchanged and was not retried.

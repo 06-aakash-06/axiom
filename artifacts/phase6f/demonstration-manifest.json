@@ -1,0 +1,42 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "model_revision": "845dbda0ea48",
+  "budget": {
+    "rounds": 7,
+    "tools": 80,
+    "workers": 4,
+    "batch": 6
+  },
+  "scoring": "Compare exact scope, expected coverage, satisfied and missing obligations, and expected status. No independent acceptance claim.",
+  "cases": [
+    {
+      "id": "nct-delhi-housing",
+      "classification": "exposed_phase6f_development",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "04",
+          "geography": "NCT of Delhi",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Urban"
+        },
+        "baseline": "2026-09",
+        "objective": "explain_movement",
+        "purpose": "native_statistical_evidence"
+      },
+      "expected": [
+        "cpi:04",
+        "decomposition"
+      ],
+      "obligations": [
+        "scoped_discovery",
+        "native_movement",
+        "mechanical_comparators"
+      ],
+      "missing": [],
+      "status": "supported_findings"
+    }
+  ],
+  "protocol": "One additional exposed demonstration using the canonical typed catalogue geography. Frozen before inference."
+}

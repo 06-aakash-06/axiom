@@ -1,0 +1,131 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "model_revision": "845dbda0ea48",
+  "budget": {
+    "rounds": 7,
+    "tools": 80,
+    "workers": 4,
+    "batch": 6
+  },
+  "scoring": "Compare exact scope, expected coverage, satisfied and missing obligations, and expected status. No independent acceptance claim.",
+  "cases": [
+    {
+      "id": "tamil-nadu-transport",
+      "classification": "exposed_phase6d",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "07",
+          "geography": "Tamil Nadu",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "baseline": "2026-09",
+        "objective": "investigate_mechanism",
+        "purpose": "qualified_context",
+        "mechanism": "National crude prices, local pump prices and passenger transport"
+      },
+      "expected": [
+        "decomposition",
+        "wpi:1204010001",
+        "ppac:petrol",
+        "ppac:diesel",
+        "cpi:07.3"
+      ],
+      "obligations": [
+        "scoped_discovery",
+        "native_movement",
+        "mechanical_comparators"
+      ],
+      "missing": [
+        "mechanism_identification"
+      ],
+      "status": "insufficient_mechanism_evidence"
+    },
+    {
+      "id": "kerala-brinjal",
+      "classification": "exposed_phase6d",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.2.1.03",
+          "geography": "Kerala",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "baseline": "2026-09",
+        "objective": "investigate_divergence",
+        "purpose": "qualified_context",
+        "mechanism": null
+      },
+      "expected": [
+        "directional_divergence",
+        "kerala_des:4501"
+      ],
+      "obligations": [
+        "scoped_discovery",
+        "native_movement",
+        "qualified_comparison"
+      ],
+      "missing": [],
+      "status": "supported_findings"
+    },
+    {
+      "id": "delhi-housing",
+      "classification": "exposed_phase6f_development",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "04",
+          "geography": "Delhi",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Urban"
+        },
+        "baseline": "2026-09",
+        "objective": "explain_movement",
+        "purpose": "native_statistical_evidence"
+      },
+      "expected": [
+        "cpi:04",
+        "decomposition"
+      ],
+      "obligations": [
+        "scoped_discovery",
+        "native_movement",
+        "mechanical_comparators"
+      ],
+      "missing": [],
+      "status": "supported_findings"
+    },
+    {
+      "id": "maharashtra-clothing-missing",
+      "classification": "exposed_phase6f_development",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "03",
+          "geography": "Maharashtra",
+          "period": "2025-10",
+          "unit": "percent_yoy",
+          "population": "Urban"
+        },
+        "baseline": "2025-09",
+        "objective": "identify_evidence_requirements",
+        "purpose": "native_statistical_evidence"
+      },
+      "expected": [
+        "no_complement"
+      ],
+      "obligations": [
+        "scoped_discovery",
+        "evidence_requirements"
+      ],
+      "missing": [],
+      "status": "supported_findings"
+    }
+  ],
+  "protocol": "Same Phase 6E proposal scheduling policy. Scoped claim identifiers and objective-level acceptance. Each case executes once."
+}

@@ -4,6 +4,10 @@ Data discovery for an evidence-aware statistical intelligence platform. The snap
 
 For the integrated platform, start with the [Phase 4 walkthrough](docs/design_review_demo.md) and [evaluation](docs/phase4/04_end_to_end_evaluation.md). For the original data discovery, start with the [discovery summary](docs/10_discovery_summary.md), [data inventory](docs/02_data_inventory.md), [quality report](docs/04_data_quality_report.md) and [51 evaluation questions](docs/benchmark.jsonl).
 
+## December 9 design review
+
+Start with the [Phase 6F technical handover](artifacts/phase6f/handover.md) and the [demonstration runbook](artifacts/phase6f/demo.md). The existing local interface includes a scoped CPI investigation view with explicit confirmation, verified findings, and outstanding evidence obligations. The independent factual acceptance gate remains failed at 13/17 supported correctness.
+
 ## Reproduce
 
 Use Python 3.13.11 and Poppler's `pdftotext` (tested with 25.06.0). Run commands from the project root. The acquired raw and processed data already exist in this workspace.

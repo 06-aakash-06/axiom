@@ -1,0 +1,25 @@
+{
+  "status": "answered",
+  "answer": {
+    "value": "6.09",
+    "unit": "percent_yoy",
+    "scope": {
+      "operation": "fact",
+      "period": "2026-10",
+      "geography": "All India",
+      "sector": "Combined",
+      "category": "GENERAL",
+      "measure": "yoy",
+      "series": "Current",
+      "comparison_period": null,
+      "base_year": 2024,
+      "unit": "percent_yoy"
+    },
+    "comparison_period": null
+  },
+  "verification": {
+    "verified": true,
+    "source_operands": 1,
+    "verification_mode": "publisher_passthrough"
+  }
+}
