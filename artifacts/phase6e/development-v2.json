@@ -1,0 +1,216 @@
+{
+  "model": "qwen2.5:7b-instruct-q4_K_M",
+  "model_revision": "845dbda0ea48",
+  "budget": {
+    "rounds": 7,
+    "tools": 80,
+    "workers": 4,
+    "batch": 6
+  },
+  "scoring": "Exact target and native headline for every case; listed coverage criteria apply to published findings or explicit discovery gaps. No retries or independent acceptance claim.",
+  "cases": [
+    {
+      "id": "tamil-nadu-transport",
+      "classification": "exposed_phase6d",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "07",
+          "geography": "Tamil Nadu",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "baseline": "2026-09",
+        "objective": "investigate_mechanism",
+        "purpose": "qualified_context",
+        "mechanism": "National crude prices, local pump prices and passenger transport"
+      },
+      "expected": [
+        "decomposition",
+        "wpi:1204010001",
+        "ppac:petrol",
+        "ppac:diesel",
+        "cpi:07.3"
+      ]
+    },
+    {
+      "id": "kerala-onion",
+      "classification": "exposed_phase6d",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.4.1.01",
+          "geography": "Kerala",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "baseline": "2026-09",
+        "objective": "explain_movement",
+        "purpose": "qualified_context",
+        "mechanism": null
+      },
+      "expected": [
+        "decomposition",
+        "kerala_des:4500",
+        "kerala_des:4487",
+        "wpi:1101020103"
+      ]
+    },
+    {
+      "id": "kerala-brinjal",
+      "classification": "exposed_phase6d",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.2.1.03",
+          "geography": "Kerala",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "baseline": "2026-09",
+        "objective": "investigate_divergence",
+        "purpose": "qualified_context",
+        "mechanism": null
+      },
+      "expected": [
+        "directional_divergence",
+        "kerala_des:4501"
+      ]
+    },
+    {
+      "id": "all-india-onion",
+      "classification": "exposed_phase6d",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.4.1.01",
+          "geography": "All India",
+          "period": "2026-10",
+          "unit": "index_point",
+          "population": "Combined"
+        },
+        "baseline": "2026-09",
+        "objective": "investigate_divergence",
+        "purpose": "qualified_context",
+        "mechanism": null
+      },
+      "expected": [
+        "directional_divergence",
+        "wpi:1101020103",
+        "reject:kerala_des"
+      ]
+    },
+    {
+      "id": "maharashtra-clothing",
+      "classification": "development_catalogue_generalisation",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "03",
+          "geography": "Maharashtra",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Urban"
+        },
+        "baseline": "2026-09",
+        "objective": "explain_movement",
+        "purpose": "native_statistical_evidence",
+        "mechanism": null
+      },
+      "expected": [
+        "decomposition",
+        "no_complement"
+      ]
+    },
+    {
+      "id": "rajasthan-furnishings",
+      "classification": "development_catalogue_generalisation",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "05",
+          "geography": "Rajasthan",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Rural"
+        },
+        "baseline": "2026-09",
+        "objective": "investigate_mechanism",
+        "purpose": "qualified_context",
+        "mechanism": "Imported input costs"
+      },
+      "expected": [
+        "no_complement"
+      ]
+    },
+    {
+      "id": "west-bengal-tomato",
+      "classification": "development_catalogue_generalisation",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.2.1.01",
+          "geography": "West Bengal",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "baseline": "2026-09",
+        "objective": "investigate_mechanism",
+        "purpose": "qualified_context",
+        "mechanism": "Local vegetable supply"
+      },
+      "expected": [
+        "reject:kerala_des",
+        "no_complement"
+      ]
+    },
+    {
+      "id": "kerala-tomato",
+      "classification": "development_catalogue_generalisation",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.2.1.01",
+          "geography": "Kerala",
+          "period": "2026-10",
+          "unit": "index_point",
+          "population": "Rural"
+        },
+        "baseline": "2026-09",
+        "objective": "compare_qualified_series",
+        "purpose": "qualified_context",
+        "mechanism": null
+      },
+      "expected": [
+        "kerala_des:4513"
+      ]
+    },
+    {
+      "id": "maharashtra-petrol",
+      "classification": "development_catalogue_generalisation",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "07.2.2.2.1.01",
+          "geography": "Maharashtra",
+          "period": "2026-10",
+          "unit": "index_point",
+          "population": "Urban"
+        },
+        "baseline": "2026-09",
+        "objective": "compare_qualified_series",
+        "purpose": "qualified_context",
+        "mechanism": null
+      },
+      "expected": [
+        "ppac:petrol",
+        "reject:ppac"
+      ]
+    }
+  ],
+  "protocol": "Required first action and required primary result ID. Same cases and budgets as v1. All v2 runs are exposed development re-evaluations after observing v1 schema failures."
+}

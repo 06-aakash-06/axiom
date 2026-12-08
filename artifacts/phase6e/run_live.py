@@ -92,10 +92,11 @@ def metrics(result, case):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="New JSONL file, never overwritten.")
+    parser.add_argument("--manifest", default="development.json", choices=("development.json", "development-v2.json"))
     args = parser.parse_args()
-    manifest_bytes = (HERE / "development.json").read_bytes()
+    manifest_bytes = (HERE / args.manifest).read_bytes()
     digest = sha256(manifest_bytes).hexdigest()
-    if digest != (HERE / "development.sha256").read_text().split()[0]:
+    if digest != (HERE / args.manifest).with_suffix(".sha256").read_text().split()[0]:
         raise ValueError("Development manifest SHA-256 mismatch.")
     manifest = json.loads(manifest_bytes)
     budget = Budget(**manifest["budget"])

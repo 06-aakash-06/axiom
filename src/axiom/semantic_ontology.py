@@ -310,8 +310,8 @@ def seed_ontology(datasets=None, *, scoped_target: Request | None = None):
         cities = CITY_PARENT
     node(geography_id("All India", "national"), Kind.GEOGRAPHY, "All India", granularity="national")
     for place, level, parent, parent_level in (
-            *((state, "state", "All India", "national") for state in states),
-            *((city, "city", state, "state") for city, state in cities.items())):
+            *((city, "city", state, "state") for city, state in cities.items()),
+            *((state, "state", "All India", "national") for state in states)):
         node(geography_id(place, level), Kind.GEOGRAPHY, place, granularity=level)
         edge(geography_id(place, level), Relation.LOCATED_IN, geography_id(parent, parent_level),
              "Geographic containment.", limitations=("No statistical roll-up or substitution.",))
@@ -397,7 +397,6 @@ def seed_ontology(datasets=None, *, scoped_target: Request | None = None):
             bind(Request("ppac", key, city, anchor, "INR/litre"), concept(key))
             if scoped_target is not None:
                 bind(Request("ppac", key, city, anchor + "-01", "INR/litre", "daily"), concept(key))
-
 
     tn = geography_id("Tamil Nadu", "state")
     for key in ("petrol", "diesel"):

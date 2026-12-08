@@ -23,16 +23,24 @@ from src.discovery.model import MODELS, Ollama, ProposalProvider
 
 PLANS = ("discover_scope", "establish_movement", "test_context", "check_comparators",
          "examine_divergence", "inspect_gaps", "finish", "abstain")
-SCHEMA = {
-    "type": "object",
-    "properties": {
-        "plan": {"type": "string", "enum": list(PLANS)},
-        "calls": {"type": "array", "maxItems": 6, "items": {"type": "string"}},
-        "findings": {"type": "array", "maxItems": 12, "items": {"type": "string"}},
-    },
-    "required": ["plan", "calls", "findings"],
-    "additionalProperties": False,
-}
+def schema(tools):
+    available = tools.actions()[:90]
+    findings = publishable(tools)
+    choices = (["discover"] if tools.discovery is None and "discover" in available
+               else [*available, *(f"report {ref}" for ref in findings), "abstain"])
+    return {
+        "type": "object",
+        "properties": {
+            "plan": {"type": "string", "enum": list(PLANS)},
+            "first": {"type": "string", "enum": choices},
+            "parallel": {"type": "array", "maxItems": tools.budget.batch - 1,
+                         "items": {"type": "string", "enum": available or ["gaps"]}},
+            "findings": {"type": "array", "maxItems": 12,
+                         "items": {"type": "string", "enum": list(findings) or ["no_findings"]}},
+        },
+        "required": ["plan", "first", "parallel", "findings"],
+        "additionalProperties": False,
+    }
 
 
 def encode(value):
@@ -73,43 +81,57 @@ def prompt(tools, remaining, error):
     context = {
         "scope": {**asdict(r), "label": tools.target.label}, "rounds_remaining": remaining,
         "candidates": candidates, "available_actions": tools.actions()[:90], "prior_results": attempts,
-        "gaps": tools.gaps(), "last_error": error,
+        "gaps": {key: messages[:2] for key, messages in tools.gaps().items()
+                 if not key.startswith("c") or key in {"complementary", "constraints"}},
+        "last_error": error,
     }
     return (
-        "Plan one round of an official economic investigation. Return JSON with plan, calls, findings. "
-        "Use discover first to resolve qualified candidates. Choose up to six exact action strings from "
-        "available_actions, with findings empty. Independent selections in one batch can run in parallel. "
-        "compare returns a native movement (percentage-point difference for published annual rates, relative "
-        "change for levels). annual compares annual rates over the window (derived for levels). decompose "
-        "tests the mechanical prior-year comparator explanation. relate compares two completed movements "
-        "of the same family, preserving market and geographic differences. For divergence involving a "
-        "published annual rate use annual for each side and then relate. For mechanisms, inspect relevant "
-        "qualified context and consider decompose for CPI annual changes. Choose relevant candidates based on "
-        "subject, geography and measure. Establish a native headline where possible. If a tool fails, change "
-        "strategy using the verified results and gaps. Finish with calls empty and findings containing only "
-        "the completed verified result IDs tN to report. If no publishable evidence exists, abstain with both "
-        "arrays empty. Include the most useful verified IDs, including relevant context and comparator effects. "
-        "Do not produce numerical, causal or forecasting prose. "
+        "You plan one round of an official economic investigation. The JSON fields are plan, first, "
+        "parallel, findings. first names one exact action. Use discover before making calculations. "
+        "When multiple complementary series and the native movement are relevant, put their independent "
+        "actions together in first and parallel, up to six total. Use an empty findings array when calling tools. "
+        "For example: first=compare c0, parallel=[compare c2, decompose c8]. "
+        "In this example the candidate IDs are illustrative; select from available_actions in the supplied context. "
+        "compare gives a percentage-point difference for published annual rates and relative movement for levels. "
+        "annual gives the change between annual rates, derived when the source provides levels. "
+        "decompose calculates the mechanical current and prior-year index effects on CPI annual rates. "
+        "relate describes alignment or divergence between two completed movements of the same family. "
+        "For a divergence objective, use annual for both a published annual headline and a complementary "
+        "level series, or compare for both index levels, then relate the verified results. "
+        "For mechanisms, inspect qualified context and consider decomposition for annual CPI. "
+        "If a tool fails, use available scope, results and gaps to revise your strategy. "
+        "Reserve the final round for first=report tN, where tN is the strongest verified headline result. "
+        "Use parallel=[] and put other relevant verified result IDs in findings. Report the headline, "
+        "relevant mathematical results and selected contextual results. "
+        "If no relevant evidence can be published, use first=abstain with empty arrays. "
+        "No numerical, causal or forecasting prose. Context: "
         + json.dumps(context, separators=(",", ":"))
     )
 
 
 def proposal(raw, batch):
     obj = json.loads(raw)
-    if not isinstance(obj, dict) or set(obj) != set(SCHEMA["required"]) or obj["plan"] not in PLANS:
+    if (not isinstance(obj, dict) or set(obj) != {"plan", "first", "parallel", "findings"}
+            or obj["plan"] not in PLANS or not isinstance(obj["first"], str)
+            or not obj["first"] or len(obj["first"]) > 80):
         raise QueryError("Model returned an invalid structured proposal.")
-    calls, findings = (obj[key] for key in ("calls", "findings"))
-    for values, limit in ((calls, batch), (findings, 12)):
+    extra, findings = (obj[key] for key in ("parallel", "findings"))
+    for values, limit in ((extra, batch - 1), (findings, 12)):
         if (not isinstance(values, list) or len(values) > limit
                 or any(not isinstance(item, str) or not item or len(item) > 80 for item in values)):
             raise QueryError("Model returned invalid tool or finding references.")
-    if obj["plan"] == "finish" and not calls and findings:
-        return obj
-    if obj["plan"] == "abstain" and not calls and not findings:
-        return obj
-    if obj["plan"] in PLANS[:-2] and calls and not findings:
-        return obj
-    raise QueryError("Select tools for a planning round or findings for a terminal round.")
+    first = obj["first"]
+    if first.startswith("report "):
+        if extra:
+            raise QueryError("Finish tool execution before reporting findings.")
+        return {"plan": "finish", "calls": [], "findings": [first.removeprefix("report "), *findings]}
+    if first == "abstain":
+        if extra or findings:
+            raise QueryError("Abstention cannot carry tool calls or findings.")
+        return {"plan": "abstain", "calls": [], "findings": []}
+    if findings or any(action == "abstain" or action.startswith("report ") for action in extra):
+        raise QueryError("Resolve tool calls before selecting findings.")
+    return {"plan": obj["plan"], "calls": [first, *extra], "findings": []}
 
 
 def observation_record(row):
@@ -144,9 +166,13 @@ def render_finding(result):
     return "native", body, rows
 
 
+def publishable(tools):
+    return {call.id: call for call in tools.history.values()
+            if call.success and call.verification in {"source_replayed", "calculation_replayed"}}
+
+
 def bind_findings(tools, references):
-    verified = {call.id: call for call in tools.history.values()
-                if call.success and call.verification in {"source_replayed", "calculation_replayed"}}
+    verified = publishable(tools)
     if any(ref not in verified for ref in references):
         raise QueryError("Findings must reference successful verified publishable tool results.")
     findings = {name: [] for name in ("headline", "mathematical", "contextual", "relationships")}
@@ -214,7 +240,7 @@ def investigate(request: InvestigationRequest, *, provider: ProposalProvider | N
             rounds.append(entry)
             try:
                 asked = perf_counter_ns()
-                call = model.propose(prompt(tools, budget.rounds - index, error), SCHEMA)
+                call = model.propose(prompt(tools, budget.rounds - index, error), schema(tools))
                 entry["model"] = asdict(call)
             except (OSError, ValueError, KeyError, TimeoutError) as exc:
                 entry["error"] = str(exc)
@@ -225,12 +251,12 @@ def investigate(request: InvestigationRequest, *, provider: ProposalProvider | N
             try:
                 decision = proposal(call.response, budget.batch)
                 entry["proposal"] = decision
-                if decision["plan"] == "finish":
+                if not decision["calls"] and decision["plan"] == "finish":
                     bind_findings(tools, decision["findings"])
                     references = decision["findings"]
                     termination = "model_finished"
                     break
-                if decision["plan"] == "abstain":
+                if not decision["calls"] and decision["plan"] == "abstain":
                     termination = "model_abstained"
                     break
                 tools.execute(decision["calls"], executor)
