@@ -5,5 +5,6 @@
 - Commit independent features, bug fixes, experiments, evaluation milestones, and documentation changes separately where practical.
 - Run relevant tests before committing and report the exact results. Preserve negative experimental results and failed evaluations.
 - Push validated milestones regularly. Every phase handover must include commit SHAs and push status.
-- Never fabricate results, rewrite history, force-push, or make this repository public without explicit approval.
-- Keep credentials, local datasets, model weights, virtual environments, caches, and raw third-party captures out of version control unless a reviewed project decision explicitly changes that policy.
+- The Axiom repository is authorized to remain public. Review every outgoing commit and file content before pushing for credentials, confidential internship material, restricted datasets, third-party redistribution limitations, and sensitive information.
+- Do not upload excluded raw datasets, restricted documents, model weights, virtual environments, caches, or local credentials. Public repository authorization does not change these exclusions.
+- Never fabricate results, rewrite history, force-push, or change repository visibility.
