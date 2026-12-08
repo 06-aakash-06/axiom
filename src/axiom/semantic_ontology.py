@@ -3,9 +3,9 @@ from contextlib import closing
 from dataclasses import dataclass, replace
 from enum import StrEnum
 
-from src.axiom.data import QueryError
+from src.axiom.data import QueryError, catalogue
 from src.axiom.dataset_qualification import geography_id
-from src.axiom.datasets import CATALOGUE, FrozenDatasets, Request, Series
+from src.axiom.datasets import CATALOGUE, CITIES, DES, WPI, FrozenDatasets, Request, Series
 from src.axiom.registry import fingerprint
 from src.discovery.fixtures import connect
 
@@ -237,7 +237,18 @@ def concept(key):
     return f"concept:{key}"
 
 
-def seed_ontology(datasets=None):
+# Cross-source identities are explicit reviewed deployment configuration.
+# New CPI categories and scopes do not implicitly receive a complementary mapping.
+CPI_SUBJECTS = {ONION: "onion", BRINJAL: "brinjal", PETROL: "petrol", DIESEL: "diesel"}
+DES_ADDITIONS = {"01.1.7.5.1.01": "4496", "01.1.7.2.1.01": "4513"}
+CITY_PARENT = dict(zip(CITIES, ("NCT of Delhi", "Maharashtra", "Tamil Nadu", "West Bengal"), strict=True))
+
+
+def seed_ontology(datasets=None, *, scoped_target: Request | None = None):
+    """Project catalogue structure and native templates for one investigation.
+
+    The default projection preserves the historical Phase 6D entry point.
+    """
     data = datasets or FrozenDatasets()
     nodes, edges = {}, []
 
@@ -257,6 +268,9 @@ def seed_ontology(datasets=None):
         while parent is not None:
             codes.add(parent)
             parent = hierarchy[parent][2]
+    if scoped_target is not None:
+        data.series(scoped_target)
+        codes = hierarchy.keys()
     for code in sorted(codes):
         label, level, parent = hierarchy[code]
         node(category(code), Kind.CATEGORY, label, code=code, level=level)
@@ -273,20 +287,32 @@ def seed_ontology(datasets=None):
     for key, family in (("onion", "vegetables"), ("brinjal", "vegetables"),
                         ("petrol", "transport_fuels"), ("diesel", "transport_fuels")):
         edge(concept(key), Relation.IS_A, concept(family), "Economic concept classification.")
-    for code, key in ((ONION, "onion"), (BRINJAL, "brinjal"), (PETROL, "petrol"), (DIESEL, "diesel")):
+    mappings = CPI_SUBJECTS.copy()
+    if scoped_target is not None:
+        for code, native_code in DES_ADDITIONS.items():
+            label, key = DES[native_code]
+            node(concept(key), Kind.CONCEPT, label.removesuffix(" (Kg.)"), native_concept=key)
+            mappings[code] = key
+    for code, key in mappings.items():
         edge(category(code), Relation.IS_A, concept(key), "Scoped CPI item denotes this commodity.",
-             "Frozen MoSPI CPI labels and Phase 6A compatibility report",
+             ("Frozen MoSPI CPI labels and Kerala DES dataset 86 item metadata"
+              if code in DES_ADDITIONS else "Frozen MoSPI CPI labels and Phase 6A compatibility report"),
              limitations=("CPI item retains its index basket and sampling frame.",))
     for code, label in (("4500", "Big onion"), ("4487", "Small onion")):
         key = node(f"grade:{code}", Kind.GRADE, label, native_code=code, concept="onion")
         edge(key, Relation.IS_A, concept("onion"), "DES grade belongs to the onion concept.",
              "Phase 6A dataset compatibility report", limitations=("Grades remain separate series.",))
-    for place, level in (("All India", "national"), ("Kerala", "state"), ("Tamil Nadu", "state"),
-                         ("Chennai", "city")):
+    if scoped_target is None:
+        states = ("Kerala", "Tamil Nadu")
+        cities = {"Chennai": "Tamil Nadu"}
+    else:
+        states = tuple(place for place in catalogue()["geographies"] if place != "All India")
+        cities = CITY_PARENT
+    node(geography_id("All India", "national"), Kind.GEOGRAPHY, "All India", granularity="national")
+    for place, level, parent, parent_level in (
+            *((state, "state", "All India", "national") for state in states),
+            *((city, "city", state, "state") for city, state in cities.items())):
         node(geography_id(place, level), Kind.GEOGRAPHY, place, granularity=level)
-    for place, level, parent, parent_level in (("Chennai", "city", "Tamil Nadu", "state"),
-                                               ("Kerala", "state", "All India", "national"),
-                                               ("Tamil Nadu", "state", "All India", "national")):
         edge(geography_id(place, level), Relation.LOCATED_IN, geography_id(parent, parent_level),
              "Geographic containment.", limitations=("No statistical roll-up or substitution.",))
 
@@ -326,7 +352,9 @@ def seed_ontology(datasets=None):
                    base=series.base_year, native_granularity=series.granularity, evidence="FrozenDatasets.retrieve")
         scope = scope_for(series)
         edge(subject, Relation.MEASURED_BY, key, "Mapping to the native statistical construct.",
-             "Phase 6C adapter and Phase 6A dataset compatibility report", scope=scope,
+             ("Frozen Kerala DES dataset 86 page 4 and monthly CSV"
+              if series.dataset == "kerala_des" and series.code in DES_ADDITIONS.values()
+              else "Phase 6C adapter and Phase 6A dataset compatibility report"), scope=scope,
              preconditions=("Use native typed scope and complete required periods.",),
              limitations=CATALOGUE[series.dataset].limitations,
              evidence_requirements=("Retrieve and verify source-bound observations.",))
@@ -340,20 +368,36 @@ def seed_ontology(datasets=None):
             edge(key, rel, obj, "Native catalogue metadata.", scope=scope)
 
     anchor = "2026-10"
-    for place in ("Tamil Nadu", "Kerala", "All India"):
-        selected = (ONION, BRINJAL)
-        if place == "Tamil Nadu":
-            selected += (TRANSPORT, FUEL, PASSENGER, PETROL, DIESEL)
-        for code in selected:
-            for population in ("Combined", "Rural", "Urban"):
-                for unit in ("index_point", "percent_yoy"):
-                    bind(Request("cpi", code, place, anchor, unit, population=population), category(code))
-    for code, key in (("1204010001", "crude_petroleum"), ("1101020103", "onion"), ("1101020104", "brinjal")):
+    if scoped_target is None:
+        for place in ("Tamil Nadu", "Kerala", "All India"):
+            selected = (ONION, BRINJAL)
+            if place == "Tamil Nadu":
+                selected += (TRANSPORT, FUEL, PASSENGER, PETROL, DIESEL)
+            for code in selected:
+                for population in ("Combined", "Rural", "Urban"):
+                    for unit in ("index_point", "percent_yoy"):
+                        bind(Request("cpi", code, place, anchor, unit, population=population), category(code))
+    elif scoped_target.dataset == "cpi":
+        target = scoped_target
+        selected = {target.code, *(code for code, (_, _, parent) in hierarchy.items() if parent == target.code)}
+        if target.code == TRANSPORT and target.geography == "Tamil Nadu":
+            selected.update((FUEL, PASSENGER, PETROL, DIESEL))
+        for code in sorted(selected):
+            for unit in ("index_point", "percent_yoy"):
+                bind(replace(target, code=code, period=anchor, unit=unit), category(code))
+    for code, (_, _, key) in WPI.items():
         bind(Request("wpi", code, "All India", anchor, "index_point"), concept(key))
-    for code, key in (("4500", "grade:4500"), ("4487", "grade:4487"), ("4501", concept("brinjal"))):
+    des_subjects = {"4500": "grade:4500", "4487": "grade:4487", "4501": concept("brinjal")}
+    if scoped_target is not None:
+        des_subjects.update((code, concept(DES[code][1])) for code in DES_ADDITIONS.values())
+    for code, key in des_subjects.items():
         bind(Request("kerala_des", code, "Kerala", anchor, "INR/kg"), key)
-    for key in ("petrol", "diesel"):
-        bind(Request("ppac", key, "Chennai", anchor, "INR/litre"), concept(key))
+    for city in cities:
+        for key in ("petrol", "diesel"):
+            bind(Request("ppac", key, city, anchor, "INR/litre"), concept(key))
+            if scoped_target is not None:
+                bind(Request("ppac", key, city, anchor + "-01", "INR/litre", "daily"), concept(key))
+
 
     tn = geography_id("Tamil Nadu", "state")
     for key in ("petrol", "diesel"):

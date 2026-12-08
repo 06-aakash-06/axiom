@@ -35,7 +35,8 @@ WPI = {
     "1101020104": ("Brinjal", "brinjal", "brinjal"),
 }
 DES = {"4500": ("Onion big (Kg.)", "onion"), "4487": ("Onion small (Kg.)", "onion"),
-       "4501": ("Brinjal (Kg.)", "brinjal")}
+       "4501": ("Brinjal (Kg.)", "brinjal"), "4496": ("Potato (Kg.)", "potato"),
+       "4513": ("Tomato (Kg.)", "tomato")}
 CITIES = ("Delhi", "Mumbai", "Chennai", "Kolkata")
 MONTH = re.compile(r"[0-9]{4}-(?:0[1-9]|1[0-2])")
 MONTH_NUMBERS = {name: number for number, name in enumerate(calendar.month_name) if number}

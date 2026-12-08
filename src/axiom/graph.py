@@ -8,7 +8,7 @@ from src.axiom.data import QueryError, publication, shift
 from src.axiom.dataset_qualification import (
     Finding, Qualification, Status, VintagePolicy, VintageStatus, geography_id, qualify,
 )
-from src.axiom.datasets import Request
+from src.axiom.datasets import FrozenDatasets, Request
 from src.axiom.registry import fingerprint
 from src.axiom.semantic_ontology import (
     COMPARATOR, MAPPING, SUBJECTS, VERSION, YOY_RULE, Edge, Kind, Ontology, Relation, Review,
@@ -157,6 +157,8 @@ class GraphResult:
 
 
 class SemanticGraph:
+    version = VERSION
+
     def __init__(self, ontology: Ontology | None = None):
         self.ontology = ontology or seed_ontology()
         self.data = self.ontology.datasets
@@ -243,7 +245,7 @@ class SemanticGraph:
         accepted = {Status.DIRECT: "direct_native_calculation",
                     Status.CONTEXT: "contextual_same_series_calculation"}
         use = accepted.get(qualified.status, "rejected")
-        identity = "candidate:" + fingerprint((VERSION, series_id(query.target), node.id, obligation, periods,
+        identity = "candidate:" + fingerprint((self.version, series_id(query.target), node.id, obligation, periods,
                                                 tuple((step.edge.id, step.edge.version, step.forward)
                                                       for step in path)))[:24]
         return Candidate(identity, node.id, obligation, path, requests, qualified, use)
@@ -338,5 +340,35 @@ class SemanticGraph:
                     operands = self.candidate(node, movement.path, query, Obligation.COMPARATORS, periods)
                     candidates.append(operands)
                     dependencies.extend(self.rule_dependencies(query, operands))
-        return GraphResult(VERSION, query, start, tuple(candidates), tuple(hypotheses.values()),
+        return GraphResult(self.version, query, start, tuple(candidates), tuple(hypotheses.values()),
                            self.adjacent_structure(seen_nodes), tuple(dependencies))
+
+
+class CatalogueGraph(SemanticGraph):
+    """Phase 6E projection for a typed native target; reuse Phase 6D qualification."""
+
+    version = "1.1.0-scoped"
+
+    def __init__(self, target: Request, datasets: FrozenDatasets | None = None):
+        if not isinstance(target, Request):
+            raise QueryError("The catalogue projection requires a typed native target.")
+        self.target = target
+        super().__init__(seed_ontology(datasets, scoped_target=target))
+
+    def query(self, query: GraphQuery) -> GraphResult:
+        if not isinstance(query, GraphQuery) or series_id(query.target) != series_id(self.target):
+            raise QueryError("Use a graph query for the projected native target.")
+        return super().query(query)
+
+    def steps(self, current, query, geography, *, discovery=True):
+        # An aggregate can discover its official children but cannot inherit
+        # their commodity mappings or mechanism permissions. The original TN
+        # transport investigation retains its reviewed discovery pathways.
+        transport = query.target.dataset == "cpi" and query.target.code == "07" and geography == "geo:state_or_ut:tamil-nadu"
+        for step in super().steps(current, query, geography, discovery=discovery):
+            node = self.ontology.nodes[current]
+            if (not transport and query.target.dataset == "cpi" and node.kind == Kind.CATEGORY
+                    and dict(node.attributes)["code"] != query.target.code
+                    and step.edge.relation in {Relation.IS_A, Relation.POTENTIALLY_INFLUENCES}):
+                continue
+            yield step
