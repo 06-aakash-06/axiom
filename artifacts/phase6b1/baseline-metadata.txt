@@ -1,0 +1,24 @@
+83de3f62cbc6a47f43f656a2b7f318a1d8ddf12a
+83de3f62cbc6a47f43f656a2b7f318a1d8ddf12a	refs/heads/main
+{"default_branch":"main","full_name":"06-aakash-06/axiom","private":false,"visibility":"public"}
+Python 3.13.11 (main, Dec  5 2025, 16:06:33) [Clang 17.0.0 (clang-1700.4.4.1)]
+ollama version is 0.33.0
+[
+  {
+    "name": "qwen2.5:7b-instruct-q4_K_M",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "embedding_length": 3584
+    }
+  }
+]
+845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e local model manifest

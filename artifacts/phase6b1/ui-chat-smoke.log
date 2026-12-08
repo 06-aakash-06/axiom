@@ -1,0 +1,8 @@
+127.0.0.1 - - [08/Dec/2026 08:50:21] "GET /?q=Give+the+combined+rice+CPI+index+in+Assam+in+June+2026. HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 08:50:23] "GET /?q=What+about+suburban%3F HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 08:50:26] "GET /?q=And+in+September+2026%3F HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 08:50:29] "GET /?q=Urban+instead%2C+please. HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 08:50:31] "GET /?q=And+in+September+2026%3F HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 08:50:31] "GET /?reset=1 HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 08:50:32] "GET /?q=What+about+urban%3F HTTP/1.1" 200 -
+PASS HTTP scope, invalid override, blocked dependent turn, correction, cookie isolation and reset
