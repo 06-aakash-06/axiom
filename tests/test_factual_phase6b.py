@@ -47,8 +47,6 @@ class Factual(unittest.TestCase):
 
     def test_bad_scope_does_not_replace_context(self):
         old = Plan("fact", "2026-10", geography="Kerala")
-        session = Session()
-        session.scope = old
         for question, status in [
             ("What was CPI inflation in Atlantis?", "clarification_required"),
             ("What was Suburban CPI inflation?", "clarification_required"),
@@ -57,6 +55,8 @@ class Factual(unittest.TestCase):
             ("What was CPI inflation in December 2027?", "unavailable"),
         ]:
             with self.subTest(question=question):
+                session = Session()
+                session.scope = old
                 payload = proposal(period="December 2027" if "December" in question else None)
                 result = run(question, self.registry, session=session, provider=Model(payload))
                 self.assertEqual(result["status"], status, result)
@@ -92,18 +92,21 @@ class Factual(unittest.TestCase):
         answer = {**result["answer"], "scope": wrong["claim"]}
         self.assertFalse(validate_answer(request, result["claims"], answer))
 
-    def test_question_constraints_reject_conflicting_model(self):
-        bad = [
+    def test_question_constraints_reconcile_conflicting_model(self):
+        cases = [
             ("What was onion inflation in Kerala in October 2026?",
-             proposal(geography="Tamil Nadu", period="October 2026")),
-            ("What was onion CPI index in Kerala in October 2026?", proposal(period="October 2026")),
-            ("What was monthly price movement for onion in October 2026?", proposal(period="October 2026")),
-            ("What was inflation in 2026-13?", proposal()),
+             proposal(geography="Tamil Nadu", period="October 2026"), "percent_yoy"),
+            ("What was onion CPI index in Kerala in October 2026?", proposal(period="October 2026"), "index_point"),
+            ("What was monthly price movement for onion in October 2026?", proposal(period="October 2026"), "percent_mom"),
         ]
-        for question, payload in bad:
+        for question, payload, unit in cases:
             with self.subTest(question=question):
-                self.assertEqual(run(question, self.registry, provider=Model(payload))["status"],
-                                 "clarification_required")
+                result = run(question, self.registry, provider=Model(payload))
+                self.assertEqual(result["status"], "answered", result)
+                self.assertEqual(result["answer"]["unit"], unit)
+        result = run("What was inflation in 2026-13?", self.registry, provider=Model(proposal()))
+        self.assertEqual(result["status"], "clarification_required")
+        self.assertEqual(result["claims"], [])
 
     def test_time_override_and_archive_edition(self):
         session = Session()
