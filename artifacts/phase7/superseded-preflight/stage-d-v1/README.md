@@ -1,0 +1,3 @@
+# Superseded Stage D preflight freeze v1
+
+This unused benchmark freeze is preserved for audit. No model calls were made with v1. Before the first inference, source-contract review showed that the original conversational “CPI” query would default to index rather than request clarification; the follow-up wording also needed a clearer pending-reference form. The unavailable-date case used a less-established geography, so it was changed to a verified catalogue geography to isolate date coverage. The corrected manifest remains at the Phase 7 root and is the only manifest used for Stage D inference.

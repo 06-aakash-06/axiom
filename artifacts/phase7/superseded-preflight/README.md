@@ -1,0 +1,3 @@
+# Superseded preflight draft
+
+These Stage A draft files were generated before any candidate inference. V1 preflight found two issues: the initial F03 wording was classified as an unresolved geography, and F08's “CPI rate” wording was interpreted as published inflation by the current semantic contract. The v2 inputs fixed those cases and sourced F05 from the archived final release. Before inference, review also found that v2 had not frozen independent expected mechanical comparator arithmetic. V3 adds exact Fraction-based expected values and binds the ground-truth hash into the benchmark manifest. No model calls used v1 or v2. Use only `../stage-a-manifest.json` and `../stage-a-ground-truth.json`.

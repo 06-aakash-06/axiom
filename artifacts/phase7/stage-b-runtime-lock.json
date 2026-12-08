@@ -1,0 +1,64 @@
+{
+  "locked_at": "2026-12-08T09:45:13.731723+00:00",
+  "source_lock_sha256": "7b48f077f8227d345a81562e12959cedbefa5dcfcfd6123a9e5bf2fb1bb8415d",
+  "models": [
+    {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "size_bytes": 4683087332,
+      "modified_at": "2026-09-01T20:59:05.670894099+05:30",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "architecture_context_metadata": {
+        "qwen2.context_length": 32768
+      }
+    },
+    {
+      "name": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "size_bytes": 2019393189,
+      "modified_at": "2026-09-02T19:11:15.602676146+05:30",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "3.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "architecture_context_metadata": {
+        "llama.context_length": 131072
+      }
+    },
+    {
+      "name": "gemma4:e2b-it-q4_K_M",
+      "digest": "b37049369adfe3d2b653af0ab301a062ca5cbe96ace6aa0d3f2559ee9b563fc2",
+      "size_bytes": 4587156505,
+      "modified_at": "2026-12-08T14:45:02.037339256+05:30",
+      "format": "gguf",
+      "family": "gemma4",
+      "families": [
+        "gemma4"
+      ],
+      "parameter_size": "4.6B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "architecture_context_metadata": {
+        "gemma4.context_length": 131072
+      }
+    }
+  ],
+  "runtime_settings": {
+    "temperature": 0,
+    "seed": 719,
+    "num_predict": 180,
+    "num_ctx": 4096
+  },
+  "route": "local Ollama loopback only; no hosted inference or paid fallback"
+}

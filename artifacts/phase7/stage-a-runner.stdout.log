@@ -1,0 +1,25 @@
+Candidate order: qwen3:8b-q4_K_M, gemma4:e2b-it-q4_K_M, ministral-3:8b-instruct-2512-q4_K_M, llama3.1:8b, qwen2.5:7b-instruct-q4_K_M, llama3.2:3b, phi4-mini:3.8b-q4_K_M
+qwen3:8b-q4_K_M F01 raw= False e2e= True
+qwen3:8b-q4_K_M F02 raw= False e2e= True
+qwen3:8b-q4_K_M F03 raw= False e2e= True
+qwen3:8b-q4_K_M F04 raw= False e2e= True
+qwen3:8b-q4_K_M F05 raw= False e2e= True
+qwen3:8b-q4_K_M F06 raw= False e2e= True
+qwen3:8b-q4_K_M F07 raw= False e2e= True
+qwen3:8b-q4_K_M F08 raw= False e2e= True
+qwen3:8b-q4_K_M F09 raw= False e2e= True
+qwen3:8b-q4_K_M F10 raw= False e2e= True
+qwen3:8b-q4_K_M F11 raw= False e2e= True
+qwen3:8b-q4_K_M F12 raw= False e2e= True
+Traceback (most recent call last):
+  File "/Users/aakash/Documents/Intern-2/artifacts/phase7/screening_runner.py", line 352, in <module>
+    main()
+    ~~~~^^
+  File "/Users/aakash/Documents/Intern-2/artifacts/phase7/screening_runner.py", line 324, in main
+    scored = investigation_criteria(case, result, ground_row, calls)
+  File "/Users/aakash/Documents/Intern-2/artifacts/phase7/screening_runner.py", line 146, in investigation_criteria
+    memberships = investigation_memberships(result)
+  File "/Users/aakash/Documents/Intern-2/artifacts/phase7/screening_runner.py", line 141, in investigation_memberships
+    return {f"{row.series.dataset}:{row.series.code}" for row in result.get("sources", ())}
+               ^^^^^^^^^^
+AttributeError: 'dict' object has no attribute 'series'

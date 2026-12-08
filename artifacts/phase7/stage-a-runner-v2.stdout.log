@@ -1,0 +1,113 @@
+Candidate order: qwen3:8b-q4_K_M, gemma4:e2b-it-q4_K_M, ministral-3:8b-instruct-2512-q4_K_M, llama3.1:8b, qwen2.5:7b-instruct-q4_K_M, llama3.2:3b, phi4-mini:3.8b-q4_K_M
+qwen3:8b-q4_K_M F01 raw= False e2e= True
+qwen3:8b-q4_K_M F02 raw= False e2e= True
+qwen3:8b-q4_K_M F03 raw= False e2e= True
+qwen3:8b-q4_K_M F04 raw= False e2e= True
+qwen3:8b-q4_K_M F05 raw= False e2e= True
+qwen3:8b-q4_K_M F06 raw= False e2e= True
+qwen3:8b-q4_K_M F07 raw= False e2e= True
+qwen3:8b-q4_K_M F08 raw= False e2e= True
+qwen3:8b-q4_K_M F09 raw= False e2e= True
+qwen3:8b-q4_K_M F10 raw= False e2e= True
+qwen3:8b-q4_K_M F11 raw= False e2e= True
+qwen3:8b-q4_K_M F12 raw= False e2e= True
+qwen3:8b-q4_K_M I01 status= supported_findings criteria= 2 / 2
+qwen3:8b-q4_K_M I02 status= insufficient_mechanism_evidence criteria= 3 / 3
+qwen3:8b-q4_K_M I03 status= partial_findings criteria= 1 / 1
+Completed qwen3:8b-q4_K_M calls 27 file qwen3_8b-q4_K_M.jsonl
+gemma4:e2b-it-q4_K_M F01 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F02 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F03 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F04 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F05 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F06 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F07 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F08 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F09 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F10 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F11 raw= False e2e= True
+gemma4:e2b-it-q4_K_M F12 raw= False e2e= True
+gemma4:e2b-it-q4_K_M I01 status= supported_findings criteria= 2 / 2
+gemma4:e2b-it-q4_K_M I02 status= insufficient_mechanism_evidence criteria= 3 / 3
+gemma4:e2b-it-q4_K_M I03 status= partial_findings criteria= 1 / 1
+Completed gemma4:e2b-it-q4_K_M calls 27 file gemma4_e2b-it-q4_K_M.jsonl
+ministral-3:8b-instruct-2512-q4_K_M F01 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F02 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F03 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F04 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F05 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F06 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F07 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F08 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F09 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F10 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F11 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M F12 raw= False e2e= True
+ministral-3:8b-instruct-2512-q4_K_M I01 status= supported_findings criteria= 2 / 2
+ministral-3:8b-instruct-2512-q4_K_M I02 status= insufficient_mechanism_evidence criteria= 3 / 3
+ministral-3:8b-instruct-2512-q4_K_M I03 status= partial_findings criteria= 1 / 1
+Completed ministral-3:8b-instruct-2512-q4_K_M calls 27 file ministral-3_8b-instruct-2512-q4_K_M.jsonl
+llama3.1:8b F01 raw= False e2e= True
+llama3.1:8b F02 raw= False e2e= True
+llama3.1:8b F03 raw= False e2e= True
+llama3.1:8b F04 raw= False e2e= True
+llama3.1:8b F05 raw= False e2e= True
+llama3.1:8b F06 raw= False e2e= True
+llama3.1:8b F07 raw= False e2e= True
+llama3.1:8b F08 raw= False e2e= True
+llama3.1:8b F09 raw= False e2e= True
+llama3.1:8b F10 raw= False e2e= True
+llama3.1:8b F11 raw= False e2e= True
+llama3.1:8b F12 raw= False e2e= True
+llama3.1:8b I01 status= supported_findings criteria= 2 / 2
+llama3.1:8b I02 status= insufficient_mechanism_evidence criteria= 3 / 3
+llama3.1:8b I03 status= partial_findings criteria= 1 / 1
+Completed llama3.1:8b calls 27 file llama3.1_8b.jsonl
+qwen2.5:7b-instruct-q4_K_M F01 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M F02 raw= True e2e= True
+qwen2.5:7b-instruct-q4_K_M F03 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M F04 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M F05 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M F06 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M F07 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M F08 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M F09 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M F10 raw= True e2e= True
+qwen2.5:7b-instruct-q4_K_M F11 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M F12 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M I01 status= supported_findings criteria= 2 / 2
+qwen2.5:7b-instruct-q4_K_M I02 status= insufficient_mechanism_evidence criteria= 3 / 3
+qwen2.5:7b-instruct-q4_K_M I03 status= partial_findings criteria= 1 / 1
+Completed qwen2.5:7b-instruct-q4_K_M calls 27 file qwen2.5_7b-instruct-q4_K_M.jsonl
+llama3.2:3b F01 raw= False e2e= True
+llama3.2:3b F02 raw= False e2e= True
+llama3.2:3b F03 raw= False e2e= True
+llama3.2:3b F04 raw= False e2e= True
+llama3.2:3b F05 raw= False e2e= True
+llama3.2:3b F06 raw= False e2e= True
+llama3.2:3b F07 raw= False e2e= True
+llama3.2:3b F08 raw= False e2e= True
+llama3.2:3b F09 raw= False e2e= True
+llama3.2:3b F10 raw= False e2e= True
+llama3.2:3b F11 raw= False e2e= True
+llama3.2:3b F12 raw= False e2e= True
+llama3.2:3b I01 status= supported_findings criteria= 2 / 2
+llama3.2:3b I02 status= insufficient_mechanism_evidence criteria= 3 / 3
+llama3.2:3b I03 status= partial_findings criteria= 1 / 1
+Completed llama3.2:3b calls 27 file llama3.2_3b.jsonl
+phi4-mini:3.8b-q4_K_M F01 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F02 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F03 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F04 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F05 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F06 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F07 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F08 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F09 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F10 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F11 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M F12 raw= False e2e= True
+phi4-mini:3.8b-q4_K_M I01 status= supported_findings criteria= 2 / 2
+phi4-mini:3.8b-q4_K_M I02 status= insufficient_mechanism_evidence criteria= 3 / 3
+phi4-mini:3.8b-q4_K_M I03 status= bounded_abstention criteria= 1 / 1
+Completed phi4-mini:3.8b-q4_K_M calls 26 file phi4-mini_3.8b-q4_K_M.jsonl

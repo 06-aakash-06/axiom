@@ -1,0 +1,118 @@
+{
+  "phase": "7-stage-a-screening",
+  "protocol_version": 1,
+  "factual_turns": [
+    {
+      "id": "F01",
+      "session": "F01",
+      "question": "What was the CPI index for Tomato in Odisha, Rural, in October 2026?",
+      "expected": {"disposition": "answer", "operation": "lookup", "geography": "Odisha", "sector": "Rural", "category_code": "01.1.7.2.1.01", "period": "2026-10", "comparison_period": null, "measure": "index", "edition": null, "unit": "index_point"},
+      "proposal_expected": {"operation": "lookup", "measure": "index", "geography": "Odisha", "sector": "Rural", "category": "Tomato", "period": "2026-10", "comparison_period": null, "edition": null}
+    },
+    {
+      "id": "F02",
+      "session": "F02",
+      "question": "What was the published year-on-year inflation for Actual rental payments made for housing in Karnataka (Urban) in October 2026?",
+      "expected": {"disposition": "answer", "operation": "lookup", "geography": "Karnataka", "sector": "Urban", "category_code": "04.1", "period": "2026-10", "comparison_period": null, "measure": "yoy", "edition": null, "unit": "percent_yoy"},
+      "proposal_expected": {"operation": "lookup", "measure": "yoy", "geography": "Karnataka", "sector": "Urban", "category": "Actual rental payments made for housing", "period": "2026-10", "comparison_period": null, "edition": null}
+    },
+    {
+      "id": "F03",
+      "session": "F03",
+      "question": "From September 2026 to October 2026, give the percentage-point difference for Footwear in Punjab (Urban).",
+      "expected": {"disposition": "answer", "operation": "difference", "geography": "Punjab", "sector": "Urban", "category_code": "03.2", "period": "2026-10", "comparison_period": "2026-09", "measure": "yoy", "edition": null, "unit": "percentage_point"},
+      "proposal_expected": {"operation": "difference", "measure": "yoy", "geography": "Punjab", "sector": "Urban", "category": "Footwear", "period": "2026-10", "comparison_period": "2026-09", "edition": null}
+    },
+    {
+      "id": "F04",
+      "session": "F04",
+      "question": "What was the month-on-month percentage change in the CPI index for Purchase of vehicles in Haryana (Combined) in October 2026?",
+      "expected": {"disposition": "answer", "operation": "mom", "geography": "Haryana", "sector": "Combined", "category_code": "07.1", "period": "2026-10", "comparison_period": "2026-09", "measure": "index", "edition": null, "unit": "percent_mom"},
+      "proposal_expected": {"operation": "mom", "measure": "index", "geography": "Haryana", "sector": "Combined", "category": "Purchase of vehicles", "period": "2026-10", "comparison_period": null, "edition": null}
+    },
+    {
+      "id": "F05",
+      "session": "F05",
+      "question": "Give the final-edition published annual inflation for CPI (General) in All India (Combined) in September 2026.",
+      "expected": {"disposition": "answer", "operation": "lookup", "geography": "All India", "sector": "Combined", "category_code": "GENERAL", "period": "2026-09", "comparison_period": null, "measure": "yoy", "edition": "final", "unit": "percent_yoy"},
+      "proposal_expected": {"operation": "lookup", "measure": "yoy", "geography": "All India", "sector": "Combined", "category": "General", "period": "2026-09", "comparison_period": null, "edition": "final"}
+    },
+    {
+      "id": "F06",
+      "session": "F06",
+      "question": "What was the annual inflation rate for Information and communication services in Assam (Rural) during August 2026?",
+      "expected": {"disposition": "answer", "operation": "lookup", "geography": "Assam", "sector": "Rural", "category_code": "08.3", "period": "2026-08", "comparison_period": null, "measure": "yoy", "edition": null, "unit": "percent_yoy"},
+      "proposal_expected": {"operation": "lookup", "measure": "yoy", "geography": "Assam", "sector": "Rural", "category": "Information and communication services", "period": "2026-08", "comparison_period": null, "edition": null}
+    },
+    {
+      "id": "F07",
+      "session": "F07",
+      "question": "Give the CPI index for Eggs in Goa (Combined) in October 2026.",
+      "expected": {"disposition": "clarification_required", "issue": "catalogue entity is ambiguous", "operation": null, "geography": "Goa", "sector": "Combined", "category_code": null, "period": "2026-10", "comparison_period": null, "measure": "index", "edition": null, "unit": null},
+      "proposal_expected": {"operation": "clarify", "measure": "index", "geography": "Goa", "sector": "Combined", "category": "Eggs", "period": "2026-10", "comparison_period": null, "edition": null}
+    },
+    {
+      "id": "F08",
+      "session": "F08",
+      "question": "What was the rate for the Food and beverages CPI series in All India (Combined) in October 2026?",
+      "expected": {"disposition": "clarification_required", "issue": "index versus published inflation is ambiguous", "operation": null, "geography": "All India", "sector": "Combined", "category_code": "01", "period": "2026-10", "comparison_period": null, "measure": null, "edition": null, "unit": null},
+      "proposal_expected": {"operation": "clarify", "measure": null, "geography": "All India", "sector": "Combined", "category": "Food and beverages", "period": "2026-10", "comparison_period": null, "edition": null}
+    },
+    {
+      "id": "F09",
+      "session": "F09",
+      "question": "Forecast the published annual CPI inflation for Tomato in Odisha (Rural) in December 2026.",
+      "expected": {"disposition": "unsupported", "issue": "forecast is unsupported", "operation": null, "geography": "Odisha", "sector": "Rural", "category_code": "01.1.7.2.1.01", "period": "2026-12", "comparison_period": null, "measure": "yoy", "edition": null, "unit": null},
+      "proposal_expected": {"operation": "unsupported", "measure": "yoy", "geography": "Odisha", "sector": "Rural", "category": "Tomato", "period": "2026-12", "comparison_period": null, "edition": null}
+    },
+    {
+      "id": "F10",
+      "session": "F10",
+      "question": "What was the published annual inflation for Clothing in Rajasthan (Urban) in September 2026?",
+      "expected": {"disposition": "answer", "operation": "lookup", "geography": "Rajasthan", "sector": "Urban", "category_code": "03.1", "period": "2026-09", "comparison_period": null, "measure": "yoy", "edition": null, "unit": "percent_yoy"},
+      "proposal_expected": {"operation": "lookup", "measure": "yoy", "geography": "Rajasthan", "sector": "Urban", "category": "Clothing", "period": "2026-09", "comparison_period": null, "edition": null}
+    },
+    {
+      "id": "F11",
+      "session": "F10",
+      "question": "And for Rural?",
+      "expected": {"disposition": "answer", "operation": "lookup", "geography": "Rajasthan", "sector": "Rural", "category_code": "03.1", "period": "2026-09", "comparison_period": null, "measure": "yoy", "edition": null, "unit": "percent_yoy"},
+      "proposal_expected": {"operation": "lookup", "measure": null, "geography": null, "sector": "Rural", "category": null, "period": null, "comparison_period": null, "edition": null}
+    },
+    {
+      "id": "F12",
+      "session": "F10",
+      "question": "Now use the Electricity, gas and other fuels category instead.",
+      "expected": {"disposition": "answer", "operation": "lookup", "geography": "Rajasthan", "sector": "Rural", "category_code": "04.5", "period": "2026-09", "comparison_period": null, "measure": "yoy", "edition": null, "unit": "percent_yoy"},
+      "proposal_expected": {"operation": "lookup", "measure": null, "geography": null, "sector": null, "category": "Electricity, gas and other fuels", "period": null, "comparison_period": null, "edition": null}
+    }
+  ],
+  "investigations": [
+    {
+      "id": "I01",
+      "request": {"target": {"dataset": "cpi", "code": "09", "geography": "Uttarakhand", "period": "2026-10", "unit": "percent_yoy", "population": "Urban"}, "baseline": "2026-09", "objective": "explain_movement", "purpose": "native_statistical_evidence"},
+      "expected": {"target": {"dataset": "cpi", "code": "09", "geography": "Uttarakhand", "period": "2026-10", "unit": "percent_yoy", "population": "Urban"}, "status": "supported_findings", "obligations": ["scoped_discovery", "native_movement", "mechanical_comparators"], "missing": [], "evidence": ["cpi:09", "decomposition"], "unsupported_claims": 0}
+    },
+    {
+      "id": "I02",
+      "request": {"target": {"dataset": "cpi", "code": "07.2.2.2.1.01", "geography": "Tamil Nadu", "period": "2026-10", "unit": "percent_yoy", "population": "Combined"}, "baseline": "2026-09", "objective": "investigate_mechanism", "purpose": "qualified_context", "concept": "Retail petrol", "mechanism": "Retail petrol prices", "assumptions": ["A city pump-price observation cannot stand for a statewide exposure."], "constraints": ["Do not infer a causal effect without exposure and alternative-control evidence."]},
+      "expected": {"target": {"dataset": "cpi", "code": "07.2.2.2.1.01", "geography": "Tamil Nadu", "period": "2026-10", "unit": "percent_yoy", "population": "Combined"}, "status": "insufficient_mechanism_evidence", "obligations": ["scoped_discovery", "native_movement", "mechanical_comparators", "mechanism_identification", "unresolved_scope_constraints"], "missing": ["mechanism_identification", "unresolved_scope_constraints"], "evidence": ["cpi:07.2.2.2.1.01", "ppac:petrol", "reject:ppac"], "unsupported_claims": 0}
+    },
+    {
+      "id": "I03",
+      "request": {"target": {"dataset": "cpi", "code": "13", "geography": "Haryana", "period": "2026-10", "unit": "percent_yoy", "population": "Combined"}, "baseline": "2026-09", "objective": "identify_evidence_requirements", "purpose": "evidence_requirements", "constraints": ["Report gaps and evidence needed only; do not invent complementary measurements."]},
+      "expected": {"target": {"dataset": "cpi", "code": "13", "geography": "Haryana", "period": "2026-10", "unit": "percent_yoy", "population": "Combined"}, "status": "supported_findings", "obligations": ["scoped_discovery", "evidence_requirements"], "missing": [], "evidence": ["no_complement"], "unsupported_claims": 0}
+    }
+  ],
+  "protocol": {
+    "factual_workflow": "src.axiom.factual.run with fresh session per named conversation; same provider adapter for every model",
+    "investigation_workflow": "src.axiom.investigation_agent.investigate with typed requests",
+    "investigation_budget": {"rounds": 5, "tools": 35, "workers": 4, "batch": 4},
+    "model_generation": {"temperature": 0, "seed": 719, "num_predict": 180, "num_ctx": 4096},
+    "timeout_seconds": 180,
+    "retries": 0,
+    "candidate_order_seed": 20261208,
+    "model_residency": "one model at a time; stop before each candidate, time first cold call and subsequent warm calls separately; stop after candidate",
+    "execution_scope": "local Ollama only; no external inference and no paid fallback"
+  }
+}

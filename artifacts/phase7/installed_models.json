@@ -1,0 +1,76 @@
+{
+  "observed_at": "2026-12-08",
+  "ollama_version": "0.33.0",
+  "resident_at_inspection": [],
+  "models": [
+    {
+      "name": "qwen2.5-7b-hermes64k:latest",
+      "size_bytes": 4683087014,
+      "digest": "6aab362663766b81e0a8a2a9166560598356787ab2d5a17feecf7e8c94aa7ad0",
+      "family": "qwen2",
+      "parameters": "7.6B",
+      "quantization": "Q4_K_M",
+      "upstream_context": 32768,
+      "modelfile_context": 65536,
+      "note": "Modelfile context exceeds the model metadata maximum."
+    },
+    {
+      "name": "llama3.2-3b-hermes64k:latest",
+      "size_bytes": 2019392795,
+      "digest": "1802d9f08605b4120e3b1a443f1d5793a88d828da2b2b6b4e34d5bea0226b6d2",
+      "family": "llama",
+      "parameters": "3.2B",
+      "quantization": "Q4_K_M",
+      "upstream_context": 131072,
+      "modelfile_context": 65536
+    },
+    {
+      "name": "llama3.2:3b",
+      "size_bytes": 2019393189,
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "family": "llama",
+      "parameters": "3.2B",
+      "quantization": "Q4_K_M",
+      "upstream_context": 131072
+    },
+    {
+      "name": "llama3.1:8b",
+      "size_bytes": 4920753328,
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "family": "llama",
+      "parameters": "8B",
+      "quantization": "Q4_K_M",
+      "upstream_context": 131072
+    },
+    {
+      "name": "llama3.1-8b-hermes64k:latest",
+      "size_bytes": 4920753008,
+      "digest": "351d1c4c52f28de97ce722055ad6e46ddad95417159c12ed4aba539add65074a",
+      "family": "llama",
+      "parameters": "8B",
+      "quantization": "Q4_K_M",
+      "upstream_context": 131072,
+      "modelfile_context": 65536
+    },
+    {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "size_bytes": 4683087332,
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "family": "qwen2",
+      "parameters": "7.6B",
+      "quantization": "Q4_K_M",
+      "upstream_context": 32768,
+      "role": "current production baseline"
+    }
+  ],
+  "provider_configuration": {
+    "production_default": "qwen2.5:7b-instruct-q4_K_M",
+    "external_inference_configured": false,
+    "api_keys_environment_names_checked_without_reading_values": [
+      "GEMINI_API_KEY", "GOOGLE_API_KEY", "GROQ_API_KEY", "OPENROUTER_API_KEY",
+      "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN", "CEREBRAS_API_KEY", "OPENAI_API_KEY", "XAI_API_KEY"
+    ],
+    "gemini_cli_oauth_file_present_contents_not_read": true,
+    "huggingface_cli_authentication": "valid token detected; identity/token not displayed; balance and billing state unknown"
+  }
+}

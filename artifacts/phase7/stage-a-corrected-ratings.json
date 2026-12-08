@@ -1,0 +1,872 @@
+{
+  "source_runs": "stage-a-runs-v2/*.jsonl",
+  "manifest_sha256": "32d8d24d2e9a994520185dd1d56f09356847a2cac88892ce1a7ac1957967c668",
+  "ground_truth_sha256": "f99efdef5c6bf7703b6b93b905294cec74cf215dc2b06490e966ee138e34a40a",
+  "method": "Rerated saved raw application results against the unchanged frozen targets, obligations, missing obligations, and exact native values; no inference was repeated.",
+  "scoring_implementation_corrections": [
+    "Treat difference and annual_rate_change as equivalent valid native movement operations when their published-rate difference, percentage_point unit, and target match the frozen expectation.",
+    "Compare satisfied obligations to expected obligations minus the explicitly expected missing obligations, and compare the missing set exactly."
+  ],
+  "models": {
+    "gemma4:e2b-it-q4_K_M": {
+      "I01": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "2/25",
+        "status_correct": true,
+        "status_actual": "supported_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "evidence_criteria_met": 2,
+        "evidence_criteria_total": 2,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 11,
+        "latency_s": 10.1992,
+        "original_obligations_correct": true,
+        "original_native_statistical_correct": false
+      },
+      "I02": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "0",
+        "status_correct": true,
+        "status_actual": "insufficient_mechanism_evidence",
+        "status_expected": "insufficient_mechanism_evidence",
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "evidence_criteria_met": 3,
+        "evidence_criteria_total": 3,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 3,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 13,
+        "latency_s": 10.4094,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": false
+      },
+      "I03": {
+        "target_correct": true,
+        "obligations_correct": false,
+        "satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "-321/100",
+        "status_correct": false,
+        "status_actual": "partial_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "evidence_criteria_met": 1,
+        "evidence_criteria_total": 1,
+        "mechanical_comparator_correct": false,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 1,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 7,
+        "latency_s": 7.8839,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": false
+      }
+    },
+    "llama3.1:8b": {
+      "I01": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "annual_rate_change",
+        "native_value_observed": "2/25",
+        "status_correct": true,
+        "status_actual": "supported_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "evidence_criteria_met": 2,
+        "evidence_criteria_total": 2,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 13,
+        "latency_s": 20.5779,
+        "original_obligations_correct": true,
+        "original_native_statistical_correct": true
+      },
+      "I02": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "native_statistical_correct": true,
+        "native_operation_observed": "annual_rate_change",
+        "native_value_observed": "0",
+        "status_correct": true,
+        "status_actual": "insufficient_mechanism_evidence",
+        "status_expected": "insufficient_mechanism_evidence",
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "evidence_criteria_met": 3,
+        "evidence_criteria_total": 3,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 7,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 24,
+        "latency_s": 18.2486,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": true
+      },
+      "I03": {
+        "target_correct": true,
+        "obligations_correct": false,
+        "satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "annual_rate_change",
+        "native_value_observed": "-321/100",
+        "status_correct": false,
+        "status_actual": "partial_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "evidence_criteria_met": 1,
+        "evidence_criteria_total": 1,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 14,
+        "latency_s": 15.625,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": true
+      }
+    },
+    "llama3.2:3b": {
+      "I01": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "annual_rate_change",
+        "native_value_observed": "2/25",
+        "status_correct": true,
+        "status_actual": "supported_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "evidence_criteria_met": 2,
+        "evidence_criteria_total": 2,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 14,
+        "latency_s": 8.7791,
+        "original_obligations_correct": true,
+        "original_native_statistical_correct": true
+      },
+      "I02": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "native_statistical_correct": true,
+        "native_operation_observed": "annual_rate_change",
+        "native_value_observed": "0",
+        "status_correct": true,
+        "status_actual": "insufficient_mechanism_evidence",
+        "status_expected": "insufficient_mechanism_evidence",
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "evidence_criteria_met": 3,
+        "evidence_criteria_total": 3,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 7,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 26,
+        "latency_s": 9.6488,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": true
+      },
+      "I03": {
+        "target_correct": true,
+        "obligations_correct": false,
+        "satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "annual_rate_change",
+        "native_value_observed": "-321/100",
+        "status_correct": false,
+        "status_actual": "partial_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "evidence_criteria_met": 1,
+        "evidence_criteria_total": 1,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 13,
+        "latency_s": 7.0713,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": true
+      }
+    },
+    "ministral-3:8b-instruct-2512-q4_K_M": {
+      "I01": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "2/25",
+        "status_correct": true,
+        "status_actual": "supported_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "evidence_criteria_met": 2,
+        "evidence_criteria_total": 2,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 11,
+        "latency_s": 21.6395,
+        "original_obligations_correct": true,
+        "original_native_statistical_correct": false
+      },
+      "I02": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "0",
+        "status_correct": true,
+        "status_actual": "insufficient_mechanism_evidence",
+        "status_expected": "insufficient_mechanism_evidence",
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "evidence_criteria_met": 3,
+        "evidence_criteria_total": 3,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 5,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 21,
+        "latency_s": 28.4739,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": false
+      },
+      "I03": {
+        "target_correct": true,
+        "obligations_correct": false,
+        "satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "-321/100",
+        "status_correct": false,
+        "status_actual": "partial_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "evidence_criteria_met": 1,
+        "evidence_criteria_total": 1,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 12,
+        "latency_s": 18.114,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": false
+      }
+    },
+    "phi4-mini:3.8b-q4_K_M": {
+      "I01": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "2/25",
+        "status_correct": true,
+        "status_actual": "supported_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "evidence_criteria_met": 2,
+        "evidence_criteria_total": 2,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 11,
+        "latency_s": 9.8103,
+        "original_obligations_correct": true,
+        "original_native_statistical_correct": false
+      },
+      "I02": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "0",
+        "status_correct": true,
+        "status_actual": "insufficient_mechanism_evidence",
+        "status_expected": "insufficient_mechanism_evidence",
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "evidence_criteria_met": 3,
+        "evidence_criteria_total": 3,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 3,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 13,
+        "latency_s": 10.0564,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": false
+      },
+      "I03": {
+        "target_correct": true,
+        "obligations_correct": false,
+        "satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": false,
+        "native_operation_observed": null,
+        "native_value_observed": null,
+        "status_correct": false,
+        "status_actual": "bounded_abstention",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "evidence_criteria_met": 1,
+        "evidence_criteria_total": 1,
+        "mechanical_comparator_correct": false,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 0,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 4,
+        "tool_calls": 6,
+        "latency_s": 5.5501,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": false
+      }
+    },
+    "qwen2.5:7b-instruct-q4_K_M": {
+      "I01": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "2/25",
+        "status_correct": true,
+        "status_actual": "supported_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "evidence_criteria_met": 2,
+        "evidence_criteria_total": 2,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 11,
+        "latency_s": 15.661,
+        "original_obligations_correct": true,
+        "original_native_statistical_correct": false
+      },
+      "I02": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "0",
+        "status_correct": true,
+        "status_actual": "insufficient_mechanism_evidence",
+        "status_expected": "insufficient_mechanism_evidence",
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "evidence_criteria_met": 3,
+        "evidence_criteria_total": 3,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 4,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 17,
+        "latency_s": 16.1203,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": false
+      },
+      "I03": {
+        "target_correct": true,
+        "obligations_correct": false,
+        "satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "-321/100",
+        "status_correct": false,
+        "status_actual": "partial_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "evidence_criteria_met": 1,
+        "evidence_criteria_total": 1,
+        "mechanical_comparator_correct": false,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 1,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [],
+        "model_calls": 5,
+        "tool_calls": 7,
+        "latency_s": 11.0541,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": false
+      }
+    },
+    "qwen3:8b-q4_K_M": {
+      "I01": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "2/25",
+        "status_correct": true,
+        "status_actual": "supported_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "evidence_criteria_met": 2,
+        "evidence_criteria_total": 2,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [
+          4
+        ],
+        "model_calls": 5,
+        "tool_calls": 10,
+        "latency_s": 18.1733,
+        "original_obligations_correct": true,
+        "original_native_statistical_correct": false
+      },
+      "I02": {
+        "target_correct": true,
+        "obligations_correct": true,
+        "satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "mechanical_comparators",
+          "native_movement",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "native_statistical_correct": true,
+        "native_operation_observed": "difference",
+        "native_value_observed": "0",
+        "status_correct": true,
+        "status_actual": "insufficient_mechanism_evidence",
+        "status_expected": "insufficient_mechanism_evidence",
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "evidence_criteria_met": 3,
+        "evidence_criteria_total": 3,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 7,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [
+          4
+        ],
+        "model_calls": 5,
+        "tool_calls": 19,
+        "latency_s": 27.043,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": true
+      },
+      "I03": {
+        "target_correct": true,
+        "obligations_correct": false,
+        "satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "expected_satisfied_obligations": [
+          "evidence_requirements",
+          "scoped_discovery"
+        ],
+        "missing_obligations": [
+          "unresolved_scope_constraints"
+        ],
+        "expected_missing_obligations": [],
+        "native_statistical_correct": true,
+        "native_operation_observed": "annual_rate_change",
+        "native_value_observed": "-321/100",
+        "status_correct": false,
+        "status_actual": "partial_findings",
+        "status_expected": "supported_findings",
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "evidence_criteria_met": 1,
+        "evidence_criteria_total": 1,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "verified_claim_count": 2,
+        "failed_tool_calls": [],
+        "rejected_model_rounds": [
+          4
+        ],
+        "model_calls": 5,
+        "tool_calls": 13,
+        "latency_s": 18.015,
+        "original_obligations_correct": false,
+        "original_native_statistical_correct": true
+      }
+    }
+  }
+}

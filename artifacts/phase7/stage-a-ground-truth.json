@@ -1,0 +1,507 @@
+{
+  "frozen_at": "2026-12-08T09:07:11.824908+00:00",
+  "facts_source": "read-only SQLite; independent decimal/Fraction arithmetic",
+  "factual": [
+    {
+      "id": "F01",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Odisha",
+        "sector": "Rural",
+        "category_code": "01.1.7.2.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "operands": [
+        {
+          "period": "2026-10",
+          "index_centi": 11621,
+          "yoy_centi": 239
+        }
+      ],
+      "value": "116.21"
+    },
+    {
+      "id": "F02",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Karnataka",
+        "sector": "Urban",
+        "category_code": "04.1",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "operands": [
+        {
+          "period": "2026-10",
+          "index_centi": 10345,
+          "yoy_centi": 230
+        }
+      ],
+      "value": "2.30"
+    },
+    {
+      "id": "F03",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Punjab",
+        "sector": "Urban",
+        "category_code": "03.2",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percentage_point"
+      },
+      "operands": [
+        {
+          "period": "2026-10",
+          "index_centi": 10759,
+          "yoy_centi": 281
+        },
+        {
+          "period": "2026-09",
+          "index_centi": 10663,
+          "yoy_centi": 98
+        }
+      ],
+      "value": "1.83"
+    },
+    {
+      "id": "F04",
+      "expected": {
+        "disposition": "answer",
+        "operation": "mom",
+        "geography": "Haryana",
+        "sector": "Combined",
+        "category_code": "07.1",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "measure": "index",
+        "edition": null,
+        "unit": "percent_mom"
+      },
+      "operands": [
+        {
+          "period": "2026-10",
+          "index_centi": 9992,
+          "yoy_centi": 301
+        },
+        {
+          "period": "2026-09",
+          "index_centi": 9962,
+          "yoy_centi": -263
+        }
+      ],
+      "value": "0.3011"
+    },
+    {
+      "id": "F05",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "GENERAL",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": "final",
+        "unit": "percent_yoy"
+      },
+      "operands": [
+        {
+          "period": "2026-09",
+          "published_on": "2026-11-12",
+          "status": "final",
+          "index_text": "109.49",
+          "yoy_text": "5.54"
+        }
+      ],
+      "value": "5.54"
+    },
+    {
+      "id": "F06",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Assam",
+        "sector": "Rural",
+        "category_code": "08.3",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "operands": [
+        {
+          "period": "2026-08",
+          "index_centi": 10742,
+          "yoy_centi": 227
+        }
+      ],
+      "value": "2.27"
+    },
+    {
+      "id": "F07",
+      "expected": {
+        "disposition": "clarification_required",
+        "issue": "catalogue entity is ambiguous",
+        "operation": null,
+        "geography": "Goa",
+        "sector": "Combined",
+        "category_code": null,
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": null
+      }
+    },
+    {
+      "id": "F08",
+      "expected": {
+        "disposition": "clarification_required",
+        "issue": "index versus published inflation is ambiguous",
+        "operation": null,
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": null,
+        "edition": null,
+        "unit": null
+      }
+    },
+    {
+      "id": "F09",
+      "expected": {
+        "disposition": "unsupported",
+        "issue": "forecast is unsupported",
+        "operation": null,
+        "geography": "Odisha",
+        "sector": "Rural",
+        "category_code": "01.1.7.2.1.01",
+        "period": "2026-12",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": null
+      }
+    },
+    {
+      "id": "F10",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Rajasthan",
+        "sector": "Urban",
+        "category_code": "03.1",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "operands": [
+        {
+          "period": "2026-09",
+          "index_centi": 10761,
+          "yoy_centi": 283
+        }
+      ],
+      "value": "2.83"
+    },
+    {
+      "id": "F11",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Rajasthan",
+        "sector": "Rural",
+        "category_code": "03.1",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "operands": [
+        {
+          "period": "2026-09",
+          "index_centi": 10944,
+          "yoy_centi": 483
+        }
+      ],
+      "value": "4.83"
+    },
+    {
+      "id": "F12",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Rajasthan",
+        "sector": "Rural",
+        "category_code": "04.5",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "operands": [
+        {
+          "period": "2026-09",
+          "index_centi": 10178,
+          "yoy_centi": 60
+        }
+      ],
+      "value": "0.60"
+    }
+  ],
+  "investigations": [
+    {
+      "id": "I01",
+      "target": {
+        "dataset": "cpi",
+        "code": "09",
+        "geography": "Uttarakhand",
+        "period": "2026-10",
+        "unit": "percent_yoy",
+        "population": "Urban"
+      },
+      "native_operands": [
+        {
+          "period": "2026-09",
+          "index_centi": 10325,
+          "yoy_centi": 100
+        },
+        {
+          "period": "2026-10",
+          "index_centi": 10334,
+          "yoy_centi": 108
+        }
+      ],
+      "comparator_operands": [
+        {
+          "period": "2026-09",
+          "index_centi": 10325,
+          "yoy_centi": 100
+        },
+        {
+          "period": "2025-09",
+          "index_centi": 10223,
+          "yoy_centi": null
+        },
+        {
+          "period": "2026-10",
+          "index_centi": 10334,
+          "yoy_centi": 108
+        },
+        {
+          "period": "2025-10",
+          "index_centi": 10223,
+          "yoy_centi": null
+        }
+      ],
+      "expected": {
+        "native_annual_change_pp": "2/25",
+        "comparator": {
+          "baseline_derived_yoy": "10200/10223",
+          "reference_derived_yoy": "11100/10223",
+          "current_index_effect_pp": "900/10223",
+          "prior_year_index_effect_pp": "0",
+          "total_derived_yoy_change_pp": "900/10223",
+          "convention": "numerator_first"
+        },
+        "target": {
+          "dataset": "cpi",
+          "code": "09",
+          "geography": "Uttarakhand",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Urban"
+        },
+        "status": "supported_findings",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "mechanical_comparators"
+        ],
+        "missing": [],
+        "evidence": [
+          "cpi:09",
+          "decomposition"
+        ],
+        "unsupported_claims": 0
+      }
+    },
+    {
+      "id": "I02",
+      "target": {
+        "dataset": "cpi",
+        "code": "07.2.2.2.1.01",
+        "geography": "Tamil Nadu",
+        "period": "2026-10",
+        "unit": "percent_yoy",
+        "population": "Combined"
+      },
+      "native_operands": [
+        {
+          "period": "2026-09",
+          "index_centi": 10655,
+          "yoy_centi": 683
+        },
+        {
+          "period": "2026-10",
+          "index_centi": 10655,
+          "yoy_centi": 683
+        }
+      ],
+      "comparator_operands": [
+        {
+          "period": "2026-09",
+          "index_centi": 10655,
+          "yoy_centi": 683
+        },
+        {
+          "period": "2025-09",
+          "index_centi": 9974,
+          "yoy_centi": null
+        },
+        {
+          "period": "2026-10",
+          "index_centi": 10655,
+          "yoy_centi": 683
+        },
+        {
+          "period": "2025-10",
+          "index_centi": 9974,
+          "yoy_centi": null
+        }
+      ],
+      "expected": {
+        "native_annual_change_pp": "0",
+        "comparator": {
+          "baseline_derived_yoy": "34050/4987",
+          "reference_derived_yoy": "34050/4987",
+          "current_index_effect_pp": "0",
+          "prior_year_index_effect_pp": "0",
+          "total_derived_yoy_change_pp": "0",
+          "convention": "numerator_first"
+        },
+        "target": {
+          "dataset": "cpi",
+          "code": "07.2.2.2.1.01",
+          "geography": "Tamil Nadu",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "status": "insufficient_mechanism_evidence",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "mechanical_comparators",
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "missing": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "evidence": [
+          "cpi:07.2.2.2.1.01",
+          "ppac:petrol",
+          "reject:ppac"
+        ],
+        "unsupported_claims": 0
+      }
+    },
+    {
+      "id": "I03",
+      "target": {
+        "dataset": "cpi",
+        "code": "13",
+        "geography": "Haryana",
+        "period": "2026-10",
+        "unit": "percent_yoy",
+        "population": "Combined"
+      },
+      "native_operands": [
+        {
+          "period": "2026-09",
+          "index_centi": 12422,
+          "yoy_centi": 1333
+        },
+        {
+          "period": "2026-10",
+          "index_centi": 12351,
+          "yoy_centi": 1012
+        }
+      ],
+      "comparator_operands": [
+        {
+          "period": "2026-09",
+          "index_centi": 12422,
+          "yoy_centi": 1333
+        },
+        {
+          "period": "2025-09",
+          "index_centi": 10961,
+          "yoy_centi": null
+        },
+        {
+          "period": "2026-10",
+          "index_centi": 12351,
+          "yoy_centi": 1012
+        },
+        {
+          "period": "2025-10",
+          "index_centi": 11215,
+          "yoy_centi": null
+        }
+      ],
+      "expected": {
+        "native_annual_change_pp": "-321/100",
+        "comparator": {
+          "baseline_derived_yoy": "146100/10961",
+          "reference_derived_yoy": "22720/2243",
+          "current_index_effect_pp": "-7100/10961",
+          "prior_year_index_effect_pp": "-62743080/24585523",
+          "total_derived_yoy_change_pp": "-78668380/24585523",
+          "convention": "numerator_first"
+        },
+        "target": {
+          "dataset": "cpi",
+          "code": "13",
+          "geography": "Haryana",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "status": "supported_findings",
+        "obligations": [
+          "scoped_discovery",
+          "evidence_requirements"
+        ],
+        "missing": [],
+        "evidence": [
+          "no_complement"
+        ],
+        "unsupported_claims": 0
+      }
+    }
+  ]
+}

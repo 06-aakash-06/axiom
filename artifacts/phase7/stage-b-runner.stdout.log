@@ -1,0 +1,49 @@
+Candidate order: qwen2.5:7b-instruct-q4_K_M, gemma4:e2b-it-q4_K_M, llama3.2:3b
+qwen2.5:7b-instruct-q4_K_M B01 raw= True e2e= True
+qwen2.5:7b-instruct-q4_K_M B02 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M B03 raw= True e2e= True
+qwen2.5:7b-instruct-q4_K_M B04 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M B05 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M B06 raw= False e2e= False
+qwen2.5:7b-instruct-q4_K_M B07 raw= False e2e= None
+qwen2.5:7b-instruct-q4_K_M B08 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M B09 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M B10 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M B11 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M B12 raw= False e2e= True
+qwen2.5:7b-instruct-q4_K_M BI01 status= supported_findings objective= True criteria= 2/2
+qwen2.5:7b-instruct-q4_K_M BI02 status= insufficient_mechanism_evidence objective= True criteria= 3/3
+qwen2.5:7b-instruct-q4_K_M BI03 status= supported_findings objective= True criteria= 1/1
+Completed qwen2.5:7b-instruct-q4_K_M calls 27 file qwen2.5_7b-instruct-q4_K_M.jsonl
+gemma4:e2b-it-q4_K_M B01 raw= False e2e= True
+gemma4:e2b-it-q4_K_M B02 raw= False e2e= True
+gemma4:e2b-it-q4_K_M B03 raw= False e2e= True
+gemma4:e2b-it-q4_K_M B04 raw= False e2e= True
+gemma4:e2b-it-q4_K_M B05 raw= False e2e= True
+gemma4:e2b-it-q4_K_M B06 raw= False e2e= False
+gemma4:e2b-it-q4_K_M B07 raw= False e2e= None
+gemma4:e2b-it-q4_K_M B08 raw= False e2e= True
+gemma4:e2b-it-q4_K_M B09 raw= False e2e= True
+gemma4:e2b-it-q4_K_M B10 raw= False e2e= True
+gemma4:e2b-it-q4_K_M B11 raw= False e2e= True
+gemma4:e2b-it-q4_K_M B12 raw= False e2e= True
+gemma4:e2b-it-q4_K_M BI01 status= supported_findings objective= True criteria= 2/2
+gemma4:e2b-it-q4_K_M BI02 status= insufficient_mechanism_evidence objective= True criteria= 2/3
+gemma4:e2b-it-q4_K_M BI03 status= supported_findings objective= True criteria= 1/1
+Completed gemma4:e2b-it-q4_K_M calls 27 file gemma4_e2b-it-q4_K_M.jsonl
+llama3.2:3b B01 raw= False e2e= True
+llama3.2:3b B02 raw= False e2e= True
+llama3.2:3b B03 raw= False e2e= True
+llama3.2:3b B04 raw= False e2e= True
+llama3.2:3b B05 raw= False e2e= True
+llama3.2:3b B06 raw= False e2e= False
+llama3.2:3b B07 raw= False e2e= None
+llama3.2:3b B08 raw= False e2e= True
+llama3.2:3b B09 raw= False e2e= True
+llama3.2:3b B10 raw= False e2e= True
+llama3.2:3b B11 raw= False e2e= True
+llama3.2:3b B12 raw= False e2e= True
+llama3.2:3b BI01 status= supported_findings objective= True criteria= 2/2
+llama3.2:3b BI02 status= insufficient_mechanism_evidence objective= True criteria= 3/3
+llama3.2:3b BI03 status= supported_findings objective= True criteria= 1/1
+Completed llama3.2:3b calls 27 file llama3.2_3b.jsonl

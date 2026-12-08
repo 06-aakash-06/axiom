@@ -1,0 +1,7 @@
+data/processed/cpi.sqlite: OK
+artifacts/phase2/results.json: OK
+artifacts/phase2/traces.jsonl: OK
+artifacts/phase2/ontology_overlay.json: OK
+artifacts/phase3/scope_results.json: OK
+artifacts/phase3/agent_runs_v3.json: OK
+artifacts/phase3/demo/results.json: OK

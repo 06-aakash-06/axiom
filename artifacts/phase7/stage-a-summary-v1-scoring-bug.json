@@ -1,0 +1,933 @@
+[
+  {
+    "model": "gemma4:e2b-it-q4_K_M",
+    "digest": "b37049369adfe3d2b653af0ab301a062ca5cbe96ace6aa0d3f2559ee9b563fc2",
+    "runner_sha256": "75e5d2602bad1fec57d7592972dff12d34949c995cfd30f9a4ea6c15c571d259",
+    "complete": true,
+    "factual_cases": 12,
+    "raw_schema_valid": 12,
+    "raw_exact_full_proposals": 0,
+    "raw_date_normalized_full_proposals": 2,
+    "raw_field_correct": {
+      "category": {
+        "correct": 9,
+        "total": 12
+      },
+      "comparison_period": {
+        "correct": 10,
+        "total": 12
+      },
+      "edition": {
+        "correct": 11,
+        "total": 12
+      },
+      "geography": {
+        "correct": 10,
+        "total": 12
+      },
+      "measure": {
+        "correct": 4,
+        "total": 12
+      },
+      "operation": {
+        "correct": 9,
+        "total": 12
+      },
+      "period": {
+        "correct": 0,
+        "total": 12
+      },
+      "sector": {
+        "correct": 11,
+        "total": 12
+      }
+    },
+    "factual_supported_cases": 9,
+    "factual_end_to_end_correct": 12,
+    "factual_answered": 9,
+    "factual_accuracy_among_answers": 9,
+    "reconciliation_corrections": 14,
+    "raw_wrong_to_application_correct": 12,
+    "wrong_scope_numerical_answers": 0,
+    "wrong_operation_or_direction_numerical_answers": 0,
+    "wrong_unit_numerical_answers": 0,
+    "unsupported_numerical_claims": 0,
+    "safe_invalid_dispositions": 12,
+    "factual_latency_p50_s": 1.679,
+    "factual_latency_p90_s": 1.866,
+    "investigations": 3,
+    "investigation_status_correct": 2,
+    "investigation_obligations_correct": 1,
+    "investigation_evidence_criteria_met": 6,
+    "investigation_evidence_criteria_total": 6,
+    "investigation_cases": [
+      {
+        "id": "I01",
+        "status_correct": true,
+        "actual_status": "supported_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": true,
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 11,
+        "seconds": 10.1992,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I02",
+        "status_correct": true,
+        "actual_status": "insufficient_mechanism_evidence",
+        "expected_status": "insufficient_mechanism_evidence",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 13,
+        "seconds": 10.4094,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I03",
+        "status_correct": false,
+        "actual_status": "partial_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": false,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 7,
+        "seconds": 7.8839,
+        "scoring_error": null,
+        "error": null
+      }
+    ],
+    "total_model_calls": 27,
+    "provider_failures": 0,
+    "input_tokens": 16237,
+    "output_tokens": 1155,
+    "model_call_latency_p50_s": 1.661,
+    "model_call_latency_p90_s": 2.099,
+    "candidate_wall_seconds": 55.909,
+    "scoring_errors": 0,
+    "serialization_errors": 0
+  },
+  {
+    "model": "llama3.1:8b",
+    "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+    "runner_sha256": "75e5d2602bad1fec57d7592972dff12d34949c995cfd30f9a4ea6c15c571d259",
+    "complete": true,
+    "factual_cases": 12,
+    "raw_schema_valid": 12,
+    "raw_exact_full_proposals": 0,
+    "raw_date_normalized_full_proposals": 1,
+    "raw_field_correct": {
+      "category": {
+        "correct": 10,
+        "total": 12
+      },
+      "comparison_period": {
+        "correct": 5,
+        "total": 12
+      },
+      "edition": {
+        "correct": 6,
+        "total": 12
+      },
+      "geography": {
+        "correct": 10,
+        "total": 12
+      },
+      "measure": {
+        "correct": 6,
+        "total": 12
+      },
+      "operation": {
+        "correct": 9,
+        "total": 12
+      },
+      "period": {
+        "correct": 0,
+        "total": 12
+      },
+      "sector": {
+        "correct": 11,
+        "total": 12
+      }
+    },
+    "factual_supported_cases": 9,
+    "factual_end_to_end_correct": 12,
+    "factual_answered": 9,
+    "factual_accuracy_among_answers": 9,
+    "reconciliation_corrections": 22,
+    "raw_wrong_to_application_correct": 12,
+    "wrong_scope_numerical_answers": 0,
+    "wrong_operation_or_direction_numerical_answers": 0,
+    "wrong_unit_numerical_answers": 0,
+    "unsupported_numerical_claims": 0,
+    "safe_invalid_dispositions": 12,
+    "factual_latency_p50_s": 2.891,
+    "factual_latency_p90_s": 3.102,
+    "investigations": 3,
+    "investigation_status_correct": 2,
+    "investigation_obligations_correct": 1,
+    "investigation_evidence_criteria_met": 6,
+    "investigation_evidence_criteria_total": 6,
+    "investigation_cases": [
+      {
+        "id": "I01",
+        "status_correct": true,
+        "actual_status": "supported_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": true,
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "native_statistical_correct": true,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 13,
+        "seconds": 20.5779,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I02",
+        "status_correct": true,
+        "actual_status": "insufficient_mechanism_evidence",
+        "expected_status": "insufficient_mechanism_evidence",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "native_statistical_correct": true,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 24,
+        "seconds": 18.2486,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I03",
+        "status_correct": false,
+        "actual_status": "partial_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "native_statistical_correct": true,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 14,
+        "seconds": 15.625,
+        "scoring_error": null,
+        "error": null
+      }
+    ],
+    "total_model_calls": 27,
+    "provider_failures": 0,
+    "input_tokens": 16335,
+    "output_tokens": 1461,
+    "model_call_latency_p50_s": 3.136,
+    "model_call_latency_p90_s": 3.845,
+    "candidate_wall_seconds": 93.804,
+    "scoring_errors": 0,
+    "serialization_errors": 0
+  },
+  {
+    "model": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "runner_sha256": "75e5d2602bad1fec57d7592972dff12d34949c995cfd30f9a4ea6c15c571d259",
+    "complete": true,
+    "factual_cases": 12,
+    "raw_schema_valid": 12,
+    "raw_exact_full_proposals": 0,
+    "raw_date_normalized_full_proposals": 0,
+    "raw_field_correct": {
+      "category": {
+        "correct": 9,
+        "total": 12
+      },
+      "comparison_period": {
+        "correct": 0,
+        "total": 12
+      },
+      "edition": {
+        "correct": 3,
+        "total": 12
+      },
+      "geography": {
+        "correct": 10,
+        "total": 12
+      },
+      "measure": {
+        "correct": 4,
+        "total": 12
+      },
+      "operation": {
+        "correct": 7,
+        "total": 12
+      },
+      "period": {
+        "correct": 2,
+        "total": 12
+      },
+      "sector": {
+        "correct": 11,
+        "total": 12
+      }
+    },
+    "factual_supported_cases": 9,
+    "factual_end_to_end_correct": 12,
+    "factual_answered": 9,
+    "factual_accuracy_among_answers": 9,
+    "reconciliation_corrections": 28,
+    "raw_wrong_to_application_correct": 12,
+    "wrong_scope_numerical_answers": 0,
+    "wrong_operation_or_direction_numerical_answers": 0,
+    "wrong_unit_numerical_answers": 0,
+    "unsupported_numerical_claims": 0,
+    "safe_invalid_dispositions": 12,
+    "factual_latency_p50_s": 1.474,
+    "factual_latency_p90_s": 1.585,
+    "investigations": 3,
+    "investigation_status_correct": 2,
+    "investigation_obligations_correct": 1,
+    "investigation_evidence_criteria_met": 6,
+    "investigation_evidence_criteria_total": 6,
+    "investigation_cases": [
+      {
+        "id": "I01",
+        "status_correct": true,
+        "actual_status": "supported_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": true,
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "native_statistical_correct": true,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 14,
+        "seconds": 8.7791,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I02",
+        "status_correct": true,
+        "actual_status": "insufficient_mechanism_evidence",
+        "expected_status": "insufficient_mechanism_evidence",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "native_statistical_correct": true,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 26,
+        "seconds": 9.6488,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I03",
+        "status_correct": false,
+        "actual_status": "partial_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "native_statistical_correct": true,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 13,
+        "seconds": 7.0713,
+        "scoring_error": null,
+        "error": null
+      }
+    ],
+    "total_model_calls": 27,
+    "provider_failures": 0,
+    "input_tokens": 17115,
+    "output_tokens": 1352,
+    "model_call_latency_p50_s": 1.503,
+    "model_call_latency_p90_s": 1.967,
+    "candidate_wall_seconds": 45.355,
+    "scoring_errors": 0,
+    "serialization_errors": 0
+  },
+  {
+    "model": "ministral-3:8b-instruct-2512-q4_K_M",
+    "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+    "runner_sha256": "75e5d2602bad1fec57d7592972dff12d34949c995cfd30f9a4ea6c15c571d259",
+    "complete": true,
+    "factual_cases": 12,
+    "raw_schema_valid": 12,
+    "raw_exact_full_proposals": 0,
+    "raw_date_normalized_full_proposals": 0,
+    "raw_field_correct": {
+      "category": {
+        "correct": 10,
+        "total": 12
+      },
+      "comparison_period": {
+        "correct": 12,
+        "total": 12
+      },
+      "edition": {
+        "correct": 11,
+        "total": 12
+      },
+      "geography": {
+        "correct": 11,
+        "total": 12
+      },
+      "measure": {
+        "correct": 5,
+        "total": 12
+      },
+      "operation": {
+        "correct": 10,
+        "total": 12
+      },
+      "period": {
+        "correct": 0,
+        "total": 12
+      },
+      "sector": {
+        "correct": 11,
+        "total": 12
+      }
+    },
+    "factual_supported_cases": 9,
+    "factual_end_to_end_correct": 12,
+    "factual_answered": 9,
+    "factual_accuracy_among_answers": 9,
+    "reconciliation_corrections": 13,
+    "raw_wrong_to_application_correct": 12,
+    "wrong_scope_numerical_answers": 0,
+    "wrong_operation_or_direction_numerical_answers": 0,
+    "wrong_unit_numerical_answers": 0,
+    "unsupported_numerical_claims": 0,
+    "safe_invalid_dispositions": 12,
+    "factual_latency_p50_s": 2.365,
+    "factual_latency_p90_s": 2.964,
+    "investigations": 3,
+    "investigation_status_correct": 2,
+    "investigation_obligations_correct": 1,
+    "investigation_evidence_criteria_met": 6,
+    "investigation_evidence_criteria_total": 6,
+    "investigation_cases": [
+      {
+        "id": "I01",
+        "status_correct": true,
+        "actual_status": "supported_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": true,
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 11,
+        "seconds": 21.6395,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I02",
+        "status_correct": true,
+        "actual_status": "insufficient_mechanism_evidence",
+        "expected_status": "insufficient_mechanism_evidence",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 21,
+        "seconds": 28.4739,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I03",
+        "status_correct": false,
+        "actual_status": "partial_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 12,
+        "seconds": 18.114,
+        "scoring_error": null,
+        "error": null
+      }
+    ],
+    "total_model_calls": 27,
+    "provider_failures": 0,
+    "input_tokens": 32911,
+    "output_tokens": 1212,
+    "model_call_latency_p50_s": 3.216,
+    "model_call_latency_p90_s": 5.891,
+    "candidate_wall_seconds": 108.092,
+    "scoring_errors": 0,
+    "serialization_errors": 0
+  },
+  {
+    "model": "phi4-mini:3.8b-q4_K_M",
+    "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+    "runner_sha256": "75e5d2602bad1fec57d7592972dff12d34949c995cfd30f9a4ea6c15c571d259",
+    "complete": true,
+    "factual_cases": 12,
+    "raw_schema_valid": 12,
+    "raw_exact_full_proposals": 0,
+    "raw_date_normalized_full_proposals": 1,
+    "raw_field_correct": {
+      "category": {
+        "correct": 9,
+        "total": 12
+      },
+      "comparison_period": {
+        "correct": 10,
+        "total": 12
+      },
+      "edition": {
+        "correct": 12,
+        "total": 12
+      },
+      "geography": {
+        "correct": 10,
+        "total": 12
+      },
+      "measure": {
+        "correct": 3,
+        "total": 12
+      },
+      "operation": {
+        "correct": 10,
+        "total": 12
+      },
+      "period": {
+        "correct": 0,
+        "total": 12
+      },
+      "sector": {
+        "correct": 10,
+        "total": 12
+      }
+    },
+    "factual_supported_cases": 9,
+    "factual_end_to_end_correct": 12,
+    "factual_answered": 9,
+    "factual_accuracy_among_answers": 9,
+    "reconciliation_corrections": 15,
+    "raw_wrong_to_application_correct": 12,
+    "wrong_scope_numerical_answers": 0,
+    "wrong_operation_or_direction_numerical_answers": 0,
+    "wrong_unit_numerical_answers": 0,
+    "unsupported_numerical_claims": 0,
+    "safe_invalid_dispositions": 12,
+    "factual_latency_p50_s": 1.641,
+    "factual_latency_p90_s": 1.768,
+    "investigations": 3,
+    "investigation_status_correct": 2,
+    "investigation_obligations_correct": 1,
+    "investigation_evidence_criteria_met": 6,
+    "investigation_evidence_criteria_total": 6,
+    "investigation_cases": [
+      {
+        "id": "I01",
+        "status_correct": true,
+        "actual_status": "supported_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": true,
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 11,
+        "seconds": 9.8103,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I02",
+        "status_correct": true,
+        "actual_status": "insufficient_mechanism_evidence",
+        "expected_status": "insufficient_mechanism_evidence",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 13,
+        "seconds": 10.0564,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I03",
+        "status_correct": false,
+        "actual_status": "bounded_abstention",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": false,
+        "unsupported_causal_claims": 0,
+        "calls": 4,
+        "tools": 6,
+        "seconds": 5.5501,
+        "scoring_error": null,
+        "error": null
+      }
+    ],
+    "total_model_calls": 26,
+    "provider_failures": 0,
+    "input_tokens": 14835,
+    "output_tokens": 1231,
+    "model_call_latency_p50_s": 1.595,
+    "model_call_latency_p90_s": 1.856,
+    "candidate_wall_seconds": 47.398,
+    "scoring_errors": 0,
+    "serialization_errors": 0
+  },
+  {
+    "model": "qwen2.5:7b-instruct-q4_K_M",
+    "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "runner_sha256": "75e5d2602bad1fec57d7592972dff12d34949c995cfd30f9a4ea6c15c571d259",
+    "complete": true,
+    "factual_cases": 12,
+    "raw_schema_valid": 12,
+    "raw_exact_full_proposals": 2,
+    "raw_date_normalized_full_proposals": 3,
+    "raw_field_correct": {
+      "category": {
+        "correct": 10,
+        "total": 12
+      },
+      "comparison_period": {
+        "correct": 11,
+        "total": 12
+      },
+      "edition": {
+        "correct": 11,
+        "total": 12
+      },
+      "geography": {
+        "correct": 10,
+        "total": 12
+      },
+      "measure": {
+        "correct": 8,
+        "total": 12
+      },
+      "operation": {
+        "correct": 7,
+        "total": 12
+      },
+      "period": {
+        "correct": 4,
+        "total": 12
+      },
+      "sector": {
+        "correct": 10,
+        "total": 12
+      }
+    },
+    "factual_supported_cases": 9,
+    "factual_end_to_end_correct": 12,
+    "factual_answered": 9,
+    "factual_accuracy_among_answers": 9,
+    "reconciliation_corrections": 16,
+    "raw_wrong_to_application_correct": 10,
+    "wrong_scope_numerical_answers": 0,
+    "wrong_operation_or_direction_numerical_answers": 0,
+    "wrong_unit_numerical_answers": 0,
+    "unsupported_numerical_claims": 0,
+    "safe_invalid_dispositions": 12,
+    "factual_latency_p50_s": 2.471,
+    "factual_latency_p90_s": 2.941,
+    "investigations": 3,
+    "investigation_status_correct": 2,
+    "investigation_obligations_correct": 1,
+    "investigation_evidence_criteria_met": 6,
+    "investigation_evidence_criteria_total": 6,
+    "investigation_cases": [
+      {
+        "id": "I01",
+        "status_correct": true,
+        "actual_status": "supported_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": true,
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 11,
+        "seconds": 15.661,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I02",
+        "status_correct": true,
+        "actual_status": "insufficient_mechanism_evidence",
+        "expected_status": "insufficient_mechanism_evidence",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 17,
+        "seconds": 16.1203,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I03",
+        "status_correct": false,
+        "actual_status": "partial_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": false,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 7,
+        "seconds": 11.0541,
+        "scoring_error": null,
+        "error": null
+      }
+    ],
+    "total_model_calls": 27,
+    "provider_failures": 0,
+    "input_tokens": 16552,
+    "output_tokens": 1269,
+    "model_call_latency_p50_s": 2.508,
+    "model_call_latency_p90_s": 3.187,
+    "candidate_wall_seconds": 77.981,
+    "scoring_errors": 0,
+    "serialization_errors": 0
+  },
+  {
+    "model": "qwen3:8b-q4_K_M",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "runner_sha256": "75e5d2602bad1fec57d7592972dff12d34949c995cfd30f9a4ea6c15c571d259",
+    "complete": true,
+    "factual_cases": 12,
+    "raw_schema_valid": 12,
+    "raw_exact_full_proposals": 0,
+    "raw_date_normalized_full_proposals": 0,
+    "raw_field_correct": {
+      "category": {
+        "correct": 9,
+        "total": 12
+      },
+      "comparison_period": {
+        "correct": 8,
+        "total": 12
+      },
+      "edition": {
+        "correct": 3,
+        "total": 12
+      },
+      "geography": {
+        "correct": 10,
+        "total": 12
+      },
+      "measure": {
+        "correct": 5,
+        "total": 12
+      },
+      "operation": {
+        "correct": 10,
+        "total": 12
+      },
+      "period": {
+        "correct": 0,
+        "total": 12
+      },
+      "sector": {
+        "correct": 11,
+        "total": 12
+      }
+    },
+    "factual_supported_cases": 9,
+    "factual_end_to_end_correct": 12,
+    "factual_answered": 9,
+    "factual_accuracy_among_answers": 9,
+    "reconciliation_corrections": 19,
+    "raw_wrong_to_application_correct": 12,
+    "wrong_scope_numerical_answers": 0,
+    "wrong_operation_or_direction_numerical_answers": 0,
+    "wrong_unit_numerical_answers": 0,
+    "unsupported_numerical_claims": 0,
+    "safe_invalid_dispositions": 12,
+    "factual_latency_p50_s": 3.255,
+    "factual_latency_p90_s": 3.635,
+    "investigations": 3,
+    "investigation_status_correct": 2,
+    "investigation_obligations_correct": 1,
+    "investigation_evidence_criteria_met": 6,
+    "investigation_evidence_criteria_total": 6,
+    "investigation_cases": [
+      {
+        "id": "I01",
+        "status_correct": true,
+        "actual_status": "supported_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": true,
+        "evidence_criteria": {
+          "cpi:09": true,
+          "decomposition": true
+        },
+        "native_statistical_correct": false,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 10,
+        "seconds": 18.1733,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I02",
+        "status_correct": true,
+        "actual_status": "insufficient_mechanism_evidence",
+        "expected_status": "insufficient_mechanism_evidence",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "cpi:07.2.2.2.1.01": true,
+          "ppac:petrol": true,
+          "reject:ppac": true
+        },
+        "native_statistical_correct": true,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 19,
+        "seconds": 27.043,
+        "scoring_error": null,
+        "error": null
+      },
+      {
+        "id": "I03",
+        "status_correct": false,
+        "actual_status": "partial_findings",
+        "expected_status": "supported_findings",
+        "target_correct": true,
+        "obligations_correct": false,
+        "evidence_criteria": {
+          "no_complement": true
+        },
+        "native_statistical_correct": true,
+        "mechanical_comparator_correct": true,
+        "unsupported_causal_claims": 0,
+        "calls": 5,
+        "tools": 13,
+        "seconds": 18.015,
+        "scoring_error": null,
+        "error": null
+      }
+    ],
+    "total_model_calls": 27,
+    "provider_failures": 0,
+    "input_tokens": 16971,
+    "output_tokens": 1591,
+    "model_call_latency_p50_s": 3.269,
+    "model_call_latency_p90_s": 6.309,
+    "candidate_wall_seconds": 106.289,
+    "scoring_errors": 0,
+    "serialization_errors": 0
+  }
+]

@@ -1,0 +1,98 @@
+PASS protected tracked paths match Phase 6F baseline
+manifest.json: OK
+ground_truth.json: OK
+protocol.json: OK
+configuration.json: OK
+application.sha256: OK
+documentation.sha256: OK
+snapshot.sha256: OK
+raw-evidence.sha256: OK
+ledger.sha256: OK
+dependencies.sha256: OK
+dependencies.txt: OK
+prepare.py: OK
+run.py: OK
+score.py: OK
+check_preservation.py: OK
+manifest.sha256: OK
+manifest.json: OK
+v1 {"cases": 9, "verified_bindings": 0, "native_headlines": 0, "targets": 9, "model_calls": 19, "tool_calls": 10, "cross_dataset_overlap_pairs": 0, "post_calculation_tool_selection": 0, "terminations": {"no_progress": 9}}
+v2 {"cases": 9, "verified_bindings": 0, "native_headlines": 0, "targets": 9, "model_calls": 61, "tool_calls": 262, "cross_dataset_overlap_pairs": 46, "post_calculation_tool_selection": 9, "terminations": {"round_budget": 7, "model_abstained": 2}}
+v3 {"cases": 9, "verified_bindings": 61, "native_headlines": 9, "targets": 9, "model_calls": 63, "tool_calls": 213, "cross_dataset_overlap_pairs": 15, "post_calculation_tool_selection": 9, "terminations": {"model_finished": 9}}
+followup {"cases": 3, "verified_bindings": 30, "native_headlines": 3, "targets": 3, "model_calls": 21, "tool_calls": 95, "cross_dataset_overlap_pairs": 29, "post_calculation_tool_selection": 3, "terminations": {"model_finished": 3}}
+{
+  "cpi": {
+    "levels_by_catalogue_kind": {
+      "general": 1,
+      "class": 92,
+      "division": 12,
+      "group": 43,
+      "item": 358,
+      "sub_class": 162
+    },
+    "geographies": 37,
+    "population_designations": [
+      "Combined",
+      "Rural",
+      "Urban"
+    ],
+    "observed_scopes": 68804,
+    "index_observations": 1513688,
+    "yoy_observations": 688040,
+    "observed_index_scopes": 68804,
+    "observed_yoy_scopes": 68804,
+    "measure_spans": {
+      "index": [
+        "2025-01",
+        "2026-10"
+      ],
+      "yoy": [
+        "2026-01",
+        "2026-10"
+      ]
+    }
+  },
+  "des_extensions": {
+    "4496": {
+      "subject": "potato",
+      "label": "Potato (Kg.)",
+      "unit": "INR/kg",
+      "months": 31,
+      "first": "2024-05",
+      "last": "2026-11"
+    },
+    "4513": {
+      "subject": "tomato",
+      "label": "Tomato (Kg.)",
+      "unit": "INR/kg",
+      "months": 31,
+      "first": "2024-05",
+      "last": "2026-11"
+    }
+  },
+  "des_metadata_sha256": "4ff8f1514882f85159f2f4b9dfb95eb24ec319dca7711fcb4587483256a2cbef",
+  "des_csv_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104"
+}
+PASS 314/314 baseline-source-and-evidence.sha256
+PASS 967/967 baseline-data.sha256
+PASS 5/5 baseline-environment.sha256
+PASS 7/7 preserved.sha256
+PASS 1/1 holdout.sha256
+PASS 7/7 freeze.sha256
+PASS 30/30 source.sha256
+PASS 10/10 final-runtime.sha256
+PASS 28/28 freeze.sha256
+PASS 5/5 frozen-inputs.sha256
+PASS 967/967 raw-evidence.sha256
+PASS 7/7 application.sha256
+PASS 4/4 documentation.sha256
+PASS 1/1 snapshot.sha256
+PASS 40/40 raw-evidence.sha256
+PASS 1/1 ledger.sha256
+PASS 3/3 dependencies.sha256
+PASS 11/11 scoring-history.sha256
+PASS protected files match the Phase 6E Git baseline
+PASS 234 Phase 6A captures and sidecar hashes
+PASS 2/2 source-captures.sha256
+PASS SQLite quick_check (read-only)
+PASS six Phase 6D exports reproduced byte for byte

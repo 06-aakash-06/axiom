@@ -1,0 +1,12 @@
+599fa5950a0729d519fd61493eae307b0550da4dab3adb40d46d921562c8e461  stage-a-runs/qwen3_8b-q4_K_M.jsonl
+871ddfca20d53dbaace44b1f56898dbf3835818c48cf23136aa3711d2ba6ca9c  stage-a-runs-v2/gemma4_e2b-it-q4_K_M.jsonl
+270557ef61ea45aa4124b8a695479e999f3565dd48837ea2bd9cf251a5424a91  stage-a-runs-v2/phi4-mini_3.8b-q4_K_M.jsonl
+57b2cd37b162a46d3ff37cd65d25bf571c9d66e60c927f4325537114a08209c1  stage-a-runs-v2/llama3.2_3b.jsonl
+183fc5eb7e710168e2948170c850d3a20364be06606c73bc2c95967c1d526b78  stage-a-runs-v2/ministral-3_8b-instruct-2512-q4_K_M.jsonl
+1306d50d4389578c62513fef10223d6d975a40acbd2f8d833c0a2becb0d81461  stage-a-runs-v2/qwen2.5_7b-instruct-q4_K_M.jsonl
+5709a5853815fea329beb675b2d714230299b64b5d46124c063ded276d11d610  stage-a-runs-v2/llama3.1_8b.jsonl
+17b7a8cd6e3f455c7323aada5010a41499a5c8f5dda41b86dfdd5b8e6e74da2d  stage-a-runs-v2/qwen3_8b-q4_K_M.jsonl
+f607112e02563d39c1042a4e65512f0a3c7f9e007f978b9e38288854568c21d2  stage-b-runs/gemma4_e2b-it-q4_K_M.jsonl
+e4744be2b0f6cc722f59126d06ab1f1e41fb288dec891622ee8668f496f398d9  stage-b-runs/llama3.2_3b.jsonl
+100ad7762e75985b05173ce9f6391e6c2f468ccf90e240820aee12898708ff94  stage-b-runs/qwen2.5_7b-instruct-q4_K_M.jsonl
+235bf9d9a9636447ac9c0f04656f5d46bacd59315aad1221adf7b190bd7ad1ea  stage-d-runs/llama3.2_3b.jsonl

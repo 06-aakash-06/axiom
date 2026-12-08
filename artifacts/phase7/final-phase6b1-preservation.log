@@ -1,0 +1,10 @@
+Traceback (most recent call last):
+  File "/Users/aakash/Documents/Intern-2/artifacts/phase6b1/check_preservation.py", line 48, in <module>
+    main()
+    ~~~~^^
+  File "/Users/aakash/Documents/Intern-2/artifacts/phase6b1/check_preservation.py", line 34, in main
+    check(HERE / "baseline-source-and-evidence.sha256", CHANGED)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/aakash/Documents/Intern-2/artifacts/phase6b1/check_preservation.py", line 28, in check
+    raise ValueError(f"Digest mismatch: {name}")
+ValueError: Digest mismatch: AGENTS.md

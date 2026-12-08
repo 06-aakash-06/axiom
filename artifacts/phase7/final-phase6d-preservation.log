@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Users/aakash/Documents/Intern-2/artifacts/phase6d/check_preservation.py", line 9, in <module>
+    from artifacts.phase6c import check_preservation as phase6c
+ModuleNotFoundError: No module named 'artifacts'

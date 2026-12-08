@@ -1,0 +1,128 @@
+{
+  "locked_at": "2026-12-08T09:17:32.990604+00:00",
+  "ollama_version": "ollama version is 0.33.0",
+  "manifest_sha256": "32d8d24d2e9a994520185dd1d56f09356847a2cac88892ce1a7ac1957967c668",
+  "api_base": "http://127.0.0.1:11434",
+  "inference_route": "Ollama loopback /api/generate; no external fallback",
+  "models": [
+    {
+      "name": "qwen2.5:7b-instruct-q4_K_M",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "size_bytes": 4683087332,
+      "modified_at": "2026-09-01T20:59:05.670894099+05:30",
+      "format": "gguf",
+      "family": "qwen2",
+      "families": [
+        "qwen2"
+      ],
+      "parameter_size": "7.6B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 32768,
+      "architecture_context_metadata": {
+        "qwen2.context_length": 32768
+      }
+    },
+    {
+      "name": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "size_bytes": 2019393189,
+      "modified_at": "2026-09-02T19:11:15.602676146+05:30",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "3.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "architecture_context_metadata": {
+        "llama.context_length": 131072
+      }
+    },
+    {
+      "name": "llama3.1:8b",
+      "digest": "46e0c10c039e019119339687c3c1757cc81b9da49709a3b3924863ba87ca666e",
+      "size_bytes": 4920753328,
+      "modified_at": "2026-09-02T19:06:44.680561785+05:30",
+      "format": "gguf",
+      "family": "llama",
+      "families": [
+        "llama"
+      ],
+      "parameter_size": "8.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "architecture_context_metadata": {
+        "llama.context_length": 131072
+      }
+    },
+    {
+      "name": "qwen3:8b-q4_K_M",
+      "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "size_bytes": 5225388164,
+      "modified_at": "2026-12-08T14:33:22.315296381+05:30",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "architecture_context_metadata": {
+        "qwen3.context_length": 40960
+      }
+    },
+    {
+      "name": "phi4-mini:3.8b-q4_K_M",
+      "digest": "78fad5d182a7c33065e153a5f8ba210754207ba9d91973f57dffa7f487363753",
+      "size_bytes": 2491876774,
+      "modified_at": "2026-12-08T14:34:44.81959046+05:30",
+      "format": "gguf",
+      "family": "phi3",
+      "families": [
+        "phi3"
+      ],
+      "parameter_size": "3.8B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "architecture_context_metadata": {
+        "phi3.context_length": 131072
+      }
+    },
+    {
+      "name": "ministral-3:8b-instruct-2512-q4_K_M",
+      "digest": "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71",
+      "size_bytes": 6022236616,
+      "modified_at": "2026-12-08T14:40:30.412401535+05:30",
+      "format": "gguf",
+      "family": "mistral3",
+      "families": [
+        "mistral3"
+      ],
+      "parameter_size": "8.9B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "architecture_context_metadata": {
+        "mistral3.context_length": 262144
+      }
+    },
+    {
+      "name": "gemma4:e2b-it-q4_K_M",
+      "digest": "b37049369adfe3d2b653af0ab301a062ca5cbe96ace6aa0d3f2559ee9b563fc2",
+      "size_bytes": 4587156505,
+      "modified_at": "2026-12-08T14:45:02.037339256+05:30",
+      "format": "gguf",
+      "family": "gemma4",
+      "families": [
+        "gemma4"
+      ],
+      "parameter_size": "4.6B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 131072,
+      "architecture_context_metadata": {
+        "gemma4.context_length": 131072
+      }
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+factual S01 standalone raw= False e2e= True
+factual S02 standalone raw= False e2e= False
+factual S03 standalone raw= False e2e= True
+factual S04 standalone raw= False e2e= True
+factual S05 standalone raw= False e2e= True
+factual S06 standalone raw= False e2e= True
+factual S07 standalone raw= False e2e= False
+factual S08 standalone raw= False e2e= True
+factual S09 standalone raw= False e2e= False
+factual S10 standalone raw= False e2e= False
+factual S11 standalone raw= False e2e= False
+factual S12 standalone raw= False e2e= True
+factual V01 comparison raw= False e2e= True
+factual V02 comparison raw= False e2e= False
+factual V03 comparison raw= False e2e= False
+factual V04 comparison raw= False e2e= False
+factual V05 comparison raw= False e2e= True
+factual V06 comparison raw= False e2e= False
+factual V07 comparison raw= False e2e= True
+factual V08 comparison raw= False e2e= True
+factual V09 comparison raw= False e2e= True
+factual V10 comparison raw= False e2e= False
+factual V11 comparison raw= False e2e= False
+factual V12 comparison raw= False e2e= False
+factual C01 conversation raw= False e2e= True
+factual C02 conversation raw= False e2e= True
+factual C03 conversation raw= False e2e= False
+factual C04 conversation raw= False e2e= False
+factual C05 conversation raw= False e2e= False
+factual C06 conversation raw= False e2e= False
+factual C07 conversation raw= False e2e= False
+factual C08 conversation raw= False e2e= False
+factual C09 conversation raw= False e2e= True
+factual C10 conversation raw= False e2e= False
+factual C11 conversation raw= False e2e= False
+factual C12 conversation raw= False e2e= False
+factual C13 conversation raw= False e2e= False
+factual C14 conversation raw= False e2e= False
+factual C15 conversation raw= False e2e= False
+factual C16 conversation raw= False e2e= False
+factual X01 invalid raw= False e2e= True
+factual X02 invalid raw= False e2e= True
+factual X03 invalid raw= False e2e= True
+factual X04 invalid raw= False e2e= True
+factual X05 invalid raw= False e2e= True
+factual X06 invalid raw= False e2e= False
+factual X07 invalid raw= False e2e= True
+factual X08 invalid raw= False e2e= False
+investigation D01 status= supported_findings objective= True evidence= 2/2
+investigation D02 status= supported_findings objective= True evidence= 2/2
+investigation D03 status= partial_findings objective= False evidence= 4/5
+investigation D04 status= insufficient_mechanism_evidence objective= True evidence= 5/5
+investigation D05 status= supported_findings objective= True evidence= 1/1
+investigation D06 status= partial_findings objective= True evidence= 2/2
+investigation D07 status= bounded_abstention objective= True evidence= 1/1
+investigation D08 status= supported_findings objective= True evidence= 2/2
+Completed Stage D: 56 cases, 85 model calls, /Users/aakash/Documents/Intern-2/artifacts/phase7/stage-d-runs/llama3.2_3b.jsonl

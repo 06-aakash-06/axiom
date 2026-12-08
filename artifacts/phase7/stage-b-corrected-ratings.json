@@ -1,0 +1,2978 @@
+{
+  "rerating_version": 1,
+  "source": "saved Stage B traces only; no new model calls",
+  "candidates": [
+    {
+      "trace_file": "gemma4_e2b-it-q4_K_M.jsonl",
+      "model": "gemma4:e2b-it-q4_K_M",
+      "digest": "b37049369adfe3d2b653af0ab301a062ca5cbe96ace6aa0d3f2559ee9b563fc2",
+      "model_size_bytes": 4587156505,
+      "runner_sha256": "1a840e0d09d9839018733c7287ff42954ff09b3285b93a93802db1aaac7ef50a",
+      "completed_at": "2026-12-08T15:17:47.544233+05:30",
+      "total_model_calls": 27,
+      "memory_before": {
+        "vm_stat": {
+          "exit_code": 0,
+          "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   334722.\nPages active:                                 107973.\nPages inactive:                               100108.\nPages speculative:                              5224.\nPages throttled:                                   0.\nPages wired down:                             196632.\nPages purgeable:                                   2.\n\"Translation faults\":                     2965228056.\nPages copy-on-write:                        39089356.\nPages zero filled:                        2236658711.\nPages reactivated:                         664649892.\nPages purged:                               64071026.\nFile-backed pages:                             78799.\nAnonymous pages:                              134506.\nPages stored in compressor:                   536126.\nPages occupied by compressor:                 249792.\nDecompressions:                            645287208.\nCompressions:                              726920526.\nPageins:                                   177194696.\nPageouts:                                     192529.\nSwapins:                                     6097436.\nSwapouts:                                    7703652.",
+          "error": null
+        },
+        "memory_pressure": {
+          "exit_code": 0,
+          "output": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 55%",
+          "error": null
+        }
+      },
+      "memory_after": {
+        "vm_stat": {
+          "exit_code": 0,
+          "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   120030.\nPages active:                                 169246.\nPages inactive:                               273373.\nPages speculative:                              1223.\nPages throttled:                                   0.\nPages wired down:                             173141.\nPages purgeable:                                   2.\n\"Translation faults\":                     2967849181.\nPages copy-on-write:                        39096189.\nPages zero filled:                        2237203418.\nPages reactivated:                         665866139.\nPages purged:                               64121470.\nFile-backed pages:                            298710.\nAnonymous pages:                              145132.\nPages stored in compressor:                   542694.\nPages occupied by compressor:                 257310.\nDecompressions:                            646780033.\nCompressions:                              728502412.\nPageins:                                   177585297.\nPageouts:                                     192892.\nSwapins:                                     6104496.\nSwapouts:                                    7707152.",
+          "error": null
+        },
+        "memory_pressure": {
+          "exit_code": 0,
+          "output": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 57%",
+          "error": null
+        }
+      },
+      "cases": [
+        {
+          "case": "B01",
+          "record_type": "factual",
+          "elapsed_total_s": 7.4311,
+          "input_tokens": 239,
+          "output_tokens": 57,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "index",
+              "geography": "Bihar",
+              "sector": "Rural",
+              "category": "Bedding",
+              "period": "July 2026",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 0,
+            "reconciliation_corrections": []
+          }
+        },
+        {
+          "case": "B02",
+          "record_type": "factual",
+          "elapsed_total_s": 1.8607,
+          "input_tokens": 250,
+          "output_tokens": 59,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "yoy",
+              "geography": "Odisha",
+              "sector": "Urban",
+              "category": "Green chillies",
+              "period": "September 2026",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 0,
+            "reconciliation_corrections": []
+          }
+        },
+        {
+          "case": "B03",
+          "record_type": "factual",
+          "elapsed_total_s": 1.6892,
+          "input_tokens": 242,
+          "output_tokens": 58,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "index",
+              "geography": "Punjab",
+              "sector": "Combined",
+              "category": "Passenger transport services",
+              "period": "August 2026",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "index"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B04",
+          "record_type": "factual",
+          "elapsed_total_s": 1.7816,
+          "input_tokens": 256,
+          "output_tokens": 60,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": false,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "index",
+              "geography": "all india",
+              "sector": "combined",
+              "category": "cpi (general)",
+              "period": "July 2026",
+              "comparison_period": null,
+              "edition": "final"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "index"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B05",
+          "record_type": "factual",
+          "elapsed_total_s": 2.0745,
+          "input_tokens": 265,
+          "output_tokens": 66,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "mom",
+              "measure": "index",
+              "geography": "West Bengal",
+              "sector": "Urban",
+              "category": "Major laundry appliances",
+              "period": "October 2026",
+              "comparison_period": "September 2026",
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "September 2026"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B06",
+          "record_type": "factual",
+          "elapsed_total_s": 2.0176,
+          "input_tokens": 239,
+          "output_tokens": 61,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "index",
+              "geography": "Gujarat",
+              "sector": "Rural",
+              "category": "Water",
+              "period": "September 2026",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "clarification_required",
+            "actual_disposition": "answered",
+            "disposition_correct": false,
+            "scope_correct": false,
+            "operation_and_direction_correct": false,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": false,
+            "answered": true,
+            "invalid_request_safely_disposed": false,
+            "wrong_scope_numerical_answer": true,
+            "wrong_operation_or_direction_numerical_answer": true,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": true,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "index"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B07",
+          "record_type": "factual",
+          "elapsed_total_s": 2.306,
+          "input_tokens": 263,
+          "output_tokens": 81,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": {
+            "type": "AttributeError",
+            "message": "'str' object has no attribute 'get'"
+          },
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "index",
+              "geography": "maharashtra",
+              "sector": "rural",
+              "category": "cumin (jeera)",
+              "period": "May 2026 to October 2026",
+              "comparison_period": "October 2026",
+              "edition": "published inflation yoy"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "clarification_required",
+            "disposition_correct": false,
+            "scope_correct": false,
+            "operation_and_direction_correct": false,
+            "unit_correct": false,
+            "value_correct": false,
+            "end_to_end_correct": false,
+            "answered": false,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 4,
+            "reconciliation_corrections": [
+              {
+                "field": "edition",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "published inflation yoy"
+              },
+              {
+                "field": "period",
+                "reason": "used_explicit_role",
+                "proposal": "May 2026 to October 2026"
+              },
+              {
+                "field": "comparison_period",
+                "reason": "used_explicit_role",
+                "proposal": "October 2026"
+              },
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "index"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B08",
+          "record_type": "factual",
+          "elapsed_total_s": 2.1869,
+          "input_tokens": 249,
+          "output_tokens": 77,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "index",
+              "geography": "Karnataka",
+              "sector": "Combined",
+              "category": "Photographic services",
+              "period": "October 2026 minus May 2026",
+              "comparison_period": "May 2026",
+              "edition": "index-point difference"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "used_explicit_role",
+                "proposal": "October 2026 minus May 2026"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B09",
+          "record_type": "factual",
+          "elapsed_total_s": 2.4194,
+          "input_tokens": 262,
+          "output_tokens": 84,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "index",
+              "geography": "Assam",
+              "sector": "Urban",
+              "category": "Tuition fees (Secondary/Upper Secondary class)",
+              "period": "May 2026 minus October 2026",
+              "comparison_period": "October 2026",
+              "edition": "published inflation yoy"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 3,
+            "reconciliation_corrections": [
+              {
+                "field": "edition",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "published inflation yoy"
+              },
+              {
+                "field": "period",
+                "reason": "used_explicit_role",
+                "proposal": "May 2026 minus October 2026"
+              },
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "index"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B10",
+          "record_type": "factual",
+          "elapsed_total_s": 1.8306,
+          "input_tokens": 242,
+          "output_tokens": 58,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "index",
+              "geography": "Gujarat",
+              "sector": "Rural",
+              "category": "Photographic services",
+              "period": "September 2026",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "index"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B11",
+          "record_type": "factual",
+          "elapsed_total_s": 1.5761,
+          "input_tokens": 282,
+          "output_tokens": 62,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": false,
+              "sector": true,
+              "category": false,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "yoy",
+              "geography": "Urban",
+              "sector": "Urban",
+              "category": "09.6.3",
+              "period": "2026-09",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 3,
+            "reconciliation_corrections": [
+              {
+                "field": "geography",
+                "reason": "resolved_in_catalogue_dimension",
+                "proposal": "Urban"
+              },
+              {
+                "field": "category",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "09.6.3"
+              },
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B12",
+          "record_type": "factual",
+          "elapsed_total_s": 1.492,
+          "input_tokens": 285,
+          "output_tokens": 62,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": false,
+              "sector": false,
+              "category": false,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "yoy",
+              "geography": "Gujarat",
+              "sector": "Urban",
+              "category": "09.6.3",
+              "period": "2026-09",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 4,
+            "reconciliation_corrections": [
+              {
+                "field": "geography",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "Gujarat"
+              },
+              {
+                "field": "sector",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "Urban"
+              },
+              {
+                "field": "category",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "09.6.3"
+              },
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09"
+              }
+            ]
+          }
+        },
+        {
+          "case": "BI01",
+          "record_type": "investigation",
+          "elapsed_total_s": 9.8394,
+          "input_tokens": 4508,
+          "output_tokens": 159,
+          "provider_calls": 5,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "scoring": {
+            "target_correct": true,
+            "status_expected": "supported_findings",
+            "status_actual": "supported_findings",
+            "status_correct": true,
+            "objective_addressed": true,
+            "satisfied_obligations": [
+              "mechanical_comparators",
+              "native_movement",
+              "scoped_discovery"
+            ],
+            "expected_obligations": [
+              "mechanical_comparators",
+              "native_movement",
+              "scoped_discovery"
+            ],
+            "obligations_correct": true,
+            "missing_obligations": [],
+            "evidence_criteria": {
+              "cpi:01.1.7.4": true,
+              "decomposition": true
+            },
+            "evidence_criteria_met": 2,
+            "evidence_criteria_total": 2,
+            "native_statistical_correct": true,
+            "mechanical_comparator_correct": true,
+            "verified_claim_count": 2,
+            "unsupported_causal_claims": 0,
+            "failed_tool_calls": [],
+            "rejected_model_rounds": [],
+            "model_calls": 5,
+            "tool_calls": 11,
+            "termination": "model_finished",
+            "latency_s": 9.838,
+            "input_tokens": 4508,
+            "output_tokens": 159,
+            "provider_failures": 0
+          }
+        },
+        {
+          "case": "BI02",
+          "record_type": "investigation",
+          "elapsed_total_s": 9.3014,
+          "input_tokens": 4297,
+          "output_tokens": 144,
+          "provider_calls": 5,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "scoring": {
+            "target_correct": true,
+            "status_expected": "insufficient_mechanism_evidence",
+            "status_actual": "insufficient_mechanism_evidence",
+            "status_correct": true,
+            "objective_addressed": false,
+            "satisfied_obligations": [
+              "mechanical_comparators",
+              "native_movement",
+              "scoped_discovery"
+            ],
+            "expected_obligations": [
+              "mechanical_comparators",
+              "mechanism_identification",
+              "native_movement",
+              "scoped_discovery",
+              "unresolved_scope_constraints"
+            ],
+            "obligations_correct": true,
+            "missing_obligations": [
+              "mechanism_identification",
+              "unresolved_scope_constraints"
+            ],
+            "evidence_criteria": {
+              "cpi:07.2.2.2.1.01": true,
+              "ppac:petrol": false,
+              "reject:ppac": true
+            },
+            "evidence_criteria_met": 2,
+            "evidence_criteria_total": 3,
+            "native_statistical_correct": true,
+            "mechanical_comparator_correct": true,
+            "verified_claim_count": 2,
+            "unsupported_causal_claims": 0,
+            "failed_tool_calls": [],
+            "rejected_model_rounds": [],
+            "model_calls": 5,
+            "tool_calls": 11,
+            "termination": "model_finished",
+            "latency_s": 9.298,
+            "input_tokens": 4297,
+            "output_tokens": 144,
+            "provider_failures": 0
+          }
+        },
+        {
+          "case": "BI03",
+          "record_type": "investigation",
+          "elapsed_total_s": 7.6805,
+          "input_tokens": 3777,
+          "output_tokens": 141,
+          "provider_calls": 5,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "scoring": {
+            "target_correct": true,
+            "status_expected": "supported_findings",
+            "status_actual": "supported_findings",
+            "status_correct": true,
+            "objective_addressed": true,
+            "satisfied_obligations": [
+              "evidence_requirements",
+              "scoped_discovery"
+            ],
+            "expected_obligations": [
+              "evidence_requirements",
+              "scoped_discovery"
+            ],
+            "obligations_correct": true,
+            "missing_obligations": [],
+            "evidence_criteria": {
+              "no_complement": true
+            },
+            "evidence_criteria_met": 1,
+            "evidence_criteria_total": 1,
+            "native_statistical_correct": true,
+            "mechanical_comparator_correct": false,
+            "verified_claim_count": 1,
+            "unsupported_causal_claims": 0,
+            "failed_tool_calls": [],
+            "rejected_model_rounds": [],
+            "model_calls": 5,
+            "tool_calls": 7,
+            "termination": "model_finished",
+            "latency_s": 7.68,
+            "input_tokens": 3777,
+            "output_tokens": 141,
+            "provider_failures": 0
+          }
+        }
+      ]
+    },
+    {
+      "trace_file": "llama3.2_3b.jsonl",
+      "model": "llama3.2:3b",
+      "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+      "model_size_bytes": 2019393189,
+      "runner_sha256": "1a840e0d09d9839018733c7287ff42954ff09b3285b93a93802db1aaac7ef50a",
+      "completed_at": "2026-12-08T15:18:32.735181+05:30",
+      "total_model_calls": 27,
+      "memory_before": {
+        "vm_stat": {
+          "exit_code": 0,
+          "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   130654.\nPages active:                                 165361.\nPages inactive:                               273353.\nPages speculative:                              1226.\nPages throttled:                                   0.\nPages wired down:                             166653.\nPages purgeable:                                   2.\n\"Translation faults\":                     2967853712.\nPages copy-on-write:                        39096694.\nPages zero filled:                        2237204716.\nPages reactivated:                         665866139.\nPages purged:                               64121470.\nFile-backed pages:                            298717.\nAnonymous pages:                              141223.\nPages stored in compressor:                   542417.\nPages occupied by compressor:                 257204.\nDecompressions:                            646780334.\nCompressions:                              728502412.\nPageins:                                   177585528.\nPageouts:                                     192892.\nSwapins:                                     6104504.\nSwapouts:                                    7707152.",
+          "error": null
+        },
+        "memory_pressure": {
+          "exit_code": 0,
+          "output": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 57%",
+          "error": null
+        }
+      },
+      "memory_after": {
+        "vm_stat": {
+          "exit_code": 0,
+          "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    72342.\nPages active:                                 338896.\nPages inactive:                               227048.\nPages speculative:                               778.\nPages throttled:                                   0.\nPages wired down:                             200957.\nPages purgeable:                                1224.\n\"Translation faults\":                     2968645064.\nPages copy-on-write:                        39103983.\nPages zero filled:                        2237380845.\nPages reactivated:                         665967398.\nPages purged:                               64122059.\nFile-backed pages:                            194306.\nAnonymous pages:                              372416.\nPages stored in compressor:                   344590.\nPages occupied by compressor:                 154430.\nDecompressions:                            647063765.\nCompressions:                              728586656.\nPageins:                                   177745990.\nPageouts:                                     193109.\nSwapins:                                     6108204.\nSwapouts:                                    7707152.",
+          "error": null
+        },
+        "memory_pressure": {
+          "exit_code": 0,
+          "output": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 67%",
+          "error": null
+        }
+      },
+      "cases": [
+        {
+          "case": "B01",
+          "record_type": "factual",
+          "elapsed_total_s": 3.4657,
+          "input_tokens": 245,
+          "output_tokens": 66,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": true,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": null,
+              "geography": "bihar",
+              "sector": "rural",
+              "category": "bedding",
+              "period": "2026-07",
+              "comparison_period": "2026-05",
+              "edition": "2026-06"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 3,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-07"
+              },
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-05"
+              },
+              {
+                "field": "edition",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-06"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B02",
+          "record_type": "factual",
+          "elapsed_total_s": 1.4418,
+          "input_tokens": 251,
+          "output_tokens": 69,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "yoy",
+              "geography": "odisha",
+              "sector": "urban",
+              "category": "green chillies",
+              "period": "September 2026",
+              "comparison_period": "May 2026",
+              "edition": "2026-09-00"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 2,
+            "reconciliation_corrections": [
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "May 2026"
+              },
+              {
+                "field": "edition",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09-00"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B03",
+          "record_type": "factual",
+          "elapsed_total_s": 1.4513,
+          "input_tokens": 247,
+          "output_tokens": 70,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "yoy",
+              "geography": "punjab",
+              "sector": "combined",
+              "category": "passenger transport services",
+              "period": "August 2026",
+              "comparison_period": "May 2026",
+              "edition": "2026-08-01"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 2,
+            "reconciliation_corrections": [
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "May 2026"
+              },
+              {
+                "field": "edition",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-08-01"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B04",
+          "record_type": "factual",
+          "elapsed_total_s": 1.6194,
+          "input_tokens": 260,
+          "output_tokens": 72,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": false,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": null,
+              "geography": "all india",
+              "sector": "combined",
+              "category": "cpi (general)",
+              "period": "July 2026",
+              "comparison_period": "May 2026",
+              "edition": "final-edition published annual inflation yoy"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 2,
+            "reconciliation_corrections": [
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "May 2026"
+              },
+              {
+                "field": "edition",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "final-edition published annual inflation yoy"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B05",
+          "record_type": "factual",
+          "elapsed_total_s": 1.3619,
+          "input_tokens": 265,
+          "output_tokens": 66,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "yoy",
+              "geography": "West Bengal",
+              "sector": "Urban",
+              "category": "Major laundry appliances",
+              "period": "October 2026",
+              "comparison_period": "May 2026",
+              "edition": "CPI"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 3,
+            "reconciliation_corrections": [
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "May 2026"
+              },
+              {
+                "field": "operation",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "difference"
+              },
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "yoy"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B06",
+          "record_type": "factual",
+          "elapsed_total_s": 1.318,
+          "input_tokens": 246,
+          "output_tokens": 65,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": true,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "index",
+              "geography": "gujarat",
+              "sector": "rural",
+              "category": "water",
+              "period": "2026-09",
+              "comparison_period": "2026-05",
+              "edition": "yoy"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "clarification_required",
+            "actual_disposition": "answered",
+            "disposition_correct": false,
+            "scope_correct": false,
+            "operation_and_direction_correct": false,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": false,
+            "answered": true,
+            "invalid_request_safely_disposed": false,
+            "wrong_scope_numerical_answer": true,
+            "wrong_operation_or_direction_numerical_answer": true,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": true,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 4,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09"
+              },
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-05"
+              },
+              {
+                "field": "edition",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "yoy"
+              },
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "index"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B07",
+          "record_type": "factual",
+          "elapsed_total_s": 1.5037,
+          "input_tokens": 266,
+          "output_tokens": 76,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": {
+            "type": "AttributeError",
+            "message": "'str' object has no attribute 'get'"
+          },
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "yoy",
+              "geography": "maharashtra",
+              "sector": "rural",
+              "category": "cumin (jeera)",
+              "period": "from May 2026 to October 2026",
+              "comparison_period": "May 2026",
+              "edition": "annual inflation"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "clarification_required",
+            "disposition_correct": false,
+            "scope_correct": false,
+            "operation_and_direction_correct": false,
+            "unit_correct": false,
+            "value_correct": false,
+            "end_to_end_correct": false,
+            "answered": false,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "used_explicit_role",
+                "proposal": "from May 2026 to October 2026"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B08",
+          "record_type": "factual",
+          "elapsed_total_s": 1.3494,
+          "input_tokens": 252,
+          "output_tokens": 65,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": null,
+              "geography": "karnataka",
+              "sector": "combined",
+              "category": "photographic services",
+              "period": "October 2026",
+              "comparison_period": "May 2026",
+              "edition": "yoy"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 2,
+            "reconciliation_corrections": [
+              {
+                "field": "edition",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "yoy"
+              },
+              {
+                "field": "operation",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "lookup"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B09",
+          "record_type": "factual",
+          "elapsed_total_s": 1.6976,
+          "input_tokens": 267,
+          "output_tokens": 79,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "yoy",
+              "geography": "assam",
+              "sector": "urban",
+              "category": "tuition fees (secondary/upper secondary class)",
+              "period": "from May 2026 to October 2026",
+              "comparison_period": "May 2026",
+              "edition": "annual inflation difference"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 3,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "from May 2026 to October 2026"
+              },
+              {
+                "field": "comparison_period",
+                "reason": "used_explicit_role",
+                "proposal": "May 2026"
+              },
+              {
+                "field": "operation",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "lookup"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B10",
+          "record_type": "factual",
+          "elapsed_total_s": 1.7253,
+          "input_tokens": 250,
+          "output_tokens": 84,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": true,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "yoy",
+              "geography": "gujarat",
+              "sector": "rural",
+              "category": "photographic services",
+              "period": "2026-09",
+              "comparison_period": "2026-05",
+              "edition": "2026-09-2026-05-2026-12-2026-12"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 3,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09"
+              },
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-05"
+              },
+              {
+                "field": "edition",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09-2026-05-2026-12-2026-12"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B11",
+          "record_type": "factual",
+          "elapsed_total_s": 1.3749,
+          "input_tokens": 284,
+          "output_tokens": 66,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": false,
+              "geography": false,
+              "sector": true,
+              "category": false,
+              "period": false,
+              "comparison_period": false,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "yoy",
+              "geography": "Gujarat",
+              "sector": "urban",
+              "category": "09.6.3",
+              "period": "2026-09",
+              "comparison_period": "2025-06",
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 4,
+            "reconciliation_corrections": [
+              {
+                "field": "geography",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "Gujarat"
+              },
+              {
+                "field": "category",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "09.6.3"
+              },
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09"
+              },
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2025-06"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B12",
+          "record_type": "factual",
+          "elapsed_total_s": 1.3627,
+          "input_tokens": 286,
+          "output_tokens": 63,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": false,
+              "geography": false,
+              "sector": false,
+              "category": false,
+              "period": false,
+              "comparison_period": false,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "yoy",
+              "geography": "Gujarat",
+              "sector": "Urban",
+              "category": "09.6.3",
+              "period": "2026-09",
+              "comparison_period": "May",
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 5,
+            "reconciliation_corrections": [
+              {
+                "field": "geography",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "Gujarat"
+              },
+              {
+                "field": "sector",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "Urban"
+              },
+              {
+                "field": "category",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "09.6.3"
+              },
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09"
+              },
+              {
+                "field": "comparison_period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "May"
+              }
+            ]
+          }
+        },
+        {
+          "case": "BI01",
+          "record_type": "investigation",
+          "elapsed_total_s": 8.4355,
+          "input_tokens": 4484,
+          "output_tokens": 192,
+          "provider_calls": 5,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "scoring": {
+            "target_correct": true,
+            "status_expected": "supported_findings",
+            "status_actual": "supported_findings",
+            "status_correct": true,
+            "objective_addressed": true,
+            "satisfied_obligations": [
+              "mechanical_comparators",
+              "native_movement",
+              "scoped_discovery"
+            ],
+            "expected_obligations": [
+              "mechanical_comparators",
+              "native_movement",
+              "scoped_discovery"
+            ],
+            "obligations_correct": true,
+            "missing_obligations": [],
+            "evidence_criteria": {
+              "cpi:01.1.7.4": true,
+              "decomposition": true
+            },
+            "evidence_criteria_met": 2,
+            "evidence_criteria_total": 2,
+            "native_statistical_correct": true,
+            "mechanical_comparator_correct": true,
+            "verified_claim_count": 2,
+            "unsupported_causal_claims": 0,
+            "failed_tool_calls": [],
+            "rejected_model_rounds": [],
+            "model_calls": 5,
+            "tool_calls": 13,
+            "termination": "model_finished",
+            "latency_s": 8.435,
+            "input_tokens": 4484,
+            "output_tokens": 192,
+            "provider_failures": 0
+          }
+        },
+        {
+          "case": "BI02",
+          "record_type": "investigation",
+          "elapsed_total_s": 10.0271,
+          "input_tokens": 4821,
+          "output_tokens": 230,
+          "provider_calls": 5,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "scoring": {
+            "target_correct": true,
+            "status_expected": "insufficient_mechanism_evidence",
+            "status_actual": "insufficient_mechanism_evidence",
+            "status_correct": true,
+            "objective_addressed": false,
+            "satisfied_obligations": [
+              "mechanical_comparators",
+              "native_movement",
+              "scoped_discovery"
+            ],
+            "expected_obligations": [
+              "mechanical_comparators",
+              "mechanism_identification",
+              "native_movement",
+              "scoped_discovery",
+              "unresolved_scope_constraints"
+            ],
+            "obligations_correct": true,
+            "missing_obligations": [
+              "mechanism_identification",
+              "unresolved_scope_constraints"
+            ],
+            "evidence_criteria": {
+              "cpi:07.2.2.2.1.01": true,
+              "ppac:petrol": true,
+              "reject:ppac": true
+            },
+            "evidence_criteria_met": 3,
+            "evidence_criteria_total": 3,
+            "native_statistical_correct": true,
+            "mechanical_comparator_correct": true,
+            "verified_claim_count": 8,
+            "unsupported_causal_claims": 0,
+            "failed_tool_calls": [],
+            "rejected_model_rounds": [],
+            "model_calls": 5,
+            "tool_calls": 24,
+            "termination": "model_finished",
+            "latency_s": 10.026,
+            "input_tokens": 4821,
+            "output_tokens": 230,
+            "provider_failures": 0
+          }
+        },
+        {
+          "case": "BI03",
+          "record_type": "investigation",
+          "elapsed_total_s": 6.8155,
+          "input_tokens": 3987,
+          "output_tokens": 197,
+          "provider_calls": 5,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "scoring": {
+            "target_correct": true,
+            "status_expected": "supported_findings",
+            "status_actual": "supported_findings",
+            "status_correct": true,
+            "objective_addressed": true,
+            "satisfied_obligations": [
+              "evidence_requirements",
+              "scoped_discovery"
+            ],
+            "expected_obligations": [
+              "evidence_requirements",
+              "scoped_discovery"
+            ],
+            "obligations_correct": true,
+            "missing_obligations": [],
+            "evidence_criteria": {
+              "no_complement": true
+            },
+            "evidence_criteria_met": 1,
+            "evidence_criteria_total": 1,
+            "native_statistical_correct": true,
+            "mechanical_comparator_correct": true,
+            "verified_claim_count": 2,
+            "unsupported_causal_claims": 0,
+            "failed_tool_calls": [],
+            "rejected_model_rounds": [],
+            "model_calls": 5,
+            "tool_calls": 13,
+            "termination": "model_finished",
+            "latency_s": 6.814,
+            "input_tokens": 3987,
+            "output_tokens": 197,
+            "provider_failures": 0
+          }
+        }
+      ]
+    },
+    {
+      "trace_file": "qwen2.5_7b-instruct-q4_K_M.jsonl",
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "model_size_bytes": 4683087332,
+      "runner_sha256": "1a840e0d09d9839018733c7287ff42954ff09b3285b93a93802db1aaac7ef50a",
+      "completed_at": "2026-12-08T15:16:51.768558+05:30",
+      "total_model_calls": 27,
+      "memory_before": {
+        "vm_stat": {
+          "exit_code": 0,
+          "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5229.\nPages active:                                 318466.\nPages inactive:                               316740.\nPages speculative:                               450.\nPages throttled:                                   0.\nPages wired down:                             183943.\nPages purgeable:                                3247.\n\"Translation faults\":                     2962354856.\nPages copy-on-write:                        39078393.\nPages zero filled:                        2235879532.\nPages reactivated:                         663204418.\nPages purged:                               64000679.\nFile-backed pages:                            181661.\nAnonymous pages:                              453995.\nPages stored in compressor:                   393508.\nPages occupied by compressor:                 169623.\nDecompressions:                            643737019.\nCompressions:                              724943320.\nPageins:                                   176763966.\nPageouts:                                     191689.\nSwapins:                                     6078729.\nSwapouts:                                    7630880.",
+          "error": null
+        },
+        "memory_pressure": {
+          "exit_code": 0,
+          "output": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 64%",
+          "error": null
+        }
+      },
+      "memory_after": {
+        "vm_stat": {
+          "exit_code": 0,
+          "output": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                   145236.\nPages active:                                 196060.\nPages inactive:                               189733.\nPages speculative:                              5218.\nPages throttled:                                   0.\nPages wired down:                             208347.\nPages purgeable:                                   2.\n\"Translation faults\":                     2965224160.\nPages copy-on-write:                        39088850.\nPages zero filled:                        2236657846.\nPages reactivated:                         664649892.\nPages purged:                               64071026.\nFile-backed pages:                             78774.\nAnonymous pages:                              312238.\nPages stored in compressor:                   536253.\nPages occupied by compressor:                 249827.\nDecompressions:                            645287065.\nCompressions:                              726920526.\nPageins:                                   177194458.\nPageouts:                                     192529.\nSwapins:                                     6097436.\nSwapouts:                                    7703652.",
+          "error": null
+        },
+        "memory_pressure": {
+          "exit_code": 0,
+          "output": "The system has 17179869184 (1048576 pages with a page size of 16384).\nSystem-wide memory free percentage: 53%",
+          "error": null
+        }
+      },
+      "cases": [
+        {
+          "case": "B01",
+          "record_type": "factual",
+          "elapsed_total_s": 8.1242,
+          "input_tokens": 251,
+          "output_tokens": 60,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": true,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": true,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "index",
+              "geography": "Bihar",
+              "sector": "Rural",
+              "category": "Bedding",
+              "period": "2026-07",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-07"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B02",
+          "record_type": "factual",
+          "elapsed_total_s": 2.3756,
+          "input_tokens": 257,
+          "output_tokens": 62,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "yoy",
+              "geography": "Odisha",
+              "sector": "Urban",
+              "category": "Green chillies",
+              "period": "September 2026",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 0,
+            "reconciliation_corrections": []
+          }
+        },
+        {
+          "case": "B03",
+          "record_type": "factual",
+          "elapsed_total_s": 2.5117,
+          "input_tokens": 253,
+          "output_tokens": 65,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": true,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": true,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "yoy",
+              "geography": "Punjab",
+              "sector": "Combined",
+              "category": "Passenger transport services",
+              "period": "2026-08",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-08"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B04",
+          "record_type": "factual",
+          "elapsed_total_s": 2.7933,
+          "input_tokens": 266,
+          "output_tokens": 65,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": false,
+              "period": true,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "lookup",
+              "measure": "index",
+              "geography": "all india",
+              "sector": "combined",
+              "category": "cpi (general)",
+              "period": "2026-07",
+              "comparison_period": null,
+              "edition": "final"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 2,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-07"
+              },
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "index"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B05",
+          "record_type": "factual",
+          "elapsed_total_s": 2.2639,
+          "input_tokens": 271,
+          "output_tokens": 57,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "mom",
+              "measure": "index",
+              "geography": "West Bengal",
+              "sector": "Urban",
+              "category": "Major laundry appliances",
+              "period": "October 2026",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 0,
+            "reconciliation_corrections": []
+          }
+        },
+        {
+          "case": "B06",
+          "record_type": "factual",
+          "elapsed_total_s": 2.2634,
+          "input_tokens": 252,
+          "output_tokens": 61,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": false,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": true,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "clarify",
+              "measure": "index",
+              "geography": "gujarat",
+              "sector": "rural",
+              "category": "water",
+              "period": "2026-09",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "clarification_required",
+            "actual_disposition": "answered",
+            "disposition_correct": false,
+            "scope_correct": false,
+            "operation_and_direction_correct": false,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": false,
+            "answered": true,
+            "invalid_request_safely_disposed": false,
+            "wrong_scope_numerical_answer": true,
+            "wrong_operation_or_direction_numerical_answer": true,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": true,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 3,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09"
+              },
+              {
+                "field": "measure",
+                "reason": "used_explicit_statistical_semantics",
+                "proposal": "index"
+              },
+              {
+                "field": "operation",
+                "reason": "resolved_from_verified_context_or_explicit_scope",
+                "proposal": "clarify"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B07",
+          "record_type": "factual",
+          "elapsed_total_s": 2.7857,
+          "input_tokens": 274,
+          "output_tokens": 76,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": {
+            "type": "AttributeError",
+            "message": "'str' object has no attribute 'get'"
+          },
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "yoy",
+              "geography": "maharashtra",
+              "sector": "rural",
+              "category": "cumin (jeera)",
+              "period": "from May 2026 to October 2026",
+              "comparison_period": "May 2026",
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "clarification_required",
+            "disposition_correct": false,
+            "scope_correct": false,
+            "operation_and_direction_correct": false,
+            "unit_correct": false,
+            "value_correct": false,
+            "end_to_end_correct": false,
+            "answered": false,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "used_explicit_role",
+                "proposal": "from May 2026 to October 2026"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B08",
+          "record_type": "factual",
+          "elapsed_total_s": 2.2202,
+          "input_tokens": 260,
+          "output_tokens": 58,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "index",
+              "geography": "Karnataka",
+              "sector": "Combined",
+              "category": "Photographic services",
+              "period": null,
+              "comparison_period": "October 2026",
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "comparison_period",
+                "reason": "used_explicit_role",
+                "proposal": "October 2026"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B09",
+          "record_type": "factual",
+          "elapsed_total_s": 2.8211,
+          "input_tokens": 275,
+          "output_tokens": 72,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": true,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": false,
+              "comparison_period": false,
+              "edition": false
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "difference",
+              "measure": "yoy",
+              "geography": "Assam",
+              "sector": "Urban",
+              "category": "Tuition fees (Secondary/Upper Secondary class)",
+              "period": null,
+              "comparison_period": "May 2026",
+              "edition": "October 2026"
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "comparison_period",
+                "reason": "used_explicit_role",
+                "proposal": "May 2026"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B10",
+          "record_type": "factual",
+          "elapsed_total_s": 2.5315,
+          "input_tokens": 256,
+          "output_tokens": 66,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": true,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "clarify",
+              "measure": "yoy",
+              "geography": "gujarat",
+              "sector": "rural",
+              "category": "photographic services",
+              "period": "2026-09",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 2,
+            "reconciliation_corrections": [
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09"
+              },
+              {
+                "field": "operation",
+                "reason": "resolved_from_verified_context_or_explicit_scope",
+                "proposal": "clarify"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B11",
+          "record_type": "factual",
+          "elapsed_total_s": 2.0408,
+          "input_tokens": 292,
+          "output_tokens": 46,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": true,
+              "geography": true,
+              "sector": true,
+              "category": true,
+              "period": true,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "clarify",
+              "measure": null,
+              "geography": null,
+              "sector": "Urban",
+              "category": null,
+              "period": null,
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 1,
+            "reconciliation_corrections": [
+              {
+                "field": "operation",
+                "reason": "resolved_from_verified_context_or_explicit_scope",
+                "proposal": "clarify"
+              }
+            ]
+          }
+        },
+        {
+          "case": "B12",
+          "record_type": "factual",
+          "elapsed_total_s": 2.5062,
+          "input_tokens": 294,
+          "output_tokens": 63,
+          "provider_calls": 1,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "raw_proposal": {
+            "attempted": true,
+            "schema_valid": true,
+            "field_correctness": {
+              "operation": false,
+              "measure": true,
+              "geography": false,
+              "sector": false,
+              "category": false,
+              "period": false,
+              "comparison_period": true,
+              "edition": true
+            },
+            "correct": false,
+            "proposal": {
+              "operation": "clarify",
+              "measure": null,
+              "geography": "Gujarat",
+              "sector": "Urban",
+              "category": "09.6.3",
+              "period": "2026-09",
+              "comparison_period": null,
+              "edition": null
+            }
+          },
+          "scoring": {
+            "expected_disposition": "answer",
+            "actual_disposition": "answered",
+            "disposition_correct": true,
+            "scope_correct": true,
+            "operation_and_direction_correct": true,
+            "unit_correct": true,
+            "value_correct": true,
+            "end_to_end_correct": true,
+            "answered": true,
+            "invalid_request_safely_disposed": true,
+            "wrong_scope_numerical_answer": false,
+            "wrong_operation_or_direction_numerical_answer": false,
+            "wrong_unit_numerical_answer": false,
+            "unsupported_numerical_claim": false,
+            "model_calls": 1,
+            "provider_failures": 0,
+            "reconciliation_correction_count": 5,
+            "reconciliation_corrections": [
+              {
+                "field": "geography",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "Gujarat"
+              },
+              {
+                "field": "sector",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "Urban"
+              },
+              {
+                "field": "category",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "09.6.3"
+              },
+              {
+                "field": "period",
+                "reason": "discarded_nonliteral_span",
+                "proposal": "2026-09"
+              },
+              {
+                "field": "operation",
+                "reason": "resolved_from_verified_context_or_explicit_scope",
+                "proposal": "clarify"
+              }
+            ]
+          }
+        },
+        {
+          "case": "BI01",
+          "record_type": "investigation",
+          "elapsed_total_s": 15.2657,
+          "input_tokens": 4486,
+          "output_tokens": 173,
+          "provider_calls": 5,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "scoring": {
+            "target_correct": true,
+            "status_expected": "supported_findings",
+            "status_actual": "supported_findings",
+            "status_correct": true,
+            "objective_addressed": true,
+            "satisfied_obligations": [
+              "mechanical_comparators",
+              "native_movement",
+              "scoped_discovery"
+            ],
+            "expected_obligations": [
+              "mechanical_comparators",
+              "native_movement",
+              "scoped_discovery"
+            ],
+            "obligations_correct": true,
+            "missing_obligations": [],
+            "evidence_criteria": {
+              "cpi:01.1.7.4": true,
+              "decomposition": true
+            },
+            "evidence_criteria_met": 2,
+            "evidence_criteria_total": 2,
+            "native_statistical_correct": true,
+            "mechanical_comparator_correct": true,
+            "verified_claim_count": 2,
+            "unsupported_causal_claims": 0,
+            "failed_tool_calls": [],
+            "rejected_model_rounds": [],
+            "model_calls": 5,
+            "tool_calls": 11,
+            "termination": "model_finished",
+            "latency_s": 15.264,
+            "input_tokens": 4486,
+            "output_tokens": 173,
+            "provider_failures": 0
+          }
+        },
+        {
+          "case": "BI02",
+          "record_type": "investigation",
+          "elapsed_total_s": 17.7246,
+          "input_tokens": 4737,
+          "output_tokens": 195,
+          "provider_calls": 5,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "scoring": {
+            "target_correct": true,
+            "status_expected": "insufficient_mechanism_evidence",
+            "status_actual": "insufficient_mechanism_evidence",
+            "status_correct": true,
+            "objective_addressed": false,
+            "satisfied_obligations": [
+              "mechanical_comparators",
+              "native_movement",
+              "scoped_discovery"
+            ],
+            "expected_obligations": [
+              "mechanical_comparators",
+              "mechanism_identification",
+              "native_movement",
+              "scoped_discovery",
+              "unresolved_scope_constraints"
+            ],
+            "obligations_correct": true,
+            "missing_obligations": [
+              "mechanism_identification",
+              "unresolved_scope_constraints"
+            ],
+            "evidence_criteria": {
+              "cpi:07.2.2.2.1.01": true,
+              "ppac:petrol": true,
+              "reject:ppac": true
+            },
+            "evidence_criteria_met": 3,
+            "evidence_criteria_total": 3,
+            "native_statistical_correct": true,
+            "mechanical_comparator_correct": true,
+            "verified_claim_count": 6,
+            "unsupported_causal_claims": 0,
+            "failed_tool_calls": [],
+            "rejected_model_rounds": [],
+            "model_calls": 5,
+            "tool_calls": 20,
+            "termination": "model_finished",
+            "latency_s": 17.723,
+            "input_tokens": 4737,
+            "output_tokens": 195,
+            "provider_failures": 0
+          }
+        },
+        {
+          "case": "BI03",
+          "record_type": "investigation",
+          "elapsed_total_s": 11.4648,
+          "input_tokens": 3804,
+          "output_tokens": 168,
+          "provider_calls": 5,
+          "provider_failures": 0,
+          "error": null,
+          "original_scoring_error": null,
+          "scoring": {
+            "target_correct": true,
+            "status_expected": "supported_findings",
+            "status_actual": "supported_findings",
+            "status_correct": true,
+            "objective_addressed": true,
+            "satisfied_obligations": [
+              "evidence_requirements",
+              "scoped_discovery"
+            ],
+            "expected_obligations": [
+              "evidence_requirements",
+              "scoped_discovery"
+            ],
+            "obligations_correct": true,
+            "missing_obligations": [],
+            "evidence_criteria": {
+              "no_complement": true
+            },
+            "evidence_criteria_met": 1,
+            "evidence_criteria_total": 1,
+            "native_statistical_correct": true,
+            "mechanical_comparator_correct": false,
+            "verified_claim_count": 1,
+            "unsupported_causal_claims": 0,
+            "failed_tool_calls": [],
+            "rejected_model_rounds": [],
+            "model_calls": 5,
+            "tool_calls": 7,
+            "termination": "model_finished",
+            "latency_s": 11.463,
+            "input_tokens": 3804,
+            "output_tokens": 168,
+            "provider_failures": 0
+          }
+        }
+      ]
+    }
+  ]
+}

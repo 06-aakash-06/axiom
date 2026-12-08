@@ -1,0 +1,791 @@
+{
+  "frozen_at": "2026-12-08T09:45:13.733080+00:00",
+  "source": "Read-only CPI SQLite and archived-release rows; independently calculated Decimal/Fraction arithmetic.",
+  "factual": [
+    {
+      "id": "B01",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Bihar",
+        "sector": "Rural",
+        "category_code": "05.2.1.2.1.06",
+        "period": "2026-07",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "value": "106.59",
+      "unit": "index_point",
+      "operands": [
+        {
+          "observation_id": 1260199,
+          "period": "2026-07",
+          "geography": "Bihar",
+          "sector": "Rural",
+          "code": "05.2.1.2.1.06",
+          "category": "Bedding",
+          "level": "item",
+          "index_centi": 10659,
+          "yoy_centi": 548,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-07/item/0002.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    },
+    {
+      "id": "B02",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Odisha",
+        "sector": "Urban",
+        "category_code": "01.1.7.2.1.04",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "value": "-12.89",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "observation_id": 1416774,
+          "period": "2026-09",
+          "geography": "Odisha",
+          "sector": "Urban",
+          "code": "01.1.7.2.1.04",
+          "category": "Green chillies",
+          "level": "item",
+          "index_centi": 10184,
+          "yoy_centi": -1289,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/item/0005.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    },
+    {
+      "id": "B03",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Punjab",
+        "sector": "Combined",
+        "category_code": "07.3",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "value": "4.70",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "observation_id": 1322186,
+          "period": "2026-08",
+          "geography": "Punjab",
+          "sector": "Combined",
+          "code": "07.3",
+          "category": "Passenger transport services",
+          "level": "group",
+          "index_centi": 11268,
+          "yoy_centi": 470,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-08/group/0001.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    },
+    {
+      "id": "B04",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "GENERAL",
+        "period": "2026-07",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": "final",
+        "unit": "percent_yoy"
+      },
+      "value": "4.45",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "published_on": "2026-09-14",
+          "period": "2026-07",
+          "status": "final",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "CPI (General)",
+          "index_text": "107.95",
+          "yoy_text": "4.45",
+          "document": "august.pdf",
+          "pdf_page": 1,
+          "section": "Key Statistics, national table"
+        }
+      ],
+      "evidence_kind": "archived_release"
+    },
+    {
+      "id": "B05",
+      "expected": {
+        "disposition": "answer",
+        "operation": "mom",
+        "geography": "West Bengal",
+        "sector": "Urban",
+        "category_code": "05.3.1.2",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "measure": "index",
+        "edition": null,
+        "unit": "percent_mom"
+      },
+      "value": "0.2437",
+      "unit": "percent_mom",
+      "operands": [
+        {
+          "observation_id": 1513895,
+          "period": "2026-10",
+          "geography": "West Bengal",
+          "sector": "Urban",
+          "code": "05.3.1.2",
+          "category": "Major laundry appliances",
+          "level": "sub_class",
+          "index_centi": 10284,
+          "yoy_centi": 548,
+          "release_status": "provisional",
+          "raw_path": "cpi/current/2026-10/sub_class/0004.json.gz"
+        },
+        {
+          "observation_id": 1445091,
+          "period": "2026-09",
+          "geography": "West Bengal",
+          "sector": "Urban",
+          "code": "05.3.1.2",
+          "category": "Major laundry appliances",
+          "level": "sub_class",
+          "index_centi": 10259,
+          "yoy_centi": 423,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/sub_class/0004.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    },
+    {
+      "id": "B06",
+      "expected": {
+        "disposition": "clarification_required",
+        "issue": "index versus published inflation is ambiguous",
+        "operation": null,
+        "geography": "Gujarat",
+        "sector": "Rural",
+        "category_code": "01.2.5",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": null,
+        "edition": null,
+        "unit": null
+      }
+    },
+    {
+      "id": "B07",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Maharashtra",
+        "sector": "Rural",
+        "category_code": "01.1.9.4.1.02",
+        "period": "2026-10",
+        "comparison_period": "2026-05",
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percentage_point"
+      },
+      "value": "1.85",
+      "unit": "percentage_point",
+      "operands": [
+        {
+          "observation_id": 1479874,
+          "period": "2026-10",
+          "geography": "Maharashtra",
+          "sector": "Rural",
+          "code": "01.1.9.4.1.02",
+          "category": "Cumin (jeera)",
+          "level": "item",
+          "index_centi": 8793,
+          "yoy_centi": -156,
+          "release_status": "provisional",
+          "raw_path": "cpi/current/2026-10/item/0004.json.gz"
+        },
+        {
+          "observation_id": 1135854,
+          "period": "2026-05",
+          "geography": "Maharashtra",
+          "sector": "Rural",
+          "code": "01.1.9.4.1.02",
+          "category": "Cumin (jeera)",
+          "level": "item",
+          "index_centi": 8937,
+          "yoy_centi": -341,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-05/item/0004.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    },
+    {
+      "id": "B08",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Karnataka",
+        "sector": "Combined",
+        "category_code": "09.6.3",
+        "period": "2026-10",
+        "comparison_period": "2026-05",
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "value": "4.41",
+      "unit": "index_point",
+      "operands": [
+        {
+          "observation_id": 1449175,
+          "period": "2026-10",
+          "geography": "Karnataka",
+          "sector": "Combined",
+          "code": "09.6.3",
+          "category": "Photographic services",
+          "level": "class",
+          "index_centi": 10941,
+          "yoy_centi": 573,
+          "release_status": "provisional",
+          "raw_path": "cpi/current/2026-10/class/0001.json.gz"
+        },
+        {
+          "observation_id": 1105155,
+          "period": "2026-05",
+          "geography": "Karnataka",
+          "sector": "Combined",
+          "code": "09.6.3",
+          "category": "Photographic services",
+          "level": "class",
+          "index_centi": 10500,
+          "yoy_centi": 252,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-05/class/0001.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    },
+    {
+      "id": "B09",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Assam",
+        "sector": "Urban",
+        "category_code": "10.2.0.0.2.01",
+        "period": "2026-05",
+        "comparison_period": "2026-10",
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percentage_point"
+      },
+      "value": "-1.00",
+      "unit": "percentage_point",
+      "operands": [
+        {
+          "observation_id": 1121888,
+          "period": "2026-05",
+          "geography": "Assam",
+          "sector": "Urban",
+          "code": "10.2.0.0.2.01",
+          "category": "Tuition fees (Secondary/Upper Secondary class)",
+          "level": "item",
+          "index_centi": 10388,
+          "yoy_centi": 148,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-05/item/0001.json.gz"
+        },
+        {
+          "observation_id": 1465908,
+          "period": "2026-10",
+          "geography": "Assam",
+          "sector": "Urban",
+          "code": "10.2.0.0.2.01",
+          "category": "Tuition fees (Secondary/Upper Secondary class)",
+          "level": "item",
+          "index_centi": 10486,
+          "yoy_centi": 248,
+          "release_status": "provisional",
+          "raw_path": "cpi/current/2026-10/item/0001.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    },
+    {
+      "id": "B10",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Gujarat",
+        "sector": "Rural",
+        "category_code": "09.6.3",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "value": "4.67",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "observation_id": 1379026,
+          "period": "2026-09",
+          "geography": "Gujarat",
+          "sector": "Rural",
+          "code": "09.6.3",
+          "category": "Photographic services",
+          "level": "class",
+          "index_centi": 10656,
+          "yoy_centi": 467,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/class/0001.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    },
+    {
+      "id": "B11",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Gujarat",
+        "sector": "Urban",
+        "category_code": "09.6.3",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "value": "4.22",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "observation_id": 1379027,
+          "period": "2026-09",
+          "geography": "Gujarat",
+          "sector": "Urban",
+          "code": "09.6.3",
+          "category": "Photographic services",
+          "level": "class",
+          "index_centi": 10605,
+          "yoy_centi": 422,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/class/0001.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    },
+    {
+      "id": "B12",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Gujarat",
+        "sector": "Urban",
+        "category_code": "05.2.1.2.1.06",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "value": "3.73",
+      "unit": "percent_yoy",
+      "operands": [
+        {
+          "observation_id": 1401498,
+          "period": "2026-09",
+          "geography": "Gujarat",
+          "sector": "Urban",
+          "code": "05.2.1.2.1.06",
+          "category": "Bedding",
+          "level": "item",
+          "index_centi": 10695,
+          "yoy_centi": 373,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/item/0002.json.gz"
+        }
+      ],
+      "arithmetic": "independent Decimal arithmetic over observed centi-index values"
+    }
+  ],
+  "investigations": [
+    {
+      "id": "BI01",
+      "target_operands": [
+        {
+          "observation_id": 1362115,
+          "period": "2026-08",
+          "geography": "Bihar",
+          "sector": "Urban",
+          "code": "01.1.7.4",
+          "category": "Other vegetables, fresh or chilled",
+          "level": "sub_class",
+          "index_centi": 10019,
+          "yoy_centi": 3171,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-08/sub_class/0001.json.gz"
+        },
+        {
+          "observation_id": 1430919,
+          "period": "2026-09",
+          "geography": "Bihar",
+          "sector": "Urban",
+          "code": "01.1.7.4",
+          "category": "Other vegetables, fresh or chilled",
+          "level": "sub_class",
+          "index_centi": 11815,
+          "yoy_centi": 6267,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/sub_class/0001.json.gz"
+        }
+      ],
+      "comparator_operands": [
+        {
+          "observation_id": 1362115,
+          "period": "2026-08",
+          "geography": "Bihar",
+          "sector": "Urban",
+          "code": "01.1.7.4",
+          "category": "Other vegetables, fresh or chilled",
+          "level": "sub_class",
+          "index_centi": 10019,
+          "yoy_centi": 3171,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-08/sub_class/0001.json.gz"
+        },
+        {
+          "observation_id": 536467,
+          "period": "2025-08",
+          "geography": "Bihar",
+          "sector": "Urban",
+          "code": "01.1.7.4",
+          "category": "Other vegetables, fresh or chilled",
+          "level": "sub_class",
+          "index_centi": 7607,
+          "yoy_centi": null,
+          "release_status": "unknown",
+          "raw_path": "cpi/current/2025-08/sub_class/0001.json.gz"
+        },
+        {
+          "observation_id": 1430919,
+          "period": "2026-09",
+          "geography": "Bihar",
+          "sector": "Urban",
+          "code": "01.1.7.4",
+          "category": "Other vegetables, fresh or chilled",
+          "level": "sub_class",
+          "index_centi": 11815,
+          "yoy_centi": 6267,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/sub_class/0001.json.gz"
+        },
+        {
+          "observation_id": 605271,
+          "period": "2025-09",
+          "geography": "Bihar",
+          "sector": "Urban",
+          "code": "01.1.7.4",
+          "category": "Other vegetables, fresh or chilled",
+          "level": "sub_class",
+          "index_centi": 7264,
+          "yoy_centi": null,
+          "release_status": "unknown",
+          "raw_path": "cpi/current/2025-09/sub_class/0001.json.gz"
+        }
+      ],
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.4",
+          "geography": "Bihar",
+          "period": "2026-09",
+          "unit": "percent_yoy",
+          "population": "Urban"
+        },
+        "status": "supported_findings",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "mechanical_comparators"
+        ],
+        "missing": [],
+        "evidence": [
+          "cpi:01.1.7.4",
+          "decomposition"
+        ],
+        "unsupported_claims": 0,
+        "native_annual_change_pp": "774/25",
+        "comparator": {
+          "baseline_derived_yoy": "241200/7607",
+          "reference_derived_yoy": "113775/1816",
+          "current_index_effect_pp": "179600/7607",
+          "prior_year_index_effect_pp": "101313625/13814312",
+          "total_derived_yoy_change_pp": "427467225/13814312",
+          "convention": "numerator_first"
+        }
+      }
+    },
+    {
+      "id": "BI02",
+      "target_operands": [
+        {
+          "observation_id": 1428296,
+          "period": "2026-09",
+          "geography": "West Bengal",
+          "sector": "Combined",
+          "code": "07.2.2.2.1.01",
+          "category": "Petrol",
+          "level": "item",
+          "index_centi": 10824,
+          "yoy_centi": 762,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/item/0008.json.gz"
+        },
+        {
+          "observation_id": 1497100,
+          "period": "2026-10",
+          "geography": "West Bengal",
+          "sector": "Combined",
+          "code": "07.2.2.2.1.01",
+          "category": "Petrol",
+          "level": "item",
+          "index_centi": 10824,
+          "yoy_centi": 762,
+          "release_status": "provisional",
+          "raw_path": "cpi/current/2026-10/item/0008.json.gz"
+        }
+      ],
+      "comparator_operands": [
+        {
+          "observation_id": 1428296,
+          "period": "2026-09",
+          "geography": "West Bengal",
+          "sector": "Combined",
+          "code": "07.2.2.2.1.01",
+          "category": "Petrol",
+          "level": "item",
+          "index_centi": 10824,
+          "yoy_centi": 762,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/item/0008.json.gz"
+        },
+        {
+          "observation_id": 602648,
+          "period": "2025-09",
+          "geography": "West Bengal",
+          "sector": "Combined",
+          "code": "07.2.2.2.1.01",
+          "category": "Petrol",
+          "level": "item",
+          "index_centi": 10058,
+          "yoy_centi": null,
+          "release_status": "unknown",
+          "raw_path": "cpi/current/2025-09/item/0008.json.gz"
+        },
+        {
+          "observation_id": 1497100,
+          "period": "2026-10",
+          "geography": "West Bengal",
+          "sector": "Combined",
+          "code": "07.2.2.2.1.01",
+          "category": "Petrol",
+          "level": "item",
+          "index_centi": 10824,
+          "yoy_centi": 762,
+          "release_status": "provisional",
+          "raw_path": "cpi/current/2026-10/item/0008.json.gz"
+        },
+        {
+          "observation_id": 671452,
+          "period": "2025-10",
+          "geography": "West Bengal",
+          "sector": "Combined",
+          "code": "07.2.2.2.1.01",
+          "category": "Petrol",
+          "level": "item",
+          "index_centi": 10058,
+          "yoy_centi": null,
+          "release_status": "unknown",
+          "raw_path": "cpi/current/2025-10/item/0008.json.gz"
+        }
+      ],
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "07.2.2.2.1.01",
+          "geography": "West Bengal",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "status": "insufficient_mechanism_evidence",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "mechanical_comparators",
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "missing": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "evidence": [
+          "cpi:07.2.2.2.1.01",
+          "ppac:petrol",
+          "reject:ppac"
+        ],
+        "unsupported_claims": 0,
+        "native_annual_change_pp": "0",
+        "comparator": {
+          "baseline_derived_yoy": "38300/5029",
+          "reference_derived_yoy": "38300/5029",
+          "current_index_effect_pp": "0",
+          "prior_year_index_effect_pp": "0",
+          "total_derived_yoy_change_pp": "0",
+          "convention": "numerator_first"
+        }
+      }
+    },
+    {
+      "id": "BI03",
+      "target_operands": [
+        {
+          "observation_id": 1387354,
+          "period": "2026-09",
+          "geography": "Telangana",
+          "sector": "Combined",
+          "code": "13",
+          "category": "Personal care, social protection and miscellaneous goods and services",
+          "level": "division",
+          "index_centi": 14438,
+          "yoy_centi": 2467,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/division/0001.json.gz"
+        },
+        {
+          "observation_id": 1456158,
+          "period": "2026-10",
+          "geography": "Telangana",
+          "sector": "Combined",
+          "code": "13",
+          "category": "Personal care, social protection and miscellaneous goods and services",
+          "level": "division",
+          "index_centi": 14201,
+          "yoy_centi": 1674,
+          "release_status": "provisional",
+          "raw_path": "cpi/current/2026-10/division/0001.json.gz"
+        }
+      ],
+      "comparator_operands": [
+        {
+          "observation_id": 1387354,
+          "period": "2026-09",
+          "geography": "Telangana",
+          "sector": "Combined",
+          "code": "13",
+          "category": "Personal care, social protection and miscellaneous goods and services",
+          "level": "division",
+          "index_centi": 14438,
+          "yoy_centi": 2467,
+          "release_status": "final",
+          "raw_path": "cpi/current/2026-09/division/0001.json.gz"
+        },
+        {
+          "observation_id": 561706,
+          "period": "2025-09",
+          "geography": "Telangana",
+          "sector": "Combined",
+          "code": "13",
+          "category": "Personal care, social protection and miscellaneous goods and services",
+          "level": "division",
+          "index_centi": 11581,
+          "yoy_centi": null,
+          "release_status": "unknown",
+          "raw_path": "cpi/current/2025-09/division/0001.json.gz"
+        },
+        {
+          "observation_id": 1456158,
+          "period": "2026-10",
+          "geography": "Telangana",
+          "sector": "Combined",
+          "code": "13",
+          "category": "Personal care, social protection and miscellaneous goods and services",
+          "level": "division",
+          "index_centi": 14201,
+          "yoy_centi": 1674,
+          "release_status": "provisional",
+          "raw_path": "cpi/current/2026-10/division/0001.json.gz"
+        },
+        {
+          "observation_id": 630510,
+          "period": "2025-10",
+          "geography": "Telangana",
+          "sector": "Combined",
+          "code": "13",
+          "category": "Personal care, social protection and miscellaneous goods and services",
+          "level": "division",
+          "index_centi": 12165,
+          "yoy_centi": null,
+          "release_status": "unknown",
+          "raw_path": "cpi/current/2025-10/division/0001.json.gz"
+        }
+      ],
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "13",
+          "geography": "Telangana",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "population": "Combined"
+        },
+        "status": "supported_findings",
+        "obligations": [
+          "scoped_discovery",
+          "evidence_requirements"
+        ],
+        "missing": [],
+        "evidence": [
+          "no_complement"
+        ],
+        "unsupported_claims": 0,
+        "native_annual_change_pp": "-793/100",
+        "comparator": {
+          "baseline_derived_yoy": "285700/11581",
+          "reference_derived_yoy": "40720/2433",
+          "current_index_effect_pp": "-23700/11581",
+          "prior_year_index_effect_pp": "-165867680/28176573",
+          "total_derived_yoy_change_pp": "-223529780/28176573",
+          "convention": "numerator_first"
+        }
+      }
+    }
+  ]
+}

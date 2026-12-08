@@ -1,0 +1,28 @@
+{
+  "locked_at": "2026-12-08T10:18:50.589291+00:00",
+  "source_lock_sha256": "b7423e82b8a80c33f7237d90a72252524697b52aacc03800b87344ae5dbfa635",
+  "model": {
+    "name": "llama3.2:3b",
+    "digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+    "size_bytes": 2019393189,
+    "modified_at": "2026-09-02T19:11:15.602676146+05:30",
+    "format": "gguf",
+    "family": "llama",
+    "families": [
+      "llama"
+    ],
+    "parameter_size": "3.2B",
+    "quantization_level": "Q4_K_M",
+    "context_length": 131072,
+    "architecture_context_metadata": {
+      "llama.context_length": 131072
+    }
+  },
+  "runtime_settings": {
+    "temperature": 0,
+    "seed": 719,
+    "num_predict": 180,
+    "num_ctx": 4096
+  },
+  "route": "Ollama loopback only; no hosted model, paid fallback or provider credentials"
+}

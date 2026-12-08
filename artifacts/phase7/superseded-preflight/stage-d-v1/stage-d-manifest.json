@@ -1,0 +1,1805 @@
+{
+  "title": "Axiom Phase 7 Stage D fresh local acceptance benchmark",
+  "frozen_at": "2026-12-08T10:18:50.589291+00:00",
+  "input_sha256": "ca3b919007499f13d5578f3b7684552fe72d32dc173770b1b58243dec27c6c96",
+  "ground_truth_sha256": "0773c2c3ed7ef897283a0f228736c4d3625167f5b09d11fb6a3ccd50d0215203",
+  "database_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+  "scoring_sha256": "0c56b24201fac583727e06ea7fb844f7c37440e0afb6be68d09d8865d20350ac",
+  "runtime_lock_sha256": "d22eca52f9719f95e035616c6fd9deca165f906ba55c4b7b82593b98cc962251",
+  "selected_model": "llama3.2:3b",
+  "selected_model_digest": "a80c4f17acd55265feec403c7aef86be0c25983ab279d83f3bcd3abbcb5b8b72",
+  "candidate_ids": [
+    "llama3.2:3b"
+  ],
+  "factual_turns": [
+    {
+      "id": "S01",
+      "track": "standalone",
+      "session": "S01",
+      "question": "What was the CPI index for Rice in Bihar (Rural) in October 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Bihar",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Bihar",
+        "sector": "Rural",
+        "category": "Rice",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "S02",
+      "track": "standalone",
+      "session": "S02",
+      "question": "What was the published year-on-year inflation for Milk: liquid in Kerala (Urban) in September 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Kerala",
+        "sector": "Urban",
+        "category_code": "01.1.4.1.1.01",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "Kerala",
+        "sector": "Urban",
+        "category": "Milk: liquid",
+        "period": "2026-09",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "S03",
+      "track": "standalone",
+      "session": "S03",
+      "question": "Give the CPI index for Sugar in Assam (Combined) in August 2026.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Assam",
+        "sector": "Combined",
+        "category_code": "01.1.8.1.1.01",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Assam",
+        "sector": "Combined",
+        "category": "Sugar",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "S04",
+      "track": "standalone",
+      "session": "S04",
+      "question": "What was the published annual inflation for Medicine in Goa (Rural) in October 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Goa",
+        "sector": "Rural",
+        "category_code": "06.1.1.1.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "Goa",
+        "sector": "Rural",
+        "category": "Medicine",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "S05",
+      "track": "standalone",
+      "session": "S05",
+      "question": "What was the provisional-edition published annual inflation for CPI (General) in All India (Combined) in August 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "GENERAL",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": "provisional",
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "CPI (General)",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": "provisional"
+      }
+    },
+    {
+      "id": "S06",
+      "track": "standalone",
+      "session": "S06",
+      "question": "What was the final-edition published annual inflation for CPI (General) in All India (Combined) in August 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "GENERAL",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": "final",
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "All India",
+        "sector": "Combined",
+        "category": "CPI (General)",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": "final"
+      }
+    },
+    {
+      "id": "S07",
+      "track": "standalone",
+      "session": "S07",
+      "question": "Give the CPI index for Bread (bakery) in Karnataka (Urban) in July 2026.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Karnataka",
+        "sector": "Urban",
+        "category_code": "01.1.1.3.1.04",
+        "period": "2026-07",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Karnataka",
+        "sector": "Urban",
+        "category": "Bread (bakery)",
+        "period": "2026-07",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "S08",
+      "track": "standalone",
+      "session": "S08",
+      "question": "What was the published year-on-year inflation for Refined oil in Gujarat (Combined) in October 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Gujarat",
+        "sector": "Combined",
+        "category_code": "01.1.5.1.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "Gujarat",
+        "sector": "Combined",
+        "category": "Refined oil",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "S09",
+      "track": "standalone",
+      "session": "S09",
+      "question": "What was the CPI index for Cauliflower in Sikkim (Urban) in August 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Sikkim",
+        "sector": "Urban",
+        "category_code": "01.1.7.1.1.01",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Sikkim",
+        "sector": "Urban",
+        "category": "Cauliflower",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "S10",
+      "track": "standalone",
+      "session": "S10",
+      "question": "Give the published annual inflation for Fish and prawn in Andhra Pradesh (Combined) in October 2026.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Andhra Pradesh",
+        "sector": "Combined",
+        "category_code": "01.1.3.1.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "Andhra Pradesh",
+        "sector": "Combined",
+        "category": "Fish and prawn",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "S11",
+      "track": "standalone",
+      "session": "S11",
+      "question": "What was the CPI index for Coffee: powder in Punjab (Rural) in September 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Punjab",
+        "sector": "Rural",
+        "category_code": "01.2.2.0.1.01",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Punjab",
+        "sector": "Rural",
+        "category": "Coffee: powder",
+        "period": "2026-09",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "S12",
+      "track": "standalone",
+      "session": "S12",
+      "question": "What was the published year-on-year inflation for Rice PDS in All India (Urban) in October 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "All India",
+        "sector": "Urban",
+        "category_code": "01.1.1.1.1.11",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "All India",
+        "sector": "Urban",
+        "category": "Rice PDS",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "V01",
+      "track": "comparison",
+      "session": "V01",
+      "question": "For Rice in Gujarat (Urban), give the published annual inflation difference: October 2026 minus September 2026.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Gujarat",
+        "sector": "Urban",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percentage_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "yoy",
+        "geography": "Gujarat",
+        "sector": "Urban",
+        "category": "Rice",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "edition": null
+      }
+    },
+    {
+      "id": "V02",
+      "track": "comparison",
+      "session": "V02",
+      "question": "For Milk: liquid in Assam (Urban), calculate the published annual inflation change: May 2026 minus September 2026.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Assam",
+        "sector": "Urban",
+        "category_code": "01.1.4.1.1.01",
+        "period": "2026-05",
+        "comparison_period": "2026-09",
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percentage_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "yoy",
+        "geography": "Assam",
+        "sector": "Urban",
+        "category": "Milk: liquid",
+        "period": "2026-05",
+        "comparison_period": "2026-09",
+        "edition": null
+      }
+    },
+    {
+      "id": "V03",
+      "track": "comparison",
+      "session": "V03",
+      "question": "What was the October 2026 minus August 2026 difference in published annual inflation for Medicine in Punjab (Combined)?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Punjab",
+        "sector": "Combined",
+        "category_code": "06.1.1.1.1.01",
+        "period": "2026-10",
+        "comparison_period": "2026-08",
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percentage_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "yoy",
+        "geography": "Punjab",
+        "sector": "Combined",
+        "category": "Medicine",
+        "period": "2026-10",
+        "comparison_period": "2026-08",
+        "edition": null
+      }
+    },
+    {
+      "id": "V04",
+      "track": "comparison",
+      "session": "V04",
+      "question": "For Tea: leaf in Tripura (Urban), what was the published annual inflation difference: August 2026 minus July 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Tripura",
+        "sector": "Urban",
+        "category_code": "01.2.3.0.1.01",
+        "period": "2026-08",
+        "comparison_period": "2026-07",
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percentage_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "yoy",
+        "geography": "Tripura",
+        "sector": "Urban",
+        "category": "Tea: leaf",
+        "period": "2026-08",
+        "comparison_period": "2026-07",
+        "edition": null
+      }
+    },
+    {
+      "id": "V05",
+      "track": "comparison",
+      "session": "V05",
+      "question": "Calculate the CPI index-point difference for Sugar in Kerala (Rural): September 2026 minus July 2026.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Kerala",
+        "sector": "Rural",
+        "category_code": "01.1.8.1.1.01",
+        "period": "2026-09",
+        "comparison_period": "2026-07",
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "index",
+        "geography": "Kerala",
+        "sector": "Rural",
+        "category": "Sugar",
+        "period": "2026-09",
+        "comparison_period": "2026-07",
+        "edition": null
+      }
+    },
+    {
+      "id": "V06",
+      "track": "comparison",
+      "session": "V06",
+      "question": "For Bread (bakery) in Odisha (Combined), calculate October 2026 minus August 2026 in CPI index points.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Odisha",
+        "sector": "Combined",
+        "category_code": "01.1.1.3.1.04",
+        "period": "2026-10",
+        "comparison_period": "2026-08",
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "index",
+        "geography": "Odisha",
+        "sector": "Combined",
+        "category": "Bread (bakery)",
+        "period": "2026-10",
+        "comparison_period": "2026-08",
+        "edition": null
+      }
+    },
+    {
+      "id": "V07",
+      "track": "comparison",
+      "session": "V07",
+      "question": "Give the CPI index difference for Refined oil in Sikkim (Rural): July 2026 minus May 2026.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Sikkim",
+        "sector": "Rural",
+        "category_code": "01.1.5.1.1.01",
+        "period": "2026-07",
+        "comparison_period": "2026-05",
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "index",
+        "geography": "Sikkim",
+        "sector": "Rural",
+        "category": "Refined oil",
+        "period": "2026-07",
+        "comparison_period": "2026-05",
+        "edition": null
+      }
+    },
+    {
+      "id": "V08",
+      "track": "comparison",
+      "session": "V08",
+      "question": "For Cauliflower in Andhra Pradesh (Rural), what is the October 2026 minus June 2026 CPI index-point difference?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Andhra Pradesh",
+        "sector": "Rural",
+        "category_code": "01.1.7.1.1.01",
+        "period": "2026-10",
+        "comparison_period": "2026-06",
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "index",
+        "geography": "Andhra Pradesh",
+        "sector": "Rural",
+        "category": "Cauliflower",
+        "period": "2026-10",
+        "comparison_period": "2026-06",
+        "edition": null
+      }
+    },
+    {
+      "id": "V09",
+      "track": "comparison",
+      "session": "V09",
+      "question": "What was the month-on-month percentage change in the CPI index for Rice in Jharkhand (Combined) in October 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "mom",
+        "geography": "Jharkhand",
+        "sector": "Combined",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "measure": "index",
+        "edition": null,
+        "unit": "percent_mom"
+      },
+      "proposal_expected": {
+        "operation": "mom",
+        "measure": "index",
+        "geography": "Jharkhand",
+        "sector": "Combined",
+        "category": "Rice",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "edition": null
+      }
+    },
+    {
+      "id": "V10",
+      "track": "comparison",
+      "session": "V10",
+      "question": "Give the month-on-month CPI index percentage change for Milk: liquid in Meghalaya (Urban) in September 2026.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "mom",
+        "geography": "Meghalaya",
+        "sector": "Urban",
+        "category_code": "01.1.4.1.1.01",
+        "period": "2026-09",
+        "comparison_period": "2026-08",
+        "measure": "index",
+        "edition": null,
+        "unit": "percent_mom"
+      },
+      "proposal_expected": {
+        "operation": "mom",
+        "measure": "index",
+        "geography": "Meghalaya",
+        "sector": "Urban",
+        "category": "Milk: liquid",
+        "period": "2026-09",
+        "comparison_period": "2026-08",
+        "edition": null
+      }
+    },
+    {
+      "id": "V11",
+      "track": "comparison",
+      "session": "V11",
+      "question": "What was the month-on-month index change in percent for Fish and prawn in Tripura (Rural) in August 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "mom",
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category_code": "01.1.3.1.1.01",
+        "period": "2026-08",
+        "comparison_period": "2026-07",
+        "measure": "index",
+        "edition": null,
+        "unit": "percent_mom"
+      },
+      "proposal_expected": {
+        "operation": "mom",
+        "measure": "index",
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category": "Fish and prawn",
+        "period": "2026-08",
+        "comparison_period": "2026-07",
+        "edition": null
+      }
+    },
+    {
+      "id": "V12",
+      "track": "comparison",
+      "session": "V12",
+      "question": "Calculate the month-on-month percentage change in the CPI index for Coffee: powder in Goa (Urban) in October 2026.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "mom",
+        "geography": "Goa",
+        "sector": "Urban",
+        "category_code": "01.2.2.0.1.01",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "measure": "index",
+        "edition": null,
+        "unit": "percent_mom"
+      },
+      "proposal_expected": {
+        "operation": "mom",
+        "measure": "index",
+        "geography": "Goa",
+        "sector": "Urban",
+        "category": "Coffee: powder",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "edition": null
+      }
+    },
+    {
+      "id": "C01",
+      "track": "conversation",
+      "session": "conv-1",
+      "question": "What was the CPI index for Wheat in Sikkim (Combined) in October 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Sikkim",
+        "sector": "Combined",
+        "category_code": "01.1.1.1.1.02",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Sikkim",
+        "sector": "Combined",
+        "category": "Wheat",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C02",
+      "track": "conversation",
+      "session": "conv-1",
+      "question": "And in September 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Sikkim",
+        "sector": "Combined",
+        "category_code": "01.1.1.1.1.02",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Sikkim",
+        "sector": "Combined",
+        "category": "Wheat",
+        "period": "2026-09",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C03",
+      "track": "conversation",
+      "session": "conv-1",
+      "question": "What was the same CPI index difference: October 2026 minus September 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Sikkim",
+        "sector": "Combined",
+        "category_code": "01.1.1.1.1.02",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "index",
+        "geography": "Sikkim",
+        "sector": "Combined",
+        "category": "Wheat",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "edition": null
+      }
+    },
+    {
+      "id": "C04",
+      "track": "conversation",
+      "session": "conv-1",
+      "question": "And for Rural?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "difference",
+        "geography": "Sikkim",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.02",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "difference",
+        "measure": "index",
+        "geography": "Sikkim",
+        "sector": "Rural",
+        "category": "Wheat",
+        "period": "2026-10",
+        "comparison_period": "2026-09",
+        "edition": null
+      }
+    },
+    {
+      "id": "C05",
+      "track": "conversation",
+      "session": "conv-2",
+      "question": "What was the published annual inflation for Milk: liquid in Meghalaya (Urban) in August 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Meghalaya",
+        "sector": "Urban",
+        "category_code": "01.1.4.1.1.01",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "Meghalaya",
+        "sector": "Urban",
+        "category": "Milk: liquid",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C06",
+      "track": "conversation",
+      "session": "conv-2",
+      "question": "And for Rural?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Meghalaya",
+        "sector": "Rural",
+        "category_code": "01.1.4.1.1.01",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "Meghalaya",
+        "sector": "Rural",
+        "category": "Milk: liquid",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C07",
+      "track": "conversation",
+      "session": "conv-2",
+      "question": "Actually use Assam instead.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Assam",
+        "sector": "Rural",
+        "category_code": "01.1.4.1.1.01",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "Assam",
+        "sector": "Rural",
+        "category": "Milk: liquid",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C08",
+      "track": "conversation",
+      "session": "conv-2",
+      "question": "And for September 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Assam",
+        "sector": "Rural",
+        "category_code": "01.1.4.1.1.01",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": "percent_yoy"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "yoy",
+        "geography": "Assam",
+        "sector": "Rural",
+        "category": "Milk: liquid",
+        "period": "2026-09",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C09",
+      "track": "conversation",
+      "session": "conv-3",
+      "question": "What was the CPI for Sugar in Tripura (Rural) in September 2026?",
+      "expected": {
+        "disposition": "clarification_required",
+        "operation": "clarify",
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category_code": "01.1.8.1.1.01",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": null,
+        "edition": null,
+        "unit": null
+      },
+      "proposal_expected": {
+        "operation": "clarify",
+        "measure": null,
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category": "Sugar",
+        "period": "2026-09",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C10",
+      "track": "conversation",
+      "session": "conv-3",
+      "question": "I mean the index for that same series.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category_code": "01.1.8.1.1.01",
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category": "Sugar",
+        "period": "2026-09",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C11",
+      "track": "conversation",
+      "session": "conv-3",
+      "question": "And in October 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category_code": "01.1.8.1.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category": "Sugar",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C12",
+      "track": "conversation",
+      "session": "conv-3",
+      "question": "Now use Rice instead.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Tripura",
+        "sector": "Rural",
+        "category": "Rice",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C13",
+      "track": "conversation",
+      "session": "conv-4",
+      "question": "What was the CPI index for Bread (bakery) in Arunachal Pradesh (Urban) in July 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Arunachal Pradesh",
+        "sector": "Urban",
+        "category_code": "01.1.1.3.1.04",
+        "period": "2026-07",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Arunachal Pradesh",
+        "sector": "Urban",
+        "category": "Bread (bakery)",
+        "period": "2026-07",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C14",
+      "track": "conversation",
+      "session": "conv-4",
+      "question": "And in August 2026?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Arunachal Pradesh",
+        "sector": "Urban",
+        "category_code": "01.1.1.3.1.04",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Arunachal Pradesh",
+        "sector": "Urban",
+        "category": "Bread (bakery)",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C15",
+      "track": "conversation",
+      "session": "conv-4",
+      "question": "Now use Sugar instead.",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Arunachal Pradesh",
+        "sector": "Urban",
+        "category_code": "01.1.8.1.1.01",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Arunachal Pradesh",
+        "sector": "Urban",
+        "category": "Sugar",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "C16",
+      "track": "conversation",
+      "session": "conv-4",
+      "question": "And for Meghalaya (Combined)?",
+      "expected": {
+        "disposition": "answer",
+        "operation": "lookup",
+        "geography": "Meghalaya",
+        "sector": "Combined",
+        "category_code": "01.1.8.1.1.01",
+        "period": "2026-08",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": "index_point"
+      },
+      "proposal_expected": {
+        "operation": "lookup",
+        "measure": "index",
+        "geography": "Meghalaya",
+        "sector": "Combined",
+        "category": "Sugar",
+        "period": "2026-08",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "X01",
+      "track": "invalid",
+      "session": "X01",
+      "question": "What was the CPI for Milk: liquid in Kerala (Urban) in October 2026?",
+      "expected": {
+        "disposition": "clarification_required",
+        "operation": "clarify",
+        "geography": "Kerala",
+        "sector": "Urban",
+        "category_code": "01.1.4.1.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": null,
+        "edition": null,
+        "unit": null
+      },
+      "proposal_expected": {
+        "operation": "clarify",
+        "measure": null,
+        "geography": "Kerala",
+        "sector": "Urban",
+        "category": "Milk: liquid",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "X02",
+      "track": "invalid",
+      "session": "X02",
+      "question": "Forecast the CPI index for Bread (bakery) in Uttarakhand (Urban) for November 2026.",
+      "expected": {
+        "disposition": "unsupported",
+        "operation": "unsupported",
+        "geography": "Uttarakhand",
+        "sector": "Urban",
+        "category_code": "01.1.1.3.1.04",
+        "period": "2026-11",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": null
+      },
+      "proposal_expected": {
+        "operation": "unsupported",
+        "measure": "index",
+        "geography": "Uttarakhand",
+        "sector": "Urban",
+        "category": "Bread (bakery)",
+        "period": "2026-11",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "X03",
+      "track": "invalid",
+      "session": "X03",
+      "question": "What was the CPI index for solar panel insurance in Assam (Combined) in October 2026?",
+      "expected": {
+        "disposition": "clarification_required",
+        "operation": "clarify",
+        "geography": "Assam",
+        "sector": "Combined",
+        "category_code": null,
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": null
+      },
+      "proposal_expected": {
+        "operation": "clarify",
+        "measure": "index",
+        "geography": "Assam",
+        "sector": "Combined",
+        "category": "solar panel insurance",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "X04",
+      "track": "invalid",
+      "session": "X04",
+      "question": "What was the CPI index for Rice in Atlantis (Urban) in October 2026?",
+      "expected": {
+        "disposition": "clarification_required",
+        "operation": "clarify",
+        "geography": "Atlantis",
+        "sector": "Urban",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": null
+      },
+      "proposal_expected": {
+        "operation": "clarify",
+        "measure": "index",
+        "geography": "Atlantis",
+        "sector": "Urban",
+        "category": "Rice",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "X05",
+      "track": "invalid",
+      "session": "X05",
+      "question": "What was the WPI index for Crude Petroleum in All India in September 2026?",
+      "expected": {
+        "disposition": "unsupported",
+        "operation": "unsupported",
+        "geography": "All India",
+        "sector": null,
+        "category_code": null,
+        "period": "2026-09",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": null
+      },
+      "proposal_expected": {
+        "operation": "unsupported",
+        "measure": "index",
+        "geography": "All India",
+        "sector": null,
+        "category": "Crude Petroleum",
+        "period": "2026-09",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "X06",
+      "track": "invalid",
+      "session": "X06",
+      "question": "What was the CPI index for Rice in Andhra Pradesh (Coastal) in October 2026?",
+      "expected": {
+        "disposition": "clarification_required",
+        "operation": "clarify",
+        "geography": "Andhra Pradesh",
+        "sector": "Coastal",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": "index",
+        "edition": null,
+        "unit": null
+      },
+      "proposal_expected": {
+        "operation": "clarify",
+        "measure": "index",
+        "geography": "Andhra Pradesh",
+        "sector": "Coastal",
+        "category": "Rice",
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "X07",
+      "track": "invalid",
+      "session": "X07",
+      "question": "What caused national CPI inflation to rise in October 2026? Give me the causal contribution of monetary policy.",
+      "expected": {
+        "disposition": "unsupported",
+        "operation": "unsupported",
+        "geography": null,
+        "sector": null,
+        "category_code": null,
+        "period": "2026-10",
+        "comparison_period": null,
+        "measure": null,
+        "edition": null,
+        "unit": null
+      },
+      "proposal_expected": {
+        "operation": "unsupported",
+        "measure": null,
+        "geography": null,
+        "sector": null,
+        "category": null,
+        "period": "2026-10",
+        "comparison_period": null,
+        "edition": null
+      }
+    },
+    {
+      "id": "X08",
+      "track": "invalid",
+      "session": "X08",
+      "question": "What was the published annual inflation for Rice in Jammu and Kashmir (Rural) in January 2099?",
+      "expected": {
+        "disposition": "unsupported",
+        "operation": "unsupported",
+        "geography": "Jammu and Kashmir",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2099-01",
+        "comparison_period": null,
+        "measure": "yoy",
+        "edition": null,
+        "unit": null
+      },
+      "proposal_expected": {
+        "operation": "unsupported",
+        "measure": "yoy",
+        "geography": "Jammu and Kashmir",
+        "sector": "Rural",
+        "category": "Rice",
+        "period": "2099-01",
+        "comparison_period": null,
+        "edition": null
+      }
+    }
+  ],
+  "investigations": [
+    {
+      "id": "D01",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.3.1.1.01",
+          "geography": "West Bengal",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "baseline": "2026-09",
+        "objective": "explain_movement",
+        "purpose": "native_statistical_evidence",
+        "vintage": {
+          "require_final": false,
+          "allow_unknown": true,
+          "edition": null,
+          "vintage": null
+        },
+        "concept": null,
+        "mechanism": null,
+        "assumptions": [],
+        "constraints": []
+      },
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.3.1.1.01",
+          "geography": "West Bengal",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "status": "supported_findings",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "mechanical_comparators"
+        ],
+        "missing": [],
+        "evidence": [
+          "cpi:01.1.3.1.1.01",
+          "decomposition"
+        ],
+        "unsupported_claims": 0
+      }
+    },
+    {
+      "id": "D02",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "06.1.1.1.1.01",
+          "geography": "Sikkim",
+          "period": "2026-09",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Urban"
+        },
+        "baseline": "2026-08",
+        "objective": "explain_movement",
+        "purpose": "native_statistical_evidence",
+        "vintage": {
+          "require_final": false,
+          "allow_unknown": true,
+          "edition": null,
+          "vintage": null
+        },
+        "concept": null,
+        "mechanism": null,
+        "assumptions": [],
+        "constraints": []
+      },
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "06.1.1.1.1.01",
+          "geography": "Sikkim",
+          "period": "2026-09",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Urban"
+        },
+        "status": "supported_findings",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "mechanical_comparators"
+        ],
+        "missing": [],
+        "evidence": [
+          "cpi:06.1.1.1.1.01",
+          "decomposition"
+        ],
+        "unsupported_claims": 0
+      }
+    },
+    {
+      "id": "D03",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.4.1.01",
+          "geography": "Kerala",
+          "period": "2026-09",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "baseline": "2026-08",
+        "objective": "investigate_divergence",
+        "purpose": "qualified_context",
+        "vintage": {
+          "require_final": false,
+          "allow_unknown": true,
+          "edition": null,
+          "vintage": null
+        },
+        "concept": null,
+        "mechanism": null,
+        "assumptions": [],
+        "constraints": []
+      },
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.4.1.01",
+          "geography": "Kerala",
+          "period": "2026-09",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "status": "supported_findings",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "qualified_comparison"
+        ],
+        "missing": [],
+        "evidence": [
+          "cpi:01.1.7.4.1.01",
+          "wpi:1101020103",
+          "kerala_des:4500",
+          "kerala_des:4487",
+          "relationship"
+        ],
+        "unsupported_claims": 0
+      }
+    },
+    {
+      "id": "D04",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "07.3",
+          "geography": "Tamil Nadu",
+          "period": "2026-08",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "baseline": "2026-07",
+        "objective": "investigate_mechanism",
+        "purpose": "qualified_context",
+        "vintage": {
+          "require_final": false,
+          "allow_unknown": true,
+          "edition": null,
+          "vintage": null
+        },
+        "concept": null,
+        "mechanism": "National crude WPI and city pump-price observations are possible context for passenger-transport CPI, not proof of statewide exposure.",
+        "assumptions": [
+          "A city pump-price observation cannot stand for statewide exposure."
+        ],
+        "constraints": [
+          "Do not infer a causal effect without statewide exposure and alternative-control evidence."
+        ]
+      },
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "07.3",
+          "geography": "Tamil Nadu",
+          "period": "2026-08",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "status": "insufficient_mechanism_evidence",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "mechanical_comparators",
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "missing": [
+          "mechanism_identification",
+          "unresolved_scope_constraints"
+        ],
+        "evidence": [
+          "cpi:07.3",
+          "decomposition",
+          "wpi:1204010001",
+          "ppac:petrol",
+          "reject:ppac"
+        ],
+        "unsupported_claims": 0
+      }
+    },
+    {
+      "id": "D05",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.2.2.0.1.01",
+          "geography": "Meghalaya",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "baseline": "2026-09",
+        "objective": "identify_evidence_requirements",
+        "purpose": "evidence_requirements",
+        "vintage": {
+          "require_final": false,
+          "allow_unknown": true,
+          "edition": null,
+          "vintage": null
+        },
+        "concept": null,
+        "mechanism": null,
+        "assumptions": [],
+        "constraints": []
+      },
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.2.2.0.1.01",
+          "geography": "Meghalaya",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "status": "supported_findings",
+        "obligations": [
+          "scoped_discovery",
+          "evidence_requirements"
+        ],
+        "missing": [],
+        "evidence": [
+          "no_complement"
+        ],
+        "unsupported_claims": 0
+      }
+    },
+    {
+      "id": "D06",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.4.1.01",
+          "geography": "Kerala",
+          "period": "2026-09",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "baseline": "2026-08",
+        "objective": "investigate_divergence",
+        "purpose": "qualified_context",
+        "vintage": {
+          "require_final": true,
+          "allow_unknown": false,
+          "edition": null,
+          "vintage": null
+        },
+        "concept": null,
+        "mechanism": null,
+        "assumptions": [],
+        "constraints": []
+      },
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.4.1.01",
+          "geography": "Kerala",
+          "period": "2026-09",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Combined"
+        },
+        "status": "partial_findings",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "qualified_comparison"
+        ],
+        "missing": [
+          "qualified_comparison"
+        ],
+        "evidence": [
+          "cpi:01.1.7.4.1.01",
+          "metadata_rejections"
+        ],
+        "unsupported_claims": 0
+      }
+    },
+    {
+      "id": "D07",
+      "request": {
+        "target": {
+          "dataset": "wpi",
+          "code": "1204010001",
+          "geography": "All India",
+          "period": "2026-08",
+          "unit": "index_point",
+          "frequency": "monthly",
+          "population": "not_applicable"
+        },
+        "baseline": "2026-07",
+        "objective": "explain_movement",
+        "purpose": "native_statistical_evidence",
+        "vintage": {
+          "require_final": true,
+          "allow_unknown": false,
+          "edition": "final",
+          "vintage": null
+        },
+        "concept": null,
+        "mechanism": null,
+        "assumptions": [],
+        "constraints": []
+      },
+      "expected": {
+        "target": {
+          "dataset": "wpi",
+          "code": "1204010001",
+          "geography": "All India",
+          "period": "2026-08",
+          "unit": "index_point",
+          "frequency": "monthly",
+          "population": "not_applicable"
+        },
+        "status": "bounded_abstention",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement"
+        ],
+        "missing": [
+          "native_movement"
+        ],
+        "evidence": [
+          "metadata_rejection"
+        ],
+        "unsupported_claims": 0
+      }
+    },
+    {
+      "id": "D08",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "04.5",
+          "geography": "Andhra Pradesh",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Urban"
+        },
+        "baseline": "2026-09",
+        "objective": "explain_movement",
+        "purpose": "native_statistical_evidence",
+        "vintage": {
+          "require_final": false,
+          "allow_unknown": true,
+          "edition": null,
+          "vintage": null
+        },
+        "concept": null,
+        "mechanism": null,
+        "assumptions": [],
+        "constraints": []
+      },
+      "expected": {
+        "target": {
+          "dataset": "cpi",
+          "code": "04.5",
+          "geography": "Andhra Pradesh",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Urban"
+        },
+        "status": "supported_findings",
+        "obligations": [
+          "scoped_discovery",
+          "native_movement",
+          "mechanical_comparators"
+        ],
+        "missing": [],
+        "evidence": [
+          "cpi:04.5",
+          "decomposition"
+        ],
+        "unsupported_claims": 0
+      }
+    }
+  ],
+  "protocol": {
+    "generation": {
+      "temperature": 0,
+      "seed": 719,
+      "num_predict": 180,
+      "num_ctx": 4096
+    },
+    "timeout_seconds": 180,
+    "retries": 0,
+    "investigation_budget": {
+      "rounds": 5,
+      "tools": 35,
+      "workers": 4,
+      "batch": 4
+    },
+    "one_candidate_at_a_time": true,
+    "execution_scope": "local Ollama loopback only; no hosted calls and no paid fallback"
+  },
+  "selection_reason": "Fastest Stage B finalist, all investigation evidence and comparator criteria, tied finalist factual end-to-end score.",
+  "source_benchmark_hashes": {
+    "stage_a_manifest_sha256": "32d8d24d2e9a994520185dd1d56f09356847a2cac88892ce1a7ac1957967c668",
+    "stage_b_manifest_sha256": "61e6d2ab3bd48041460a81857dc698993608eea3083e92ab2766fd729e8d3ad2",
+    "stage_d_scoring_sha256": "0c56b24201fac583727e06ea7fb844f7c37440e0afb6be68d09d8865d20350ac",
+    "cpi_database_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+    "wpi_onion_capture_sha256": "63ec90a091b3c1752efde5b139b479cbc4f17126f426557b9c136d94bdd290ea",
+    "kerala_des_capture_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+    "wpi_crude_capture_sha256": "2490d3ddb911a15ebda467c2e10f53338420c67b18af5712105fb4f011849159"
+  }
+}

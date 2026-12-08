@@ -1,0 +1,7 @@
+usage: run_stage_d.py [-h] [--output OUTPUT]
+
+Run each frozen Stage D request once with its one digest-locked local model.
+
+options:
+  -h, --help       show this help message and exit
+  --output OUTPUT  new JSONL trace path; existing files are never overwritten
