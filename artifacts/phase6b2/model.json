@@ -1,0 +1,10 @@
+{
+  "name": "qwen2.5:7b-instruct-q4_K_M",
+  "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+  "ollama_version": "0.33.0",
+  "matches_frozen_phase6b1_holdout": true,
+  "temperature": 0,
+  "seed": 719,
+  "num_predict": 180,
+  "num_ctx": 4096
+}

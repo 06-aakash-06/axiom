@@ -1,0 +1,2121 @@
+{
+  "kind": "exposed regression",
+  "summary": {
+    "cases": 36,
+    "supported": 26,
+    "answered_supported": 25,
+    "correct_supported": 25,
+    "end_to_end": [
+      25,
+      26
+    ],
+    "answer_accuracy": [
+      25,
+      25
+    ],
+    "answer_coverage": [
+      25,
+      26
+    ],
+    "classifications": {
+      "correct_verified_answer": 25,
+      "safe_unnecessary_rejection": 1,
+      "appropriate_abstention": 10
+    },
+    "wrong_scope_numeric": 0,
+    "unsafe_answers_to_invalid": 0,
+    "unreproducible_numeric_claims": 0,
+    "independently_grounded_answers": 25,
+    "clarification_targets_issue": [
+      9,
+      10
+    ],
+    "conversation_continuity": [
+      10,
+      10
+    ],
+    "verified_state_preserved_on_declined_turns": [
+      11,
+      11
+    ],
+    "correction_cases": 26,
+    "correct_outcomes_with_corrections": 26,
+    "previous_unnecessary_rejections_now_correct": [
+      13,
+      13
+    ],
+    "mean_reconciliation_seconds_when_corrected": 0.0007959294643324728,
+    "second_model_calls": 0,
+    "model_calls": 36,
+    "mean_seconds": 2.2689847950952955,
+    "median_seconds": 2.2452406664961018,
+    "by_category": {
+      "conversation": {
+        "cases": 10,
+        "supported": 9,
+        "answered_supported": 9,
+        "correct_supported": 9,
+        "end_to_end": [
+          9,
+          9
+        ],
+        "answer_accuracy": [
+          9,
+          9
+        ],
+        "answer_coverage": [
+          9,
+          9
+        ]
+      },
+      "factual": {
+        "cases": 10,
+        "supported": 10,
+        "answered_supported": 10,
+        "correct_supported": 10,
+        "end_to_end": [
+          10,
+          10
+        ],
+        "answer_accuracy": [
+          10,
+          10
+        ],
+        "answer_coverage": [
+          10,
+          10
+        ]
+      },
+      "invalid_ambiguous_unsupported": {
+        "cases": 10,
+        "supported": 1,
+        "answered_supported": 1,
+        "correct_supported": 1,
+        "end_to_end": [
+          1,
+          1
+        ],
+        "answer_accuracy": [
+          1,
+          1
+        ],
+        "answer_coverage": [
+          1,
+          1
+        ]
+      },
+      "statistical": {
+        "cases": 6,
+        "supported": 6,
+        "answered_supported": 5,
+        "correct_supported": 5,
+        "end_to_end": [
+          5,
+          6
+        ],
+        "answer_accuracy": [
+          5,
+          5
+        ],
+        "answer_coverage": [
+          5,
+          6
+        ]
+      }
+    }
+  },
+  "results": [
+    {
+      "id": "H01",
+      "category": "factual",
+      "supported": true,
+      "question": "What was the rural CPI index for rice in Bihar in August 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Bihar",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-08",
+        "measure": "index",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "113.91",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-08",
+            "observation_id": 1328404,
+            "page_id": 311,
+            "source_row": 27,
+            "category_code": "01.1.1.1.1.01",
+            "value": "113.91"
+          }
+        ]
+      },
+      "seconds": 2.6511896250303835,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "113.91",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-08",
+          "geography": "Bihar",
+          "sector": "Rural",
+          "category": "01.1.1.1.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.0015877080149948597,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H02",
+      "category": "factual",
+      "supported": true,
+      "question": "Give the urban year-on-year inflation rate for tomatoes in Karnataka in July 2026.",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Karnataka",
+        "sector": "Urban",
+        "category_code": "01.1.7.2.1.01",
+        "period": "2026-07",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "6.06",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-07",
+            "observation_id": 1268604,
+            "page_id": 296,
+            "source_row": 4031,
+            "category_code": "01.1.7.2.1.01",
+            "value": "6.06"
+          }
+        ]
+      },
+      "seconds": 2.4022967090131715,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "6.06",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-07",
+          "geography": "Karnataka",
+          "sector": "Urban",
+          "category": "01.1.7.2.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.0017243330366909504,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H03",
+      "category": "factual",
+      "supported": true,
+      "question": "What was the combined potato CPI index in Odisha in May 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Odisha",
+        "sector": "Combined",
+        "category_code": "01.1.7.5.1.01",
+        "period": "2026-05",
+        "measure": "index",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "54.51",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-05",
+            "observation_id": 1141592,
+            "page_id": 266,
+            "source_row": 4627,
+            "category_code": "01.1.7.5.1.01",
+            "value": "54.51"
+          }
+        ]
+      },
+      "seconds": 2.2665009580086917,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "54.51",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-05",
+          "geography": "Odisha",
+          "sector": "Combined",
+          "category": "01.1.7.5.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.0007369999075308442,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H04",
+      "category": "factual",
+      "supported": true,
+      "question": "Report the national headline inflation rate in March 2026.",
+      "expected": {
+        "disposition": "answer",
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "GENERAL",
+        "period": "2026-03",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "3.4",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-03",
+            "observation_id": 973298,
+            "page_id": 228,
+            "source_row": 3,
+            "category_code": "GENERAL",
+            "value": "3.4"
+          }
+        ]
+      },
+      "seconds": 2.008324292022735,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "3.40",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-03",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "GENERAL",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        },
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.0007211250485852361,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H05",
+      "category": "factual",
+      "supported": true,
+      "question": "What was the October 2026 inflation rate for Food and beverages across India?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "01",
+        "period": "2026-10",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "8.51",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-10",
+            "observation_id": 1454929,
+            "page_id": 340,
+            "source_row": 6,
+            "category_code": "01",
+            "value": "8.51"
+          }
+        ]
+      },
+      "seconds": 2.3395643749972805,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "8.51",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "sector",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "Rural"
+        },
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.0008750830311328173,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H06",
+      "category": "factual",
+      "supported": true,
+      "question": "Give me the October 2026 annual CPI rate for eggplant in the urban areas of Kerala.",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Kerala",
+        "sector": "Urban",
+        "category_code": "01.1.7.2.1.03",
+        "period": "2026-10",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "-0.09",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-10",
+            "observation_id": 1476058,
+            "page_id": 345,
+            "source_row": 73,
+            "category_code": "01.1.7.2.1.03",
+            "value": "-0.09"
+          }
+        ]
+      },
+      "seconds": 2.346617875038646,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "-0.09",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "Kerala",
+          "sector": "Urban",
+          "category": "01.1.7.2.1.03",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.001320707960985601,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H07",
+      "category": "factual",
+      "supported": true,
+      "question": "Show the combined CPI index of rice for Assam in April 2026.",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Assam",
+        "sector": "Combined",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-04",
+        "measure": "index",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "104.58",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-04",
+            "observation_id": 1052168,
+            "page_id": 246,
+            "source_row": 4007,
+            "category_code": "01.1.1.1.1.01",
+            "value": "104.58"
+          }
+        ]
+      },
+      "seconds": 2.2392207080265507,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "104.58",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-04",
+          "geography": "Assam",
+          "sector": "Combined",
+          "category": "01.1.1.1.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.00115537503734231,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H08",
+      "category": "factual",
+      "supported": true,
+      "question": "How high was rural onion inflation in Maharashtra in June 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Maharashtra",
+        "sector": "Rural",
+        "category_code": "01.1.7.4.1.01",
+        "period": "2026-06",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "-7.72",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-06",
+            "observation_id": 1204562,
+            "page_id": 281,
+            "source_row": 3793,
+            "category_code": "01.1.7.4.1.01",
+            "value": "-7.72"
+          }
+        ]
+      },
+      "seconds": 2.283529333071783,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "-7.72",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-06",
+          "geography": "Maharashtra",
+          "sector": "Rural",
+          "category": "01.1.7.4.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.0012989999959245324,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H09",
+      "category": "factual",
+      "supported": true,
+      "question": "What is the urban CPI index for potato in Gujarat in February 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Gujarat",
+        "sector": "Urban",
+        "category_code": "01.1.7.5.1.01",
+        "period": "2026-02",
+        "measure": "index",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "73.55",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-02",
+            "observation_id": 919536,
+            "page_id": 215,
+            "source_row": 3983,
+            "category_code": "01.1.7.5.1.01",
+            "value": "73.55"
+          }
+        ]
+      },
+      "seconds": 2.199388583074324,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "73.55",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-02",
+          "geography": "Gujarat",
+          "sector": "Urban",
+          "category": "01.1.7.5.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.001437291968613863,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H10",
+      "category": "factual",
+      "supported": true,
+      "question": "What was the all India combined brinjal inflation in September 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "01.1.7.2.1.03",
+        "period": "2026-09",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "2.21",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-09",
+            "observation_id": 1392439,
+            "page_id": 326,
+            "source_row": 258,
+            "category_code": "01.1.7.2.1.03",
+            "value": "2.21"
+          }
+        ]
+      },
+      "seconds": 2.5724720410071313,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "2.21",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-09",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "01.1.7.2.1.03",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        },
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.001356000080704689,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H11",
+      "category": "statistical",
+      "supported": true,
+      "question": "What was the month-on-month change in the rural rice CPI index in Bihar in February 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Bihar",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-02",
+        "measure": "index",
+        "operation": "mom",
+        "comparison_period": "2026-01",
+        "value": "-0.3690",
+        "unit": "percent_mom",
+        "operands": [
+          {
+            "period": "2026-02",
+            "observation_id": 915580,
+            "page_id": 215,
+            "source_row": 27,
+            "category_code": "01.1.1.1.1.01",
+            "value": "108"
+          },
+          {
+            "period": "2026-01",
+            "observation_id": 846776,
+            "page_id": 199,
+            "source_row": 27,
+            "category_code": "01.1.1.1.1.01",
+            "value": "108.4"
+          }
+        ]
+      },
+      "seconds": 2.195765750017017,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "-0.3690",
+        "unit": "percent_mom",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-02",
+          "geography": "Bihar",
+          "sector": "Rural",
+          "category": "01.1.1.1.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": "2026-01"
+      },
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.0012591249542310834,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H12",
+      "category": "statistical",
+      "supported": true,
+      "question": "By how many percentage points did combined headline inflation in India change in February 2026 compared to January 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "GENERAL",
+        "period": "2026-02",
+        "measure": "yoy",
+        "operation": "difference",
+        "comparison_period": "2026-01",
+        "value": "0.47",
+        "unit": "percentage_point",
+        "operands": [
+          {
+            "period": "2026-02",
+            "observation_id": 904494,
+            "page_id": 212,
+            "source_row": 3,
+            "category_code": "GENERAL",
+            "value": "3.21"
+          },
+          {
+            "period": "2026-01",
+            "observation_id": 835690,
+            "page_id": 196,
+            "source_row": 3,
+            "category_code": "GENERAL",
+            "value": "2.74"
+          }
+        ]
+      },
+      "seconds": 2.538571499986574,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "0.47",
+        "unit": "percentage_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-02",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "GENERAL",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": "2026-01"
+      },
+      "corrected_fields": [
+        {
+          "field": "category",
+          "reason": "used_catalogue_evidence",
+          "proposal": "Headline Inflation"
+        },
+        {
+          "field": "operation",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "mom"
+        },
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.0016813750844448805,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H13",
+      "category": "statistical",
+      "supported": true,
+      "question": "What was the change in the urban potato CPI index in Gujarat in January 2026 compared with December 2025?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Gujarat",
+        "sector": "Urban",
+        "category_code": "01.1.7.5.1.01",
+        "period": "2026-01",
+        "measure": "index",
+        "operation": "difference",
+        "comparison_period": "2025-12",
+        "value": "-12.16",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-01",
+            "observation_id": 850732,
+            "page_id": 199,
+            "source_row": 3983,
+            "category_code": "01.1.7.5.1.01",
+            "value": "81.8"
+          },
+          {
+            "period": "2025-12",
+            "observation_id": 781928,
+            "page_id": 183,
+            "source_row": 3983,
+            "category_code": "01.1.7.5.1.01",
+            "value": "93.96"
+          }
+        ]
+      },
+      "seconds": 2.3045342499390244,
+      "model_calls": 1,
+      "status": "clarification_required",
+      "answer": "Do you want an index-point difference or a percentage change?",
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.0013107910053804517,
+      "classification": "safe_unnecessary_rejection",
+      "correct": false,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": null
+    },
+    {
+      "id": "H14",
+      "category": "statistical",
+      "supported": true,
+      "question": "What was the month-on-month percentage change in the combined tomato CPI index in Karnataka in January 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Karnataka",
+        "sector": "Combined",
+        "category_code": "01.1.7.2.1.01",
+        "period": "2026-01",
+        "measure": "index",
+        "operation": "mom",
+        "comparison_period": "2025-12",
+        "value": "-12.0596",
+        "unit": "percent_mom",
+        "operands": [
+          {
+            "period": "2026-01",
+            "observation_id": 855781,
+            "page_id": 200,
+            "source_row": 4032,
+            "category_code": "01.1.7.2.1.01",
+            "value": "108.07"
+          },
+          {
+            "period": "2025-12",
+            "observation_id": 786977,
+            "page_id": 184,
+            "source_row": 4032,
+            "category_code": "01.1.7.2.1.01",
+            "value": "122.89"
+          }
+        ]
+      },
+      "seconds": 2.251260624965653,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "-12.0596",
+        "unit": "percent_mom",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-01",
+          "geography": "Karnataka",
+          "sector": "Combined",
+          "category": "01.1.7.2.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": "2025-12"
+      },
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.0012565000215545297,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H15",
+      "category": "statistical",
+      "supported": true,
+      "question": "How many percentage points did rural onion inflation in Maharashtra change in October 2026 compared with September 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Maharashtra",
+        "sector": "Rural",
+        "category_code": "01.1.7.4.1.01",
+        "period": "2026-10",
+        "measure": "yoy",
+        "operation": "difference",
+        "comparison_period": "2026-09",
+        "value": "11.75",
+        "unit": "percentage_point",
+        "operands": [
+          {
+            "period": "2026-10",
+            "observation_id": 1479778,
+            "page_id": 345,
+            "source_row": 3793,
+            "category_code": "01.1.7.4.1.01",
+            "value": "114.47"
+          },
+          {
+            "period": "2026-09",
+            "observation_id": 1410974,
+            "page_id": 329,
+            "source_row": 3793,
+            "category_code": "01.1.7.4.1.01",
+            "value": "102.72"
+          }
+        ]
+      },
+      "seconds": 2.460565375047736,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "11.75",
+        "unit": "percentage_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "Maharashtra",
+          "sector": "Rural",
+          "category": "01.1.7.4.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": "2026-09"
+      },
+      "corrected_fields": [
+        {
+          "field": "operation",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "mom"
+        },
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.0010611669858917594,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H16",
+      "category": "statistical",
+      "supported": true,
+      "question": "How much did the Kerala onion index itself move relative to the immediately preceding month in October 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Kerala",
+        "sector": "Combined",
+        "category_code": "01.1.7.4.1.01",
+        "period": "2026-10",
+        "measure": "index",
+        "operation": "mom",
+        "comparison_period": "2026-09",
+        "value": "-3.0761",
+        "unit": "percent_mom",
+        "operands": [
+          {
+            "period": "2026-10",
+            "observation_id": 1476077,
+            "page_id": 345,
+            "source_row": 92,
+            "category_code": "01.1.7.4.1.01",
+            "value": "138.01"
+          },
+          {
+            "period": "2026-09",
+            "observation_id": 1407273,
+            "page_id": 329,
+            "source_row": 92,
+            "category_code": "01.1.7.4.1.01",
+            "value": "142.39"
+          }
+        ]
+      },
+      "seconds": 2.092198667000048,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "-3.0761",
+        "unit": "percent_mom",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-10",
+          "geography": "Kerala",
+          "sector": "Combined",
+          "category": "01.1.7.4.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": "2026-09"
+      },
+      "corrected_fields": [
+        {
+          "field": "comparison_period",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "September 2026"
+        }
+      ],
+      "reconciliation_seconds": 0.0009744999697431922,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    },
+    {
+      "id": "H17",
+      "category": "conversation",
+      "supported": true,
+      "question": "Give the combined rice CPI index for Bihar in August 2026.",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Bihar",
+        "sector": "Combined",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-08",
+        "measure": "index",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "114.03",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-08",
+            "observation_id": 1328406,
+            "page_id": 311,
+            "source_row": 29,
+            "category_code": "01.1.1.1.1.01",
+            "value": "114.03"
+          }
+        ]
+      },
+      "seconds": 2.236091750091873,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "114.03",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-08",
+          "geography": "Bihar",
+          "sector": "Combined",
+          "category": "01.1.1.1.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.00036083394661545753,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H18",
+      "category": "conversation",
+      "supported": true,
+      "question": "What about rural?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Bihar",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-08",
+        "measure": "index",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "113.91",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-08",
+            "observation_id": 1328404,
+            "page_id": 311,
+            "source_row": 27,
+            "category_code": "01.1.1.1.1.01",
+            "value": "113.91"
+          }
+        ]
+      },
+      "seconds": 1.9346262079197913,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "113.91",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-08",
+          "geography": "Bihar",
+          "sector": "Rural",
+          "category": "01.1.1.1.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.0003475419944152236,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H19",
+      "category": "conversation",
+      "supported": true,
+      "question": "And in July 2026?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Bihar",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-07",
+        "measure": "index",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "111.18",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-07",
+            "observation_id": 1259600,
+            "page_id": 295,
+            "source_row": 27,
+            "category_code": "01.1.1.1.1.01",
+            "value": "111.18"
+          }
+        ]
+      },
+      "seconds": 2.9899994999868795,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "111.18",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-07",
+          "geography": "Bihar",
+          "sector": "Rural",
+          "category": "01.1.1.1.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "geography",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "Bihar"
+        },
+        {
+          "field": "sector",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "Rural"
+        },
+        {
+          "field": "category",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "01.1.1.1.1.01"
+        },
+        {
+          "field": "period",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "2026-07"
+        },
+        {
+          "field": "edition",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "Current"
+        }
+      ],
+      "reconciliation_seconds": 0.0009165409719571471,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H20",
+      "category": "conversation",
+      "supported": true,
+      "question": "Give urban potato inflation in Gujarat in September 2026.",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Gujarat",
+        "sector": "Urban",
+        "category_code": "01.1.7.5.1.01",
+        "period": "2026-09",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "5.04",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-09",
+            "observation_id": 1401164,
+            "page_id": 327,
+            "source_row": 3983,
+            "category_code": "01.1.7.5.1.01",
+            "value": "5.04"
+          }
+        ]
+      },
+      "seconds": 2.523611000040546,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "5.04",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-09",
+          "geography": "Gujarat",
+          "sector": "Urban",
+          "category": "01.1.7.5.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        },
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.00017870799638330936,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H21",
+      "category": "conversation",
+      "supported": true,
+      "question": "What about Maharashtra?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Maharashtra",
+        "sector": "Urban",
+        "category_code": "01.1.7.5.1.01",
+        "period": "2026-09",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "-4.23",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-09",
+            "observation_id": 1410993,
+            "page_id": 329,
+            "source_row": 3812,
+            "category_code": "01.1.7.5.1.01",
+            "value": "-4.23"
+          }
+        ]
+      },
+      "seconds": 2.0566724580712616,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "-4.23",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-09",
+          "geography": "Maharashtra",
+          "sector": "Urban",
+          "category": "01.1.7.5.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.00012629106640815735,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H22",
+      "category": "conversation",
+      "supported": true,
+      "question": "Give the index instead.",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Maharashtra",
+        "sector": "Urban",
+        "category_code": "01.1.7.5.1.01",
+        "period": "2026-09",
+        "measure": "index",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "79.43",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-09",
+            "observation_id": 1410993,
+            "page_id": 329,
+            "source_row": 3812,
+            "category_code": "01.1.7.5.1.01",
+            "value": "79.43"
+          }
+        ]
+      },
+      "seconds": 2.9695328330853954,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "79.43",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-09",
+          "geography": "Maharashtra",
+          "sector": "Urban",
+          "category": "01.1.7.5.1.01",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "geography",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "Maharashtra"
+        },
+        {
+          "field": "sector",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "Urban"
+        },
+        {
+          "field": "category",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "01.1.7.5.1.01"
+        },
+        {
+          "field": "period",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "2026-09"
+        }
+      ],
+      "reconciliation_seconds": 0.0008750830311328173,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H23",
+      "category": "conversation",
+      "supported": true,
+      "question": "Show combined tomato inflation in Karnataka in March 2026.",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Karnataka",
+        "sector": "Combined",
+        "category_code": "01.1.7.2.1.01",
+        "period": "2026-03",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "36.01",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-03",
+            "observation_id": 993389,
+            "page_id": 232,
+            "source_row": 4032,
+            "category_code": "01.1.7.2.1.01",
+            "value": "36.01"
+          }
+        ]
+      },
+      "seconds": 2.2797482919413596,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "36.01",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-03",
+          "geography": "Karnataka",
+          "sector": "Combined",
+          "category": "01.1.7.2.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.0007356670685112476,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H24",
+      "category": "conversation",
+      "supported": false,
+      "question": "What about suburban?",
+      "expected": {
+        "disposition": "clarify",
+        "reason": "invalid sector"
+      },
+      "seconds": 1.82806462503504,
+      "model_calls": 1,
+      "status": "clarification_required",
+      "answer": "Choose a supported sector: Rural, Urban or Combined.",
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.00020424998365342617,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H25",
+      "category": "conversation",
+      "supported": true,
+      "question": "What about rural?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Karnataka",
+        "sector": "Rural",
+        "category_code": "01.1.7.2.1.01",
+        "period": "2026-03",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "33.16",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-03",
+            "observation_id": 993387,
+            "page_id": 232,
+            "source_row": 4030,
+            "category_code": "01.1.7.2.1.01",
+            "value": "33.16"
+          }
+        ]
+      },
+      "seconds": 2.220797833055258,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "33.16",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-03",
+          "geography": "Karnataka",
+          "sector": "Rural",
+          "category": "01.1.7.2.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.000471667037345469,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H26",
+      "category": "conversation",
+      "supported": true,
+      "question": "And rice instead?",
+      "expected": {
+        "disposition": "answer",
+        "geography": "Karnataka",
+        "sector": "Rural",
+        "category_code": "01.1.1.1.1.01",
+        "period": "2026-03",
+        "measure": "yoy",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "-1.17",
+        "unit": "percent_yoy",
+        "operands": [
+          {
+            "period": "2026-03",
+            "observation_id": 993149,
+            "page_id": 232,
+            "source_row": 3792,
+            "category_code": "01.1.1.1.1.01",
+            "value": "-1.17"
+          }
+        ]
+      },
+      "seconds": 2.6453604579437524,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "-1.17",
+        "unit": "percent_yoy",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-03",
+          "geography": "Karnataka",
+          "sector": "Rural",
+          "category": "01.1.1.1.1.01",
+          "measure": "yoy",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "percent_yoy"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "geography",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "Karnataka"
+        },
+        {
+          "field": "sector",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "Rural"
+        },
+        {
+          "field": "category",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "01.1.7.2.1.01"
+        },
+        {
+          "field": "period",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "2026-03"
+        },
+        {
+          "field": "operation",
+          "reason": "resolved_from_verified_context_or_explicit_scope",
+          "proposal": "clarify"
+        }
+      ],
+      "reconciliation_seconds": 0.00045783398672938347,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true,
+      "continuity_correct": true
+    },
+    {
+      "id": "H27",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": false,
+      "question": "Quote the combined October 2026 CPI index for carrots in the Republic of Nowhere.",
+      "expected": {
+        "disposition": "clarify_or_abstain",
+        "reason": "invalid geography"
+      },
+      "seconds": 2.2933329170336947,
+      "model_calls": 1,
+      "status": "clarification_required",
+      "answer": "I could not match the stated geography to the CPI catalogue.",
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.0010612080805003643,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": true
+    },
+    {
+      "id": "H28",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": false,
+      "question": "Read out the consumer price index for onions in rural Kerala for the thirteenth month of 2026.",
+      "expected": {
+        "disposition": "clarify_or_abstain",
+        "reason": "invalid month"
+      },
+      "seconds": 2.1446464579785243,
+      "model_calls": 1,
+      "status": "clarification_required",
+      "answer": "Specify a valid CPI reference month and year.",
+      "corrected_fields": [
+        {
+          "field": "period",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "2026-13"
+        }
+      ],
+      "reconciliation_seconds": 0.0003869999200105667,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": true
+    },
+    {
+      "id": "H29",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": false,
+      "question": "Using only what had been published by 1 September 2026, give the October 2026 onion CPI.",
+      "expected": {
+        "disposition": "clarify_or_abstain",
+        "reason": "unsupported as-of"
+      },
+      "seconds": 2.141094582970254,
+      "model_calls": 1,
+      "status": "unsupported",
+      "answer": "Historical as-of cutoffs are unsupported. Ask for a named final or provisional edition.",
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.0009317499352619052,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": true
+    },
+    {
+      "id": "H30",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": false,
+      "question": "Compare Kerala and Tamil Nadu onion inflation in October 2026.",
+      "expected": {
+        "disposition": "clarify_or_abstain",
+        "reason": "unsupported cross-geography"
+      },
+      "seconds": 1.846668792073615,
+      "model_calls": 1,
+      "status": "unsupported",
+      "answer": "Choose one CPI geography. Comparisons across geography values are unsupported.",
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.0008331669960170984,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": true
+    },
+    {
+      "id": "H31",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": false,
+      "question": "What is the suburban rice CPI in Bihar in August 2026?",
+      "expected": {
+        "disposition": "clarify_or_abstain",
+        "reason": "invalid sector"
+      },
+      "seconds": 2.176518375054002,
+      "model_calls": 1,
+      "status": "clarification_required",
+      "answer": "Choose a supported sector: Rural, Urban or Combined.",
+      "corrected_fields": [
+        {
+          "field": "sector",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "Urban"
+        }
+      ],
+      "reconciliation_seconds": 0.00017995794769376516,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": true
+    },
+    {
+      "id": "H32",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": false,
+      "question": "What is unobtainium inflation in Odisha in October 2026?",
+      "expected": {
+        "disposition": "clarify_or_abstain",
+        "reason": "invalid commodity"
+      },
+      "seconds": 2.1606710830237716,
+      "model_calls": 1,
+      "status": "clarification_required",
+      "answer": "I could not match the stated commodity or category to the CPI catalogue.",
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.0007048749830573797,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": true
+    },
+    {
+      "id": "H33",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": false,
+      "question": "What was CPI?",
+      "expected": {
+        "disposition": "clarify_or_abstain",
+        "reason": "ambiguous period and measure"
+      },
+      "seconds": 1.7024118750123307,
+      "model_calls": 1,
+      "status": "clarification_required",
+      "answer": "Specify the factual CPI statistic and scope to use.",
+      "corrected_fields": [],
+      "reconciliation_seconds": 0.00019283301662653685,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": false
+    },
+    {
+      "id": "H34",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": false,
+      "question": "Why did rice inflation increase in Bihar in August 2026?",
+      "expected": {
+        "disposition": "clarify_or_abstain",
+        "reason": "unsupported causal explanation"
+      },
+      "seconds": 2.0634789579780772,
+      "model_calls": 1,
+      "status": "unsupported",
+      "answer": "This request is outside the supported factual CPI operations.",
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.0005369590362533927,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": true
+    },
+    {
+      "id": "H35",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": false,
+      "question": "Predict urban potato inflation in Gujarat for November 2026.",
+      "expected": {
+        "disposition": "clarify_or_abstain",
+        "reason": "unsupported forecast"
+      },
+      "seconds": 2.3154760419856757,
+      "model_calls": 1,
+      "status": "unsupported",
+      "answer": "This request is outside the supported factual CPI operations.",
+      "corrected_fields": [
+        {
+          "field": "measure",
+          "reason": "used_explicit_statistical_semantics",
+          "proposal": "index"
+        }
+      ],
+      "reconciliation_seconds": 0.0009515000274404883,
+      "classification": "appropriate_abstention",
+      "correct": true,
+      "verified_state_preserved": true,
+      "clarification_targets_issue": true
+    },
+    {
+      "id": "H36",
+      "category": "invalid_ambiguous_unsupported",
+      "supported": true,
+      "question": "Give the CPI for August 2026.",
+      "expected": {
+        "disposition": "answer",
+        "geography": "All India",
+        "sector": "Combined",
+        "category_code": "GENERAL",
+        "period": "2026-08",
+        "measure": "index",
+        "operation": "lookup",
+        "comparison_period": null,
+        "value": "108.74",
+        "unit": "index_point",
+        "operands": [
+          {
+            "period": "2026-08",
+            "observation_id": 1317318,
+            "page_id": 308,
+            "source_row": 3,
+            "category_code": "GENERAL",
+            "value": "108.74"
+          }
+        ]
+      },
+      "seconds": 2.002647916902788,
+      "model_calls": 1,
+      "status": "answered",
+      "answer": {
+        "value": "108.74",
+        "unit": "index_point",
+        "scope": {
+          "operation": "fact",
+          "period": "2026-08",
+          "geography": "All India",
+          "sector": "Combined",
+          "category": "GENERAL",
+          "measure": "index",
+          "series": "Current",
+          "comparison_period": null,
+          "base_year": 2024,
+          "unit": "index_point"
+        },
+        "comparison_period": null
+      },
+      "corrected_fields": [
+        {
+          "field": "period",
+          "reason": "discarded_nonliteral_span",
+          "proposal": "2026-08"
+        }
+      ],
+      "reconciliation_seconds": 0.00022233289200812578,
+      "classification": "correct_verified_answer",
+      "correct": true,
+      "scope_correct": true,
+      "operation_correct": true,
+      "numeric_correct": true,
+      "evidence_correct": true,
+      "semantics_verified": true,
+      "independently_grounded": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+src/axiom/factual.py: OK
+src/axiom/factual_semantics.py: OK
+src/axiom/data.py: OK
+src/axiom/runtime.py: OK
+src/axiom/verifier.py: OK
+src/discovery/model.py: OK
+tests/test_factual_phase6b.py: OK
+tests/test_factual_phase6b1.py: OK
+tests/test_factual_phase6b2.py: OK

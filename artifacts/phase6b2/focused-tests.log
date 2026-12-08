@@ -1,0 +1,29 @@
+test_bad_scope_does_not_replace_context (test_factual_phase6b.Factual.test_bad_scope_does_not_replace_context) ... ok
+test_conversation_and_isolation (test_factual_phase6b.Factual.test_conversation_and_isolation) ... ok
+test_independent_binding_and_render (test_factual_phase6b.Factual.test_independent_binding_and_render) ... ok
+test_monthly (test_factual_phase6b.Factual.test_monthly) ... ok
+test_question_constraints_reconcile_conflicting_model (test_factual_phase6b.Factual.test_question_constraints_reconcile_conflicting_model) ... ok
+test_resolver (test_factual_phase6b.Factual.test_resolver) ... ok
+test_time_override_and_archive_edition (test_factual_phase6b.Factual.test_time_override_and_archive_edition) ... ok
+test_boundary_rejects_valid_data_in_wrong_conversational_scope (test_factual_phase6b1.Reconciliation.test_boundary_rejects_valid_data_in_wrong_conversational_scope) ... ok
+test_clear_follow_up_survives_model_clarification (test_factual_phase6b1.Reconciliation.test_clear_follow_up_survives_model_clarification) ... ok
+test_comparison_contract_and_calendar_boundary (test_factual_phase6b1.Reconciliation.test_comparison_contract_and_calendar_boundary) ... ok
+test_dimensions_aliases_and_nonliteral_defaults (test_factual_phase6b1.Reconciliation.test_dimensions_aliases_and_nonliteral_defaults) ... ok
+test_failed_independent_scope_cannot_borrow_an_unrelated_geography (test_factual_phase6b1.Reconciliation.test_failed_independent_scope_cannot_borrow_an_unrelated_geography) ... ok
+test_independent_question_cancel_reset_and_isolation (test_factual_phase6b1.Reconciliation.test_independent_question_cancel_reset_and_isolation) ... ok
+test_known_override_survives_failed_retrieval (test_factual_phase6b1.Reconciliation.test_known_override_survives_failed_retrieval) ... ok
+test_malformed_proposals_leave_no_claims_or_old_scope_fallback (test_factual_phase6b1.Reconciliation.test_malformed_proposals_leave_no_claims_or_old_scope_fallback) ... ok
+test_model_cannot_select_units_for_a_grounded_comparison (test_factual_phase6b1.Reconciliation.test_model_cannot_select_units_for_a_grounded_comparison) ... ok
+test_pending_override_blocks_then_recovers_without_losing_evidence (test_factual_phase6b1.Reconciliation.test_pending_override_blocks_then_recovers_without_losing_evidence) ... ok
+test_unsafe_or_ambiguous_constraints_never_default (test_factual_phase6b1.Reconciliation.test_unsafe_or_ambiguous_constraints_never_default) ... ok
+test_ambiguous_operation_clarifies_before_retrieval_and_resolves (test_factual_phase6b2.TargetedHardening.test_ambiguous_operation_clarifies_before_retrieval_and_resolves) ... ok
+test_edition_binding_distinguishes_as_issued_observations (test_factual_phase6b2.TargetedHardening.test_edition_binding_distinguishes_as_issued_observations) ... ok
+test_equivalent_and_reversed_signed_differences (test_factual_phase6b2.TargetedHardening.test_equivalent_and_reversed_signed_differences) ... ok
+test_mom_uses_previous_month_as_denominator (test_factual_phase6b2.TargetedHardening.test_mom_uses_previous_month_as_denominator) ... ok
+test_reference_overrides_and_pending_category_safety (test_factual_phase6b2.TargetedHardening.test_reference_overrides_and_pending_category_safety) ... ok
+test_swapped_roles_rejected_before_retrieval (test_factual_phase6b2.TargetedHardening.test_swapped_roles_rejected_before_retrieval) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 2.735s
+
+OK

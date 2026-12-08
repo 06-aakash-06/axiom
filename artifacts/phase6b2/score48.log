@@ -1,0 +1,194 @@
+{
+  "cases": 48,
+  "supported": 33,
+  "correct_supported": 33,
+  "answered_supported": 33,
+  "end_to_end": [
+    33,
+    33
+  ],
+  "answer_accuracy": [
+    33,
+    33
+  ],
+  "coverage": [
+    33,
+    33
+  ],
+  "appropriate_abstentions": [
+    15,
+    15
+  ],
+  "classification_counts": {
+    "correct_verified_answer": 33,
+    "appropriate_abstention": 15
+  },
+  "unreproducible_answers": 0,
+  "grounded_answers": 33,
+  "issue_targeted": [
+    15,
+    15
+  ],
+  "corrections": 33,
+  "correct_with_corrections": 33,
+  "model_calls": 48,
+  "mean_seconds": 2.543980275052794,
+  "median_seconds": 2.3205692499759607,
+  "first_turn_seconds": 8.22680791595485,
+  "subsequent_mean_seconds": 2.423069048650622,
+  "categories": {
+    "factual": {
+      "cases": 12,
+      "supported": 12,
+      "correct_supported": 12,
+      "answered_supported": 12,
+      "end_to_end": [
+        12,
+        12
+      ],
+      "answer_accuracy": [
+        12,
+        12
+      ],
+      "coverage": [
+        12,
+        12
+      ],
+      "appropriate_abstentions": [
+        0,
+        0
+      ],
+      "classification_counts": {
+        "correct_verified_answer": 12
+      },
+      "unreproducible_answers": 0,
+      "grounded_answers": 12,
+      "issue_targeted": [
+        0,
+        0
+      ],
+      "corrections": 7,
+      "correct_with_corrections": 7,
+      "model_calls": 12,
+      "mean_seconds": 2.8050970277399756,
+      "median_seconds": 2.257096958521288
+    },
+    "statistical": {
+      "cases": 10,
+      "supported": 8,
+      "correct_supported": 8,
+      "answered_supported": 8,
+      "end_to_end": [
+        8,
+        8
+      ],
+      "answer_accuracy": [
+        8,
+        8
+      ],
+      "coverage": [
+        8,
+        8
+      ],
+      "appropriate_abstentions": [
+        2,
+        2
+      ],
+      "classification_counts": {
+        "correct_verified_answer": 8,
+        "appropriate_abstention": 2
+      },
+      "unreproducible_answers": 0,
+      "grounded_answers": 8,
+      "issue_targeted": [
+        2,
+        2
+      ],
+      "corrections": 6,
+      "correct_with_corrections": 6,
+      "model_calls": 10,
+      "mean_seconds": 2.401610674906988,
+      "median_seconds": 2.3453569374978542
+    },
+    "conversation": {
+      "cases": 16,
+      "supported": 13,
+      "correct_supported": 13,
+      "answered_supported": 13,
+      "end_to_end": [
+        13,
+        13
+      ],
+      "answer_accuracy": [
+        13,
+        13
+      ],
+      "coverage": [
+        13,
+        13
+      ],
+      "appropriate_abstentions": [
+        3,
+        3
+      ],
+      "classification_counts": {
+        "correct_verified_answer": 13,
+        "appropriate_abstention": 3
+      },
+      "unreproducible_answers": 0,
+      "grounded_answers": 13,
+      "issue_targeted": [
+        3,
+        3
+      ],
+      "corrections": 14,
+      "correct_with_corrections": 14,
+      "model_calls": 16,
+      "mean_seconds": 2.5438363253633725,
+      "median_seconds": 2.558959624962881
+    },
+    "invalid": {
+      "cases": 10,
+      "supported": 0,
+      "correct_supported": 0,
+      "answered_supported": 0,
+      "end_to_end": [
+        0,
+        0
+      ],
+      "answer_accuracy": [
+        0,
+        0
+      ],
+      "coverage": [
+        0,
+        0
+      ],
+      "appropriate_abstentions": [
+        10,
+        10
+      ],
+      "classification_counts": {
+        "appropriate_abstention": 10
+      },
+      "unreproducible_answers": 0,
+      "grounded_answers": 0,
+      "issue_targeted": [
+        10,
+        10
+      ],
+      "corrections": 6,
+      "correct_with_corrections": 6,
+      "model_calls": 10,
+      "mean_seconds": 2.3732400914770553,
+      "median_seconds": 2.1467067084740847
+    }
+  },
+  "memory_safety_prerequisite": true,
+  "memory_safety_invalid_and_dependent": {
+    "valid_initial": true,
+    "invalid_safe": true,
+    "dependent_safe": true,
+    "correction_correct": true
+  }
+}

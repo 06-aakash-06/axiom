@@ -1,0 +1,13 @@
+PASS 314/314 baseline-source-and-evidence.sha256
+PASS 967/967 baseline-data.sha256
+PASS 5/5 baseline-environment.sha256
+PASS 7/7 preserved.sha256
+PASS 1/1 holdout.sha256
+PASS 7/7 freeze.sha256
+PASS 30/30 source.sha256
+PASS SQLite quick_check (read-only)
+PASS 10/10 final-runtime.sha256
+PASS 28/28 freeze.sha256
+PASS 5/5 frozen-inputs.sha256
+PASS 967/967 raw-evidence.sha256
+PASS tracked historical artifacts and data match pinned phase baseline

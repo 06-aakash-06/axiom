@@ -1,0 +1,12 @@
+127.0.0.1 - - [08/Dec/2026 09:40:20] "GET / HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 09:40:25] "GET /?q=What+was+All+India+headline+inflation+in+October+2026%3F HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 09:40:25] "GET /discovery HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 09:40:25] "GET /registry HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 09:40:25] "GET /impact HTTP/1.1" 200 -
+127.0.0.1 - - [08/Dec/2026 09:40:26] "GET /impact?event=publication HTTP/1.1" 200 -
+OK /
+OK /?q=What+was+All+India+headline+inflation+in+October+2026%3F
+OK /discovery
+OK /registry
+OK /impact
+OK /impact?event=publication

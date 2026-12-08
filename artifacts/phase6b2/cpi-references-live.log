@@ -1,0 +1,9 @@
+test_all_india_october_food_and_beverages (test_references.ReferenceValidation.test_all_india_october_food_and_beverages) ... ok
+test_all_india_october_general (test_references.ReferenceValidation.test_all_india_october_general) ... ok
+test_all_india_september_general (test_references.ReferenceValidation.test_all_india_september_general) ... ok
+test_tamil_nadu_october_general (test_references.ReferenceValidation.test_tamil_nadu_october_general) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.525s
+
+OK

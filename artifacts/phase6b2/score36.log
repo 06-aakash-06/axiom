@@ -1,0 +1,124 @@
+{
+  "cases": 36,
+  "supported": 26,
+  "answered_supported": 25,
+  "correct_supported": 25,
+  "end_to_end": [
+    25,
+    26
+  ],
+  "answer_accuracy": [
+    25,
+    25
+  ],
+  "answer_coverage": [
+    25,
+    26
+  ],
+  "classifications": {
+    "correct_verified_answer": 25,
+    "safe_unnecessary_rejection": 1,
+    "appropriate_abstention": 10
+  },
+  "wrong_scope_numeric": 0,
+  "unsafe_answers_to_invalid": 0,
+  "unreproducible_numeric_claims": 0,
+  "independently_grounded_answers": 25,
+  "clarification_targets_issue": [
+    9,
+    10
+  ],
+  "conversation_continuity": [
+    10,
+    10
+  ],
+  "verified_state_preserved_on_declined_turns": [
+    11,
+    11
+  ],
+  "correction_cases": 26,
+  "correct_outcomes_with_corrections": 26,
+  "previous_unnecessary_rejections_now_correct": [
+    13,
+    13
+  ],
+  "mean_reconciliation_seconds_when_corrected": 0.0007959294643324728,
+  "second_model_calls": 0,
+  "model_calls": 36,
+  "mean_seconds": 2.2689847950952955,
+  "median_seconds": 2.2452406664961018,
+  "by_category": {
+    "conversation": {
+      "cases": 10,
+      "supported": 9,
+      "answered_supported": 9,
+      "correct_supported": 9,
+      "end_to_end": [
+        9,
+        9
+      ],
+      "answer_accuracy": [
+        9,
+        9
+      ],
+      "answer_coverage": [
+        9,
+        9
+      ]
+    },
+    "factual": {
+      "cases": 10,
+      "supported": 10,
+      "answered_supported": 10,
+      "correct_supported": 10,
+      "end_to_end": [
+        10,
+        10
+      ],
+      "answer_accuracy": [
+        10,
+        10
+      ],
+      "answer_coverage": [
+        10,
+        10
+      ]
+    },
+    "invalid_ambiguous_unsupported": {
+      "cases": 10,
+      "supported": 1,
+      "answered_supported": 1,
+      "correct_supported": 1,
+      "end_to_end": [
+        1,
+        1
+      ],
+      "answer_accuracy": [
+        1,
+        1
+      ],
+      "answer_coverage": [
+        1,
+        1
+      ]
+    },
+    "statistical": {
+      "cases": 6,
+      "supported": 6,
+      "answered_supported": 5,
+      "correct_supported": 5,
+      "end_to_end": [
+        5,
+        6
+      ],
+      "answer_accuracy": [
+        5,
+        5
+      ],
+      "answer_coverage": [
+        5,
+        6
+      ]
+    }
+  }
+}

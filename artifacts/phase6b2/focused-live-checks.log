@@ -1,0 +1,6 @@
+PASS D1: 2026-05 minus 2026-04 = 12.47 index points
+PASS D2: 2026-04 minus 2026-05 = -12.47 index points
+PASS D3: 2026-06 minus 2026-05 = 1.69 index points
+PASS D4: 2026-05 minus 2026-06 = -1.69 index points
+PASS E1: final = 5.54%, publication 2026-11-12, archived observation 2026-11-12|2026-09|All India|Combined|CPI (General)
+PASS E2: provisional = 5.54%, publication 2026-10-12, archived observation 2026-10-12|2026-09|All India|Combined|CPI (General)
