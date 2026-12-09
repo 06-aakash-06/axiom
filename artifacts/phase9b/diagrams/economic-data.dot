@@ -1,0 +1,45 @@
+digraph EconomicData {
+  graph [rankdir=TB, bgcolor="white", pad=.25, nodesep=.36, ranksep=.52,
+         fontname="Helvetica", labelloc=t, label="Axiom Phase 9B economic data foundation"];
+  node [shape=box, style="rounded,filled", color="#355475", fillcolor="#edf5fc",
+        fontname="Helvetica", fontsize=11, margin="0.18,0.10"];
+  edge [color="#536b83", fontname="Helvetica", fontsize=9, arrowsize=.7];
+
+  raw [label="Checked source artifacts\nDES 85, DES 86, WPI catalogue and pages, agriculture PDF"];
+  adapters [label="Source adapters\nExact native keys, scope, units, periods and row locators"];
+  raw -> adapters [label="manifest and SHA-256"];
+
+  subgraph cluster_store {
+    label="Complementary SQLite store";
+    fontname="Helvetica";
+    labeljust=l;
+    fontsize=12;
+    color="#abbed0";
+    capture [label="Capture\nID, dataset, retrieval date"];
+    artifact [label="Artifact\nCapture ID, hash, source URL, retrieval date, version"];
+    obs [label="Observation slot\nCapture ID + Series ID + Period\nArtifact ID, locator, decimal or NULL, source fields"];
+    series [label="Native series\nID, native code, full geographic path, unit, base,\nfrequency, measure, edition and statistical scope"];
+    capture -> artifact [label="1 to many"];
+    artifact -> obs [label="1 to many"];
+    series -> obs [label="1 to many"];
+    {rank=same; artifact; series}
+  }
+  adapters -> capture [label="atomic append"];
+  adapters -> series [label="register scope"];
+
+  cpi [label="Frozen CPI authority\nExisting SQLite, raw pages and release archive", fillcolor="#f1f5e9"];
+  ppac [label="Frozen PPAC authority\nExisting city-level PDF adapter", fillcolor="#f1f5e9"];
+  catalogue [label="EconomicCatalogue\nDataset and series discovery, observation provenance,\nbounded histories, coverage and exact intersections", fillcolor="#e1f1f0", color="#23736d"];
+  qualify [label="Statistical qualification\nNative compatibility and publication policy", fillcolor="#e1f1f0", color="#23736d"];
+  legacy [label="Existing CPI factual and investigation routes\nFrozenDatasets, verifier and knowledge governance", fillcolor="#f1f5e9"];
+  future [label="Phase 9C semantic consumers\nCandidate identities and relationship discovery", style="rounded,dashed", color="#23736d"];
+  {rank=same; cpi; ppac}
+  {rank=same; catalogue; legacy}
+  cpi -> catalogue;
+  ppac -> catalogue;
+  obs -> catalogue [label="read-only"];
+  cpi -> legacy;
+  ppac -> legacy;
+  catalogue -> qualify [label="scoped evidence"];
+  qualify -> future [style=dashed];
+}

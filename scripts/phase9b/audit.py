@@ -197,15 +197,17 @@ def panel(data):
         }
     left, right = panels.values()
     shared = sorted(left.keys() & right.keys(), key=lambda g: g.key)
-    overlaps = []
+    overlaps = {}
     for area in shared:
         match = data.intersection(left[area], right[area])
         check(match.exact_geography and len(match.periods) == 47, 'Unexpected same-centre temporal overlap')
-        overlaps.append(assess(left[area], right[area], match).status)
+        overlaps[area] = match
     check((len(left), len(right), len(shared)) == (19, 13, 7), 'Phase 9A panel counts changed')
     return {'complete_centres': {label: len(group) for label, group in panels.items()},
-            'shared_centre_paths': [g.path for g in shared], 'shared_periods_per_centre': 47,
-            'period_range': windows, 'level_compatibility': sorted(set(overlaps))}
+            'shared_centre_paths': [g.path for g in shared],
+            'shared_periods_per_centre': min(len(match.periods) for match in overlaps.values()),
+            'period_range': windows, 'level_compatibility': sorted({
+                assess(left[area], right[area], match).status for area, match in overlaps.items()})}
 
 
 def audit(path):
@@ -263,6 +265,7 @@ def audit(path):
         'Milk  (Milma) (Ltr.)', 'Coconut oil(Loose) (Kg)', 'Coconut oil( KLF Nirmal) (Ltr.)',
     ]) + agri + [example(ppac_row)]
     wpi_capture = counts['wpi_127_artifacts']['id']
+    wpi_oil = data.resolve(SeriesFilter('wpi', code='1301040010', area=INDIA), capture=wpi_capture)
     for code in ('1301040010', '1101010102', '1101020102', '1101030001', '1204010001'):
         descriptor = data.resolve(SeriesFilter('wpi', code=code, area=INDIA), capture=wpi_capture)
         row = data.retrieve(descriptor, '2026-10', capture=wpi_capture)
@@ -272,7 +275,7 @@ def audit(path):
     annual = data.resolve(SeriesFilter('kerala_agriculture', code='C:Coconut', measure='production'))
     comp = []
     for left, right, kwargs in ((market, state, {}), (annual, market, {}),
-                                (descriptor, state, {'left_capture': wpi_capture})):
+                                (wpi_oil, state, {'left_capture': wpi_capture})):
         overlap = data.intersection(left, right, **kwargs)
         result = asdict(assess(left, right, overlap))
         comp.append(dict(left=left.code, right=right.code, **result))

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "captures": [
+    {
+      "dataset": "kerala_market",
+      "path": "des-85.csv",
+      "url": "https://ecostat.kerala.gov.in/dataset-download/85",
+      "retrieved_at": "2026-12-09T18:18:29.370903+00:00",
+      "sha256": "32e6b013ae435ad974be9f603603c24845d4863f5d4ebdcbfc464380e880ed6e",
+      "bytes": 2287465
+    },
+    {
+      "dataset": "kerala_des",
+      "path": "des-86.csv",
+      "url": "https://ecostat.kerala.gov.in/dataset-download/86",
+      "retrieved_at": "2026-12-09T18:18:29.673948+00:00",
+      "sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+      "bytes": 166416
+    }
+  ]
+}

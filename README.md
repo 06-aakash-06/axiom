@@ -1,10 +1,10 @@
 # Axiom — statistical intelligence prototype
 
-Axiom is a local, evidence-aware prototype for answering bounded questions about official Indian price statistics. Its current operational application revision is **5c7cc34a765791a9fc32ba50456edab5b147db9b**, including the Phase 7A scope correction from **1d7ea08c56690cc94b3d3d57a7425ccd52587852**. Phase 8A is a documentation-only pre-review freeze.
+Axiom is a local, evidence-aware prototype for answering bounded questions about official Indian economic statistics. Phase 9B adds a typed economic catalogue for the frozen CPI and PPAC sources, complete Kerala DES market and essential-price exports, national WPI, and selected Kerala agricultural tables. The existing factual and investigation routes retain their Phase 8A application contracts.
 
 ## Current source of truth
 
-Use the Phase 8A references for the December 9 design review. They describe the code at the frozen application revision above and supersede conflicting status statements in older handovers. Historical documents and experiments remain unchanged and are linked from the evidence index.
+Start with the [Phase 9B data foundation handover](artifacts/phase9b/README.md) for current data coverage, evidence, the data-to-semantic interface, and reproduction. The Phase 8A references document the frozen December 9 review application and its historical experiments.
 
 - [Master technical handover](artifacts/phase8a/MASTER_TECHNICAL_HANDOVER.md)
 - [Worked execution walkthroughs](artifacts/phase8a/WALKTHROUGHS.md)
@@ -26,8 +26,8 @@ The recommended demo uses the confirmed investigation view and saved traces. A l
 
 ## Historical material
 
-Phase 1–7 reports, traces, manifests, negative results, preservation logs and source captures remain in their original locations under docs, research and artifacts. They are historical evidence: their claims describe the code and evaluation available at the time of that phase. For current behavior, use the Phase 8A handover and the source files linked from its evidence index.
+Phase 1–7 reports, traces, manifests, negative results, preservation logs and source captures remain in their original locations under docs, research and artifacts. They are historical evidence: their claims describe the code and evaluation available at the time of that phase. The Phase 8A evidence index links the original application paths and their evaluation records.
 
 ## Data and publication
 
-The repository is authorized to remain public. Raw and processed datasets, the local SQLite database, ignored source captures, model weights, environments and local review state are not part of this documentation commit. Exact replay requires the matching authorized bundle described in [repository data policy](docs/repository-data.md). Do not distribute the confidential assignment PDF.
+The repository is authorized to remain public. Raw and processed data, SQLite databases, source captures, model weights, environments and local review state stay outside Git. Exact replay requires the matching authorized bundle described in [repository data policy](docs/repository-data.md). Do not distribute the confidential assignment PDF.
