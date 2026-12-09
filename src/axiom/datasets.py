@@ -305,8 +305,9 @@ class FrozenDatasets:
                            len(present), len(days), U, "posted table", vintage)
 
     @staticmethod
-    def cpi(request, series):
-        plan = Plan("fact", request.period, request.geography, request.population, request.code, series.measure)
+    def cpi(request, series, *, native_edition="Current", publication_edition=None):
+        plan = Plan("fact", request.period, request.geography, request.population, request.code,
+                    series.measure, series=native_edition, edition=publication_edition)
         try:
             (ref,), documents = inputs(plan)
         except QueryError as error:
@@ -324,7 +325,7 @@ class FrozenDatasets:
         locator = f"row {raw['row']}" if ref["kind"] == "api" else f"page {raw['page']}"
         return Observation(series, request.period, Fraction(ref[key], 100), source,
                            (f"{locator}; {ref['id']}",), "publisher reported", 1, 1,
-                           ref["status"] or U, "Current snapshot" if ref["kind"] == "api" else "as issued",
+                           ref["status"] or U, f"{native_edition} snapshot" if ref["kind"] == "api" else "as issued",
                            ref["vintage"], tuple(status_sources))
 
     def compare(self, reference, baseline, operation):

@@ -1,0 +1,1033 @@
+{
+  "before": {
+    "cpi_observation_rows": 1514120,
+    "wpi_supported_values": 66,
+    "des86_supported_values": 155,
+    "ppac_source_table_dates": 3431,
+    "ppac_published_city_fuel_values": 27448
+  },
+  "cpi": {
+    "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+    "native_editions": [
+      {
+        "native_edition": "Back",
+        "base_year": 2024,
+        "rows": 432,
+        "first": "2013-01",
+        "last": "2024-12",
+        "geographies": 1,
+        "populations": 3,
+        "categories": 1,
+        "missing_index": 0,
+        "missing_yoy": 36
+      },
+      {
+        "native_edition": "Current",
+        "base_year": 2024,
+        "rows": 1513688,
+        "first": "2025-01",
+        "last": "2026-10",
+        "geographies": 37,
+        "populations": 3,
+        "categories": 668,
+        "missing_index": 0,
+        "missing_yoy": 825648
+      }
+    ],
+    "archived_as_issued_rows": 132,
+    "index_series": 68807,
+    "published_yoy_series": 68807
+  },
+  "ppac": {
+    "source_sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+    "posted_table": "2026-11-06",
+    "first": "2017-06-16",
+    "last": "2026-11-06"
+  },
+  "complementary_store": {
+    "kerala_market": {
+      "source_slots": 28126,
+      "nonmissing_values": 28126,
+      "missing_values": 0,
+      "native_codes": 190,
+      "native_labels": 190,
+      "series": 662,
+      "internal_absent_periods": 1466,
+      "geographies": 44,
+      "geography_levels": [
+        "market_centre"
+      ],
+      "districts_including_centre_parents": 14,
+      "measurements": [
+        "price"
+      ],
+      "units": [
+        "INR/100 count",
+        "INR/1000 count",
+        "INR/4.54 kg",
+        "INR/box",
+        "INR/kg",
+        "INR/quintal",
+        "unknown"
+      ],
+      "periods": {
+        "monthly": {
+          "first": "2023-01",
+          "last": "2026-11",
+          "observed_periods": 47
+        }
+      },
+      "unknown_units": 134,
+      "unknown_dataset_status": 28126,
+      "id": "ebc8dfed8535ec920427c765d5f2aad02111323a3490a0f0fc93830c4e009edf",
+      "retrieved_at": "2026-12-09",
+      "artifacts": 1
+    },
+    "kerala_des": {
+      "source_slots": 2215,
+      "nonmissing_values": 2215,
+      "missing_values": 0,
+      "native_codes": 72,
+      "native_labels": 72,
+      "series": 72,
+      "internal_absent_periods": 6,
+      "geographies": 1,
+      "geography_levels": [
+        "state_or_ut"
+      ],
+      "districts_including_centre_parents": 0,
+      "measurements": [
+        "price"
+      ],
+      "units": [
+        "INR/10 count",
+        "INR/100 g",
+        "INR/dozen",
+        "INR/kg",
+        "INR/litre"
+      ],
+      "periods": {
+        "monthly": {
+          "first": "2024-05",
+          "last": "2026-11",
+          "observed_periods": 31
+        }
+      },
+      "unknown_units": 0,
+      "unknown_dataset_status": 2215,
+      "id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "retrieved_at": "2026-12-09T15:47:47.506209+00:00",
+      "artifacts": 1
+    },
+    "kerala_agriculture": {
+      "source_slots": 1188,
+      "nonmissing_values": 968,
+      "missing_values": 220,
+      "native_codes": 90,
+      "native_labels": 87,
+      "series": 495,
+      "internal_absent_periods": 0,
+      "geographies": 15,
+      "geography_levels": [
+        "district",
+        "state_or_ut"
+      ],
+      "districts_including_centre_parents": 14,
+      "measurements": [
+        "area",
+        "price",
+        "production",
+        "yield"
+      ],
+      "units": [
+        "170 kg bale",
+        "INR/100 count",
+        "INR/100 madal",
+        "INR/80 count",
+        "INR/bundle",
+        "INR/kg",
+        "INR/quintal",
+        "INR/tonne",
+        "hectare",
+        "kg/hectare",
+        "million nuts",
+        "nuts/hectare",
+        "tonne"
+      ],
+      "periods": {
+        "annual": {
+          "first": "2024-25",
+          "last": "2024-25",
+          "observed_periods": 1
+        },
+        "monthly": {
+          "first": "2024-07",
+          "last": "2025-06",
+          "observed_periods": 12
+        }
+      },
+      "unknown_units": 0,
+      "unknown_dataset_status": 1188,
+      "id": "4910c92dc35b6bab724eb381b50c43e35e986135130652187231d676ab567d26",
+      "retrieved_at": "2026-12-09T16:05:58.541711+00:00",
+      "artifacts": 1
+    },
+    "wpi_9_artifacts": {
+      "source_slots": 176,
+      "nonmissing_values": 176,
+      "missing_values": 0,
+      "native_codes": 8,
+      "native_labels": 8,
+      "series": 8,
+      "internal_absent_periods": 0,
+      "geographies": 1,
+      "geography_levels": [
+        "national"
+      ],
+      "districts_including_centre_parents": 0,
+      "measurements": [
+        "index"
+      ],
+      "units": [
+        "index_point"
+      ],
+      "periods": {
+        "monthly": {
+          "first": "2025-01",
+          "last": "2026-10",
+          "observed_periods": 22
+        }
+      },
+      "unknown_units": 0,
+      "unknown_dataset_status": 176,
+      "id": "ab477085afba516aaa976e72f2f07598a7ab9424a23965555e0b23aee972d342",
+      "retrieved_at": "2026-12-09T15:48:36.721602+00:00",
+      "artifacts": 9
+    },
+    "wpi_127_artifacts": {
+      "source_slots": 25014,
+      "nonmissing_values": 24934,
+      "missing_values": 80,
+      "native_codes": 1137,
+      "native_labels": 1130,
+      "series": 1137,
+      "internal_absent_periods": 0,
+      "geographies": 1,
+      "geography_levels": [
+        "national"
+      ],
+      "districts_including_centre_parents": 0,
+      "measurements": [
+        "index"
+      ],
+      "units": [
+        "index_point"
+      ],
+      "periods": {
+        "monthly": {
+          "first": "2025-01",
+          "last": "2026-10",
+          "observed_periods": 22
+        }
+      },
+      "unknown_units": 0,
+      "unknown_dataset_status": 25014,
+      "id": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+      "retrieved_at": "2026-12-09T18:12:03.440351+00:00",
+      "artifacts": 127
+    }
+  },
+  "storage": {
+    "cpi_sqlite_bytes": 285876224,
+    "economic_sqlite_bytes": 38240256
+  },
+  "integrity": {
+    "cpi": "ok",
+    "complementary": "ok",
+    "foreign_key_issues": 0
+  },
+  "reconciliation": {
+    "all_rows_checked": {
+      "kerala_market": 28126,
+      "kerala_des": 2215,
+      "wpi_9_artifacts": 176,
+      "wpi_127_artifacts": 25014
+    },
+    "targeted_wpi_bulk_values_matched": 176,
+    "independent_pdf_cells_checked": 6,
+    "pinned_cpi_reference_pairs": 4
+  },
+  "assignment_references": [
+    {
+      "dataset": "cpi",
+      "code": "GENERAL",
+      "label": "CPI (General)",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "index",
+      "period": "2026-10",
+      "value": "110.05",
+      "unit": "index_point",
+      "capture": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "source_sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "locator": "page 1; 2026-11-12|2026-10|All India|Combined|CPI (General)",
+      "status": "provisional",
+      "publication_vintage": "2026-11-12"
+    },
+    {
+      "dataset": "cpi",
+      "code": "GENERAL",
+      "label": "CPI (General)",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "yoy",
+      "period": "2026-10",
+      "value": "6.09",
+      "unit": "percent_yoy",
+      "capture": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "source_sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "locator": "page 1; 2026-11-12|2026-10|All India|Combined|CPI (General)",
+      "status": "provisional",
+      "publication_vintage": "2026-11-12"
+    },
+    {
+      "dataset": "cpi",
+      "code": "GENERAL",
+      "label": "CPI (General)",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "index",
+      "period": "2026-09",
+      "value": "109.49",
+      "unit": "index_point",
+      "capture": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "source_sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "locator": "page 1; 2026-11-12|2026-09|All India|Combined|CPI (General)",
+      "status": "final",
+      "publication_vintage": "2026-11-12"
+    },
+    {
+      "dataset": "cpi",
+      "code": "GENERAL",
+      "label": "CPI (General)",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "yoy",
+      "period": "2026-09",
+      "value": "5.54",
+      "unit": "percent_yoy",
+      "capture": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "source_sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "locator": "page 1; 2026-11-12|2026-09|All India|Combined|CPI (General)",
+      "status": "final",
+      "publication_vintage": "2026-11-12"
+    },
+    {
+      "dataset": "cpi",
+      "code": "01",
+      "label": "Food and beverages",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "index",
+      "period": "2026-10",
+      "value": "112.78",
+      "unit": "index_point",
+      "capture": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "source_sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "locator": "page 6; 2026-11-12|2026-10|All India|Combined|Food and beverages",
+      "status": "provisional",
+      "publication_vintage": "2026-11-12"
+    },
+    {
+      "dataset": "cpi",
+      "code": "01",
+      "label": "Food and beverages",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "yoy",
+      "period": "2026-10",
+      "value": "8.51",
+      "unit": "percent_yoy",
+      "capture": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "source_sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "locator": "page 6; 2026-11-12|2026-10|All India|Combined|Food and beverages",
+      "status": "provisional",
+      "publication_vintage": "2026-11-12"
+    },
+    {
+      "dataset": "cpi",
+      "code": "GENERAL",
+      "label": "CPI (General)",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Tamil Nadu"
+      ],
+      "measure": "index",
+      "period": "2026-10",
+      "value": "111.01",
+      "unit": "index_point",
+      "capture": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "source_sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "locator": "page 10; 2026-11-12|2026-10|Tamil Nadu|Combined|CPI (General)",
+      "status": "provisional",
+      "publication_vintage": "2026-11-12"
+    },
+    {
+      "dataset": "cpi",
+      "code": "GENERAL",
+      "label": "CPI (General)",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Tamil Nadu"
+      ],
+      "measure": "yoy",
+      "period": "2026-10",
+      "value": "7.29",
+      "unit": "percent_yoy",
+      "capture": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "source_sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+      "locator": "page 10; 2026-11-12|2026-10|Tamil Nadu|Combined|CPI (General)",
+      "status": "provisional",
+      "publication_vintage": "2026-11-12"
+    }
+  ],
+  "coconut_panel": {
+    "complete_centres": {
+      "Coconut Oil (Nadan) (Quintal)": 19,
+      "Coconut Without Husk (W O H) (Quintal)": 13
+    },
+    "shared_centre_paths": [
+      [
+        "India",
+        "Kerala",
+        "Ernakulam",
+        "Aluva"
+      ],
+      [
+        "India",
+        "Kerala",
+        "Ernakulam",
+        "North Paravur"
+      ],
+      [
+        "India",
+        "Kerala",
+        "Kannur",
+        "Kannur"
+      ],
+      [
+        "India",
+        "Kerala",
+        "Kannur",
+        "Thaliparamba"
+      ],
+      [
+        "India",
+        "Kerala",
+        "Kasaragod",
+        "Kasargod"
+      ],
+      [
+        "India",
+        "Kerala",
+        "Thrissur",
+        "Thrissur"
+      ],
+      [
+        "India",
+        "Kerala",
+        "Wayanad",
+        "Mananthavady"
+      ]
+    ],
+    "shared_periods_per_centre": 47,
+    "period_range": [
+      "2023-01",
+      "2026-11"
+    ],
+    "level_compatibility": [
+      "distinct_native_products"
+    ]
+  },
+  "retrieval_examples": [
+    {
+      "dataset": "kerala_market",
+      "code": "Coconut Oil (Nadan) (Quintal)",
+      "label": "Coconut Oil (Nadan) (Quintal)",
+      "geography": [
+        "market_centre",
+        "India",
+        "Kerala",
+        "Alappuzha",
+        "Alappuzha"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "24990.91",
+      "unit": "INR/quintal",
+      "capture": "ebc8dfed8535ec920427c765d5f2aad02111323a3490a0f0fc93830c4e009edf",
+      "source_sha256": "32e6b013ae435ad974be9f603603c24845d4863f5d4ebdcbfc464380e880ed6e",
+      "locator": "CSV line 27976",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_market",
+      "code": "Coconut Without Husk (W O H) (Quintal)",
+      "label": "Coconut Without Husk (W O H) (Quintal)",
+      "geography": [
+        "market_centre",
+        "India",
+        "Kerala",
+        "Alappuzha",
+        "Kayamkulam"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "5456.52",
+      "unit": "INR/quintal",
+      "capture": "ebc8dfed8535ec920427c765d5f2aad02111323a3490a0f0fc93830c4e009edf",
+      "source_sha256": "32e6b013ae435ad974be9f603603c24845d4863f5d4ebdcbfc464380e880ed6e",
+      "locator": "CSV line 27992",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_market",
+      "code": "Potato (Ooty) (Quintal)",
+      "label": "Potato (Ooty) (Quintal)",
+      "geography": [
+        "market_centre",
+        "India",
+        "Kerala",
+        "Ernakulam",
+        "Aluva"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "5954.55",
+      "unit": "INR/quintal",
+      "capture": "ebc8dfed8535ec920427c765d5f2aad02111323a3490a0f0fc93830c4e009edf",
+      "source_sha256": "32e6b013ae435ad974be9f603603c24845d4863f5d4ebdcbfc464380e880ed6e",
+      "locator": "CSV line 28033",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_market",
+      "code": "Rubber RSS 4 (Quintal)",
+      "label": "Rubber RSS 4 (Quintal)",
+      "geography": [
+        "market_centre",
+        "India",
+        "Kerala",
+        "Ernakulam",
+        "Kochi"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "28000",
+      "unit": "INR/quintal",
+      "capture": "ebc8dfed8535ec920427c765d5f2aad02111323a3490a0f0fc93830c4e009edf",
+      "source_sha256": "32e6b013ae435ad974be9f603603c24845d4863f5d4ebdcbfc464380e880ed6e",
+      "locator": "CSV line 27709",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_des",
+      "code": "Tomato (Kg.)",
+      "label": "Tomato (Kg.)",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "42.3",
+      "unit": "INR/kg",
+      "capture": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "source_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+      "locator": "CSV line 2195",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_des",
+      "code": "Brinjal (Kg.)",
+      "label": "Brinjal (Kg.)",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "56.56",
+      "unit": "INR/kg",
+      "capture": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "source_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+      "locator": "CSV line 2184",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_des",
+      "code": "Potato (Kg.)",
+      "label": "Potato (Kg.)",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "39.82",
+      "unit": "INR/kg",
+      "capture": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "source_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+      "locator": "CSV line 2179",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_des",
+      "code": "Rice(red)open market  Matta (Kg.)",
+      "label": "Rice(red)open market  Matta (Kg.)",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "56.75",
+      "unit": "INR/kg",
+      "capture": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "source_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+      "locator": "CSV line 2147",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_des",
+      "code": "Milk  (Milma) (Ltr.)",
+      "label": "Milk  (Milma) (Ltr.)",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "57.78",
+      "unit": "INR/litre",
+      "capture": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "source_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+      "locator": "CSV line 2159",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_des",
+      "code": "Coconut oil(Loose) (Kg)",
+      "label": "Coconut oil(Loose) (Kg)",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "period": "2026-11",
+      "value": "288.8",
+      "unit": "INR/kg",
+      "capture": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "source_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+      "locator": "CSV line 2162",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_des",
+      "code": "Coconut oil( KLF Nirmal) (Ltr.)",
+      "label": "Coconut oil( KLF Nirmal) (Ltr.)",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "period": "2026-05",
+      "value": "433",
+      "unit": "INR/litre",
+      "capture": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "source_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+      "locator": "CSV line 1793",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_agriculture",
+      "code": "C:Coconut",
+      "label": "Coconut",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "production",
+      "period": "2024-25",
+      "value": "5149.25",
+      "unit": "million nuts",
+      "capture": "4910c92dc35b6bab724eb381b50c43e35e986135130652187231d676ab567d26",
+      "source_sha256": "158b659927b8b1b49ff28e59594ad7f8e49b752574cfc83e6bb9ec64581283fd",
+      "locator": "PDF page 28, Table C row 3, production",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_agriculture",
+      "code": "C:Cotton",
+      "label": "Cotton",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "production",
+      "period": "2024-25",
+      "value": "32",
+      "unit": "170 kg bale",
+      "capture": "4910c92dc35b6bab724eb381b50c43e35e986135130652187231d676ab567d26",
+      "source_sha256": "158b659927b8b1b49ff28e59594ad7f8e49b752574cfc83e6bb9ec64581283fd",
+      "locator": "PDF page 28, Table C row 9, production",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_agriculture",
+      "code": "3:Coconut",
+      "label": "Coconut",
+      "geography": [
+        "district",
+        "India",
+        "Kerala",
+        "Kannur"
+      ],
+      "measure": "yield",
+      "period": "2024-25",
+      "value": "6191",
+      "unit": "nuts/hectare",
+      "capture": "4910c92dc35b6bab724eb381b50c43e35e986135130652187231d676ab567d26",
+      "source_sha256": "158b659927b8b1b49ff28e59594ad7f8e49b752574cfc83e6bb9ec64581283fd",
+      "locator": "PDF page 113, Table 3 row 13, Coconut, yield",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_agriculture",
+      "code": "3:Paddy (Total)",
+      "label": "Paddy (Total)",
+      "geography": [
+        "district",
+        "India",
+        "Kerala",
+        "Palakkad"
+      ],
+      "measure": "production",
+      "period": "2024-25",
+      "value": "215243.573",
+      "unit": "tonne",
+      "capture": "4910c92dc35b6bab724eb381b50c43e35e986135130652187231d676ab567d26",
+      "source_sha256": "158b659927b8b1b49ff28e59594ad7f8e49b752574cfc83e6bb9ec64581283fd",
+      "locator": "PDF page 101, Table 3 row 9, Paddy (Total), production",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_agriculture",
+      "code": "15:Paddy Local - Nadan - Quintal",
+      "label": "Paddy Local - Nadan - Quintal",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "period": "2024-12",
+      "value": "2605",
+      "unit": "INR/quintal",
+      "capture": "4910c92dc35b6bab724eb381b50c43e35e986135130652187231d676ab567d26",
+      "source_sha256": "158b659927b8b1b49ff28e59594ad7f8e49b752574cfc83e6bb9ec64581283fd",
+      "locator": "PDF page 290, Table 15 row 1, 2024-12",
+      "status": "unknown"
+    },
+    {
+      "dataset": "kerala_agriculture",
+      "code": "15:Rubber - Garbled - Quintal",
+      "label": "Rubber - Garbled - Quintal",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "period": "2025-06",
+      "value": "19600",
+      "unit": "INR/quintal",
+      "capture": "4910c92dc35b6bab724eb381b50c43e35e986135130652187231d676ab567d26",
+      "source_sha256": "158b659927b8b1b49ff28e59594ad7f8e49b752574cfc83e6bb9ec64581283fd",
+      "locator": "PDF page 291, Table 15 row 24, 2025-06",
+      "status": "unknown"
+    },
+    {
+      "dataset": "ppac",
+      "code": "petrol",
+      "label": "Petrol",
+      "geography": [
+        "city",
+        "India",
+        "Chennai"
+      ],
+      "measure": "price",
+      "period": "2026-10-01",
+      "value": "107.77",
+      "unit": "INR/litre",
+      "capture": "ppac:9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+      "source_sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+      "locator": "2026-10-01 page 1 layout line 51 column 4",
+      "status": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "code": "1301040010",
+      "label": "Coconut Oil",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "index",
+      "period": "2026-10",
+      "value": "185.1",
+      "unit": "index_point",
+      "capture": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+      "source_sha256": "165c53007c1f8561796fd75791f2a4b8a8cc63c0bdb30c641d13b2f81df84b8b",
+      "locator": "JSON data row 21",
+      "status": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "code": "1101010102",
+      "label": "Wheat",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "index",
+      "period": "2026-10",
+      "value": "122.5",
+      "unit": "index_point",
+      "capture": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+      "source_sha256": "523a1320f258b8b064ea60c78a0426d792cb188f193aa91c756369453931ddef",
+      "locator": "JSON data row 3",
+      "status": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "code": "1101020102",
+      "label": "Tomato",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "index",
+      "period": "2026-10",
+      "value": "109",
+      "unit": "index_point",
+      "capture": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+      "source_sha256": "523a1320f258b8b064ea60c78a0426d792cb188f193aa91c756369453931ddef",
+      "locator": "JSON data row 22",
+      "status": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "code": "1101030001",
+      "label": "Milk",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "index",
+      "period": "2026-10",
+      "value": "119.4",
+      "unit": "index_point",
+      "capture": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+      "source_sha256": "523a1320f258b8b064ea60c78a0426d792cb188f193aa91c756369453931ddef",
+      "locator": "JSON data row 70",
+      "status": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "code": "1204010001",
+      "label": "Crude Petroleum",
+      "geography": [
+        "national",
+        "India"
+      ],
+      "measure": "index",
+      "period": "2026-10",
+      "value": "151.3",
+      "unit": "index_point",
+      "capture": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+      "source_sha256": "523a1320f258b8b064ea60c78a0426d792cb188f193aa91c756369453931ddef",
+      "locator": "JSON data row 187",
+      "status": "unknown"
+    }
+  ],
+  "compatibility_examples": [
+    {
+      "left": "Coconut Oil (Nadan) (Quintal)",
+      "right": "Coconut oil(Loose) (Kg)",
+      "status": "contextual_evidence_only",
+      "differences": [
+        "area",
+        "unit",
+        "transaction_stage",
+        "market_class"
+      ],
+      "unknown_metadata": [
+        "population",
+        "measurement_method",
+        "sample_definition",
+        "transaction_stage",
+        "market_class",
+        "aggregation_weights",
+        "transaction_quantities",
+        "arrivals",
+        "dispatches",
+        "daily_quotations"
+      ],
+      "overlap": {
+        "exact_geography": false,
+        "periods": [
+          "2024-05",
+          "2024-06",
+          "2024-07",
+          "2024-08",
+          "2024-09",
+          "2024-10",
+          "2024-11",
+          "2024-12",
+          "2025-01",
+          "2025-02",
+          "2025-03",
+          "2025-04",
+          "2025-05",
+          "2025-06",
+          "2025-07",
+          "2025-08",
+          "2025-09",
+          "2025-10",
+          "2025-11",
+          "2025-12",
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10",
+          "2026-11"
+        ]
+      },
+      "direct_level_comparison": false
+    },
+    {
+      "left": "C:Coconut",
+      "right": "Coconut Oil (Nadan) (Quintal)",
+      "status": "incompatible_levels",
+      "differences": [
+        "area",
+        "population",
+        "frequency",
+        "calendar",
+        "measure",
+        "unit",
+        "aggregation",
+        "measurement_method",
+        "transaction_stage",
+        "market_class"
+      ],
+      "unknown_metadata": [
+        "population",
+        "measurement_method",
+        "sample_definition",
+        "transaction_stage",
+        "market_class",
+        "aggregation_weights",
+        "transaction_quantities",
+        "arrivals",
+        "dispatches",
+        "daily_quotations"
+      ],
+      "overlap": {
+        "exact_geography": false,
+        "periods": []
+      },
+      "direct_level_comparison": false
+    },
+    {
+      "left": "1301040010",
+      "right": "Coconut oil(Loose) (Kg)",
+      "status": "incompatible_levels",
+      "differences": [
+        "area",
+        "population",
+        "measure",
+        "unit",
+        "base_year",
+        "aggregation",
+        "measurement_method",
+        "transaction_stage"
+      ],
+      "unknown_metadata": [
+        "population",
+        "measurement_method",
+        "sample_definition",
+        "aggregation_weights"
+      ],
+      "overlap": {
+        "exact_geography": false,
+        "periods": [
+          "2025-01",
+          "2025-02",
+          "2025-03",
+          "2025-04",
+          "2025-05",
+          "2025-06",
+          "2025-07",
+          "2025-08",
+          "2025-09",
+          "2025-10",
+          "2025-11",
+          "2025-12",
+          "2026-01",
+          "2026-02",
+          "2026-03",
+          "2026-04",
+          "2026-05",
+          "2026-06",
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10"
+        ]
+      },
+      "direct_level_comparison": false
+    }
+  ],
+  "wpi_require_final": "required_vintage_unverified"
+}
