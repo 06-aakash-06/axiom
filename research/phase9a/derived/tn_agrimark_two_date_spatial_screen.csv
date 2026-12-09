@@ -1,0 +1,5 @@
+crop,sep_15_market_records,oct_15_market_records,market_names_in_both,common_market_min_price_direction_up,common_market_min_price_direction_down,common_market_min_price_unchanged,common_market_median_min_pct_change,common_market_median_max_pct_change,interpretation
+tomato,120,120,103,47,10,46,0.0,0.0,"two single-day posted/set price snapshots, changing market coverage; not transaction-weighted or a monthly mean"
+onion_big,171,174,171,38,89,44,-5.172,-5.714,"two single-day posted/set price snapshots, changing market coverage; not transaction-weighted or a monthly mean"
+onion_small,172,176,172,71,49,52,0.0,0.0,"two single-day posted/set price snapshots, changing market coverage; not transaction-weighted or a monthly mean"
+brinjal,106,116,98,13,48,37,0.0,0.0,"two single-day posted/set price snapshots, changing market coverage; not transaction-weighted or a monthly mean"

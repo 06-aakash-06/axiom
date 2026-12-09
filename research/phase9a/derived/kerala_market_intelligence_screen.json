@@ -1,0 +1,646 @@
+{
+  "source": {
+    "dataset": 85,
+    "page_url": "https://ecostat.kerala.gov.in/dataset/85",
+    "csv_url": "https://ecostat.kerala.gov.in/dataset-download/85",
+    "page_version": "207fd484b7c2ceeff7800b8c8a11b3b6",
+    "captured_on": "2026-12-09",
+    "csv_bytes": 2287465,
+    "csv_sha256": "32e6b013ae435ad974be9f603603c24845d4863f5d4ebdcbfc464380e880ed6e",
+    "rows": 28126,
+    "first_month": "2023-01",
+    "last_month": "2026-11",
+    "districts": 14,
+    "centres": 44,
+    "item_labels": 190,
+    "interval_values": [
+      "MONTHLY"
+    ],
+    "unit_values": [
+      "Rs."
+    ]
+  },
+  "unit_and_market_stage": "CSV Avg Price Unit is Rs.; denominators appear in item labels, in Quintal or 1000 Nos for focus products. Official 2025 Price Manual discusses wholesale price/modal-price methods and P/S/T market classes, but dataset85 export omits the class and all quantity/arrival/dispatch fields. Treat price as monthly average at named market-information centre; do not assign producer/wholesaler/retailer stage or build margins.",
+  "nadan_oil_market_vs_state_loose_oil_retail": {
+    "caveat": "19 market series compared separately with one state E50 series; the 19 correlations are not independent samples. Nadan label vs generic loose retail item; quintal-to-kg conversion of levels is possible (100 kg/quintal) but no unit conversion is needed for percent changes. No market weights.",
+    "full_feb2025_oct2026_changes": {
+      "n_series": 19,
+      "pearson_positive": 19,
+      "pearson_negative": 0,
+      "pearson_median": 0.9343,
+      "pearson_min": 0.834,
+      "pearson_max": 0.9721
+    },
+    "early_feb_oct2025_changes": {
+      "n_series": 19,
+      "pearson_positive": 19,
+      "pearson_negative": 0,
+      "pearson_median": 0.9378,
+      "pearson_min": 0.8186,
+      "pearson_max": 0.9775
+    },
+    "late_jan_sep2026_changes": {
+      "n_series": 19,
+      "pearson_positive": 19,
+      "pearson_negative": 0,
+      "pearson_median": 0.8923,
+      "pearson_min": 0.6469,
+      "pearson_max": 0.9702
+    },
+    "full_excluding_provisional_october": {
+      "n_series": 19,
+      "pearson_positive": 19,
+      "pearson_negative": 0,
+      "pearson_median": 0.9345,
+      "pearson_min": 0.8327,
+      "pearson_max": 0.9725
+    },
+    "per_centre": [
+      {
+        "district": "Alappuzha",
+        "centre": "Alappuzha",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9721,
+        "spearman_rho": 0.9377
+      },
+      {
+        "district": "Alappuzha",
+        "centre": "Chengannur",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9253,
+        "spearman_rho": 0.8182
+      },
+      {
+        "district": "Ernakulam",
+        "centre": "Aluva",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9465,
+        "spearman_rho": 0.9026
+      },
+      {
+        "district": "Ernakulam",
+        "centre": "Ernakulam",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9142,
+        "spearman_rho": 0.9013
+      },
+      {
+        "district": "Ernakulam",
+        "centre": "North Paravur",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9617,
+        "spearman_rho": 0.9364
+      },
+      {
+        "district": "Idukki",
+        "centre": "Idukki",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9607,
+        "spearman_rho": 0.8649
+      },
+      {
+        "district": "Kannur",
+        "centre": "Kannur",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9236,
+        "spearman_rho": 0.8571
+      },
+      {
+        "district": "Kannur",
+        "centre": "Thaliparamba",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9239,
+        "spearman_rho": 0.8662
+      },
+      {
+        "district": "Kasaragod",
+        "centre": "Hosdurg (Kanhangad)",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.941,
+        "spearman_rho": 0.8519
+      },
+      {
+        "district": "Kasaragod",
+        "centre": "Kasargod",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.906,
+        "spearman_rho": 0.7632
+      },
+      {
+        "district": "Kollam",
+        "centre": "Kollam",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9377,
+        "spearman_rho": 0.9117
+      },
+      {
+        "district": "Kottayam",
+        "centre": "Kottayam",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9446,
+        "spearman_rho": 0.8883
+      },
+      {
+        "district": "Kottayam",
+        "centre": "Meenachil (Pala)",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9641,
+        "spearman_rho": 0.9403
+      },
+      {
+        "district": "Kozhikode",
+        "centre": "Kozhikode",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9343,
+        "spearman_rho": 0.8857
+      },
+      {
+        "district": "Kozhikode",
+        "centre": "Vadakara",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.834,
+        "spearman_rho": 0.7636
+      },
+      {
+        "district": "Thiruvananthapuram",
+        "centre": "Thiruvananthapuram",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.8568,
+        "spearman_rho": 0.7746
+      },
+      {
+        "district": "Thrissur",
+        "centre": "Kodungallur (Kottappuram)",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9321,
+        "spearman_rho": 0.8909
+      },
+      {
+        "district": "Thrissur",
+        "centre": "Thrissur",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9249,
+        "spearman_rho": 0.9117
+      },
+      {
+        "district": "Wayanad",
+        "centre": "Mananthavady",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.9606,
+        "spearman_rho": 0.9143
+      }
+    ],
+    "market_leads_state_retail_lag_screens": [
+      {
+        "n_series": 19,
+        "pearson_positive": 19,
+        "pearson_negative": 0,
+        "pearson_median": 0.9343,
+        "pearson_min": 0.834,
+        "pearson_max": 0.9721,
+        "lag_months_market_leads_retail": 0,
+        "months_per_pair": 21
+      },
+      {
+        "n_series": 19,
+        "pearson_positive": 19,
+        "pearson_negative": 0,
+        "pearson_median": 0.6613,
+        "pearson_min": 0.496,
+        "pearson_max": 0.7496,
+        "lag_months_market_leads_retail": 1,
+        "months_per_pair": 20
+      },
+      {
+        "n_series": 19,
+        "pearson_positive": 19,
+        "pearson_negative": 0,
+        "pearson_median": 0.3461,
+        "pearson_min": 0.1077,
+        "pearson_max": 0.4102,
+        "lag_months_market_leads_retail": 2,
+        "months_per_pair": 19
+      }
+    ]
+  },
+  "nadan_oil_market_vs_kerala_cpi_coconut_oil": {
+    "caveat": "Same 19 market series are compared separately with a state Combined-sector CPI index, not CPI quote-level prices; correlations are not independent across markets. Nadan is not an exact CPI variety/quote match.",
+    "full_feb2025_oct2026_changes": {
+      "n_series": 19,
+      "pearson_positive": 19,
+      "pearson_negative": 0,
+      "pearson_median": 0.7528,
+      "pearson_min": 0.6176,
+      "pearson_max": 0.887
+    },
+    "early_feb_oct2025_changes": {
+      "n_series": 19,
+      "pearson_positive": 19,
+      "pearson_negative": 0,
+      "pearson_median": 0.657,
+      "pearson_min": 0.4694,
+      "pearson_max": 0.8585
+    },
+    "late_jan_sep2026_changes": {
+      "n_series": 19,
+      "pearson_positive": 19,
+      "pearson_negative": 0,
+      "pearson_median": 0.6913,
+      "pearson_min": 0.3992,
+      "pearson_max": 0.8662
+    },
+    "full_excluding_provisional_october": {
+      "n_series": 19,
+      "pearson_positive": 19,
+      "pearson_negative": 0,
+      "pearson_median": 0.7542,
+      "pearson_min": 0.6165,
+      "pearson_max": 0.8867
+    },
+    "per_centre": [
+      {
+        "district": "Alappuzha",
+        "centre": "Alappuzha",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7979,
+        "spearman_rho": 0.7766
+      },
+      {
+        "district": "Alappuzha",
+        "centre": "Chengannur",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.8198,
+        "spearman_rho": 0.8468
+      },
+      {
+        "district": "Ernakulam",
+        "centre": "Aluva",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7348,
+        "spearman_rho": 0.6935
+      },
+      {
+        "district": "Ernakulam",
+        "centre": "Ernakulam",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.6868,
+        "spearman_rho": 0.6857
+      },
+      {
+        "district": "Ernakulam",
+        "centre": "North Paravur",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7739,
+        "spearman_rho": 0.7727
+      },
+      {
+        "district": "Idukki",
+        "centre": "Idukki",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.8306,
+        "spearman_rho": 0.6987
+      },
+      {
+        "district": "Kannur",
+        "centre": "Kannur",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7267,
+        "spearman_rho": 0.6961
+      },
+      {
+        "district": "Kannur",
+        "centre": "Thaliparamba",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7341,
+        "spearman_rho": 0.7026
+      },
+      {
+        "district": "Kasaragod",
+        "centre": "Hosdurg (Kanhangad)",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7528,
+        "spearman_rho": 0.7429
+      },
+      {
+        "district": "Kasaragod",
+        "centre": "Kasargod",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7306,
+        "spearman_rho": 0.5261
+      },
+      {
+        "district": "Kollam",
+        "centre": "Kollam",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7273,
+        "spearman_rho": 0.7429
+      },
+      {
+        "district": "Kottayam",
+        "centre": "Kottayam",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7767,
+        "spearman_rho": 0.7753
+      },
+      {
+        "district": "Kottayam",
+        "centre": "Meenachil (Pala)",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.782,
+        "spearman_rho": 0.8143
+      },
+      {
+        "district": "Kozhikode",
+        "centre": "Kozhikode",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7618,
+        "spearman_rho": 0.7221
+      },
+      {
+        "district": "Kozhikode",
+        "centre": "Vadakara",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.6176,
+        "spearman_rho": 0.5688
+      },
+      {
+        "district": "Thiruvananthapuram",
+        "centre": "Thiruvananthapuram",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.887,
+        "spearman_rho": 0.7896
+      },
+      {
+        "district": "Thrissur",
+        "centre": "Kodungallur (Kottappuram)",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.716,
+        "spearman_rho": 0.7065
+      },
+      {
+        "district": "Thrissur",
+        "centre": "Thrissur",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.7213,
+        "spearman_rho": 0.7468
+      },
+      {
+        "district": "Wayanad",
+        "centre": "Mananthavady",
+        "n_monthly_changes": 21,
+        "first_period": "2025-02",
+        "last_period": "2026-10",
+        "pearson_r": 0.792,
+        "spearman_rho": 0.7519
+      }
+    ]
+  },
+  "same_centre_raw_coconut_vs_nadan_oil": {
+    "caveat": "Seven exact district/centre intersections; raw coconut without husk and Nadan oil are distinct products/stages with no extraction rates, quantities, farm-gate series or P/S/T class. Descriptive concurrent price-change association only, not a processing margin or causal relation.",
+    "full_feb2023_nov2026_changes": {
+      "n_series": 7,
+      "pearson_positive": 7,
+      "pearson_negative": 0,
+      "pearson_median": 0.7543,
+      "pearson_min": 0.5231,
+      "pearson_max": 0.873
+    },
+    "early_feb2023_dec2024_changes": {
+      "n_series": 7,
+      "pearson_positive": 7,
+      "pearson_negative": 0,
+      "pearson_median": 0.8018,
+      "pearson_min": 0.4483,
+      "pearson_max": 0.8871,
+      "monthly_changes_per_pair": 23
+    },
+    "recent_jan2025_nov2026_changes": {
+      "n_series": 7,
+      "pearson_positive": 7,
+      "pearson_negative": 0,
+      "pearson_median": 0.7495,
+      "pearson_min": 0.5483,
+      "pearson_max": 0.9207,
+      "monthly_changes_per_pair": 23
+    },
+    "common_district_centres": [
+      "Ernakulam / Aluva",
+      "Ernakulam / North Paravur",
+      "Kannur / Kannur",
+      "Kannur / Thaliparamba",
+      "Kasaragod / Kasargod",
+      "Thrissur / Thrissur",
+      "Wayanad / Mananthavady"
+    ],
+    "per_centre": [
+      {
+        "district": "Ernakulam",
+        "centre": "Aluva",
+        "n_monthly_changes": 46,
+        "first_period": "2023-02",
+        "last_period": "2026-11",
+        "pearson_r": 0.5997,
+        "spearman_rho": 0.7491
+      },
+      {
+        "district": "Ernakulam",
+        "centre": "North Paravur",
+        "n_monthly_changes": 46,
+        "first_period": "2023-02",
+        "last_period": "2026-11",
+        "pearson_r": 0.873,
+        "spearman_rho": 0.8338
+      },
+      {
+        "district": "Kannur",
+        "centre": "Kannur",
+        "n_monthly_changes": 46,
+        "first_period": "2023-02",
+        "last_period": "2026-11",
+        "pearson_r": 0.8327,
+        "spearman_rho": 0.8865
+      },
+      {
+        "district": "Kannur",
+        "centre": "Thaliparamba",
+        "n_monthly_changes": 46,
+        "first_period": "2023-02",
+        "last_period": "2026-11",
+        "pearson_r": 0.785,
+        "spearman_rho": 0.8397
+      },
+      {
+        "district": "Kasaragod",
+        "centre": "Kasargod",
+        "n_monthly_changes": 46,
+        "first_period": "2023-02",
+        "last_period": "2026-11",
+        "pearson_r": 0.6429,
+        "spearman_rho": 0.6818
+      },
+      {
+        "district": "Thrissur",
+        "centre": "Thrissur",
+        "n_monthly_changes": 46,
+        "first_period": "2023-02",
+        "last_period": "2026-11",
+        "pearson_r": 0.7543,
+        "spearman_rho": 0.7343
+      },
+      {
+        "district": "Wayanad",
+        "centre": "Mananthavady",
+        "n_monthly_changes": 46,
+        "first_period": "2023-02",
+        "last_period": "2026-11",
+        "pearson_r": 0.5231,
+        "spearman_rho": 0.6473
+      }
+    ],
+    "raw_coconut_leads_nadan_oil_lag_screens": [
+      {
+        "n_series": 7,
+        "pearson_positive": 7,
+        "pearson_negative": 0,
+        "pearson_median": 0.7543,
+        "pearson_min": 0.5231,
+        "pearson_max": 0.873,
+        "lag_months_raw_leads_oil": 0,
+        "months_per_pair": 46
+      },
+      {
+        "n_series": 7,
+        "pearson_positive": 7,
+        "pearson_negative": 0,
+        "pearson_median": 0.3778,
+        "pearson_min": 0.3203,
+        "pearson_max": 0.4663,
+        "lag_months_raw_leads_oil": 1,
+        "months_per_pair": 45
+      },
+      {
+        "n_series": 7,
+        "pearson_positive": 7,
+        "pearson_negative": 0,
+        "pearson_median": 0.1528,
+        "pearson_min": 0.0151,
+        "pearson_max": 0.295,
+        "lag_months_raw_leads_oil": 2,
+        "months_per_pair": 44
+      }
+    ]
+  },
+  "kerala_state_loose_retail_vs_cpi": {
+    "caveat": "State monthly retail price vs state Combined-sector CPI item index; collection samples/weights differ and loose retail denominator is kg while CPI item is not quote-level identical.",
+    "full_feb2025_oct2026_changes": {
+      "n_monthly_changes": 21,
+      "first_period": "2025-02",
+      "last_period": "2026-10",
+      "pearson_r": 0.88,
+      "spearman_rho": 0.8935
+    },
+    "early_feb_oct2025_changes": {
+      "n_monthly_changes": 9,
+      "first_period": "2025-02",
+      "last_period": "2025-10",
+      "pearson_r": 0.8354,
+      "spearman_rho": 0.8333
+    },
+    "late_jan_sep2026_changes": {
+      "n_monthly_changes": 9,
+      "first_period": "2026-01",
+      "last_period": "2026-09",
+      "pearson_r": 0.8373,
+      "spearman_rho": 0.7
+    },
+    "full_excluding_provisional_october": {
+      "n_monthly_changes": 20,
+      "first_period": "2025-02",
+      "last_period": "2026-09",
+      "pearson_r": 0.8812,
+      "spearman_rho": 0.8977
+    }
+  },
+  "limitations": [
+    "No p-values or significance claims",
+    "Short monthly-change windows (up to 21 months) and repeated market-vs-one-state series",
+    "Seasonality, trend/non-stationarity, common shocks, multiple tests, and source-sample overlap are unresolved",
+    "October 2026 CPI provisional; excluding it is reported",
+    "No causality, supply elasticity, market price margin, transport-cost, or production-trigger claim",
+    "Market weights, quantities, arrivals, retail sampling frame, item equivalence and P/S/T codes unavailable"
+  ]
+}

@@ -1,0 +1,19 @@
+weight_profile,access_weight_percent,statistical_compatibility_weight_percent,economic_interconnectedness_weight_percent,ontology_discovery_weight_percent,implementation_reuse_weight_percent,dec14_feasibility_weight_percent,strategy,weighted_score,rank
+suggested_baseline,20,25,20,15,10,10,Kerala coconut market and consumer-price ecosystem (recommended),4.325,1
+suggested_baseline,20,25,20,15,10,10,Kerala fresh produce tomato brinjal potato,4.300,2
+suggested_baseline,20,25,20,15,10,10,National CPI WPI plus DCA snapshot,4.150,3
+suggested_baseline,20,25,20,15,10,10,Tamil Nadu fuel and transport,4.125,4
+suggested_baseline,20,25,20,15,10,10,Kerala paddy and rice,3.775,5
+suggested_baseline,20,25,20,15,10,10,Tamil Nadu Uzhavar Santhai markets,3.325,6
+statistics_heavy,15,35,15,15,10,10,Kerala fresh produce tomato brinjal potato,4.350,1
+statistics_heavy,15,35,15,15,10,10,Kerala coconut market and consumer-price ecosystem (recommended),4.250,2
+statistics_heavy,15,35,15,15,10,10,National CPI WPI plus DCA snapshot,4.200,3
+statistics_heavy,15,35,15,15,10,10,Tamil Nadu fuel and transport,4.175,4
+statistics_heavy,15,35,15,15,10,10,Kerala paddy and rice,3.625,5
+statistics_heavy,15,35,15,15,10,10,Tamil Nadu Uzhavar Santhai markets,3.200,6
+delivery_reuse_heavy,15,20,15,15,15,20,Kerala fresh produce tomato brinjal potato,4.350,1
+delivery_reuse_heavy,15,20,15,15,15,20,Tamil Nadu fuel and transport,4.200,2
+delivery_reuse_heavy,15,20,15,15,15,20,National CPI WPI plus DCA snapshot,4.200,3
+delivery_reuse_heavy,15,20,15,15,15,20,Kerala coconut market and consumer-price ecosystem (recommended),4.200,4
+delivery_reuse_heavy,15,20,15,15,15,20,Kerala paddy and rice,3.675,5
+delivery_reuse_heavy,15,20,15,15,15,20,Tamil Nadu Uzhavar Santhai markets,3.250,6

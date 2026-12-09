@@ -1,0 +1,84 @@
+{
+  "scope": "descriptive exploratory screen only",
+  "window": {
+    "start": "2025-01",
+    "end": "2026-10",
+    "monthly_levels": 22,
+    "maximum_monthly_changes": 21
+  },
+  "cpi_database_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+  "kerala_csv_sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+  "ppac": {
+    "publisher": "PPAC, Ministry of Petroleum and Natural Gas",
+    "source_url": "https://ppac.gov.in/uploads/page-images/1796795288_PP_9_a_DailyPriceMSHSD_Metro_09.12.2026.pdf",
+    "retrieved_at": "2026-12-09T16:13:05.913970+00:00",
+    "sha256": "dbfe0da2b264a2fa396fe529eb75a1ebdc21b1d0735528c0fb5648aa73bfd379",
+    "posted_date": "2026-12-09",
+    "daily_rows": 3464,
+    "first_date": "2017-06-16",
+    "last_date": "2026-12-09",
+    "complete_calendar_months": 113,
+    "unit": "Rs./litre; Chennai city value from four-metro table"
+  },
+  "series_count": 81,
+  "screened_relationship_rows": 345,
+  "robust_movement_flag_count": 21,
+  "tn_agrimark_spatial_rows": [
+    {
+      "crop": "tomato",
+      "sep_15_market_records": 120,
+      "oct_15_market_records": 120,
+      "market_names_in_both": 103,
+      "common_market_min_price_direction_up": 47,
+      "common_market_min_price_direction_down": 10,
+      "common_market_min_price_unchanged": 46,
+      "common_market_median_min_pct_change": 0.0,
+      "common_market_median_max_pct_change": 0.0,
+      "interpretation": "two single-day posted/set price snapshots, changing market coverage; not transaction-weighted or a monthly mean"
+    },
+    {
+      "crop": "onion_big",
+      "sep_15_market_records": 171,
+      "oct_15_market_records": 174,
+      "market_names_in_both": 171,
+      "common_market_min_price_direction_up": 38,
+      "common_market_min_price_direction_down": 89,
+      "common_market_min_price_unchanged": 44,
+      "common_market_median_min_pct_change": -5.172,
+      "common_market_median_max_pct_change": -5.714,
+      "interpretation": "two single-day posted/set price snapshots, changing market coverage; not transaction-weighted or a monthly mean"
+    },
+    {
+      "crop": "onion_small",
+      "sep_15_market_records": 172,
+      "oct_15_market_records": 176,
+      "market_names_in_both": 172,
+      "common_market_min_price_direction_up": 71,
+      "common_market_min_price_direction_down": 49,
+      "common_market_min_price_unchanged": 52,
+      "common_market_median_min_pct_change": 0.0,
+      "common_market_median_max_pct_change": 0.0,
+      "interpretation": "two single-day posted/set price snapshots, changing market coverage; not transaction-weighted or a monthly mean"
+    },
+    {
+      "crop": "brinjal",
+      "sep_15_market_records": 106,
+      "oct_15_market_records": 116,
+      "market_names_in_both": 98,
+      "common_market_min_price_direction_up": 13,
+      "common_market_min_price_direction_down": 48,
+      "common_market_min_price_unchanged": 37,
+      "common_market_median_min_pct_change": 0.0,
+      "common_market_median_max_pct_change": 0.0,
+      "interpretation": "two single-day posted/set price snapshots, changing market coverage; not transaction-weighted or a monthly mean"
+    }
+  ],
+  "limits": [
+    "Monthly price/index changes are used to reduce spurious level-trend correlations; this does not remove seasonality or confounding.",
+    "Only 22 levels / at most 21 changes are available, less than two full annual cycles.",
+    "Pairwise and lag screens involve multiple comparisons and are not confirmatory; no p-values or causal estimates are reported.",
+    "2026-10 CPI is provisional; 2026-10 WPI item vintage is provisionally published by OEA.",
+    "The Tamil Nadu Agrimark two-date screen is a comparison of single-day official posted/set min/max prices; market identity coverage changes and API qty/modal fields are not interpreted.",
+    "Production, arrivals, freight quantities, rainfall, electricity tariff histories and household-energy price histories are not in the aligned local sample set."
+  ]
+}

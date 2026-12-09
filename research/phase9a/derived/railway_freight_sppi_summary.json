@@ -1,0 +1,14 @@
+{
+  "source_url": "https://eaindustry.nic.in/indx_download_2223/SPPIs_quarterly_index_202609.xlsx",
+  "download_page": "https://eaindustry.nic.in/download_data_2223.asp",
+  "sha256": "b97825404a7fbe9bdb2d09976c57dc2ea4ea6e924d244252d53d176f70d43200",
+  "quarterly_freight_index_rows": 14,
+  "first_period": "2023-24-Q1",
+  "last_period": "2026-27-Q2(F)",
+  "cpi_compatibility_rows": 14,
+  "notes": [
+    "The OEA release identifies Q2 FY 2026-27 as provisional; the workbook's quarter header renders Q2(F), an apparent status inconsistency.",
+    "The current file is a retrieval vintage, not a full as-issued revision history.",
+    "Calendar matching of quarterly freight SPPI to CPI is not construct equivalence; no correlation or causal inference is computed."
+  ]
+}

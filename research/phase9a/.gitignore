@@ -1,0 +1,12 @@
+/samples/
+/metadata/
+/__pycache__/
+/derived/*.png
+/derived/*.txt
+/derived/dca_current_prices_2026-12-09.csv
+/derived/kerala_agri_table15_selected_monthly.csv
+/derived/robust_movement_flags.csv
+/derived/tn_state_wpi_june_2025.txt
+/derived/railway_freight_sppi_quarterly.csv
+/derived/railway_freight_cpi_quarterly_compatibility.csv
+/derived/kerala_market_intelligence_console.json
