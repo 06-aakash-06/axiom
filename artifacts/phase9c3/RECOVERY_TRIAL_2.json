@@ -1,0 +1,74 @@
+{
+  "id": "phase9c3-recovery-2",
+  "frozen_at": "2026-12-09T23:20:03Z",
+  "purpose": "Bounded post-repair single-packet semantic recovery on projection v2.",
+  "answer_key_exposed_to_model": false,
+  "projection_version": "phase9c2-structure-v2",
+  "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+  "projection_coverage": {
+    "source_captures": {
+      "cpi": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "wpi": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+      "kerala_market": "ebc8dfed8535ec920427c765d5f2aad02111323a3490a0f0fc93830c4e009edf",
+      "kerala_des": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "kerala_agriculture": "4910c92dc35b6bab724eb381b50c43e35e986135130652187231d676ab567d26",
+      "ppac": "ppac:9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47"
+    },
+    "source_term_count": 2161,
+    "publisher_hierarchy_edge_count": 1801
+  },
+  "model": {
+    "name": "qwen3:8b-q4_K_M",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "selection_status": "provisional after Phase 9C.2 bounded screen"
+  },
+  "provider": {
+    "kind": "Ollama local runtime",
+    "endpoint": "http://127.0.0.1:11434/api/generate",
+    "context_tokens": 8192,
+    "output_tokens": 1024,
+    "temperature": 0,
+    "seed": 719,
+    "timeout_seconds": 180,
+    "retries": 0
+  },
+  "case": {
+    "id": "recovery-coconut-targeted-post-repair",
+    "mode": "targeted",
+    "query": "coconut",
+    "role": "flagship development packet",
+    "max_tool_calls": 16,
+    "max_batches": 1,
+    "max_action_rounds": 4
+  },
+  "prior_trials": [
+    {
+      "id": "phase9c3-recovery-1",
+      "actual_model_calls": 2,
+      "result": "One model-selected term inspection; malformed proposal omitted object and interpretation; no Adjudicator call."
+    }
+  ],
+  "max_model_calls": 6,
+  "prior_phase_calls": 2,
+  "phase_model_call_limit": 12,
+  "stop_policy": "Stop on the first malformed action/proposal or after one claim and its complete Adjudicator path, including one requested counterexample and reconsideration when selected.",
+  "agent_behavior": {
+    "action_specific_required_schemas": true,
+    "run_scoped_term_evidence_binding_handles": true,
+    "compact_proposal_compiler": true,
+    "obligation_policy_version": 1,
+    "model_assertions_never_compile_as_satisfied": true,
+    "reserved_adjudication_calls": 2,
+    "stop_after_first_claim": true
+  },
+  "code_sha256": {
+    "src/axiom/semantic_agent.py": "a518ed0f64218fd95a1ae5a47053586d1708d6413d646cd1f4d51410bb84bc70",
+    "src/axiom/semantic_tools.py": "a36329237c55e3eecc3a8d9734a96fcbaa8ea75f1d6e11d592fe6193d28e3315",
+    "src/axiom/semantic_projection.py": "362783200ff62faf4b020187cee1c543493ffa1c2e7da30d4da34de2a0035aeb",
+    "src/axiom/semantic_graph.py": "7399fc2ed5d7b08ce7c9393d708a992ca8a46ccfdeb770456223738cd4b19554",
+    "src/axiom/semantic_governance.py": "1acdaf9f7d725b495f57b867ef2ccc65966b2f66e992f40b4eb023857793dea0",
+    "src/axiom/semantic_store.py": "6db8fd1c6befd6ce2eb1a587993734644069bbe1231c4549b055714de5e4d918",
+    "scripts/phase9c3/run_trial.py": "f222b79f80ed38765bb27bad88fdcfdd6828cd17195ba46f123740229ac9686e"
+  },
+  "output": "artifacts/phase9c3/recovery_trial_2.jsonl"
+}
