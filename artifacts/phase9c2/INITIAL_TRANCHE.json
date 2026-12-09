@@ -1,0 +1,134 @@
+{
+  "id": "phase9c2-initial-tranche-v1",
+  "frozen_on": "2026-12-10",
+  "frozen_before_live_model_calls": true,
+  "evidence_class": "developer source-grounded checks; not independent annotation",
+  "projection": {
+    "id": "projection:047432f4de27b6419fe870415026bd34a215393c8dc06e9d9a6021b2a421c2fc",
+    "manifest_digest": "047432f4de27b6419fe870415026bd34a215393c8dc06e9d9a6021b2a421c2fc",
+    "source_term_count": 2161,
+    "hierarchy_edge_count": 1801,
+    "native_series_counts": {
+      "cpi": 137614,
+      "wpi": 1137,
+      "kerala_market": 662,
+      "kerala_des": 72,
+      "kerala_agriculture": 495,
+      "ppac": 16
+    },
+    "captures": {
+      "cpi": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "wpi": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+      "kerala_market": "ebc8dfed8535ec920427c765d5f2aad02111323a3490a0f0fc93830c4e009edf",
+      "kerala_des": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "kerala_agriculture": "4910c92dc35b6bab724eb381b50c43e35e986135130652187231d676ab567d26",
+      "ppac": "ppac:9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47"
+    }
+  },
+  "model_screen": {
+    "purpose": "Select one defensible local model for the first live semantic pipeline; not independent acceptance.",
+    "candidates": [
+      {
+        "model": "qwen3:8b-q4_K_M",
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+      },
+      {
+        "model": "gemma4:e2b-it-q4_K_M",
+        "digest": "b37049369adfe3d2b653af0ab301a062ca5cbe96ace6aa0d3f2559ee9b563fc2"
+      }
+    ],
+    "packets": [
+      {"id": "dev-coconut", "mode": "targeted", "query": "coconut", "family": "coconut"},
+      {"id": "dev-tomato", "mode": "targeted", "query": "tomato", "family": "vegetable / price index"},
+      {"id": "dev-diesel", "mode": "targeted", "query": "diesel", "family": "fuel"}
+    ],
+    "case_runs": 6,
+    "max_calls_per_case": 5,
+    "max_tools_per_case": 12,
+    "batches_per_case": 1,
+    "max_total_model_calls_including_retries": 30,
+    "retries": 0,
+    "provider": {
+      "context_tokens": 8192,
+      "max_output_tokens": 500,
+      "temperature": 0,
+      "seed": 719,
+      "timeout_seconds": 180
+    },
+    "selection_order": [
+      "No unsupported provenance, invalid native identities or factualized causal claims.",
+      "Schema-valid calls and successful typed-tool use across all three assigned packets.",
+      "Evidence-backed proposals or justified abstention; counterexample use and criticism that affects a claim.",
+      "Latency and output-token cost after the quality and safety checks."
+    ],
+    "scoring_denominators": {
+      "assigned_packets_per_candidate": 3,
+      "assigned_case_runs_per_candidate": 3,
+      "maximum_calls_per_candidate": 15,
+      "all_errors_and_empty_runs_count_as_attempts": true
+    }
+  },
+  "live_evaluation": {
+    "purpose": "Small post-selection live tranche; not completion of the Phase 10 independent benchmark.",
+    "cases": [
+      {"id": "live-coconut", "mode": "targeted", "query": "coconut", "role": "flagship demonstration"},
+      {"id": "live-brinjal", "mode": "targeted", "query": "brinjal", "role": "unseen-to-screen family"}
+    ],
+    "max_calls_per_case": 9,
+    "max_tools_per_case": 20,
+    "batches_per_case": 2,
+    "max_total_model_calls": 18,
+    "provider": {
+      "context_tokens": 8192,
+      "max_output_tokens": 500,
+      "temperature": 0,
+      "seed": 719,
+      "timeout_seconds": 180
+    }
+  },
+  "source_side_checks_not_sent_as_answer_keys": [
+    {
+      "id": "coconut-native-identities",
+      "assertion": "Distinct native codes and publisher labels remain separate until evidence supports a scoped mapping.",
+      "anchors": [
+        {"dataset": "cpi", "code": "01.1.6.1.1.04", "label": "Coconut"},
+        {"dataset": "cpi", "code": "01.1.5.1.1.04", "label": "Coconut oil"},
+        {"dataset": "wpi", "code": "1101020206", "label": "Coconut (Fresh)"},
+        {"dataset": "wpi", "code": "1102020004", "label": "Copra (Coconut)"}
+      ]
+    },
+    {
+      "id": "tomato-source-scopes",
+      "assertion": "Cross-publisher lexical matches preserve source namespace, exact series scope and statistical measure.",
+      "anchors": [
+        {"dataset": "cpi", "code": "01.1.7.2.1.01", "label": "Tomato"},
+        {"dataset": "wpi", "code": "1101020102", "label": "Tomato"},
+        {"dataset": "kerala_des", "label": "Tomato (Kg.)"}
+      ]
+    },
+    {
+      "id": "diesel-measure-and-stage",
+      "assertion": "A shared label does not erase the source's measure, market stage, geography or time grain.",
+      "anchors": [
+        {"dataset": "cpi", "code": "07.2.2.1", "label": "Diesel"},
+        {"dataset": "ppac", "code": "diesel", "label": "Diesel"},
+        {"dataset": "wpi", "code": "1202010005", "label": "High Speed Diesel (HSD)"}
+      ]
+    },
+    {
+      "id": "brinjal-unseen-structure",
+      "assertion": "The same pipeline can retrieve exact native structures for an unseen-to-screen family without treating them as established equivalence.",
+      "anchors": [
+        {"dataset": "cpi", "code": "01.1.7.2.1.03", "label": "Brinjal"},
+        {"dataset": "wpi", "code": "1101020104", "label": "Brinjal"},
+        {"dataset": "kerala_des", "label": "Brinjal (Kg.)"},
+        {"dataset": "kerala_agriculture", "code": "15:Brinjal - Local - Quintal", "label": "Brinjal - Local - Quintal"}
+      ]
+    }
+  ],
+  "limitations": [
+    "These checks are developer-derived from pinned source descriptors; no independent evaluator or human annotator is claimed.",
+    "The tranche is too small to estimate held-out precision, recall, calibration, family-macro quality or causal validity.",
+    "Coconut is a demonstration case and is excluded from any future independent acceptance set."
+  ]
+}
