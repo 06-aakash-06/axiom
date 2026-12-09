@@ -26,18 +26,24 @@ class ProposalProvider(Protocol):
 
 
 class Ollama:
-    def __init__(self, model):
+    def __init__(self, model, *, num_ctx=4096, num_predict=180, temperature=0, seed=719, timeout=180):
         self.model = model
+        self.num_ctx = num_ctx
+        self.num_predict = num_predict
+        self.temperature = temperature
+        self.seed = seed
+        self.timeout = timeout
 
     def propose(self, prompt, schema):
         start = perf_counter()
         body = json.dumps({
             "model": self.model, "prompt": prompt, "format": schema, "stream": False,
-            "options": {"temperature": 0, "seed": 719, "num_predict": 180, "num_ctx": 4096},
+            "options": {"temperature": self.temperature, "seed": self.seed,
+                        "num_predict": self.num_predict, "num_ctx": self.num_ctx},
         }).encode()
         request = Request("http://127.0.0.1:11434/api/generate", data=body,
                           headers={"Content-Type": "application/json"})
-        with urlopen(request, timeout=180) as response:
+        with urlopen(request, timeout=self.timeout) as response:
             result = json.load(response)
         return ModelCall(result["response"], result.get("prompt_eval_count", 0),
                          result.get("eval_count", 0), perf_counter() - start, 0.0)

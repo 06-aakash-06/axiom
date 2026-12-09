@@ -37,6 +37,8 @@ class Kind(StrEnum):
     SOURCE = "source_evidence"
     OBSERVATION = "observation_reference"
     COMPARISON = "comparison_reference"
+    SOURCE_TERM = "source_term"
+    NATIVE_SERIES = "native_economic_series"
 
 
 class Relation(StrEnum):
@@ -53,6 +55,13 @@ class Relation(StrEnum):
     DEPENDS_ON = "depends_on"
     SUPPORTED_BY = "supported_by"
     OBSERVED_COMPARISON = "observed_comparison"
+    CLASSIFIED_UNDER = "classified_under"
+    HAS_NATIVE_SERIES = "has_native_series"
+    DENOTES = "denotes"
+    SEMANTIC_EQUIVALENT = "semantic_equivalent"
+    RELATED_TO = "related_to"
+    DISTINCT_FROM = "distinct_from"
+    VARIANT_OF = "variant_of"
 
 
 class Review(StrEnum):
@@ -63,11 +72,17 @@ class Review(StrEnum):
 
 
 STRUCTURAL = {Relation.IS_A, Relation.COMPONENT_OF, Relation.AVAILABLE_FROM, Relation.LOCATED_IN,
-              Relation.MARKET_STAGE, Relation.HAS_MEASURE, Relation.HAS_COVERAGE}
+              Relation.MARKET_STAGE, Relation.HAS_MEASURE, Relation.HAS_COVERAGE,
+              Relation.CLASSIFIED_UNDER, Relation.HAS_NATIVE_SERIES}
 MAPPING = {Relation.MEASURED_BY, Relation.CONTEXTUAL_EVIDENCE_FOR}
+SEMANTIC_RELATIONS = {Relation.DENOTES, Relation.SEMANTIC_EQUIVALENT, Relation.RELATED_TO,
+                      Relation.DISTINCT_FROM, Relation.VARIANT_OF}
+SYMMETRIC_SEMANTIC = {Relation.SEMANTIC_EQUIVALENT, Relation.RELATED_TO, Relation.DISTINCT_FROM}
+SCOPED_EDGE_IDENTITIES = {Relation.CLASSIFIED_UNDER, Relation.HAS_NATIVE_SERIES} | SEMANTIC_RELATIONS
 SUBJECTS = {Kind.CONCEPT, Kind.FAMILY, Kind.GRADE, Kind.CATEGORY}
+SEMANTIC_SUBJECTS = SUBJECTS | {Kind.SOURCE_TERM}
 ENDPOINTS = {
-    Relation.IS_A: (SUBJECTS, SUBJECTS),
+    Relation.IS_A: (SEMANTIC_SUBJECTS, SEMANTIC_SUBJECTS),
     Relation.COMPONENT_OF: ({Kind.CATEGORY}, {Kind.CATEGORY}),
     Relation.MEASURED_BY: (SUBJECTS, {Kind.SERIES}),
     Relation.CONTEXTUAL_EVIDENCE_FOR: ({Kind.SERIES}, SUBJECTS),
@@ -80,6 +95,13 @@ ENDPOINTS = {
     Relation.DEPENDS_ON: ({Kind.MEASURE, Kind.RULE}, {Kind.RULE, Kind.MEASURE}),
     Relation.SUPPORTED_BY: ({Kind.DATASET, Kind.RULE, Kind.OBSERVATION}, {Kind.SOURCE}),
     Relation.OBSERVED_COMPARISON: ({Kind.COMPARISON}, {Kind.COMPARISON}),
+    Relation.CLASSIFIED_UNDER: ({Kind.SOURCE_TERM}, {Kind.SOURCE_TERM}),
+    Relation.HAS_NATIVE_SERIES: ({Kind.SOURCE_TERM}, {Kind.NATIVE_SERIES}),
+    Relation.DENOTES: ({Kind.SOURCE_TERM}, {Kind.CONCEPT, Kind.FAMILY, Kind.GRADE}),
+    Relation.SEMANTIC_EQUIVALENT: (SEMANTIC_SUBJECTS, SEMANTIC_SUBJECTS),
+    Relation.RELATED_TO: (SEMANTIC_SUBJECTS, SEMANTIC_SUBJECTS),
+    Relation.DISTINCT_FROM: (SEMANTIC_SUBJECTS, SEMANTIC_SUBJECTS),
+    Relation.VARIANT_OF: (SEMANTIC_SUBJECTS, SEMANTIC_SUBJECTS),
 }
 
 
@@ -90,6 +112,7 @@ class Node:
     label: str
     attributes: tuple[tuple[str, str], ...] = ()
     request: Request | None = None
+    native_identity: tuple[str, str, str] | None = None
 
 
 @dataclass(frozen=True)
@@ -113,10 +136,14 @@ class Edge:
     evidence_requirements: tuple[str, ...] = ()
     status: Review = Review.ACCEPTED
     version: int = 1
+    claim_id: str | None = None
 
     @property
     def id(self):
-        return "edge:" + fingerprint((self.subject, self.relation, self.object))[:24]
+        identity = (self.subject, self.relation, self.object)
+        if self.claim_id is not None or self.relation in SCOPED_EDGE_IDENTITIES:
+            identity += (tuple(vars(self.scope).items()), self.claim_id)
+        return "edge:" + fingerprint(identity)[:24]
 
     @property
     def semantics(self):
@@ -126,6 +153,8 @@ class Edge:
             return "measurement"
         if self.relation == Relation.POTENTIALLY_INFLUENCES:
             return "mechanism_hypothesis"
+        if self.relation in SEMANTIC_RELATIONS:
+            return "semantic"
         if self.relation in {Relation.SUPPORTED_BY, Relation.OBSERVED_COMPARISON}:
             return "evidence"
         return "statistical_dependency"
@@ -163,11 +192,18 @@ class Ontology:
                        for pair in node.attributes)
                 or len(dict(node.attributes)) != len(node.attributes)):
             raise QueryError("Invalid ontology node.")
+        if node.kind == Kind.NATIVE_SERIES:
+            if (not isinstance(node.native_identity, tuple) or len(node.native_identity) != 3
+                    or any(not isinstance(value, str) or not value.strip() for value in node.native_identity)
+                    or node.request is not None):
+                raise QueryError("A native series node requires dataset, series and capture identity.")
+            return
         if node.kind == Kind.SERIES:
-            if not isinstance(node.request, Request) or node.id != series_id(node.request):
+            if (not isinstance(node.request, Request) or node.id != series_id(node.request)
+                    or node.native_identity is not None):
                 raise QueryError("Invalid native series identity.")
             self.datasets.series(node.request)
-        elif node.request is not None:
+        elif node.request is not None or node.native_identity is not None:
             raise QueryError("Only native series nodes bind typed requests.")
 
     def validate_edge(self, edge):
@@ -194,6 +230,14 @@ class Ontology:
         if edge.relation == Relation.OBSERVED_COMPARISON and (
                 not edge.scope.periods or not edge.limitations or not edge.evidence_requirements):
             raise QueryError("Observed relationships require periods, limitations and evidence.")
+        if edge.relation in SEMANTIC_RELATIONS:
+            if not edge.evidence_requirements or not edge.provenance:
+                raise QueryError("Semantic relations require source evidence and provenance.")
+            if edge.relation in SYMMETRIC_SEMANTIC:
+                if edge.subject >= edge.object:
+                    raise QueryError("Symmetric semantic relations use canonical endpoint order.")
+        if edge.relation == Relation.HAS_NATIVE_SERIES and not edge.provenance:
+            raise QueryError("Native bindings require catalogue provenance.")
         if edge.relation in MAPPING:
             self.validate_mapping(edge, subject, obj)
 

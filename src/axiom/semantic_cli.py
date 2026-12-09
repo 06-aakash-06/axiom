@@ -1,0 +1,180 @@
+"""Compact command-line access to Phase 9C semantic runs and the shared graph."""
+import argparse
+from dataclasses import asdict, is_dataclass
+from enum import Enum
+import json
+import os
+from pathlib import Path
+
+from src.axiom.semantic_agent import SemanticAgents
+from src.axiom.semantic_graph import NativeGraphQuery, NativeSemanticGraph
+from src.axiom.semantic_governance import review_claim
+from src.axiom.semantic_projection import project
+from src.axiom.semantic_store import (
+    STORE, latest_projection, reader,
+)
+from src.discovery.model import Ollama
+
+
+def _json(value):
+    if is_dataclass(value):
+        return asdict(value)
+    if isinstance(value, Enum):
+        return value.value
+    if isinstance(value, Path):
+        return str(value)
+    raise TypeError(f"Cannot encode {type(value).__name__} as JSON.")
+
+
+def _print(value):
+    print(json.dumps(value, ensure_ascii=False, sort_keys=True, indent=2, default=_json))
+
+
+def _events(run_id, path):
+    with reader(path) as db:
+        rows = db.execute(
+            "SELECT sequence,kind,payload,created_at FROM run_event WHERE run_id=? ORDER BY sequence",
+            (run_id,),
+        )
+        return tuple({**dict(row), "payload": json.loads(row["payload"])} for row in rows)
+
+
+def _latest_projection(path):
+    result = latest_projection(path)
+    if not result:
+        result, _ = project(path=path)
+        result = {"id": result.id, "manifest_digest": result.manifest_digest}
+    return result
+
+
+def _parser():
+    parser = argparse.ArgumentParser(prog="axiom-semantic")
+    parser.add_argument("--store", type=Path, default=STORE,
+                        help="semantic SQLite store (default: .axiom/semantic.sqlite)")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    commands.add_parser("project", help="project pinned publisher metadata and report coverage")
+
+    run = commands.add_parser("run", help="run bounded targeted or general semantic exploration")
+    run.add_argument("--mode", choices=("targeted", "survey"), default="targeted")
+    run.add_argument("--query", default="")
+    run.add_argument("--explorer-model", default=os.environ.get("AXIOM_EXPLORER_MODEL"))
+    run.add_argument("--adjudicator-model", default=os.environ.get("AXIOM_ADJUDICATOR_MODEL"))
+    run.add_argument("--context-tokens", type=int, default=8192)
+    run.add_argument("--output-tokens", type=int, default=500)
+    run.add_argument("--timeout", type=int, default=180)
+    run.add_argument("--max-calls", type=int, default=18)
+    run.add_argument("--max-tools", type=int, default=40)
+    run.add_argument("--batches", type=int, default=3)
+
+    graph = commands.add_parser("graph", help="traverse the shared ontology from a source term")
+    graph.add_argument("target_id")
+    graph.add_argument("--projection")
+    graph.add_argument("--version")
+    graph.add_argument("--depth", type=int, default=2)
+    graph.add_argument("--limit", type=int, default=50)
+    graph.add_argument("--include-drafts", action="store_true")
+    graph.add_argument("--relation", action="append", default=[])
+
+    bindings = commands.add_parser("bindings", help="resolve exact native series for one source term")
+    bindings.add_argument("term_id")
+    bindings.add_argument("--projection")
+    bindings.add_argument("--limit", type=int, default=12)
+    bindings.add_argument("--offset", type=int, default=0)
+
+    claim = commands.add_parser("claim", help="inspect one semantic claim and all evidence obligations")
+    claim.add_argument("claim_id")
+    claim.add_argument("--version")
+
+    candidates = commands.add_parser("candidates", help="export typed Phase 9D relationship candidates")
+    candidates.add_argument("--projection")
+    candidates.add_argument("--status", action="append", default=[])
+    candidates.add_argument("--max-bindings", type=int, default=6)
+
+    review = commands.add_parser("review", help="publish, reject or leave one proposal unresolved")
+    review.add_argument("claim_id")
+    review.add_argument("--decision", choices=("publish", "reject", "leave_unresolved"), required=True)
+    review.add_argument("--reason", required=True)
+    review.add_argument("--expected-graph-version", required=True)
+
+    trace = commands.add_parser("trace", help="read a run's model and typed-tool event log")
+    trace.add_argument("run_id")
+    return parser
+
+
+def main(argv=None):
+    args = _parser().parse_args(argv)
+    path = args.store
+    if args.command == "project":
+        receipt, coverage = project(path=path)
+        _print({"receipt": asdict(receipt), "coverage": coverage})
+        return 0
+    if args.command == "run":
+        explorer_name = args.explorer_model
+        if not explorer_name:
+            raise SystemExit("Set --explorer-model or AXIOM_EXPLORER_MODEL.")
+        adjudicator_name = args.adjudicator_model or explorer_name
+        config = {"num_ctx": args.context_tokens, "num_predict": args.output_tokens,
+                  "temperature": 0, "seed": 719, "timeout": args.timeout}
+        explorer = Ollama(explorer_name, **config)
+        adjudicator = Ollama(adjudicator_name, **config)
+        projection = _latest_projection(path)
+        agent = SemanticAgents(
+            explorer, adjudicator, explorer_model=explorer_name,
+            adjudicator_model=adjudicator_name, path=path,
+            context_tokens=args.context_tokens, output_tokens=args.output_tokens,
+        )
+        result = agent.run(
+            projection["id"], mode=args.mode, query=args.query or None,
+            max_calls=args.max_calls, max_tools=args.max_tools, batches=args.batches,
+        )
+        _print({"run": asdict(result), "events": _events(result.run_id, path)})
+        return 0
+    if args.command == "graph":
+        if bool(args.version) == bool(args.projection):
+            raise SystemExit("Choose exactly one of --version or --projection.")
+        graph = NativeSemanticGraph(
+            args.projection, graph_id=args.version, path=path,
+        )
+        result = graph.query_native(NativeGraphQuery(
+            args.target_id, max_depth=args.depth, limit=args.limit,
+            include_drafts=args.include_drafts, relation_types=tuple(args.relation),
+        ))
+        _print(asdict(result))
+        return 0
+    if args.command == "bindings":
+        projection = args.projection or _latest_projection(path)["id"]
+        graph = NativeSemanticGraph(projection, path=path)
+        page, next_offset = graph.bindings(args.term_id, limit=args.limit, offset=args.offset)
+        _print({"projection_id": projection, "bindings": page, "next_offset": next_offset})
+        return 0
+    if args.command == "claim":
+        if args.version:
+            graph = NativeSemanticGraph(graph_id=args.version, path=path)
+        else:
+            projection = _latest_projection(path)
+            graph = NativeSemanticGraph(projection["id"], path=path)
+        _print({"claim": graph.claim(args.claim_id), "evidence": graph.evidence(args.claim_id)})
+        return 0
+    if args.command == "candidates":
+        projection = args.projection or _latest_projection(path)["id"]
+        graph = NativeSemanticGraph(projection, path=path)
+        statuses = tuple(args.status) if args.status else (
+            "draft", "unresolved", "adjudicated", "published", "reviewed",
+        )
+        _print({"projection_id": projection,
+                "candidates": graph.candidates(statuses=statuses, max_bindings=args.max_bindings)})
+        return 0
+    if args.command == "review":
+        _print({"graph_version": review_claim(
+            args.claim_id, args.decision, args.reason, args.expected_graph_version, path=path,
+        )})
+        return 0
+    if args.command == "trace":
+        _print({"run_id": args.run_id, "events": _events(args.run_id, path)})
+        return 0
+    raise AssertionError("unreachable command")
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

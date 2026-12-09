@@ -1,0 +1,355 @@
+"""Phase 9C.2 source projection, native graph, review and agent-loop contracts."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+from contextlib import closing
+import json
+import sqlite3
+import unittest
+from dataclasses import replace
+
+from src.discovery.model import ModelCall
+from src.axiom.semantic_agent import SemanticAgents
+from src.axiom.semantic_graph import NativeGraphQuery, NativeSemanticGraph
+from src.axiom.semantic_governance import review_claim
+from src.axiom.semantic_projection import project
+from src.axiom.semantic_store import current_graph, projection_terms, search_terms
+from src.discovery.fixtures import STORE as CPI_STORE
+from src.axiom.economic_store import STORE as ECONOMIC_STORE
+
+
+class ScriptedProvider:
+    def __init__(self, responses, name="fixture-model"):
+        self.responses = list(responses)
+        self.model = name
+        self.calls = 0
+
+    def propose(self, prompt, schema):
+        response = self.responses.pop(0)
+        self.calls += 1
+        return ModelCall(response, 800, 90, 0.01, 0.0)
+
+
+@unittest.skipUnless(CPI_STORE.is_file() and ECONOMIC_STORE.is_file(),
+                     "Pinned local economic catalogues are unavailable.")
+class SemanticInductionTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.path = Path(self.temp.name) / "semantic.sqlite"
+        self.receipt, self.coverage = project(path=self.path)
+        self.terms = projection_terms(self.receipt.id, self.path)
+        self.tomato = next(item for item in self.terms
+                           if item["dataset"] == "kerala_des" and item["label"] == "Tomato (Kg.)")
+        self.potato = next(item for item in self.terms
+                           if item["dataset"] == "kerala_des" and item["label"] == "Potato (Kg.)")
+
+    def _evidence_ids(self):
+        return (self.tomato["evidence_id"], self.potato["evidence_id"])
+
+    def _claim_payload(self):
+        citations = self._evidence_ids()
+        obligation = {"name": "distinguishing_feature", "status": "satisfied",
+                      "evidence_ids": list(citations), "note": "Publisher preserves distinct native labels."}
+        return {
+            "subject_id": self.tomato["id"], "relation": "distinct_from",
+            "object_id": self.potato["id"],
+            "rationale": "The publisher exposes two distinct native product labels.",
+            "obligations": [obligation], "evidence_ids": list(citations),
+        }
+
+    def test_projection_covers_sources_and_pins_exact_series_bindings(self):
+        self.assertEqual(self.receipt.term_count, 2161)
+        self.assertEqual(self.receipt.edge_count, 1801)
+        self.assertEqual(set(self.coverage), {
+            "cpi", "wpi", "kerala_market", "kerala_des", "kerala_agriculture", "ppac",
+        })
+        self.assertEqual(self.coverage["cpi"]["series"], 137614)
+        graph = NativeSemanticGraph(self.receipt.id, path=self.path)
+        page, next_offset = graph.bindings(self.tomato["id"], limit=2)
+        self.assertEqual(len(page), 1)
+        self.assertIsNone(next_offset)
+        binding, series = graph.binding(page[0].dataset, page[0].series_id, page[0].capture_id)
+        self.assertEqual(series.id, binding.series_id)
+        self.assertEqual(series.area.path, ("India", "Kerala"))
+        result = graph.query_native(NativeGraphQuery(self.tomato["id"], limit=10))
+        self.assertTrue(any(item.native_identity == (
+            binding.dataset, binding.series_id, binding.capture_id,
+        ) for item in result.nodes))
+
+    def test_publication_and_versioned_native_graph_query(self):
+        run_id = "run:test-review"
+        from src.axiom.semantic_store import save_run, save_claim
+        from src.axiom.semantic_contracts import Claim, Obligation
+        graph = NativeSemanticGraph(self.receipt.id, path=self.path)
+        save_run(run_id, self.receipt.id, "targeted", {"explorer_model": "test",
+                 "adjudicator_model": "test"}, {"max_model_calls": 1}, self.path)
+        citations = self._evidence_ids()
+        claim = Claim.create(
+            run_id, self.tomato["id"], "distinct_from", self.potato["id"],
+            rationale="Two different publisher labels.", evidence_ids=citations,
+            obligations=(Obligation("distinguishing_feature", "satisfied", citations,
+                                     "The official native labels differ."),),
+        )
+        save_claim(claim, self.path)
+        save_claim(claim, self.path)
+        graph = NativeSemanticGraph(self.receipt.id, path=self.path)
+        version = review_claim(
+            claim.id, "publish", "Source descriptors establish distinct native products.",
+            graph.graph_version(), path=self.path,
+        )
+        reviewed = NativeSemanticGraph(graph_id=version, path=self.path)
+        result = reviewed.query_native(NativeGraphQuery(self.tomato["id"], limit=10))
+        self.assertIn(claim.id, {edge.claim_id for edge in result.edges})
+        self.assertEqual(reviewed.claim(claim.id)["current_status"], "published")
+        evidence = reviewed.evidence(claim.id)
+        self.assertEqual({item["id"] for item in evidence}, set(citations))
+        prior = NativeSemanticGraph(self.receipt.id, path=self.path)
+        self.assertEqual(prior.claim(claim.id)["current_status"], "published")
+
+    def test_phase9d_candidate_export_binds_series_and_keeps_qualification_independent(self):
+        from src.axiom.semantic_contracts import Claim, Obligation
+        from src.axiom.semantic_store import save_claim, save_run
+
+        run_id = "run:test-candidate-export"
+        save_run(run_id, self.receipt.id, "targeted", {"explorer_model": "fixture"},
+                 {"max_model_calls": 1}, self.path)
+        claim = Claim.create(
+            run_id, self.tomato["id"], "related_to", self.potato["id"],
+            rationale="A scoped relationship proposal retained for later evaluation.",
+            obligations=(
+                Obligation("relationship_basis", "missing"),
+                Obligation("non_equivalence_check", "missing"),
+            ),
+        )
+        save_claim(claim, self.path)
+        save_claim(claim, self.path)
+        graph = NativeSemanticGraph(self.receipt.id, path=self.path)
+        candidates = graph.candidates(statuses=("draft",), max_bindings=1)
+        self.assertEqual(len(candidates), 1)
+        candidate = candidates[0]
+        self.assertEqual(candidate.claim_id, claim.id)
+        self.assertEqual({candidate.left.dataset, candidate.right.dataset}, {"kerala_des"})
+        self.assertEqual({candidate.left.capture_id, candidate.right.capture_id}, {
+            self.coverage["kerala_des"]["capture_id"],
+        })
+        self.assertEqual(candidate.evidence_gaps,
+                         ("relationship_basis", "non_equivalence_check"))
+        self.assertEqual(set(candidate.qualification), {
+            "semantic_identity", "raw_level_comparability", "temporal_overlap",
+            "descriptive_eligibility", "mechanism_plausibility", "causal_evidence",
+        })
+        self.assertEqual(candidate.qualification["semantic_identity"]["status"],
+                         "draft_semantic_proposal")
+        self.assertTrue(candidate.qualification["descriptive_eligibility"])
+
+    def test_refresh_revalidates_only_affected_claims_and_preserves_history(self):
+        from src.axiom.semantic_contracts import Claim, Obligation, SourceTerm
+        from src.axiom.semantic_store import (
+            current_graph, revalidate_dependencies, save_claim, save_concept, save_run,
+        )
+        from src.axiom.semantic_projection import refresh_diff
+
+        cpi_coconut = next(item for item in self.terms
+                           if item["dataset"] == "cpi" and item["label"] == "Coconut")
+        cpi_coconut_oil = next(item for item in self.terms
+                               if item["dataset"] == "cpi" and item["label"] == "Coconut oil")
+        wpi_tomato = next(item for item in self.terms
+                          if item["dataset"] == "wpi" and item["label"] == "Tomato")
+        wpi_potato = next(item for item in self.terms
+                          if item["dataset"] == "wpi" and item["label"] == "Potato")
+        save_run("run:refresh", self.receipt.id, "targeted", {"explorer_model": "fixture"},
+                 {"max_model_calls": 1}, self.path)
+
+        def publish(left, right, run_id):
+            evidence_ids = (left["evidence_id"], right["evidence_id"])
+            claim = Claim.create(
+                run_id, left["id"], "distinct_from", right["id"],
+                rationale="The publisher assigns distinct native category codes.",
+                evidence_ids=evidence_ids,
+                obligations=(Obligation("distinguishing_feature", "satisfied", evidence_ids,
+                                        "Different source codes remain separate."),),
+            )
+            save_claim(claim, self.path)
+            active = current_graph(self.path)
+            return claim, review_claim(
+                claim.id, "publish", "Source-backed descriptor distinction.", active,
+                path=self.path,
+            )
+
+        affected, _ = publish(self.tomato, self.potato, "run:refresh")
+        unaffected, _ = publish(cpi_coconut, cpi_coconut_oil, "run:refresh")
+        rejected_evidence = (wpi_tomato["evidence_id"], wpi_potato["evidence_id"])
+        rejected = Claim.create(
+            "run:refresh", wpi_tomato["id"], "distinct_from", wpi_potato["id"],
+            rationale="A rejected fixture claim.", evidence_ids=rejected_evidence,
+            obligations=(Obligation("distinguishing_feature", "satisfied", rejected_evidence,
+                                    "Recorded for the refresh governance check."),),
+        )
+        save_claim(rejected, self.path)
+        current_version = current_graph(self.path)
+        review_claim(rejected.id, "reject", "The evidence does not support this assertion.",
+                     current_version, path=self.path)
+        save_concept("concept:refresh-tomato", "run:refresh", "Tomato concept",
+                     "Derived only from the Kerala tomato source term.", (self.tomato["id"],),
+                     self.path)
+        save_concept("concept:refresh-potato", "run:refresh", "Potato concept",
+                     "Derived only from the Kerala potato source term.", (self.potato["id"],),
+                     self.path)
+        concept_claim = Claim.create(
+            "run:refresh", "concept:refresh-tomato", "related_to", "concept:refresh-potato",
+            rationale="A concept-level claim must retain its source-term dependencies.",
+            obligations=(Obligation("relationship_basis", "missing"),
+                         Obligation("non_equivalence_check", "missing")),
+        )
+        save_claim(concept_claim, self.path)
+        historical_version = current_graph(self.path)
+
+        # A capture with additional observations but unchanged publisher terms does not stale
+        # semantic identity claims; observation coverage belongs to analysis qualification.
+        source_terms = tuple(SourceTerm(
+            item["id"], item["dataset"], item["namespace"], item["code"], item["label"],
+            item["parent_id"], tuple(map(tuple, item["attributes"])), item["evidence_id"],
+        ) for item in self.terms)
+        same_terms = refresh_diff(self.terms, source_terms)
+        self.assertEqual((same_terms["added"], same_terms["changed"], same_terms["removed"]),
+                         ((), (), ()))
+        available_captures = {
+            dataset: (row["capture_id"],) for dataset, row in self.coverage.items()
+        }
+        available_captures["kerala_des"] += ("capture:test-new-observation",)
+        self.assertEqual(revalidate_dependencies(
+            self.receipt.id, changed=(), missing_datasets=(),
+            available_captures=available_captures, path=self.path,
+        ), ())
+        current = NativeSemanticGraph(self.receipt.id, path=self.path)
+        self.assertEqual(current.claim(affected.id)["current_status"], "published")
+        self.assertEqual(current.claim(unaffected.id)["current_status"], "published")
+
+        changed_term = replace(
+            next(item for item in source_terms if item.id == self.tomato["id"]),
+            label="Tomato, revised publisher interpretation",
+        )
+        added_term = replace(
+            changed_term, id="term:test-added", code="test-added", label="New native term",
+        )
+        removed_term_id = wpi_tomato["id"]
+        delta = refresh_diff(
+            self.terms,
+            [changed_term, added_term, *(item for item in source_terms if item.id not in {
+                changed_term.id, removed_term_id,
+            })],
+        )
+        self.assertEqual(delta["added"], ("term:test-added",))
+        self.assertEqual(delta["changed"], (self.tomato["id"],))
+        self.assertEqual(delta["removed"], (removed_term_id,))
+        revalidated = revalidate_dependencies(
+            self.receipt.id,
+            changed=(*delta["changed"], *delta["removed"]), path=self.path,
+        )
+        self.assertEqual({item[0] for item in revalidated}, {affected.id, concept_claim.id})
+        current = NativeSemanticGraph(self.receipt.id, path=self.path)
+        self.assertEqual(current.claim(affected.id)["current_status"], "unresolved")
+        self.assertEqual(current.claim(concept_claim.id)["current_status"], "unresolved")
+        self.assertEqual(current.claim(unaffected.id)["current_status"], "published")
+        self.assertEqual(current.claim(rejected.id)["current_status"], "rejected")
+
+        missing_capture = dict(available_captures)
+        missing_capture["kerala_des"] = ()
+        unavailable = revalidate_dependencies(
+            self.receipt.id, changed=(), missing_datasets=(),
+            available_captures=missing_capture, path=self.path,
+        )
+        self.assertEqual({item[0] for item in unavailable}, {affected.id})
+
+        # Losing a cited item is a separate invalidation path. Repeated revalidation under
+        # the same projection/reason is idempotent.
+        with closing(sqlite3.connect(self.path)) as db:
+            db.execute("DELETE FROM evidence WHERE id=?", (cpi_coconut_oil["evidence_id"],))
+            db.commit()
+        revalidated_missing = revalidate_dependencies(
+            self.receipt.id, changed=(), path=self.path,
+        )
+        self.assertEqual({item[0] for item in revalidated_missing}, {unaffected.id})
+        self.assertEqual(revalidate_dependencies(
+            self.receipt.id, changed=(), path=self.path,
+        ), ())
+        historical = NativeSemanticGraph(graph_id=historical_version, path=self.path)
+        historical_query = historical.query_native(NativeGraphQuery(self.tomato["id"], limit=20))
+        self.assertIn(affected.id, {edge.claim_id for edge in historical_query.edges})
+        self.assertTrue(historical.claim(affected.id)["visible_at_graph_version"])
+        self.assertEqual(historical.claim(affected.id)["status_at_graph_version"], "published")
+
+    def test_explorer_and_adjudicator_choose_counterexample_then_revise(self):
+        initial = search_terms(self.receipt.id, dataset="kerala_des", query="tomato", limit=12,
+                               path=self.path)
+        selected = {item["label"]: item["id"] for item in initial}
+        tomato_id = selected["Tomato (Kg.)"]
+        potato_id = selected["Potato (Kg.)"]
+        citations = [selected_item["evidence_id"] for selected_item in initial
+                     if selected_item["label"] in {"Tomato (Kg.)", "Potato (Kg.)"}]
+        explorer_responses = [
+            json.dumps({"action": "find_counterexample", "term_id": tomato_id, "facet": "meaning",
+                        "limit": 6, "summary": "Inspect adjacent publisher terms.",
+                        "evidence_ids": ["evidence:model-invented"]}),
+            json.dumps({"action": "search_terms", "query": "potato", "dataset": "kerala_des",
+                        "limit": 4}),
+            json.dumps({"action": "propose", **self._claim_payload()}),
+        ]
+        revision = {
+            "subject_id": tomato_id, "relation": "distinct_from", "object_id": potato_id,
+            "rationale": "The source labels retain different native product identities.",
+            "evidence_ids": citations,
+            "obligations": [{
+                "name": "distinguishing_feature", "status": "satisfied", "evidence_ids": citations,
+                "note": "Both exact labels are source-derived.",
+            }],
+            "concepts": [], "alternatives": [],
+        }
+        adjudicator_responses = [
+            json.dumps({"decision": "request_counterexample", "term_id": tomato_id,
+                        "facet": "meaning", "reason": "Check a sibling product label."}),
+            json.dumps({"decision": "revise", "reason": "The comparison remains a product distinction.",
+                        "revision": revision}),
+        ]
+        explorer = ScriptedProvider(explorer_responses, "explorer-fixture")
+        critic = ScriptedProvider(adjudicator_responses, "adjudicator-fixture")
+        result = SemanticAgents(explorer, critic, path=self.path).run(
+            self.receipt.id, mode="targeted", query="tomato", max_calls=5, max_tools=10, batches=1,
+        )
+        import sqlite3
+        with closing(sqlite3.connect(self.path)) as db:
+            tool_events = [json.loads(row[0]) for row in db.execute(
+                "SELECT payload FROM run_event WHERE run_id=? AND kind='tool' ORDER BY sequence",
+                (result.run_id,),
+            )]
+        self.assertEqual((explorer.calls, critic.calls), (3, 2),
+                         (result.failures, result.claims, tool_events))
+        self.assertEqual(tool_events[1]["arguments"], {
+            "term_id": tomato_id, "facet": "meaning", "limit": 6,
+        })
+        self.assertEqual(tool_events[1]["model_annotations"]["evidence_ids"],
+                         ["evidence:model-invented"])
+        self.assertEqual(result.model_calls, 5)
+        self.assertEqual(result.status, "partial")
+        run_claims = [item for item in result.claims if item["run_id"] == result.run_id]
+        self.assertEqual(len(run_claims), 2)
+        self.assertEqual({item["current_status"] for item in run_claims}, {"unresolved"})
+        import sqlite3
+        with closing(sqlite3.connect(self.path)) as db:
+            actions = [json.loads(row[0])["action"] for row in db.execute(
+                "SELECT payload FROM run_event WHERE run_id=? AND kind='tool' ORDER BY sequence",
+                (result.run_id,),
+            )]
+        self.assertIn("find_counterexample", actions)
+
+    def test_agent_prompts_name_required_typed_action_fields(self):
+        agent = SemanticAgents(ScriptedProvider([], "prompt-contract"), path=self.path)
+        explorer_prompt = agent._explorer_prompt("targeted", "coconut", (), 0, 0)
+        adjudicator_prompt = agent._adjudicator_prompt("{}")
+        self.assertIn("`propose` requires subject_id, relation, object_id, rationale and obligations",
+                      explorer_prompt)
+        self.assertIn("Do not substitute dataset, term_id or summary", explorer_prompt)
+        self.assertIn("`request_counterexample` also requires the exact cited term_id and a facet",
+                      adjudicator_prompt)
+        self.assertIn("revision object with subject_id, object_id, relation, rationale, evidence_ids,",
+                      adjudicator_prompt)
