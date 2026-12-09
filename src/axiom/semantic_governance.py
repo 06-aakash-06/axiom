@@ -21,6 +21,7 @@ REQUIRED_OBLIGATIONS = {
 
 
 def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
+    """Check run-scoped evidence integrity; this does not prove semantic sufficiency."""
     catalogue = catalogue or EconomicCatalogue()
     claim = get_claim(claim_id, path)
     if not claim:
@@ -29,10 +30,42 @@ def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
         return False, "Unsupported claim relation."
     from src.axiom.semantic_store import reader
     with reader(path) as db:
+        run = db.execute("SELECT projection_id,model_config FROM semantic_run WHERE id=?",
+                         (claim["run_id"],)).fetchone()
+        if not run or run["projection_id"] != projection_id:
+            return False, "Claim and evidence must be reviewed in their originating projection."
+        projection = db.execute("SELECT datasets FROM projection WHERE id=?", (projection_id,)).fetchone()
+        if not projection:
+            return False, "The originating projection is unavailable."
+        captures = {item[0]: item[1] for item in json.loads(projection["datasets"])}
         terms = {row[0] for row in db.execute(
             "SELECT id FROM source_term WHERE projection_id=?", (projection_id,)
         )}
-        concepts = {row[0] for row in db.execute("SELECT id FROM semantic_concept")}
+        concepts = {row[0] for row in db.execute(
+            "SELECT id FROM semantic_concept WHERE run_id=?", (claim["run_id"],)
+        )}
+        tool_events = db.execute(
+            "SELECT payload FROM run_event WHERE run_id=? AND kind='tool' ORDER BY sequence",
+            (claim["run_id"],),
+        ).fetchall()
+
+    exposed_evidence = set()
+
+    def collect_handles(value):
+        if isinstance(value, dict):
+            handle = value.get("evidence_id")
+            if isinstance(handle, str):
+                exposed_evidence.add(handle)
+            for child in value.values():
+                collect_handles(child)
+        elif isinstance(value, (list, tuple)):
+            for child in value:
+                collect_handles(child)
+
+    for event_row in tool_events:
+        tool_event = json.loads(event_row["payload"])
+        if tool_event.get("action") not in {"propose", "finish"}:
+            collect_handles(tool_event.get("result"))
     endpoints = {claim["subject_id"], claim["object_id"]}
     if any(endpoint not in terms and endpoint not in concepts for endpoint in endpoints):
         return False, "A semantic endpoint is unavailable in the current graph."
@@ -40,35 +73,37 @@ def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
     evidence = evidence_rows(evidence_ids, path)
     if not evidence_ids or len(evidence) != len(set(evidence_ids)):
         return False, "Claim evidence is missing or unresolved."
+    if not set(evidence_ids) <= exposed_evidence:
+        return False, "Claim evidence was not exposed by tools in its authoring run."
     for item in evidence:
         if item["dataset"] not in DATASET_IDS:
             return False, "Evidence cites an unknown dataset."
-        captures = catalogue.captures(item["dataset"])
-        if item["capture_id"] not in {record.id for record in captures}:
+        available = {record.id for record in catalogue.captures(item["dataset"])}
+        if item["capture_id"] not in available or item["capture_id"] != captures.get(item["dataset"]):
             return False, "Evidence capture is no longer resolvable."
         content = tuple(sorted(map(tuple, item["content"])))
         replayed = EvidenceRef.create(item["dataset"], item["capture_id"], item["authority"],
                                       item["locator"], content)
         if replayed.id != item["id"] or replayed.digest != item["digest"]:
-            return False, "Evidence digest does not replay."
+            return False, "Stored evidence record digest is internally inconsistent."
     obligations = json.loads(claim["obligations"])
     found = {item["name"]: item for item in obligations}
     for required in REQUIRED_OBLIGATIONS[claim["relation"]]:
         item = found.get(required)
         if not item:
             return False, f"Required evidence obligation is absent: {required}."
-        if item["status"] != "satisfied":
+        if item["status"] not in {"satisfied", "model_asserted"}:
             return False, f"Required evidence obligation is {item['status']}: {required}."
         references = set(item.get("evidence_ids", ()))
         if not references or not references <= set(evidence_ids):
             return False, f"Required evidence is not bound to obligation: {required}."
-    with reader(path) as db:
-        run = db.execute("SELECT model_config FROM semantic_run WHERE id=?",
-                         (claim["run_id"],)).fetchone()
-        model_config = json.loads(run["model_config"]) if run else {}
-        if not model_config:
-            return False, "The authoring run configuration is unavailable."
-    return True, "All deterministic publication obligations pass. Semantic sufficiency remains a reviewer decision."
+        if not references <= exposed_evidence:
+            return False, f"Obligation evidence was not exposed in the authoring run: {required}."
+    model_config = json.loads(run["model_config"])
+    if not model_config:
+        return False, "The authoring run configuration is unavailable."
+    return True, ("Run-scoped evidence integrity and obligation references pass. "
+                  "This is not independent proof of semantic sufficiency; a trusted human must review it.")
 
 
 def review_claim(claim_id, decision, reason, expected_graph_version, *, reviewer=None,

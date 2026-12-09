@@ -53,6 +53,8 @@ class NativeGraphResult:
 class RelationshipCandidate:
     id: str
     claim_id: str
+    run_id: str
+    projection_id: str
     relation: str
     left: NativeBinding
     right: NativeBinding
@@ -223,13 +225,22 @@ class NativeSemanticGraph(SemanticGraph):
             value["status_at_graph_version"] = statuses.get(claim_id, "not_published")
         return value
 
-    def claims(self, *, statuses=None):
-        return list_claims(statuses=statuses, path=self.path)
+    def claims(self, *, run_id=None, statuses=None):
+        return list_claims(self.projection_id, run_id=run_id, statuses=statuses, path=self.path)
 
-    def candidates(self, *, statuses=("draft", "unresolved", "adjudicated", "published", "reviewed"),
+    def candidates(self, *, run_id=None,
+                   statuses=("draft", "unresolved", "adjudicated", "published", "reviewed"),
                    max_bindings=6):
         output = []
-        for claim in self.claims(statuses=statuses):
+        stale_reasons = {
+            "A required evidence item is missing from the semantic store.",
+            "The source capture for required evidence is unavailable.",
+            "A source term changed or disappeared in the new projection.",
+            "The source capture is unavailable in the new projection.",
+        }
+        for claim in self.claims(run_id=run_id, statuses=statuses):
+            if claim["current_status"] == "rejected" or claim["current_reason"] in stale_reasons:
+                continue
             if claim["subject_id"] not in {item.id for item in self.ontology.nodes.values()}:
                 continue
             if claim["object_id"] not in {item.id for item in self.ontology.nodes.values()}:
@@ -248,15 +259,19 @@ class NativeSemanticGraph(SemanticGraph):
                             if paired >= 24:
                                 break
                             paired += 1
+                            if (left.dataset, left.series_id, left.capture_id) == (
+                                    right.dataset, right.series_id, right.capture_id):
+                                continue
                             from src.axiom.semantic_qualification import qualify_relationship
                             qualification = qualify_relationship(left, right, claim, catalogue=self.catalogue)
                             candidate_id = "candidate:" + digest((claim["id"], left.series_id, left.capture_id,
                                                                    right.series_id, right.capture_id))
                             obligations = json.loads(claim["obligations"])
                             gaps = tuple(item.get("name", "") for item in obligations
-                                         if item.get("status") in {"missing", "contradicted"})
+                                         if item.get("status") != "satisfied")
                             output.append(RelationshipCandidate(
-                                candidate_id, claim["id"], claim["relation"], left, right,
+                                candidate_id, claim["id"], claim["run_id"], self.projection_id,
+                                claim["relation"], left, right,
                                 qualification, tuple(json.loads(claim["alternatives"])), gaps,
                                 claim["current_status"],
                             ))

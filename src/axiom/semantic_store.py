@@ -273,15 +273,21 @@ def get_claim(claim_id, path=STORE):
     return dict(row) if row else None
 
 
-def list_claims(projection_id=None, *, statuses=None, path=STORE):
+def list_claims(projection_id=None, *, run_id=None, statuses=None, path=STORE):
     with reader(path) as db:
-        query = ("SELECT c.*, COALESCE((SELECT e.status FROM claim_status_event e "
+        query = ("SELECT c.*,r.projection_id AS originating_projection_id, "
+                 "COALESCE((SELECT e.status FROM claim_status_event e "
                  "WHERE e.claim_id=c.id ORDER BY e.sequence DESC LIMIT 1),c.status) AS current_status "
+                 ",COALESCE((SELECT e.reason FROM claim_status_event e "
+                 "WHERE e.claim_id=c.id ORDER BY e.sequence DESC LIMIT 1),'') AS current_reason "
                  "FROM claim c JOIN semantic_run r ON r.id=c.run_id WHERE 1=1")
         values = []
         if projection_id is not None:
             query += " AND r.projection_id=?"
             values.append(projection_id)
+        if run_id is not None:
+            query += " AND c.run_id=?"
+            values.append(run_id)
         if statuses:
             placeholders = ",".join("?" for _ in statuses)
             query += (" AND COALESCE((SELECT e.status FROM claim_status_event e "

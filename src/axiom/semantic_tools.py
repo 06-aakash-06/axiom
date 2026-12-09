@@ -21,6 +21,8 @@ class SemanticTools:
         self.max_tool_calls = max_tool_calls
         self.calls = 0
         self.seen_evidence = set()
+        self._forward = {"term": {}, "evidence": {}, "binding": {}, "claim": {}, "concept": {}}
+        self._reverse = {"term": {}, "evidence": {}, "binding": {}, "claim": {}, "concept": {}}
 
     def execute(self, action, arguments, *, annotations=None):
         if self.calls >= self.max_tool_calls:
@@ -37,16 +39,120 @@ class SemanticTools:
         }.get(action)
         if method is None:
             result = {"error": "unknown_action"}
+            resolved_arguments = arguments
         else:
             try:
-                result = method(**arguments)
+                resolved_arguments = self._resolve_action(action, arguments)
+                if action == "propose" and "subject" in resolved_arguments:
+                    result = self.propose_compact(**resolved_arguments)
+                else:
+                    result = method(**resolved_arguments)
             except (QueryError, ValueError, KeyError, TypeError) as error:
                 result = {"error": type(error).__name__, "detail": str(error)[:240]}
+                resolved_arguments = arguments
+        model_result = self.model_view(result)
         append_event(self.run_id, "tool", {
-            "action": action, "arguments": arguments,
-            "model_annotations": annotations or {}, "result": result,
+            "action": action, "arguments": arguments, "resolved_arguments": resolved_arguments,
+            "model_annotations": annotations or {}, "result": result, "model_result": model_result,
         }, self.path)
         return result
+
+    def _handle(self, kind, value):
+        forward, reverse = self._forward[kind], self._reverse[kind]
+        if value not in forward:
+            prefix = {"term": "T", "evidence": "E", "binding": "B",
+                      "claim": "K", "concept": "N"}[kind]
+            handle = f"{prefix}{len(forward)}"
+            forward[value] = handle
+            reverse[handle] = value
+        return forward[value]
+
+    def _bind_handle(self, kind, handle, value):
+        existing_id = self._reverse[kind].get(handle)
+        existing_handle = self._forward[kind].get(value)
+        if (existing_id is not None and existing_id != value) or (
+                existing_handle is not None and existing_handle != handle):
+            raise QueryError("A run-scoped handle was reused for a different identity.")
+        self._forward[kind][value] = handle
+        self._reverse[kind][handle] = value
+        return handle
+
+    def resolve_term_handle(self, handle):
+        if handle not in self._reverse["term"]:
+            raise QueryError("Unknown run-scoped source term handle.")
+        return self._reverse["term"][handle]
+
+    def claim_handle(self, claim_id):
+        return self._handle("claim", claim_id)
+
+    def _resolve_action(self, action, arguments):
+        resolved = dict(arguments)
+        if action in {"inspect_term", "find_counterexample", "list_bindings"}:
+            if "term_handle" in resolved:
+                resolved["term_id"] = self.resolve_term_handle(resolved.pop("term_handle"))
+        elif action == "inspect_series" and "binding_handle" in resolved:
+            key = self._reverse["binding"].get(resolved.pop("binding_handle"))
+            if key is None:
+                raise QueryError("Unknown run-scoped native binding handle.")
+            resolved.update({"dataset": key[0], "series_id": key[1], "capture_id": key[2]})
+        return resolved
+
+    def model_view(self, value):
+        """Replace long administrative identities with compact run-scoped handles."""
+        if isinstance(value, (tuple, list)):
+            return [self.model_view(item) for item in value]
+        if not isinstance(value, dict):
+            return value
+        if {"id", "digest", "authority", "locator", "capture_id", "content"} <= value.keys():
+            return {
+                "evidence_handle": self._handle("evidence", value["id"]),
+                "dataset": value["dataset"], "authority": value["authority"],
+                "locator": value["locator"], "content": self.model_view(value["content"]),
+            }
+        binding_handle = None
+        if all(isinstance(value.get(key), str) for key in ("dataset", "series_id", "capture_id")):
+            binding_handle = self._handle("binding", (
+                value["dataset"], value["series_id"], value["capture_id"],
+            ))
+        output = {}
+        if binding_handle:
+            output["binding_handle"] = binding_handle
+        skip = {"digest", "descriptor_digest", "selector", "run_id", "projection_id"}
+        if binding_handle:
+            skip |= {"series_id", "capture_id"}
+        for key, item in value.items():
+            if key in skip:
+                continue
+            if key == "term_id" and isinstance(item, str):
+                output["term_handle"] = self._handle("term", item)
+            elif key == "parent_id" and isinstance(item, str):
+                output["parent_handle"] = self._handle("term", item)
+            elif key in {"subject_id", "object_id"} and isinstance(item, str):
+                kind = "concept" if item.startswith("concept:") else "term"
+                output["subject" if key == "subject_id" else "object"] = self._handle(kind, item)
+            elif key == "evidence_id" and isinstance(item, str):
+                output["evidence_handle"] = self._handle("evidence", item)
+            elif key == "evidence_ids":
+                output["evidence_handles"] = [self._handle("evidence", ref) for ref in item]
+            elif key == "claim_id" and isinstance(item, str):
+                output["claim_handle"] = self._handle("claim", item)
+            elif key == "id" and isinstance(item, str) and item.startswith("claim:"):
+                output["claim_handle"] = self._handle("claim", item)
+            elif key == "id" and isinstance(item, str) and item.startswith("concept:"):
+                output["concept_handle"] = self._handle("concept", item)
+            elif key == "id" and isinstance(item, str) and item.startswith("term:"):
+                output["term_handle"] = self._handle("term", item)
+            elif key == "id" and isinstance(item, str) and item.startswith("evidence:"):
+                output["evidence_handle"] = self._handle("evidence", item)
+            elif key in {"run_id", "projection_id"}:
+                continue
+            elif key == "evidence_ids":
+                continue
+            elif key == "source_term_ids":
+                output["source_terms"] = [self._handle("term", term_id) for term_id in item]
+            else:
+                output[key] = self.model_view(item)
+        return output
 
     def search_terms(self, query, dataset=None, limit=12, offset=0):
         if (not isinstance(query, str) or not isinstance(limit, int) or not 1 <= limit <= 12
@@ -237,7 +343,9 @@ class SemanticTools:
             if not set(refs) <= self.seen_evidence or not set(refs) <= evidence_set:
                 state = "missing"
                 refs = ()
-            if state == "satisfied" and not refs:
+            if state == "satisfied":
+                state = "model_asserted"
+            if state == "model_asserted" and not refs:
                 state = "missing"
             note = str(item.get("note", ""))[:500]
             by_name[name] = Obligation(name, state, refs, note)
@@ -267,6 +375,111 @@ class SemanticTools:
 
     def finish(self, summary=""):
         return {"finished": True, "summary": str(summary)[:500]}
+
+    def propose_compact(self, subject, relation, object, interpretation, evidence_handles,
+                        supported_obligations, distinctions, alternatives, missing_evidence,
+                        concepts, predecessor=None):
+        """Compile compact model judgments into the full run-scoped claim contract."""
+        if relation not in RELATIONS:
+            raise QueryError("Unsupported semantic relation.")
+        if (not isinstance(subject, str) or not isinstance(object, str)
+                or not all(value.startswith(("T", "N")) for value in (subject, object))):
+            raise QueryError("Claim endpoints must use term or draft-concept handles, never evidence handles.")
+        if relation == "denotes" and not (subject.startswith("T") and object.startswith("N")):
+            raise QueryError("Denotation requires a source-term subject and explicit concept object.")
+        if relation == "potentially_influences" and not (
+                subject.startswith("N") and object.startswith("N")):
+            raise QueryError("Influence hypotheses require two explicit concepts.")
+        if not all(isinstance(value, list) for value in (
+                evidence_handles, supported_obligations, distinctions, alternatives,
+                missing_evidence, concepts)):
+            raise QueryError("Compact proposal fields must use the typed array contract.")
+        concept_aliases = {}
+        full_concepts = []
+        for index, item in enumerate(concepts):
+            if set(item) != {"concept_handle", "label", "definition", "source_terms"}:
+                raise QueryError("A draft concept has an incomplete compact definition.")
+            alias = f"N{index}"
+            if item["concept_handle"] != alias or alias in concept_aliases:
+                raise QueryError("Draft concepts must use unique N0/N1 handles in order.")
+            source_ids = tuple(sorted({self.resolve_term_handle(value)
+                                       for value in item["source_terms"]}))
+            concept_aliases[alias] = (index, item)
+            full_concepts.append({"label": item["label"], "definition": item["definition"],
+                                  "source_term_ids": source_ids})
+
+        def endpoint(value):
+            if value in concept_aliases:
+                return f"new:{concept_aliases[value][0]}"
+            if value in self._reverse["concept"]:
+                return self._reverse["concept"][value]
+            return self.resolve_term_handle(value)
+
+        evidence_ids = tuple(sorted({self._resolve_evidence_handle(value)
+                                     for value in evidence_handles}))
+        support_by_name = {}
+        for item in supported_obligations:
+            if set(item) != {"name", "evidence_handles"}:
+                raise QueryError("Supported obligation entries require a name and evidence handles.")
+            name = item["name"]
+            if name not in REQUIRED_OBLIGATIONS[relation] or name in support_by_name:
+                raise QueryError("Supported obligation name is unknown or duplicated for this relation.")
+            refs = tuple(sorted({self._resolve_evidence_handle(value)
+                                 for value in item["evidence_handles"]}))
+            support_by_name[name] = refs
+        missing_notes = tuple(str(item).strip() for item in missing_evidence if str(item).strip())
+        obligation_rows = []
+        for name in REQUIRED_OBLIGATIONS[relation]:
+            references = support_by_name.get(name, ())
+            if references:
+                obligation_rows.append({
+                    "name": name, "status": "satisfied", "evidence_ids": references,
+                    "note": "Model-selected evidence support; semantic sufficiency is unverified.",
+                })
+            else:
+                note = "Model did not provide evidence support."
+                if missing_notes:
+                    note += " Missing evidence reported: " + "; ".join(missing_notes)
+                obligation_rows.append({
+                    "name": name, "status": "missing", "evidence_ids": (), "note": note[:500],
+                })
+        rationale = interpretation.strip()
+        if distinctions:
+            rationale += "\nDistinctions: " + "; ".join(str(item) for item in distinctions)
+        if missing_notes:
+            rationale += "\nMissing evidence: " + "; ".join(missing_notes)
+        if len(rationale) > 1200:
+            raise QueryError("The compiled interpretation exceeds the claim rationale bound.")
+
+        previous_id = None
+        if predecessor:
+            previous_id = self._reverse["claim"].get(predecessor)
+            if previous_id is None:
+                raise QueryError("Unknown run-scoped predecessor claim handle.")
+        result = self.propose(
+            subject_id=endpoint(subject), relation=relation, object_id=endpoint(object),
+            rationale=rationale, obligations=obligation_rows, concepts=full_concepts,
+            alternatives=alternatives, evidence_ids=evidence_ids, predecessor=previous_id,
+        )
+        from src.axiom.semantic_contracts import stable_id
+        for alias, (index, item) in concept_aliases.items():
+            source_ids = full_concepts[index]["source_term_ids"]
+            concept_id = stable_id("concept", self.run_id, item["label"].casefold(),
+                                  item["definition"].casefold(), source_ids)
+            self._bind_handle("concept", alias, concept_id)
+        return result
+
+    def _resolve_evidence_handle(self, handle):
+        try:
+            evidence_id = self._reverse["evidence"][handle]
+        except KeyError as error:
+            raise QueryError("Unknown run-scoped evidence handle.") from error
+        if evidence_id not in self.seen_evidence:
+            raise QueryError("Evidence was not exposed by this run's tools.")
+        return evidence_id
+
+    def _resolve_term_handle(self, handle):
+        return self.resolve_term_handle(handle)
 
     def _require_term(self, term_id):
         term = lookup_term(self.projection_id, term_id, self.path)
