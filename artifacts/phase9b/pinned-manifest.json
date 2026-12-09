@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "captures": [
+    {
+      "dataset": "kerala_market",
+      "path": "research/phase9a/samples/kerala_des_market_intelligence_85.csv",
+      "url": "https://ecostat.kerala.gov.in/dataset-download/85",
+      "retrieved_at": "2026-12-09",
+      "sha256": "32e6b013ae435ad974be9f603603c24845d4863f5d4ebdcbfc464380e880ed6e",
+      "bytes": 2287465,
+      "version": "207fd484b7c2ceeff7800b8c8a11b3b6"
+    },
+    {
+      "dataset": "kerala_des",
+      "path": "research/phase9a/samples/kerala_des_monthly_essential_prices_2026-12-09.csv",
+      "url": "https://ecostat.kerala.gov.in/dataset-download/86",
+      "retrieved_at": "2026-12-09T15:47:47.506209+00:00",
+      "sha256": "7ebd9f1c214ed304a2e7981bb3b2afb5851c5db856ebea0239f59aa2017e4104",
+      "bytes": 166416,
+      "version": "unknown"
+    },
+    {
+      "dataset": "kerala_agriculture",
+      "path": "research/phase9a/samples/kerala_agricultural_statistics_2024-25.pdf",
+      "url": "https://ecostat.kerala.gov.in/storage/publications/1949.pdf",
+      "retrieved_at": "2026-12-09T16:05:58.541711+00:00",
+      "sha256": "158b659927b8b1b49ff28e59594ad7f8e49b752574cfc83e6bb9ec64581283fd",
+      "bytes": 44376831,
+      "version": "2024-25"
+    },
+    {
+      "dataset": "wpi",
+      "path": "research/phase9a/samples/wpi_brinjal_2025_26.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1101020104&limit=100&page=1",
+      "retrieved_at": "2026-12-09T15:48:33.984002+00:00",
+      "sha256": "df7b295b9581949583a9dfa6fd0208d52e7d12bf8a487343a34c4f554d2c578f",
+      "bytes": 4799,
+      "version": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "path": "research/phase9a/samples/wpi_coconut_oil_2025_26.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1301040010&limit=100&page=1",
+      "retrieved_at": "2026-12-09T15:48:35.922886+00:00",
+      "sha256": "4346a7918e73489e31768920b14f7cfb45b2f0f8f750b4f078c16418b496b47b",
+      "bytes": 5814,
+      "version": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "path": "research/phase9a/samples/wpi_crude_petroleum_2025_26.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1204010001&limit=100&page=1",
+      "retrieved_at": "2026-12-09T15:48:36.721602+00:00",
+      "sha256": "2490d3ddb911a15ebda467c2e10f53338420c67b18af5712105fb4f011849159",
+      "bytes": 4678,
+      "version": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "path": "research/phase9a/samples/wpi_milk_2025_26.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1101030001&limit=100&page=1",
+      "retrieved_at": "2026-12-09T15:48:34.627391+00:00",
+      "sha256": "0cf5a91ca492df240f20bc1dbcafd1fc134352fda8a42d3766b1bacf5e6ca7fa",
+      "bytes": 4230,
+      "version": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "path": "research/phase9a/samples/wpi_onion_2025_26.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1101020103&limit=100&page=1",
+      "retrieved_at": "2026-12-09T15:48:33.300920+00:00",
+      "sha256": "63ec90a091b3c1752efde5b139b479cbc4f17126f426557b9c136d94bdd290ea",
+      "bytes": 4752,
+      "version": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "path": "research/phase9a/samples/wpi_potato_2025_26.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1101020101&limit=100&page=1",
+      "retrieved_at": "2026-12-09T15:48:31.968235+00:00",
+      "sha256": "5371e1e8e87b6b7e0ff973a3d23ec4ee5fa7693e9c109536578760564adbeb8c",
+      "bytes": 4760,
+      "version": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "path": "research/phase9a/samples/wpi_rice_other_than_basmati_2025_26.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1301060004&limit=100&page=1",
+      "retrieved_at": "2026-12-09T15:48:35.256639+00:00",
+      "sha256": "bb794750f760c58b0593af676f787330dde47a15320968e50abc8d430795fda0",
+      "bytes": 5792,
+      "version": "unknown"
+    },
+    {
+      "dataset": "wpi",
+      "path": "research/phase9a/samples/wpi_tomato_2025_26.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&item_code=1101020102&limit=100&page=1",
+      "retrieved_at": "2026-12-09T15:48:32.632912+00:00",
+      "sha256": "954ce6bdff3f97fbd46ebb0cb04b5917318be29512461aa3011246a524da1fbf",
+      "bytes": 4769,
+      "version": "unknown"
+    },
+    {
+      "dataset": "wpi_catalogue",
+      "path": "research/phase6a/samples/mospi_wpi_filters_2022_23.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiData?base_year=2022-23",
+      "retrieved_at": "2026-12-07T14:25:41.570777+00:00",
+      "sha256": "1c09e2bb2041d887be607d6941ace9309ecc183153470360d2a6f16b747e838f",
+      "bytes": 198612
+    }
+  ]
+}

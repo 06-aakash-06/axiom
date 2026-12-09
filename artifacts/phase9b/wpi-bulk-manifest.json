@@ -1,0 +1,1021 @@
+{
+  "schema": 1,
+  "captures": [
+    {
+      "dataset": "wpi_catalogue",
+      "path": "wpi-catalogue.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiData?base_year=2022-23",
+      "retrieved_at": "2026-12-09T18:10:19.966234+00:00",
+      "sha256": "1c09e2bb2041d887be607d6941ace9309ecc183153470360d2a6f16b747e838f",
+      "bytes": 198612
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-1.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=1",
+      "retrieved_at": "2026-12-09T18:10:21.172377+00:00",
+      "sha256": "523a1320f258b8b064ea60c78a0426d792cb188f193aa91c756369453931ddef",
+      "bytes": 41789
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-2.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=2",
+      "retrieved_at": "2026-12-09T18:10:21.797570+00:00",
+      "sha256": "165c53007c1f8561796fd75791f2a4b8a8cc63c0bdb30c641d13b2f81df84b8b",
+      "bytes": 53244
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-3.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=3",
+      "retrieved_at": "2026-12-09T18:10:22.595836+00:00",
+      "sha256": "bea555a29e7d709f4a8045ace1724fda636119ff65f9aa903ec8867257138298",
+      "bytes": 62552
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-4.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=4",
+      "retrieved_at": "2026-12-09T18:10:23.269716+00:00",
+      "sha256": "a825c2b61339f3c853e2e680e397b1ce6b093f19bac3e266732a18f1a033abb6",
+      "bytes": 56783
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-5.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=5",
+      "retrieved_at": "2026-12-09T18:10:23.903762+00:00",
+      "sha256": "b86bdb7cf5da7fab4736d5bff26b9b87f81b4b7981cc8e721d10ed35a0a3107f",
+      "bytes": 60831
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-6.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=6",
+      "retrieved_at": "2026-12-09T18:10:24.569087+00:00",
+      "sha256": "0e63f7d8f7275ce47a7c112b24f33e638ece4c092cd1474e00e08367936437fb",
+      "bytes": 51923
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-7.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=7",
+      "retrieved_at": "2026-12-09T18:10:25.181065+00:00",
+      "sha256": "614a36c900894021f0eecd56c1d8a67bc1a707df835acff72765268e15538b93",
+      "bytes": 44906
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-8.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=8",
+      "retrieved_at": "2026-12-09T18:10:25.947192+00:00",
+      "sha256": "c99dc4fe6797c6677ddde99d229179128b26f90170df367c5de48245c097e2b2",
+      "bytes": 55481
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-9.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=9",
+      "retrieved_at": "2026-12-09T18:10:26.582554+00:00",
+      "sha256": "009ff12bb619062e2478923be128cc553e3244f138dd1428558c87b222f20fd7",
+      "bytes": 62343
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-10.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=10",
+      "retrieved_at": "2026-12-09T18:10:27.256982+00:00",
+      "sha256": "3f30bd86151363c595d669a4671927c073ff24e7a74147d145d4f2fbe1ec1ca4",
+      "bytes": 59601
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-11.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=11",
+      "retrieved_at": "2026-12-09T18:10:27.991354+00:00",
+      "sha256": "25da99f12b658e3a023583cbe7460ab29b8c5e3bbd14638e0a4b653f4c8e794d",
+      "bytes": 60889
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-12.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=12",
+      "retrieved_at": "2026-12-09T18:10:28.560666+00:00",
+      "sha256": "2d32c72823088247464b6073abfa6c690a9d808790ddb36c994a3b9605b75da2",
+      "bytes": 45315
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-13.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=13",
+      "retrieved_at": "2026-12-09T18:10:29.168988+00:00",
+      "sha256": "4d107f042da226bf512da6a925532a032032c205ae09965b0b1e4480d69db891",
+      "bytes": 47776
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-14.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=14",
+      "retrieved_at": "2026-12-09T18:10:29.878235+00:00",
+      "sha256": "76639a28e9e98350cd8f30b6835457f54228e54ff1c02ab0c81356b4bb78b8ab",
+      "bytes": 57417
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-15.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=15",
+      "retrieved_at": "2026-12-09T18:10:30.501175+00:00",
+      "sha256": "95fb66b0d53ddb793f40b56ce3a8676bb9ae21aab6934182cebd1f3318e6534e",
+      "bytes": 60134
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-16.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=16",
+      "retrieved_at": "2026-12-09T18:10:31.299697+00:00",
+      "sha256": "6629edb63d957a50a01b1eaf45a8aaa4703e81351ca444081d270349da6b527e",
+      "bytes": 60144
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-17.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=17",
+      "retrieved_at": "2026-12-09T18:10:31.989122+00:00",
+      "sha256": "16fc5e61bbd3b6b677b7cb3a82a20253f2c3b0f05f0e6c014f332cd6668d8d7e",
+      "bytes": 58162
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-18.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=18",
+      "retrieved_at": "2026-12-09T18:10:32.709618+00:00",
+      "sha256": "b15cdc8c063376d669278def338e4e3660113f0dce8f6efbaceda9d51d89664d",
+      "bytes": 40780
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-19.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=19",
+      "retrieved_at": "2026-12-09T18:10:33.387954+00:00",
+      "sha256": "2761fed0ddb98faaea7c20eb42d917af6dd47d4bbd35c04d6ff641184efd7a06",
+      "bytes": 51897
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-20.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=20",
+      "retrieved_at": "2026-12-09T18:10:34.021673+00:00",
+      "sha256": "0768360827fcc05e78704c52fb755c2b8ef855cb7b7cfa452bc487c2863e5201",
+      "bytes": 62054
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-21.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=21",
+      "retrieved_at": "2026-12-09T18:10:34.808456+00:00",
+      "sha256": "d19e72f311c33060b1fe63f0dbb6bf9f82fda815fdfe444385fb5af75a3977c5",
+      "bytes": 56080
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-22.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=22",
+      "retrieved_at": "2026-12-09T18:10:35.543798+00:00",
+      "sha256": "ac95f86a3cc7638eb871f28faa349133cf318724da4d7a059c0becdeca9e9b27",
+      "bytes": 60443
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-23.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=23",
+      "retrieved_at": "2026-12-09T18:10:36.086288+00:00",
+      "sha256": "c59fd77bdd63c224091b5afe3820f8bfc215c745f7a5f12ede067e378fdceff3",
+      "bytes": 52293
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-24.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=24",
+      "retrieved_at": "2026-12-09T18:10:36.707908+00:00",
+      "sha256": "e8e617878c720a12018d65c94968133945f91ec969d9fe231768aff672f90b51",
+      "bytes": 43545
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-25.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=25",
+      "retrieved_at": "2026-12-09T18:10:37.304924+00:00",
+      "sha256": "f1297dbbd32a15ae390b3a07bd7358b2eb4c040b584fd128cd626b49d66506fe",
+      "bytes": 54155
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-26.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=26",
+      "retrieved_at": "2026-12-09T18:10:38.119317+00:00",
+      "sha256": "478dbaf10c6c4bf67b75dfc2ca4dcb6e5df573edd576d180b1837ce7ef5e062c",
+      "bytes": 61298
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-27.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=27",
+      "retrieved_at": "2026-12-09T18:10:38.743120+00:00",
+      "sha256": "f90c0e3dbd7ee7598ad0730393e4ab1ba796ec960a7f846670c693a4fda3273e",
+      "bytes": 58309
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-28.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=28",
+      "retrieved_at": "2026-12-09T18:10:39.428521+00:00",
+      "sha256": "138861195fcf59832d76c74fe9af209646ba16ab5b230e92d9bc021bcdc4946a",
+      "bytes": 60132
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-29.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=29",
+      "retrieved_at": "2026-12-09T18:10:40.162661+00:00",
+      "sha256": "e5630f4cb40d1719d85297e36aae51dbfbafd86b16fb79fadc211ffb5006d03d",
+      "bytes": 45314
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-30.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=30",
+      "retrieved_at": "2026-12-09T18:10:40.800120+00:00",
+      "sha256": "d85a5df39f2268ce73c2808d26cb8355eebfe52203ed8ca602a1c1fdf780ddd4",
+      "bytes": 46572
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-31.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=31",
+      "retrieved_at": "2026-12-09T18:10:41.375156+00:00",
+      "sha256": "aaab71f2c9f9e89ec9dfa85a2fc5fcd4139e826dba241cad2909afe8402627ae",
+      "bytes": 56760
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-32.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=32",
+      "retrieved_at": "2026-12-09T18:10:42.252279+00:00",
+      "sha256": "8874d8f6bef160424e027d1826e45118023a657751f9cee082dfae8d3fe1c0ab",
+      "bytes": 59536
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-33.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=33",
+      "retrieved_at": "2026-12-09T18:10:43.000814+00:00",
+      "sha256": "851a95ccce45568874d61183aa118ac92033a195f4925820e69aadb8a4f10a27",
+      "bytes": 59116
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-34.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=34",
+      "retrieved_at": "2026-12-09T18:10:43.803852+00:00",
+      "sha256": "e1b85ab445e65d75b411f4c99e94b709574f488642018e4efe2811962254c7c6",
+      "bytes": 58101
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-35.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=35",
+      "retrieved_at": "2026-12-09T18:10:44.452233+00:00",
+      "sha256": "96e0aa9a0db247e310a12563fdcec3ec5856141f69444c5dbf152099e8e6f669",
+      "bytes": 41663
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-36.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=36",
+      "retrieved_at": "2026-12-09T18:10:45.028727+00:00",
+      "sha256": "9b9f350c19edbf323c86b3d70e7ed6c7571c7ce2d5bb112f9574624ff1be2f30",
+      "bytes": 51000
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-37.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=37",
+      "retrieved_at": "2026-12-09T18:10:45.873864+00:00",
+      "sha256": "c054cb92d6bf8105578fed67d01687c69db6be54dbf27fe5c52d27fa07fa80dd",
+      "bytes": 61684
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-38.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=38",
+      "retrieved_at": "2026-12-09T18:10:46.517250+00:00",
+      "sha256": "5ddda1e8326be2981ff822415ddcd61349b0aad5afc50b18766236b6d5f92b02",
+      "bytes": 56469
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-39.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=39",
+      "retrieved_at": "2026-12-09T18:10:47.184793+00:00",
+      "sha256": "f528ba377c8f6d416f8daddab056f751d0f10bc1fda6750b5385e33bd03232a5",
+      "bytes": 60927
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-40.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=40",
+      "retrieved_at": "2026-12-09T18:10:47.820441+00:00",
+      "sha256": "f2d0de93d435acaed9d4a64ec280efc8e1422eb0d6836a647fa945ad90117b80",
+      "bytes": 53453
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-41.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=41",
+      "retrieved_at": "2026-12-09T18:10:48.570126+00:00",
+      "sha256": "b634c71324e824f6872eca7c1c5ecc156777c527ee914af372fdf3e6be7b906f",
+      "bytes": 43288
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-42.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=42",
+      "retrieved_at": "2026-12-09T18:10:49.178516+00:00",
+      "sha256": "959105ca6452ff01f94b7c8e78eb82fb27b419c8bb5bb42eda3fedb05b326468",
+      "bytes": 54145
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-43.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=43",
+      "retrieved_at": "2026-12-09T18:10:50.064863+00:00",
+      "sha256": "9fae6e05e1eb1bbbefc4c41c0e8c8b4597d57554b180419d5a08683a28897ec1",
+      "bytes": 61226
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-44.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=44",
+      "retrieved_at": "2026-12-09T18:10:50.755860+00:00",
+      "sha256": "a304562dc9ac3da525b87f48be5b21f21bf4d7b4edbb591d63540cdea1394cc2",
+      "bytes": 58056
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-45.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=45",
+      "retrieved_at": "2026-12-09T18:10:51.634310+00:00",
+      "sha256": "275a60ff76c507362b4c0d8daed248eddb36f300933c048ad90195857d1b9e78",
+      "bytes": 60534
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-46.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=46",
+      "retrieved_at": "2026-12-09T18:10:52.375395+00:00",
+      "sha256": "2211038fc170ba8f44b7a79647a15f73109e5a4aafe9aee7167d7d5fe14a9813",
+      "bytes": 47073
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-47.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=47",
+      "retrieved_at": "2026-12-09T18:10:53.033054+00:00",
+      "sha256": "0d50c965c855f3171a152940a31e11586270c9d5b0a0c40211dbb2154d43fc0a",
+      "bytes": 47015
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-48.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=48",
+      "retrieved_at": "2026-12-09T18:10:53.938711+00:00",
+      "sha256": "54a7ce545f0a03872c75f43a9c0846928f19e20117b182776f64935ae55e687a",
+      "bytes": 57049
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-49.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=49",
+      "retrieved_at": "2026-12-09T18:10:54.727020+00:00",
+      "sha256": "3b8c266fc7d037f119f78e575d978d4d3a76bd269ca3b15cfdbcf012fa1aa575",
+      "bytes": 61019
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-50.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=50",
+      "retrieved_at": "2026-12-09T18:10:55.438099+00:00",
+      "sha256": "7b7ff198c9305d8fd3ddbf49ca12650692f2fd922405651121d9e73a08ad4d57",
+      "bytes": 59927
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-51.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=51",
+      "retrieved_at": "2026-12-09T18:10:56.100873+00:00",
+      "sha256": "f44733450d8bbebae59f121a42ebd7e4cec25945dce4938766d8619b24a6fbd2",
+      "bytes": 59402
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-52.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=52",
+      "retrieved_at": "2026-12-09T18:10:56.708098+00:00",
+      "sha256": "fca4bfc8d68485905d29a4f8885bc4612c0f7fc662553d74c4fa7d91201273a9",
+      "bytes": 42767
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-53.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=53",
+      "retrieved_at": "2026-12-09T18:10:57.588039+00:00",
+      "sha256": "9e07dfc553f08fb9f532e182b1e9eba75227395e0206f4023e901621bf11b594",
+      "bytes": 50437
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-54.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=54",
+      "retrieved_at": "2026-12-09T18:10:58.298046+00:00",
+      "sha256": "b11894fceb955ecf592f7980312ea5cebd52ab6ed094469f79a1fecd0d84bfa0",
+      "bytes": 61159
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-55.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=55",
+      "retrieved_at": "2026-12-09T18:10:59.640262+00:00",
+      "sha256": "0a875cc18c49a0a6131b33ac04790eab32523f0d3a2035270bd95e0df761f03c",
+      "bytes": 57216
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-56.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=56",
+      "retrieved_at": "2026-12-09T18:11:01.323457+00:00",
+      "sha256": "95fe883af54ae7ce131c45cd584f683dd71ec5e4d6c8667befe5e8d31686742c",
+      "bytes": 61508
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-57.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=57",
+      "retrieved_at": "2026-12-09T18:11:02.258839+00:00",
+      "sha256": "b66842b808e444e29a223ddaeb50cc8e411793f394857b5f20148b0172342be5",
+      "bytes": 54880
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-58.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=58",
+      "retrieved_at": "2026-12-09T18:11:03.173166+00:00",
+      "sha256": "1ed49cbe9b7f68f4af38e76723908a92420321c6e8c4263c291828782e5634ef",
+      "bytes": 43530
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-59.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=59",
+      "retrieved_at": "2026-12-09T18:11:03.924003+00:00",
+      "sha256": "0c6e127d4571a833fcfcf198c40fe59682e6656013d094050482161fd091d899",
+      "bytes": 54543
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-60.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=60",
+      "retrieved_at": "2026-12-09T18:11:05.629527+00:00",
+      "sha256": "7ca9920711694eedce39be8aa4c7e9504f3e332e60285d1bb4c56a0c3638aea2",
+      "bytes": 61732
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-61.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=61",
+      "retrieved_at": "2026-12-09T18:11:06.494429+00:00",
+      "sha256": "bd402570c6cbe8c4cb4c94074808f54e9b446d92bd2301b07d2982f1e76423ef",
+      "bytes": 58239
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-62.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=62",
+      "retrieved_at": "2026-12-09T18:11:07.200846+00:00",
+      "sha256": "03b0f787dfa509096ebe041f74d4e4b891025c43186528134bf2bae8f02cedee",
+      "bytes": 60935
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-63.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=63",
+      "retrieved_at": "2026-12-09T18:11:08.182182+00:00",
+      "sha256": "fa23d1be89a4952c27c7a36a7e815df964bcd5f33a280929f0f1e2cf9981b2c1",
+      "bytes": 48730
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-64.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=64",
+      "retrieved_at": "2026-12-09T18:11:08.931572+00:00",
+      "sha256": "195d43d65993d5263e8a8e1c626dcb022cc7ac3856f6fb10d679d530d1654b13",
+      "bytes": 46324
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-65.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=65",
+      "retrieved_at": "2026-12-09T18:11:09.695853+00:00",
+      "sha256": "d41f02d30df52e363b9916eb1d113713ea82f6c51d88da5eaa89674e610d3031",
+      "bytes": 56250
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-66.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=66",
+      "retrieved_at": "2026-12-09T18:11:10.504094+00:00",
+      "sha256": "7cc07a0bc3d2db0bdf04c4f729da4109aac3bb8acdb743006fa23691864bec9f",
+      "bytes": 61679
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-67.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=67",
+      "retrieved_at": "2026-12-09T18:11:11.843074+00:00",
+      "sha256": "47948e51991764f453a567f86bbc01bdeebe5ee9107bce275f62be2e85310bc4",
+      "bytes": 59981
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-68.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=68",
+      "retrieved_at": "2026-12-09T18:11:12.846818+00:00",
+      "sha256": "f16a1256f700fdacb09474d4fed2c49e1bac2f211ec83db127d462eb494fa01a",
+      "bytes": 59643
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-69.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=69",
+      "retrieved_at": "2026-12-09T18:11:13.606533+00:00",
+      "sha256": "f0425b0734b817569b3c0a9728959c92db5d92019e399553cfbe71ffd32ec9bd",
+      "bytes": 43350
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-70.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=70",
+      "retrieved_at": "2026-12-09T18:11:14.411071+00:00",
+      "sha256": "4125c31292f1b6f3b77cc94ffb0bc323762f118be4a72960ce3b9a422625570b",
+      "bytes": 49612
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-71.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=71",
+      "retrieved_at": "2026-12-09T18:11:15.218095+00:00",
+      "sha256": "44384b9483f2d04ee595efab67badf0a098b87f657d509d8b89d7cb50f9dd9e2",
+      "bytes": 60117
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-72.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=72",
+      "retrieved_at": "2026-12-09T18:11:16.098012+00:00",
+      "sha256": "f6e56159c1cddb20580af1b721132273b1d5f2418c962231251ee1a4ad59bd73",
+      "bytes": 58344
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-73.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=73",
+      "retrieved_at": "2026-12-09T18:11:17.039858+00:00",
+      "sha256": "9bd658db1bacbfcda2f0b454cd7aa9843fe12f6ca493f645a80c8136df4742e4",
+      "bytes": 61145
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-74.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=74",
+      "retrieved_at": "2026-12-09T18:11:17.841977+00:00",
+      "sha256": "1fb9acad77091790d80de20fc4dd9df691920a49e6e2cba61989938acbc4b763",
+      "bytes": 55738
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-75.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=75",
+      "retrieved_at": "2026-12-09T18:11:18.560702+00:00",
+      "sha256": "411fcf8f5d3b9fb6db6d018f02482140745b2483d7ed99bdbef70cbdd9cbefff",
+      "bytes": 43236
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-76.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=76",
+      "retrieved_at": "2026-12-09T18:11:19.220783+00:00",
+      "sha256": "40aace5275a347b3a033a9224f668bc118f6d15a817a54904ea1994a0d034a2a",
+      "bytes": 54723
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-77.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=77",
+      "retrieved_at": "2026-12-09T18:11:20.086720+00:00",
+      "sha256": "16673753af257e954defc8a7dd309b060d78da7700cd76ef4db8e08de9f9095f",
+      "bytes": 61900
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-78.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=78",
+      "retrieved_at": "2026-12-09T18:11:20.996847+00:00",
+      "sha256": "1268f0f2e291d62c90b7e4f60ffca83102cc9a2aadb0f357eab20f2238e58846",
+      "bytes": 57926
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-79.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=79",
+      "retrieved_at": "2026-12-09T18:11:21.989521+00:00",
+      "sha256": "34449aa4e48a27258d9a85e340c17673617bcb06e4465e8b368e8606ddb7f58d",
+      "bytes": 61070
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-80.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=80",
+      "retrieved_at": "2026-12-09T18:11:22.800749+00:00",
+      "sha256": "b659d583672ef83c3467266e59c97a68d3d57f9d4e0d74045e128bb75c214e50",
+      "bytes": 49872
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-81.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=81",
+      "retrieved_at": "2026-12-09T18:11:23.563691+00:00",
+      "sha256": "dc1225a5604e2d6067dc96e23dcb847460d2f66790ba0a62ce97541b17cea675",
+      "bytes": 45352
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-82.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=82",
+      "retrieved_at": "2026-12-09T18:11:24.372858+00:00",
+      "sha256": "c4352c1f2fea13e4a290274b68ef95ac109ea336d5406a787f2ecc028e29b300",
+      "bytes": 55427
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-83.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=83",
+      "retrieved_at": "2026-12-09T18:11:25.134641+00:00",
+      "sha256": "c9016473a7103462378b094c9fe321b20cd4501fb955f7f614b64e9ceffb3f4f",
+      "bytes": 61401
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-84.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=84",
+      "retrieved_at": "2026-12-09T18:11:26.064349+00:00",
+      "sha256": "92a49b5a023a3a0ef5ac6380876c257bc5392f6e4ba8ad0324880ddab6e075a9",
+      "bytes": 59680
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-85.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=85",
+      "retrieved_at": "2026-12-09T18:11:26.993052+00:00",
+      "sha256": "5f1b7e443d9e020cda8856b633109bd04e36a633171c2cc20d9226db68a18810",
+      "bytes": 59537
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-86.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=86",
+      "retrieved_at": "2026-12-09T18:11:27.628518+00:00",
+      "sha256": "7844601578d5bd448092a5c78c3786b28331db60c0444e8be663959f43c484d8",
+      "bytes": 43324
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-87.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=87",
+      "retrieved_at": "2026-12-09T18:11:28.521330+00:00",
+      "sha256": "c85453c3fe1361c418fbc2f582da19fbdc785cb3e986b20c563581b2b971c912",
+      "bytes": 48433
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-88.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=88",
+      "retrieved_at": "2026-12-09T18:11:29.330676+00:00",
+      "sha256": "0adfff9b3afcdec92a734314fe6ab36692b0fc16fa6046ce844366718c3b2648",
+      "bytes": 58367
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-89.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=89",
+      "retrieved_at": "2026-12-09T18:11:30.137016+00:00",
+      "sha256": "d8f19452dcc77199f2d622b3810474430226793c3f5e8715e19bedeeca304a04",
+      "bytes": 58577
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-90.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=90",
+      "retrieved_at": "2026-12-09T18:11:30.903954+00:00",
+      "sha256": "0e944b0e0ef77f7b4c4cb4ea6bd4f848458c0594b5a53f54e8a942f27912acd3",
+      "bytes": 60424
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-91.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=91",
+      "retrieved_at": "2026-12-09T18:11:31.705243+00:00",
+      "sha256": "1b35eff7456bff1d10a4056aaae074dce3c3bba662116cc6c5c6d92112b83cdf",
+      "bytes": 55953
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-92.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=92",
+      "retrieved_at": "2026-12-09T18:11:32.342563+00:00",
+      "sha256": "65c0c1689c219228d87078ee985d75d8fbfbba4e5c5d8ccda5197654f0e202c5",
+      "bytes": 41687
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-93.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=93",
+      "retrieved_at": "2026-12-09T18:11:33.361611+00:00",
+      "sha256": "871220791de77d076b673cd710ce4b56923486530ea2787700e6b01258c02d9e",
+      "bytes": 53344
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-94.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=94",
+      "retrieved_at": "2026-12-09T18:11:34.426303+00:00",
+      "sha256": "87f63547ead682ca2a6dbab22d7c7035ceed56796d04528592f918b39d1adf03",
+      "bytes": 61224
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-95.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=95",
+      "retrieved_at": "2026-12-09T18:11:35.292386+00:00",
+      "sha256": "91bae62f92ab15d4efa40c9749de4e7f2f9ab0337e63a6bf9bb045cb9bff5bf6",
+      "bytes": 56353
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-96.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=96",
+      "retrieved_at": "2026-12-09T18:11:36.041773+00:00",
+      "sha256": "88be6172456bdd88af82d0763947672f7b83c4d87c92f43f2f0d55dbd3e112a9",
+      "bytes": 60263
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-97.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=97",
+      "retrieved_at": "2026-12-09T18:11:36.918031+00:00",
+      "sha256": "4c2777589c87c556788007775f0fcf5b69ab8398425e2aceccecf68e37a6a233",
+      "bytes": 50114
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-98.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=98",
+      "retrieved_at": "2026-12-09T18:11:37.919733+00:00",
+      "sha256": "d7ad48f2a4343a0e403d62944f286ce816880b7fab5f1347dd74c549db6bd71f",
+      "bytes": 44201
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-99.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=99",
+      "retrieved_at": "2026-12-09T18:11:38.823184+00:00",
+      "sha256": "502013031396ad5bc670f9c3e9c7ed0bf47d472cafad48516ebd0300849e6c62",
+      "bytes": 54302
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-100.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=100",
+      "retrieved_at": "2026-12-09T18:11:39.612967+00:00",
+      "sha256": "66a51ea7789178513f9152c27799ae0d23c77b6e49dc0707c45f71450481a73c",
+      "bytes": 61018
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-101.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=101",
+      "retrieved_at": "2026-12-09T18:11:40.438066+00:00",
+      "sha256": "b2f183a0e7436a5d3bebb72b0b5c1edaa2fe2553ad2be4736425a1708f7fe477",
+      "bytes": 59115
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-102.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=102",
+      "retrieved_at": "2026-12-09T18:11:41.263678+00:00",
+      "sha256": "eb153a1d3e06823689ba3c3d147fc50f213bd7c5c88bbb8b0665bb0c842e1db5",
+      "bytes": 59065
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-103.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=103",
+      "retrieved_at": "2026-12-09T18:11:42.219486+00:00",
+      "sha256": "c893671d131212e559e291dbed6e819ab040f6395f349b48d7f35c28f00b8749",
+      "bytes": 44037
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-104.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=104",
+      "retrieved_at": "2026-12-09T18:11:43.257238+00:00",
+      "sha256": "602e0b1873d713abb5e49e02e01224c03483d9e09295e897e7317f25548cbca4",
+      "bytes": 47844
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-105.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=105",
+      "retrieved_at": "2026-12-09T18:11:44.101981+00:00",
+      "sha256": "1c48dec7deed5cbb87502528ab442819ac72b9ae65da2ec5a83a3c8b527699c3",
+      "bytes": 57695
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-106.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=106",
+      "retrieved_at": "2026-12-09T18:11:44.956517+00:00",
+      "sha256": "4c0d3dd8c55a21ed21f5f7d9a1c44ee5a2c2385fcffeb7b3dfa8c528f4aafee3",
+      "bytes": 59502
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-107.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=107",
+      "retrieved_at": "2026-12-09T18:11:45.935518+00:00",
+      "sha256": "a980ad63d2b34d691fa9eacec15fb51f23f82fcfebd379e88db9c808f332b4ca",
+      "bytes": 60404
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-108.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=108",
+      "retrieved_at": "2026-12-09T18:11:46.882395+00:00",
+      "sha256": "a25a66e4d3b7ae1a2499dc950d4f8242a198eb9318d4f9da626b55ce36306f4d",
+      "bytes": 57277
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-109.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=109",
+      "retrieved_at": "2026-12-09T18:11:47.575201+00:00",
+      "sha256": "bfb41a61a45c030609f3bc9877018f87474e04de5d18a1d1778f3a8f3cc776f5",
+      "bytes": 41033
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-110.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=110",
+      "retrieved_at": "2026-12-09T18:11:48.573668+00:00",
+      "sha256": "2cb65f9ac4101a1d841f38b6724f5a9fa32efc3d6c57f57dc414f883536aaca6",
+      "bytes": 52552
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-111.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=111",
+      "retrieved_at": "2026-12-09T18:11:49.504804+00:00",
+      "sha256": "6680f061f27859691845f682ea01344b1eb4bc3b7fe8e79254f56c2e8b0434b0",
+      "bytes": 62189
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-112.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=112",
+      "retrieved_at": "2026-12-09T18:11:50.358104+00:00",
+      "sha256": "b8b7aa64ea579441050395e0d1ffdcb7ab9a2d6118b37720417fc0651e882fd3",
+      "bytes": 56296
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-113.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=113",
+      "retrieved_at": "2026-12-09T18:11:51.218376+00:00",
+      "sha256": "cd6853d2a971797cf05b34ce19d3da0e3dccddbbbe5a51c1369889780dcf6065",
+      "bytes": 60538
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-114.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=114",
+      "retrieved_at": "2026-12-09T18:11:52.247992+00:00",
+      "sha256": "66bde7ff940e040387b11f7d15de33b1666798c888b0c4d369e39c0b9b2dcec1",
+      "bytes": 51804
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-115.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=115",
+      "retrieved_at": "2026-12-09T18:11:53.163435+00:00",
+      "sha256": "7e4a9c5ce9be983068b2b3c24e43fa8ffa21e81be0e9614dafebdba3fed2dc65",
+      "bytes": 44551
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-116.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=116",
+      "retrieved_at": "2026-12-09T18:11:54.860611+00:00",
+      "sha256": "df45b38f34e05aaefc1d3aa7134994880a41760dd0a85809b2dd1e91f9e5ee6b",
+      "bytes": 55146
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-117.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=117",
+      "retrieved_at": "2026-12-09T18:11:55.838923+00:00",
+      "sha256": "457a4fb8e487e5e8fcb8850c0fdcb3d953e6407ec4c528632b604dcd8b86c25a",
+      "bytes": 61952
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-118.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=118",
+      "retrieved_at": "2026-12-09T18:11:56.999458+00:00",
+      "sha256": "d11a63b5294b8f9ad44030db85c3ac442a559fc0197959eae2c057739c7c7933",
+      "bytes": 59481
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-119.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=119",
+      "retrieved_at": "2026-12-09T18:11:57.927527+00:00",
+      "sha256": "affb1c915ed0eb00c6054c252b16d83c5ec7cff31f674e2b49e2f5959175bc89",
+      "bytes": 60603
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-120.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=120",
+      "retrieved_at": "2026-12-09T18:11:58.692859+00:00",
+      "sha256": "871b9d99ac83de22099ea92d40f97725e636c3f4aa01ba7e07a69432d9eb5641",
+      "bytes": 45592
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-121.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=121",
+      "retrieved_at": "2026-12-09T18:11:59.545326+00:00",
+      "sha256": "bbdd824512dfe34b93c1e12d71cabe745de2dcfe74b5e8ace639c750bf738e96",
+      "bytes": 47830
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-122.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=122",
+      "retrieved_at": "2026-12-09T18:12:00.563317+00:00",
+      "sha256": "adf4408a2e7a3ab888a8a0526b11e92f0e52c5deecdb5b8f96a080a4ff86c4f4",
+      "bytes": 57493
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-123.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=123",
+      "retrieved_at": "2026-12-09T18:12:01.360390+00:00",
+      "sha256": "53c788c7f8df9a7e8f7198ab04395db2d0a439b3634825ceed747a2fe47b632f",
+      "bytes": 60296
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-124.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=124",
+      "retrieved_at": "2026-12-09T18:12:02.168051+00:00",
+      "sha256": "d1ead41c07040783be852aea2620ba265cee686bd59e3e8e16549317e61f7671",
+      "bytes": 60150
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-125.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=125",
+      "retrieved_at": "2026-12-09T18:12:02.973485+00:00",
+      "sha256": "1fbf4492a198245019369be05dc7ea0481b42aee46eaf13a7115f56174434def",
+      "bytes": 58626
+    },
+    {
+      "dataset": "wpi",
+      "path": "wpi-126.json",
+      "url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=126",
+      "retrieved_at": "2026-12-09T18:12:03.440351+00:00",
+      "sha256": "ef51e069035d524c6e022c57b7c8248d386d19e87afa429fdb5a08677a945169",
+      "bytes": 3275
+    }
+  ]
+}
