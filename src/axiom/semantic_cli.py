@@ -10,6 +10,9 @@ from src.axiom.semantic_agent import SemanticAgents
 from src.axiom.semantic_discovery import (
     candidate_summary, discover_coverage, investigate_candidate,
 )
+from src.axiom.graph_neighborhood import graph_neighborhood
+from src.axiom.graph_reader import read_with_graph
+from src.axiom.context_budget import BudgetedLocalProvider, MODEL_SPECS
 from src.axiom.discovery_workflow import DiscoveryCoordinator, WorkflowLimits
 from src.axiom.semantic_frontier import search_frontier
 from src.axiom.semantic_graph import NativeGraphQuery, NativeSemanticGraph
@@ -17,7 +20,7 @@ from src.axiom.exploratory_graph import build_exploratory_graph
 from src.axiom.semantic_governance import review_claim
 from src.axiom.semantic_projection import project
 from src.axiom.semantic_store import (
-    STORE, latest_projection, reader,
+    STORE, graph_version as read_graph_version, latest_projection, reader,
 )
 from src.discovery.model import Ollama, local_discovery_provider
 
@@ -89,6 +92,32 @@ def _parser():
     exploratory_graph.add_argument("--run-id", default=None)
     exploratory_graph.add_argument("--limit", type=int, default=24)
 
+    neighborhood = commands.add_parser(
+        "neighborhood", help="read a connected, version-pinned economic graph neighborhood"
+    )
+    neighborhood.add_argument("root", help="canonical entity ID or an unambiguous native alias")
+    neighborhood.add_argument("--projection", required=True)
+    neighborhood.add_argument("--version", required=True,
+                               help="exact graph version ID, or active to resolve once at request time")
+    neighborhood.add_argument("--depth", type=int, default=3)
+    neighborhood.add_argument("--limit", type=int, default=40)
+    neighborhood.add_argument("--status", action="append", default=None)
+    neighborhood.add_argument("--cursor", default=None)
+
+    graph_read = commands.add_parser(
+        "read", help="answer a question from current published graph paths and source evidence"
+    )
+    graph_read.add_argument("root", help="canonical entity ID or an unambiguous native alias")
+    graph_read.add_argument("question")
+    graph_read.add_argument("--projection", required=True)
+    graph_read.add_argument("--version", required=True,
+                            help="exact current graph version ID, or active")
+    graph_read.add_argument("--model", choices=tuple(MODEL_SPECS),
+                            default="qwen3:8b-q4_K_M")
+    graph_read.add_argument("--evidence-budget", type=int, default=8)
+    graph_read.add_argument("--depth", type=int, default=3)
+    graph_read.add_argument("--limit", type=int, default=40)
+
     bindings = commands.add_parser("bindings", help="resolve exact native series for one source term")
     bindings.add_argument("term_id")
     bindings.add_argument("--projection")
@@ -154,6 +183,35 @@ def _parser():
 def main(argv=None):
     args = _parser().parse_args(argv)
     path = args.store
+    if args.command == "neighborhood":
+        version_id = args.version
+        if version_id == "active":
+            version = read_graph_version(path=path)
+            if not version:
+                raise SystemExit("There is no active graph version in this semantic store.")
+            version_id = version["id"]
+        result = graph_neighborhood(
+            args.root, projection_id=args.projection, graph_version_id=version_id,
+            depth=args.depth, node_limit=args.limit, statuses=args.status,
+            cursor=args.cursor, path=path,
+        )
+        _print(result)
+        return 0
+    if args.command == "read":
+        version_id = args.version
+        if version_id == "active":
+            version = read_graph_version(path=path)
+            if not version:
+                raise SystemExit("There is no active graph version in this semantic store.")
+            version_id = version["id"]
+        result = read_with_graph(
+            args.question, root=args.root, projection_id=args.projection,
+            graph_version_id=version_id, provider=BudgetedLocalProvider(args.model),
+            evidence_budget=args.evidence_budget, depth=args.depth,
+            node_limit=args.limit, path=path,
+        )
+        _print(result)
+        return 0
     if args.command == "discovery":
         if args.discovery_action == "preview":
             coordinator = DiscoveryCoordinator(path=path)

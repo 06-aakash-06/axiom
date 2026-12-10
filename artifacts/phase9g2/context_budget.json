@@ -1,0 +1,58 @@
+{
+  "contract": {
+    "method": "exact Qwen tokenizer JSON with GGUF vocabulary/merge/pretokenizer cross-check; exact Ollama template hash; prompt_eval_count post-call guard",
+    "target_input_tokens": 2500,
+    "hard_input_ceiling_tokens": 5500,
+    "output_reservations_by_stage": {
+      "explorer": 768,
+      "comparison": 768,
+      "adjudicator": 512,
+      "boundary_diagnostic": 512,
+      "reconsideration_diagnostic": 768,
+      "reader": 768
+    },
+    "context_window_tokens": 8192,
+    "provider_framing_reserve_tokens": 256,
+    "schema_and_request_metadata_counted_separately": true,
+    "model_inference_performed": false,
+    "model_weights_downloaded": false
+  },
+  "models": [
+    {
+      "model": "qwen3:8b-q4_K_M",
+      "ollama_digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+      "gguf_sha256": "a3de86cd1c132c822487ededd47a324c50491393e6565cd14bafa40d0b8e686f",
+      "tokenizer_repository": "Qwen/Qwen3-8B",
+      "tokenizer_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+      "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+      "active_vocabulary_size": 151669,
+      "gguf_vocabulary_size": 151936,
+      "vocabulary_mismatches": 0,
+      "hf_merge_count": 151387,
+      "gguf_merge_count": 151387,
+      "merge_mismatches": 0,
+      "gguf_pretokenizer": "qwen2",
+      "bos_token_id": 151643,
+      "eos_token_id": 151645,
+      "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4"
+    },
+    {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "ollama_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "gguf_sha256": "2bada8a7450677000f678be90653b85d364de7db25eb5ea54136ada5f3933730",
+      "tokenizer_repository": "Qwen/Qwen2.5-7B-Instruct",
+      "tokenizer_revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+      "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "active_vocabulary_size": 151665,
+      "gguf_vocabulary_size": 152064,
+      "vocabulary_mismatches": 0,
+      "hf_merge_count": 151387,
+      "gguf_merge_count": 151387,
+      "merge_mismatches": 0,
+      "gguf_pretokenizer": "qwen2",
+      "bos_token_id": 151643,
+      "eos_token_id": 151645,
+      "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175"
+    }
+  ]
+}

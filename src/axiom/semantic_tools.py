@@ -13,12 +13,15 @@ from src.axiom.semantic_store import (
 
 
 class SemanticTools:
-    def __init__(self, graph, run_id, *, path=STORE, max_tool_calls=40):
+    def __init__(self, graph, run_id, *, path=STORE, max_tool_calls=40,
+                 compact_workspace=False, dataset_scope=None):
         self.graph = graph
         self.run_id = run_id
         self.projection_id = graph.projection_id
         self.path = path
         self.max_tool_calls = max_tool_calls
+        self.compact_workspace = bool(compact_workspace)
+        self.dataset_scope = dataset_scope
         self.calls = 0
         self.seen_evidence = set()
         self.documents = None
@@ -114,18 +117,20 @@ class SemanticTools:
             resolved.update({"dataset": key[0], "series_id": key[1], "capture_id": key[2]})
         return resolved
 
-    def model_view(self, value):
-        """Replace long administrative identities with compact run-scoped handles."""
+    def model_view(self, value, *, compact=None):
+        """Replace native identities with run-local handles; optionally trim admin fields."""
+        compact = self.compact_workspace if compact is None else compact
         if isinstance(value, (tuple, list)):
-            return [self.model_view(item) for item in value]
+            return [self.model_view(item, compact=compact) for item in value]
         if not isinstance(value, dict):
             return value
         if {"id", "digest", "authority", "locator", "capture_id", "content"} <= value.keys():
-            return {
+            card = {
                 "evidence_handle": self._handle("evidence", value["id"]),
                 "dataset": value["dataset"], "authority": value["authority"],
                 "locator": value["locator"], "content": self.model_view(value["content"]),
             }
+            return self._compact_card(card) if compact else card
         binding_handle = None
         if all(isinstance(value.get(key), str) for key in ("dataset", "series_id", "capture_id")):
             binding_handle = self._handle("binding", (
@@ -168,13 +173,65 @@ class SemanticTools:
             elif key == "source_term_ids":
                 output["source_terms"] = [self._handle("term", term_id) for term_id in item]
             else:
-                output[key] = self.model_view(item)
+                output[key] = self.model_view(item, compact=compact)
+        return self._compact_card(output) if compact else output
+
+    @staticmethod
+    def _compact_card(value):
+        """Retain economic meaning and scope while omitting administrative bindings."""
+        if isinstance(value, list):
+            return [SemanticTools._compact_card(item) for item in value]
+        if not isinstance(value, dict):
+            return value
+        source_names = {
+            "cpi": "MoSPI CPI", "wpi": "MoSPI WPI",
+            "kerala_market": "Kerala DES market prices",
+            "kerala_des": "Kerala DES state prices",
+            "kerala_agriculture": "Kerala agriculture",
+            "ppac": "PPAC fuel prices",
+        }
+        hidden = {
+            "capture_id", "code", "descriptor_digest", "digest", "locator",
+            "native_code", "namespace", "projection_id", "run_id", "selector",
+            "series_id", "native_identity", "searched_terms",
+        }
+        safe_attributes = {
+            "area", "category_path", "collection_stage", "definition", "geography",
+            "geography_levels", "grade", "measure", "measurements", "native_labels",
+            "population", "product", "sample_definition", "transaction_stage",
+            "unit", "units", "variety",
+        }
+        output = {}
+        for key, item in value.items():
+            if key in hidden:
+                continue
+            if key == "dataset":
+                output["publisher"] = source_names.get(item, str(item))
+                continue
+            if key == "attributes" and isinstance(item, (dict, list, tuple)):
+                pairs = item.items() if isinstance(item, dict) else item
+                attributes = {}
+                for attribute, raw in pairs:
+                    if attribute not in safe_attributes:
+                        continue
+                    try:
+                        attributes[attribute] = json.loads(raw) if isinstance(raw, str) else raw
+                    except (json.JSONDecodeError, TypeError):
+                        attributes[attribute] = raw
+                if attributes:
+                    output[key] = attributes
+                continue
+            output[key] = SemanticTools._compact_card(item)
         return output
 
     def search_terms(self, query, dataset=None, limit=12, offset=0):
         if (not isinstance(query, str) or not isinstance(limit, int) or not 1 <= limit <= 12
                 or not isinstance(offset, int) or offset < 0):
             raise QueryError("Search needs text and a limit from 1 to 12.")
+        if self.dataset_scope:
+            if dataset not in {None, self.dataset_scope}:
+                raise QueryError("This bounded ontology run is pinned to its selected publisher family.")
+            dataset = self.dataset_scope
         terms = search_terms(self.projection_id, dataset=dataset, query=query, limit=limit,
                              offset=offset, path=self.path)
         self.seen_evidence.update(term["evidence_id"] for term in terms)

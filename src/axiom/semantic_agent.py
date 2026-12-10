@@ -8,6 +8,7 @@ from src.axiom.data import QueryError
 from src.axiom.semantic_contracts import digest
 from src.axiom.semantic_governance import REQUIRED_OBLIGATIONS, mark_adjudicated
 from src.axiom.semantic_graph import NativeSemanticGraph
+from src.axiom.semantic_projection import SOURCE_NAMESPACES
 from src.axiom.semantic_store import (
     STORE, append_event, concepts_for_run, finish_run, save_run,
 )
@@ -398,19 +399,22 @@ class SemanticAgents:
 
     def run(self, projection_id, *, mode="targeted", query=None, max_calls=MAX_LIVE_CALLS,
             max_tools=MAX_TOOLS, batches=MAX_BATCHES, stop_after_first_claim=False,
-            strategy="standard"):
+            strategy="standard", dataset=None, compact_workspace=False):
         if mode not in {"targeted", "survey"} or not 1 <= max_calls <= MAX_LIVE_CALLS:
             raise ValueError("Use targeted or survey mode and at most 18 model calls.")
         if not 1 <= max_tools <= MAX_TOOLS or not 1 <= batches <= MAX_BATCHES:
             raise ValueError("Use at most 40 tools and 3 batches.")
         if strategy not in {"standard", "pairwise"}:
             raise ValueError("Use the standard or pairwise semantic decision strategy.")
+        if dataset is not None and dataset not in SOURCE_NAMESPACES:
+            raise ValueError("The ontology run must use a publisher family in the pinned projection.")
         if strategy == "pairwise":
             if max_calls < 4:
                 raise ValueError("Pairwise discovery needs one selection, one assessment and adjudication reserve.")
             return self._run_pairwise(
                 projection_id, mode=mode, query=query, max_calls=max_calls,
                 max_tools=max_tools, stop_after_first_claim=stop_after_first_claim,
+                dataset=dataset, compact_workspace=compact_workspace,
             )
         graph = NativeSemanticGraph(projection_id, path=self.path)
         self.call_limit = max_calls
@@ -418,6 +422,7 @@ class SemanticAgents:
             "explorer_model": self.explorer_model, "adjudicator_model": self.adjudicator_model,
             "context_tokens": self.context_tokens, "output_tokens": self.output_tokens,
             "temperature": 0, "seed": 719,
+            "dataset_scope": dataset, "compact_workspace": bool(compact_workspace),
         }
         adjudication_reserve = min(2, max_calls - 1)
         explorer_call_limit = max_calls - adjudication_reserve
@@ -427,7 +432,10 @@ class SemanticAgents:
                   "stop_after_first_claim": bool(stop_after_first_claim),
                   "max_batches": batches, "max_action_rounds_per_batch": MAX_ACTION_ROUNDS}
         save_run(self.run_id, projection_id, mode, model_config, budget, self.path)
-        tools = SemanticTools(graph, self.run_id, path=self.path, max_tool_calls=max_tools)
+        tools = SemanticTools(
+            graph, self.run_id, path=self.path, max_tool_calls=max_tools,
+            compact_workspace=compact_workspace, dataset_scope=dataset,
+        )
         initial_query = query or "" if mode == "targeted" else ""
         completed = False
         stopped_after_claim = False
@@ -435,7 +443,8 @@ class SemanticAgents:
             if self.model_calls >= max_calls:
                 break
             initial = tools.execute("search_terms", {
-                "query": initial_query, "limit": 12, "offset": batch * 12,
+                "query": initial_query, "dataset": dataset,
+                "limit": 12, "offset": batch * 12,
             })
             context = [("initial_catalogue_page", tools.model_view(initial))]
             done = False
@@ -443,7 +452,9 @@ class SemanticAgents:
                 if self.model_calls >= explorer_call_limit or tools.calls >= max_tools:
                     break
                 response = self._call(
-                    self.explorer, self._explorer_prompt(mode, query, context, batch, turn),
+                    self.explorer, self._explorer_prompt(
+                        mode, query, context, batch, turn, dataset=dataset,
+                    ),
                     explorer_schema(), "explorer",
                 )
                 if response is None:
@@ -480,7 +491,7 @@ class SemanticAgents:
                          claims, tuple(self.failures), model_config)
 
     def _run_pairwise(self, projection_id, *, mode, query, max_calls, max_tools,
-                      stop_after_first_claim):
+                      stop_after_first_claim, dataset=None, compact_workspace=False):
         """Model-select an exact pair, retrieve both definitions, then assess only that pair."""
         graph = NativeSemanticGraph(projection_id, path=self.path)
         self.call_limit = max_calls
@@ -488,6 +499,7 @@ class SemanticAgents:
             "explorer_model": self.explorer_model, "adjudicator_model": self.adjudicator_model,
             "context_tokens": self.context_tokens, "output_tokens": self.output_tokens,
             "temperature": 0, "seed": 719, "strategy": "pairwise",
+            "dataset_scope": dataset, "compact_workspace": bool(compact_workspace),
         }
         budget = {"max_model_calls": max_calls, "max_tool_calls": max_tools,
                   "reserved_adjudication_calls": 2,
@@ -495,9 +507,13 @@ class SemanticAgents:
                   "stop_after_first_claim": bool(stop_after_first_claim),
                   "strategy": "pairwise", "max_counterexample_round_trips": 1}
         save_run(self.run_id, projection_id, mode, model_config, budget, self.path)
-        tools = SemanticTools(graph, self.run_id, path=self.path, max_tool_calls=max_tools)
+        tools = SemanticTools(
+            graph, self.run_id, path=self.path, max_tool_calls=max_tools,
+            compact_workspace=compact_workspace, dataset_scope=dataset,
+        )
         initial = tools.execute("search_terms", {
-            "query": query or "" if mode == "targeted" else "", "limit": 12, "offset": 0,
+            "query": query or "" if mode == "targeted" else "", "dataset": dataset,
+            "limit": 12, "offset": 0,
         })
         page = tools.model_view(initial)
         term_handles = tuple(item["term_handle"] for item in page.get("terms", ())
@@ -584,13 +600,23 @@ class SemanticAgents:
         self.model_calls += 1
         prompt_hash = digest(prompt)
         try:
-            call = provider.propose(prompt, schema)
+            stage_provider = provider.for_stage(role) if hasattr(provider, "for_stage") else provider
+            call = stage_provider.propose(prompt, schema)
             receipt = asdict(call)
-            try:
-                response = parse_response(call.response, schema_kind or role, context=context)
-            except (ValueError, json.JSONDecodeError) as error:
-                receipt["validation_error"] = str(error)
+            guard_violations = tuple((call.provider_metadata or {}).get(
+                "phase9g2_guard_violations", (),
+            ))
+            if guard_violations:
+                receipt["validation_error"] = "context or provider telemetry guard: " + ", ".join(
+                    guard_violations
+                )
                 response = None
+            else:
+                try:
+                    response = parse_response(call.response, schema_kind or role, context=context)
+                except (ValueError, json.JSONDecodeError) as error:
+                    receipt["validation_error"] = str(error)
+                    response = None
         except Exception as error:
             receipt = {"error": f"{type(error).__name__}: {str(error)[:240]}"}
             response = None
@@ -655,16 +681,32 @@ class SemanticAgents:
                 found.extend(SemanticAgents._packet_handles(value, field))
         return tuple(dict.fromkeys(found))
 
-    def _explorer_prompt(self, mode, query, context, batch, turn):
+    def _explorer_prompt(self, mode, query, context, batch, turn, *, dataset=None):
         evidence = json.dumps(context[-6:], ensure_ascii=False, separators=(",", ":"))
-        mode_instruction = (f"Explore this user topic: {query!r}. Use source metadata and ask follow-up tools."
-                            if mode == "targeted" else
-                            "Survey the broad official economic catalogue. Choose a source family or structure "
-                            "from the balanced initial page and explore it.")
+        if dataset:
+            source = {
+                "kerala_des": "Kerala DES state commodity prices",
+                "kerala_market": "Kerala DES market prices",
+                "kerala_agriculture": "Kerala agriculture",
+                "cpi": "MoSPI CPI", "wpi": "MoSPI WPI", "ppac": "PPAC fuel prices",
+            }[dataset]
+            mode_instruction = (
+                f"Explore the publisher metadata family {source!r}. Select your own promising "
+                "semantic neighbourhood from the catalogue terms, then inspect exact source evidence."
+            )
+        elif mode == "targeted":
+            mode_instruction = f"Explore this user topic: {query!r}. Use source metadata and ask follow-up tools."
+        else:
+            mode_instruction = (
+                "Survey the broad official economic catalogue. Choose a source family or structure "
+                "from the balanced initial page and explore it."
+            )
         return (
             "Axiom Semantic Explorer. You choose what official metadata to inspect and which relation, endpoints, "
             "meaning, distinctions, alternatives and evidence gaps are justified. Change your interpretation when "
-            "source evidence conflicts. Preserve product grade, brand, geography, measure and unit distinctions. "
+            "the source evidence conflicts. The application supplies a catalogue slice, not a predefined edge; "
+            "choose the relationship or abstain after inspecting evidence. "
+            "Preserve product grade, brand, geography, measure and unit distinctions. "
             "Do not infer association from sample values or state causation as fact. Influence is a hypothesis, "
             "never a causal finding. You cannot publish. Return only one action allowed by the structured schema. "
             f"Task: {mode_instruction} Batch {batch + 1}, step {turn + 1}. "

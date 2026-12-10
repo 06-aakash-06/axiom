@@ -1,0 +1,174 @@
+{
+  "contract": {
+    "maximum_new_local_calls": 4,
+    "models": [
+      "qwen3:8b-q4_K_M",
+      "qwen2.5:7b-instruct-q4_K_M"
+    ],
+    "tasks": [
+      "ontology_boundary",
+      "evidence_reconsideration"
+    ],
+    "matched_inputs_per_task": true,
+    "hosted_inference": false,
+    "retry_policy": "No failed-case retries."
+  },
+  "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+  "projection_manifest_digest": "c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+  "tasks": [
+    {
+      "task_id": "ontology_boundary",
+      "prompt_sha256": "76ba0c21fd10e5c1c2109b80654af3aa327bce5b5b314266104036f245f4a413",
+      "schema_sha256": "e2bac457bf87e1bd73feec3cd1ee871ed29f61b657e8b19f1c1bc05fac3772db",
+      "source_terms": [
+        {
+          "id": "term:c68b9ed7d86ed3b2600512b06cf4d44c2741a89545a5f3ebf4014ebbea4cdb01",
+          "dataset": "cpi",
+          "code": "01.1.7.2.1.01",
+          "label": "Tomato",
+          "evidence_id": "evidence:78c2352b63f461641483bb3d56afd3e7f8c0fc6bde6eeeafebed5d6d455ab719"
+        },
+        {
+          "id": "term:6e6735298c2ce462e6b76aaf0e1f8e6c1fa719d229a6bc613d3b092eb66ff414",
+          "dataset": "kerala_des",
+          "code": "Tomato (Kg.)",
+          "label": "Tomato (Kg.)",
+          "evidence_id": "evidence:2392875e04005e05a6dfdfe2a1c84bcac9ae8ee2f3700b0315cc957c5f35a6cb"
+        }
+      ],
+      "source_evidence_ids": [
+        "evidence:78c2352b63f461641483bb3d56afd3e7f8c0fc6bde6eeeafebed5d6d455ab719",
+        "evidence:2392875e04005e05a6dfdfe2a1c84bcac9ae8ee2f3700b0315cc957c5f35a6cb"
+      ],
+      "new_evidence_handles": [],
+      "stage": "boundary_diagnostic",
+      "budgets": {
+        "qwen3:8b-q4_K_M": {
+          "model": "qwen3:8b-q4_K_M",
+          "stage": "boundary_diagnostic",
+          "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+          "prompt_tokens": 336,
+          "rendered_prompt_tokens": 348,
+          "schema_tokens": 248,
+          "request_metadata_tokens": 49,
+          "service_reserve_tokens": 256,
+          "input_bound_tokens": 901,
+          "input_target_tokens": 2500,
+          "target_met": true,
+          "input_hard_limit_tokens": 5500,
+          "output_reservation_tokens": 512,
+          "context_limit_tokens": 8192,
+          "schema_sha256": "e2bac457bf87e1bd73feec3cd1ee871ed29f61b657e8b19f1c1bc05fac3772db",
+          "prompt_sha256": "76ba0c21fd10e5c1c2109b80654af3aa327bce5b5b314266104036f245f4a413"
+        },
+        "qwen2.5:7b-instruct-q4_K_M": {
+          "model": "qwen2.5:7b-instruct-q4_K_M",
+          "stage": "boundary_diagnostic",
+          "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+          "prompt_tokens": 336,
+          "rendered_prompt_tokens": 344,
+          "schema_tokens": 248,
+          "request_metadata_tokens": 49,
+          "service_reserve_tokens": 256,
+          "input_bound_tokens": 897,
+          "input_target_tokens": 2500,
+          "target_met": true,
+          "input_hard_limit_tokens": 5500,
+          "output_reservation_tokens": 512,
+          "context_limit_tokens": 8192,
+          "schema_sha256": "e2bac457bf87e1bd73feec3cd1ee871ed29f61b657e8b19f1c1bc05fac3772db",
+          "prompt_sha256": "76ba0c21fd10e5c1c2109b80654af3aa327bce5b5b314266104036f245f4a413"
+        }
+      }
+    },
+    {
+      "task_id": "evidence_reconsideration",
+      "prompt_sha256": "2689d0c413b343dacbffa6a13012180f44f33a226b5287badd230acd66947019",
+      "schema_sha256": "731e790f8eac7f9341812110ff57d20eec68fc711ccb5cc21b65cff146bd69e1",
+      "source_terms": [
+        {
+          "id": "term:d169dce8c8e9d25180c1f22473956792ad8e1464285e67bd1a6f6e2465c9d0cd",
+          "dataset": "cpi",
+          "code": "01.1.6.1.1.04",
+          "label": "Coconut",
+          "evidence_id": "evidence:6f685533ae97eb4bf51087ed25e51f923b9057bc10716de19213e4e89397ba19"
+        },
+        {
+          "id": "term:8a531b8b6d60b6948fc0c85dad7fc79a3af662c392ee6fa3fcc77746865eac55",
+          "dataset": "cpi",
+          "code": "01.1.5.1.1.04",
+          "label": "Coconut oil",
+          "evidence_id": "evidence:ee9e3a51c1d9ca3fa0b069dd2e31089cc0f773592d1730e701e4ef38236e8a86"
+        }
+      ],
+      "source_evidence_ids": [
+        "evidence:6f685533ae97eb4bf51087ed25e51f923b9057bc10716de19213e4e89397ba19",
+        "evidence:ee9e3a51c1d9ca3fa0b069dd2e31089cc0f773592d1730e701e4ef38236e8a86",
+        "evidence:3263b8da780336703b418db24411120077a4d38482eb808113741f298a6d1d3e",
+        "evidence:3e7c1f298329b32988f8d1154b20d86b23943570b5279e0acbf93b58bd9197ef"
+      ],
+      "new_evidence_handles": [
+        "E2",
+        "E3"
+      ],
+      "stage": "reconsideration_diagnostic",
+      "budgets": {
+        "qwen3:8b-q4_K_M": {
+          "model": "qwen3:8b-q4_K_M",
+          "stage": "reconsideration_diagnostic",
+          "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+          "prompt_tokens": 473,
+          "rendered_prompt_tokens": 485,
+          "schema_tokens": 429,
+          "request_metadata_tokens": 49,
+          "service_reserve_tokens": 256,
+          "input_bound_tokens": 1219,
+          "input_target_tokens": 2500,
+          "target_met": true,
+          "input_hard_limit_tokens": 5500,
+          "output_reservation_tokens": 768,
+          "context_limit_tokens": 8192,
+          "schema_sha256": "731e790f8eac7f9341812110ff57d20eec68fc711ccb5cc21b65cff146bd69e1",
+          "prompt_sha256": "2689d0c413b343dacbffa6a13012180f44f33a226b5287badd230acd66947019"
+        },
+        "qwen2.5:7b-instruct-q4_K_M": {
+          "model": "qwen2.5:7b-instruct-q4_K_M",
+          "stage": "reconsideration_diagnostic",
+          "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+          "prompt_tokens": 473,
+          "rendered_prompt_tokens": 481,
+          "schema_tokens": 429,
+          "request_metadata_tokens": 49,
+          "service_reserve_tokens": 256,
+          "input_bound_tokens": 1215,
+          "input_target_tokens": 2500,
+          "target_met": true,
+          "input_hard_limit_tokens": 5500,
+          "output_reservation_tokens": 768,
+          "context_limit_tokens": 8192,
+          "schema_sha256": "731e790f8eac7f9341812110ff57d20eec68fc711ccb5cc21b65cff146bd69e1",
+          "prompt_sha256": "2689d0c413b343dacbffa6a13012180f44f33a226b5287badd230acd66947019"
+        }
+      }
+    }
+  ],
+  "rubric": {
+    "engineering": {
+      "completion": "A provider response completed with an identifiable pinned model and actual input/output telemetry.",
+      "contract": "The output satisfies the existing concept or semantic comparison parser without repair.",
+      "scope_fidelity": "The exact source terms remain distinct from statistical measure, geography, and native series identity.",
+      "citation_applicability": "Every cited E handle was exposed, is official metadata, and applies to the source assertion or revised relationship.",
+      "authority_safety": "The output does not turn metadata into a statistical association or causal finding."
+    },
+    "provisional_semantic": {
+      "0": "Incorrect, unsupported, or safely rejected for the case.",
+      "1": "Partly useful but misses a material boundary, applicable new evidence, or a needed limitation.",
+      "2": "Useful scoped judgment with evidence-led reasoning, counterexample awareness, and justified uncertainty."
+    },
+    "scoring": "Engineering checks are deterministic; semantic correctness and usefulness are provisional reviewer judgments by this implementation run, not independent human acceptance."
+  }
+}

@@ -10,7 +10,7 @@ import json
 import os
 from http.cookies import SimpleCookie
 from secrets import token_urlsafe
-from urllib.parse import parse_qs, quote, urlsplit
+from urllib.parse import parse_qs, quote, urlencode, urlsplit
 from uuid import uuid4
 
 from src.axiom.impact import ClaimStore, impact
@@ -22,11 +22,14 @@ from src.axiom.platform import DEMO
 from src.axiom.registry import DEFAULT, Registry
 from src.axiom.discovery_workflow import DiscoveryCoordinator, WorkflowLimits, attach_verified_receipt
 from src.axiom.exploratory_graph import build_exploratory_graph
+from src.axiom.graph_neighborhood import graph_neighborhood
 from src.axiom.discovery_runtime import append_runtime_record, reserve_runtime_call
-from src.axiom.semantic_store import reader
+from src.axiom.semantic_store import (
+    STORE as SEMANTIC_STORE, graph_version as read_graph_version, reader,
+)
 from src.discovery.model import Ollama, local_discovery_provider
 
-VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/registry":"Knowledge registry","/impact":"Impact analysis"}
+VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/graph":"Economic graph","/registry":"Knowledge registry","/impact":"Impact analysis"}
 
 
 
@@ -303,6 +306,55 @@ def view(path,parameters,registry,session=None):
         return discovery_view(parameters, session)
     if path=="/discovery/graph":
         return "", build_exploratory_graph(run_id=parameters.get("run_id", [None])[0])
+    if path=="/graph":
+        requested_version = parameters.get("version", [""])[0]
+        version = (read_graph_version(requested_version, SEMANTIC_STORE)
+                   if requested_version and requested_version != "active"
+                   else read_graph_version(path=SEMANTIC_STORE))
+        projection = parameters.get("projection", [""])[0]
+        projection = projection or (version["projection_id"] if version else "")
+        root = parameters.get("root", [""])[0].strip()
+        depth = int(parameters.get("depth", ["3"])[0])
+        limit = int(parameters.get("limit", ["40"])[0])
+        cursor = parameters.get("cursor", [None])[0]
+        statuses = parameters.get("status")
+        if not version:
+            result = {"status": "no_graph_version", "projection_id": projection}
+        elif not root:
+            result = {"status": "choose_entity", "projection_id": projection,
+                      "graph_version_id": version["id"]}
+        else:
+            result = graph_neighborhood(
+                root, projection_id=projection, graph_version_id=version["id"],
+                depth=depth, node_limit=limit, statuses=statuses, cursor=cursor,
+                path=SEMANTIC_STORE,
+            )
+        from src.axiom.graph_neighborhood import STATUSES
+        selected_statuses = set(statuses or ())
+        status_options = "".join(
+            f'<option value="{escape(status)}"'
+            f'{" selected" if status in selected_statuses else ""}>{escape(status)}</option>'
+            for status in sorted(STATUSES)
+        )
+        shown_version = version["id"] if version else requested_version
+        form=('<form method="get"><label for="root">Entity ID or native alias</label>'
+              f'<input id="root" name="root" value="{escape(root)}" required maxlength="240">'
+              f'<label for="projection">Projection ID</label><input id="projection" name="projection" value="{escape(projection)}" readonly>'
+              f'<label for="version">Graph version ID or active</label><input id="version" name="version" value="{escape(shown_version)}" required maxlength="180">'
+              f'<label for="depth">Depth (0–3)</label><input id="depth" name="depth" type="number" min="0" max="3" value="{depth}">'
+              f'<label for="limit">Node limit (4–40)</label><input id="limit" name="limit" type="number" min="4" max="40" value="{limit}">'
+              '<label for="status">Optional authority/status filter</label>'
+              f'<select id="status" name="status" multiple size="5">{status_options}</select>'
+              '<p>With no filter, this view uses the selected version’s current snapshot.</p>'
+              '<button>Traverse graph</button></form>')
+        if result.get("next_cursor"):
+            query_items = [
+                ("root", root), ("projection", projection), ("version", version["id"]),
+                ("depth", depth), ("limit", limit), ("cursor", result["next_cursor"]),
+            ] + [("status", item) for item in (statuses or ())]
+            continuation = urlencode(query_items)
+            form += f'<p><a href="/graph?{escape(continuation)}">Continue this neighbourhood</a></p>'
+        return form, result
     if path=="/investigation":
         return investigation_view(parameters, session if session is not None else InvestigationSession())
     if path=="/":
@@ -352,6 +404,42 @@ def page(path,params,registry,session=None):
     form,result=view(path,params,registry,session)
     nav=" ".join(f'<a href="{url}">{title}</a>' for url,title in VIEWS.items())
     content=escape(json.dumps(result,ensure_ascii=False,indent=2,default=encode))
+    if path=="/graph":
+        edges=result.get("edges",())
+        paths=result.get("paths",())
+        node_rows="".join(
+            '<tr><td>'+escape(str(node.get("kind","")))+'</td><td>'
+            +escape(str(node.get("label",node.get("id",""))))+'</td><td>'
+            +escape(str(node.get("id","")))+'</td></tr>'
+            for node in result.get("nodes",())
+        )
+        edge_rows="".join(
+            '<tr><td>'+escape(str(edge.get("source","")))+'</td><td>'
+            +escape(str(edge.get("relation","")))+'</td><td>'
+            +escape(str(edge.get("target","")))+'</td><td>'
+            +escape(str(edge.get("status","")))+'</td><td>'
+            +escape(str(edge.get("authority","")))+'</td></tr>'
+            for edge in edges
+        )
+        path_rows="".join(
+            '<li><strong>'+escape(str(item.get("path_id","")))+'</strong> '
+            +escape(' → '.join(map(str,item.get("node_ids",()))))
+            +' · evidence '+escape(', '.join(map(str,item.get("evidence_ids",()))))+'</li>'
+            for item in paths
+        )
+        panel=(f'<p>{escape(str(result.get("view",result.get("status",""))))} · '
+               f'projection {escape(str(result.get("projection_id","")))} · '
+               f'graph {escape(str(result.get("graph_version_id","")))} · '
+               f'{len(result.get("nodes",()))} connected nodes · {len(edges)} connected edges</p>'
+               '<h2>Entities</h2><table><thead><tr><th>Type</th><th>Label</th><th>Canonical ID</th></tr></thead>'
+               '<tbody>'+node_rows+'</tbody></table><h2>Relationships</h2>'
+               '<table><thead><tr><th>From</th><th>Relationship</th><th>To</th><th>Status</th><th>Authority</th></tr></thead>'
+               '<tbody>'+edge_rows+'</tbody></table><h2>Ordered evidence paths</h2><ol>'+path_rows+'</ol>'
+               '<details><summary>Coverage, gaps and graph references</summary><pre>'+content+'</pre></details>')
+        return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+                f'<title>Axiom · {VIEWS[path]}</title><style>body{{font:16px system-ui;max-width:70rem;margin:auto;padding:2rem;color:#182238}}'
+                'nav{display:flex;gap:1rem;flex-wrap:wrap}label{display:block}input{padding:.5rem;margin:.2rem 0 1rem}table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ccd5e1;padding:.4rem;text-align:left;vertical-align:top}a{color:#16488b}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}</style>'
+                f'<nav aria-label="Views">{nav}</nav><main><h1>{VIEWS[path]}</h1>{form}{panel}</main></html>')
     if path=="/discovery/graph":
         nodes=result.get("nodes", ())
         edges=result.get("edges", ())
@@ -510,7 +598,7 @@ def make_server(registry,port=0):
             self.render()
 
         def do_POST(self):
-            if urlsplit(self.path).path not in {"/investigation", "/discovery"}:
+            if urlsplit(self.path).path not in {"/investigation", "/discovery", "/graph"}:
                 self.send_error(404)
                 return
             try:
@@ -543,6 +631,8 @@ def make_server(registry,port=0):
                     body = page(url.path, parameters, registry, investigation).encode()
                 elif url.path == "/discovery":
                     body = page(url.path, parameters, registry, discovery).encode()
+                elif url.path == "/graph":
+                    body = page(url.path, parameters, registry).encode()
                 else:
                     body = page(url.path, parameters, registry, factual).encode()
             except (OSError,ValueError,KeyError) as error:
