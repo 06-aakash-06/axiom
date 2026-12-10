@@ -1,0 +1,105 @@
+{
+  "phase": "9E",
+  "stage": "post_failure_zero_call_contract_recheck",
+  "status": "passed",
+  "inference_calls": 0,
+  "failure": null,
+  "model_config": {
+    "version": "0.33.0",
+    "models": {
+      "qwen3:8b-q4_K_M": {
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "size_bytes": 5225388164,
+        "native_context_tokens": 40960,
+        "requested_context_tokens": 8192,
+        "template_characters": 1723,
+        "think": false,
+        "temperature": 0,
+        "seed": 719,
+        "timeout_seconds": 120,
+        "generation_api": "loopback Ollama /api/generate only"
+      },
+      "qwen2.5:7b-instruct-q4_K_M": {
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "size_bytes": 4683087332,
+        "native_context_tokens": 32768,
+        "requested_context_tokens": 8192,
+        "template_characters": 1482,
+        "think": null,
+        "temperature": 0,
+        "seed": 719,
+        "timeout_seconds": 120,
+        "generation_api": "loopback Ollama /api/generate only"
+      }
+    }
+  },
+  "settings": {
+    "context_tokens": 8192,
+    "temperature": 0,
+    "seed": 719,
+    "timeout_seconds": 120,
+    "max_prompt_tokens": 5500,
+    "prompt_characters_per_token_floor": 2,
+    "prompt_character_ceiling": 11000,
+    "minimum_output_headroom_fraction": 0.15,
+    "max_generated_tokens": 7680
+  },
+  "checks": {
+    "hypothesis": {
+      "schema_valid": true,
+      "max_fixture_chars": 2336,
+      "approx_tokens_at_3_chars": 779,
+      "output_budget": 960,
+      "required_headroom_tokens": 144,
+      "prompt_characters": 10467,
+      "approx_prompt_tokens_at_2_chars": 5234,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    },
+    "refinement": {
+      "schema_valid": true,
+      "max_fixture_chars": 1981,
+      "approx_tokens_at_3_chars": 661,
+      "output_budget": 800,
+      "required_headroom_tokens": 120,
+      "prompt_characters": 7201,
+      "approx_prompt_tokens_at_2_chars": 3601,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    },
+    "selection": {
+      "schema_valid": true,
+      "max_fixture_chars": 450,
+      "approx_tokens_at_3_chars": 150,
+      "output_budget": 384,
+      "required_headroom_tokens": 57,
+      "prompt_characters": 8850,
+      "approx_prompt_tokens_at_2_chars": 4425,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    },
+    "concept": {
+      "schema_valid": true,
+      "max_fixture_chars": 1288,
+      "approx_tokens_at_3_chars": 430,
+      "output_budget": 640,
+      "required_headroom_tokens": 96,
+      "prompt_characters": 8850,
+      "approx_prompt_tokens_at_2_chars": 4425,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    },
+    "critic": {
+      "schema_valid": true,
+      "max_fixture_chars": 980,
+      "approx_tokens_at_3_chars": 327,
+      "output_budget": 640,
+      "required_headroom_tokens": 96,
+      "prompt_characters": 8850,
+      "approx_prompt_tokens_at_2_chars": 4425,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    }
+  },
+  "purpose": "Correct the prior token-estimate gap; do not repeat Stage B or authorize Stage C."
+}

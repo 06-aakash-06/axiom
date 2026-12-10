@@ -1,0 +1,89 @@
+{
+  "phase": "9E",
+  "stage": "matched_completion_and_semantic_comparison",
+  "status": "completion_gate_failed",
+  "authorized_maximum": 4,
+  "executed": 4,
+  "retry_count": 0,
+  "semantic_scores": null,
+  "independent_human_scoring": false,
+  "stage_c_authorized": false,
+  "stage_c_reason": "Stage B completion prerequisites failed; no further inference is permitted.",
+  "preflight_estimate_limit": "The four-character token estimate undercounted the actual prompt tokens.",
+  "first_input_failure_ordinal": 1,
+  "execution_control_deviation": {
+    "intended": "Stop the matched campaign on the first failed inference gate.",
+    "observed": "The runner continued through all four authorized calls after the first input-token ceiling failure.",
+    "disposition": "Preserved as a process deviation; the runner now stops immediately on any failed action gate."
+  },
+  "response_telemetry_summary": [
+    {
+      "model": "qwen3:8b-q4_K_M",
+      "case_id": "hypothesis",
+      "ordinal": 1,
+      "input_tokens": 6518,
+      "input_token_limit": 5500,
+      "output_tokens": 396,
+      "output_budget": 896,
+      "output_headroom_fraction": 0.5580357142857143,
+      "finish_reason": "stop",
+      "done": true,
+      "telemetry_valid": false,
+      "contract_valid": false,
+      "gate_reasons": [
+        "input_token_ceiling_exceeded",
+        "action_contract_or_evidence_applicability_failed"
+      ]
+    },
+    {
+      "model": "qwen3:8b-q4_K_M",
+      "case_id": "refinement",
+      "ordinal": 2,
+      "input_tokens": 2312,
+      "input_token_limit": 5500,
+      "output_tokens": 237,
+      "output_budget": 640,
+      "output_headroom_fraction": 0.6296875,
+      "finish_reason": "stop",
+      "done": true,
+      "telemetry_valid": true,
+      "contract_valid": true,
+      "gate_reasons": []
+    },
+    {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "case_id": "hypothesis",
+      "ordinal": 3,
+      "input_tokens": 6531,
+      "input_token_limit": 5500,
+      "output_tokens": 130,
+      "output_budget": 896,
+      "output_headroom_fraction": 0.8549107142857143,
+      "finish_reason": "stop",
+      "done": true,
+      "telemetry_valid": false,
+      "contract_valid": false,
+      "gate_reasons": [
+        "input_token_ceiling_exceeded",
+        "action_contract_or_evidence_applicability_failed"
+      ]
+    },
+    {
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "case_id": "refinement",
+      "ordinal": 4,
+      "input_tokens": 2325,
+      "input_token_limit": 5500,
+      "output_tokens": 357,
+      "output_budget": 640,
+      "output_headroom_fraction": 0.44218749999999996,
+      "finish_reason": "stop",
+      "done": true,
+      "telemetry_valid": true,
+      "contract_valid": false,
+      "gate_reasons": [
+        "action_contract_or_evidence_applicability_failed"
+      ]
+    }
+  ]
+}

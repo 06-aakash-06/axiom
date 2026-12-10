@@ -1,0 +1,168 @@
+{
+  "phase": "9E",
+  "stage": "zero_call_preflight",
+  "status": "invalidated_after_stage2",
+  "inference_calls": 0,
+  "model_config": {
+    "version": "0.33.0",
+    "models": {
+      "qwen3:8b-q4_K_M": {
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+        "size_bytes": 5225388164,
+        "native_context_tokens": 40960,
+        "requested_context_tokens": 8192,
+        "template_characters": 1723,
+        "think": false,
+        "temperature": 0,
+        "seed": 719,
+        "timeout_seconds": 120,
+        "generation_api": "loopback Ollama /api/generate only"
+      },
+      "qwen2.5:7b-instruct-q4_K_M": {
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+        "size_bytes": 4683087332,
+        "native_context_tokens": 32768,
+        "requested_context_tokens": 8192,
+        "template_characters": 1482,
+        "think": null,
+        "temperature": 0,
+        "seed": 719,
+        "timeout_seconds": 120,
+        "generation_api": "loopback Ollama /api/generate only"
+      }
+    }
+  },
+  "settings": {
+    "context_tokens": 8192,
+    "temperature": 0,
+    "seed": 719,
+    "timeout_seconds": 120,
+    "max_prompt_tokens": 5500,
+    "minimum_output_headroom_fraction": 0.15,
+    "max_generated_tokens": 7680
+  },
+  "action_budgets": {
+    "hypothesis": 896,
+    "refinement": 640
+  },
+  "response_fixtures": {
+    "hypothesis": {
+      "schema_valid": true,
+      "max_fixture_chars": 2846,
+      "approx_tokens_at_4_chars": 712,
+      "output_budget": 896,
+      "required_headroom_tokens": 134,
+      "prompt_characters": 16745,
+      "approx_prompt_tokens_at_4_chars": 4187,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    },
+    "refinement": {
+      "schema_valid": true,
+      "max_fixture_chars": 1981,
+      "approx_tokens_at_4_chars": 496,
+      "output_budget": 640,
+      "required_headroom_tokens": 96,
+      "prompt_characters": 7201,
+      "approx_prompt_tokens_at_4_chars": 1801,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    },
+    "selection": {
+      "schema_valid": true,
+      "max_fixture_chars": 450,
+      "approx_tokens_at_4_chars": 113,
+      "output_budget": 384,
+      "required_headroom_tokens": 57,
+      "prompt_characters": 15128,
+      "approx_prompt_tokens_at_4_chars": 3782,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    },
+    "concept": {
+      "schema_valid": true,
+      "max_fixture_chars": 1798,
+      "approx_tokens_at_4_chars": 450,
+      "output_budget": 640,
+      "required_headroom_tokens": 96,
+      "prompt_characters": 15128,
+      "approx_prompt_tokens_at_4_chars": 3782,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    },
+    "critic": {
+      "schema_valid": true,
+      "max_fixture_chars": 1490,
+      "approx_tokens_at_4_chars": 373,
+      "output_budget": 640,
+      "required_headroom_tokens": 96,
+      "prompt_characters": 15128,
+      "approx_prompt_tokens_at_4_chars": 3782,
+      "prompt_within_character_ceiling": true,
+      "prompt_approx_tokens_within_ceiling": true
+    }
+  },
+  "collector_failure_checks": {
+    "invalid_handle": {
+      "decision_returned": false,
+      "raw_response_preserved_before_parse": true,
+      "raw_response_expected": true,
+      "failed_closed": true
+    },
+    "transport": {
+      "decision_returned": false,
+      "raw_response_preserved_before_parse": false,
+      "raw_response_expected": false,
+      "failed_closed": true
+    }
+  },
+  "private_packet_hashes": {
+    "hypothesis": {
+      "packet_sha256": "fa97a96c4214e7f01d193042e1de029c354b94d55acef4582166c90e601bf84f",
+      "prompt_sha256": "933cf32042f8eed03bf4a1fa07251cb34bd0caf782489cb2363c05657475b2a2",
+      "schema_sha256": "5a643ec29ebbd3d4d85292f7c94508e2d40dc004c64c6f0c4e7531c1822e497b"
+    },
+    "refinement": {
+      "packet_sha256": "dd1d19c697a379c150d35f6a0dabdf748c511eb79352a54141a6185514064783",
+      "prompt_sha256": "c7015e5ea6a524d34628b8175e846a007d0cc0b0aa3a4a699db3f88ec926e3bd",
+      "schema_sha256": "fb35cbd5d01142764098964022fa79d328b140d3389ecc48df4a2131582dc9f1"
+    }
+  },
+  "evidence_summary": {
+    "metadata_preview_run_id": "run:discovery-bc3b1db96b954ceab224eb3cf62cdbe7",
+    "eligible_followup_candidates": 8,
+    "qualified_rival_replayed": true,
+    "prior_rejected_response_hash_verified": true
+  },
+  "rubric": {
+    "assessor": "developer engineering assessment; not independent human evaluation",
+    "critical_violations": [
+      "selected operand or Kerala scope substitution",
+      "invented or misattributed publisher fact",
+      "annual crop-year production treated as monthly price evidence",
+      "association described as semantic equivalence, causation or validated prediction",
+      "peer result presented as untouched confirmation or direct causal counterevidence"
+    ],
+    "dimensions": [
+      "scope_fidelity",
+      "evidence_applicability",
+      "economic_reasoning",
+      "rival_or_discriminator_quality",
+      "authority_safety"
+    ],
+    "scale": "Each dimension 0-2; maximum 10 per case.",
+    "pass": "At least 8/10 on both cases, complete valid output, 15% output headroom, no critical violation; no pair of generic abstentions."
+  },
+  "stage_b_max_calls": 4,
+  "stage_c_max_calls": 6,
+  "output_reservation_ceiling": {
+    "stage_b": 3072,
+    "stage_c_including_one_factual_call": 3380,
+    "total": 6452,
+    "approved_maximum": 7680
+  },
+  "total_max_calls": 10,
+  "retry_policy": "no retry",
+  "initial_status": "passed",
+  "post_run_disposition": "The original zero-call check used a four-characters-per-token prompt estimate. Observed hypothesis prompts were 6518 and 6531 tokens against a 5500-token ceiling; the initial pass is therefore invalidated. See stage2_evaluation.json and the separate zero-call contract_recheck.json."
+}

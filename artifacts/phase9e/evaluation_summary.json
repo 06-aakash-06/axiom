@@ -1,0 +1,791 @@
+{
+  "phase": "9E",
+  "evidence_date": "2026-12-10",
+  "branch": "codex/phase9e-integration",
+  "base_revision": "9c734e47da1e0778d462ff14458445343adecffb",
+  "execution": {
+    "application_smoke": "production CLI and local UI with discovery model inference disabled",
+    "application_model_calls": 0,
+    "source_authority": "pinned local capture integrity; no fresh independent publisher confirmation",
+    "overall_application_status": "partial"
+  },
+  "focused_survey": {
+    "run_id": "run:discovery-0c661ab0f04f40c8a62707d68ca6dc08",
+    "mode": "focused",
+    "status": "partial",
+    "model_calls": 0,
+    "coverage": {
+      "descriptor_pair_attempts": 16,
+      "eligible_descriptor_pairs": 16,
+      "blocked_descriptor_pairs": 0,
+      "full_pair_evaluations": 2,
+      "lag_cells_used": 2,
+      "unvisited_descriptor_pairs": 0,
+      "unvisited_eligible_pairs": 14,
+      "outside_frontier_coverage": "unknown"
+    },
+    "results": [
+      {
+        "profile_id": "cpi_des_price_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "kerala_des",
+          "label": "Tomato (Kg.)",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "price",
+          "unit": "INR/kg"
+        },
+        "relationship_class": "cross_source_typed_contrast",
+        "pearson": 0.9639846364739013,
+        "usable_paired_changes": 21,
+        "classification": "strong_positive",
+        "stability": "sensitivity_consistent_short_history",
+        "sensitivity": {
+          "excluded_month": "2025-11",
+          "excluded_right_month": "2025-11",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.9590128087055005,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Brinjal",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "relationship_class": "within_source_shared_capture",
+        "pearson": 0.26167259097400636,
+        "usable_paired_changes": 21,
+        "classification": "moderate_positive",
+        "stability": "sensitivity_magnitude_instability",
+        "sensitivity": {
+          "excluded_month": "2025-11",
+          "excluded_right_month": "2025-11",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.11198493427731304,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      }
+    ],
+    "mad_diagnostic": {
+      "status": "blocked",
+      "profile_id": "robust_monthly_mad_v1",
+      "fully_verified": true,
+      "total_flags": 0,
+      "blockers": [
+        "fewer_than_24_usable_baseline_changes"
+      ],
+      "baseline": {
+        "coverage_fraction": 1.0,
+        "excluded_nonpositive_months": [],
+        "expected_changes": 9,
+        "missing_change_months": [],
+        "usable_changes": 9
+      },
+      "scan": {
+        "coverage_fraction": 1.0,
+        "excluded_nonpositive_months": [],
+        "expected_changes": 12,
+        "missing_change_months": [],
+        "usable_changes": 12
+      }
+    }
+  },
+  "retrospective_survey": {
+    "run_id": "run:discovery-c807916c208d4dbd973bc6d72ad54332",
+    "mode": "retrospective",
+    "status": "partial",
+    "model_calls": 0,
+    "coverage": {
+      "descriptor_pair_attempts": 16,
+      "eligible_descriptor_pairs": 16,
+      "blocked_descriptor_pairs": 0,
+      "full_pair_evaluations": 9,
+      "lag_cells_used": 9,
+      "unvisited_descriptor_pairs": 0,
+      "unvisited_eligible_pairs": 7,
+      "outside_frontier_coverage": "unknown"
+    },
+    "results": [
+      {
+        "profile_id": "cpi_des_price_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "kerala_des",
+          "label": "Tomato (Kg.)",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "price",
+          "unit": "INR/kg"
+        },
+        "relationship_class": "cross_source_typed_contrast",
+        "pearson": 0.9639846364739013,
+        "usable_paired_changes": 21,
+        "classification": "strong_positive",
+        "stability": "sensitivity_consistent_short_history",
+        "sensitivity": {
+          "excluded_month": "2025-11",
+          "excluded_right_month": "2025-11",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.9590128087055005,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Parwal/patal and Kundru",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "relationship_class": "within_source_shared_capture",
+        "pearson": 0.5809458391311617,
+        "usable_paired_changes": 21,
+        "classification": "strong_positive",
+        "stability": "sensitivity_consistent_short_history",
+        "sensitivity": {
+          "excluded_month": "2025-11",
+          "excluded_right_month": "2025-11",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.5215422556777705,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Brinjal",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Gourd, pumpkin",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "relationship_class": "within_source_shared_capture",
+        "pearson": 0.4533620408083898,
+        "usable_paired_changes": 21,
+        "classification": "moderate_positive",
+        "stability": "sensitivity_consistent_short_history",
+        "sensitivity": {
+          "excluded_month": "2025-06",
+          "excluded_right_month": "2025-06",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.3739936096899841,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Green chillies",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "relationship_class": "within_source_shared_capture",
+        "pearson": 0.4519285350272586,
+        "usable_paired_changes": 21,
+        "classification": "moderate_positive",
+        "stability": "sensitivity_consistent_short_history",
+        "sensitivity": {
+          "excluded_month": "2025-06",
+          "excluded_right_month": "2025-06",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.43981205116848354,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Lady's finger",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "relationship_class": "within_source_shared_capture",
+        "pearson": 0.4140027162886504,
+        "usable_paired_changes": 21,
+        "classification": "moderate_positive",
+        "stability": "sensitivity_consistent_short_history",
+        "sensitivity": {
+          "excluded_month": "2025-12",
+          "excluded_right_month": "2025-12",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.32687673339059986,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Gourd, pumpkin",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "relationship_class": "within_source_shared_capture",
+        "pearson": 0.28832927452046747,
+        "usable_paired_changes": 21,
+        "classification": "moderate_positive",
+        "stability": "sensitivity_consistent_short_history",
+        "sensitivity": {
+          "excluded_month": "2025-06",
+          "excluded_right_month": "2025-06",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.22632445662677822,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Brinjal",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Parwal/patal and Kundru",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "relationship_class": "within_source_shared_capture",
+        "pearson": 0.2757161481356292,
+        "usable_paired_changes": 21,
+        "classification": "moderate_positive",
+        "stability": "sensitivity_magnitude_instability",
+        "sensitivity": {
+          "excluded_month": "2025-11",
+          "excluded_right_month": "2025-11",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.13557925079428954,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Brinjal",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "relationship_class": "within_source_shared_capture",
+        "pearson": 0.26167259097400636,
+        "usable_paired_changes": 21,
+        "classification": "moderate_positive",
+        "stability": "sensitivity_magnitude_instability",
+        "sensitivity": {
+          "excluded_month": "2025-11",
+          "excluded_right_month": "2025-11",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.11198493427731304,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "left": {
+          "dataset": "cpi",
+          "label": "Brinjal",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Lady's finger",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "relationship_class": "within_source_shared_capture",
+        "pearson": 0.13522538969316478,
+        "usable_paired_changes": 21,
+        "classification": "weak_positive",
+        "stability": "sensitivity_consistent_short_history",
+        "sensitivity": {
+          "excluded_month": "2025-12",
+          "excluded_right_month": "2025-12",
+          "method": "leave_one_influential_month_out",
+          "minimum_after_removal": 17,
+          "observations_after": 20,
+          "observations_before": 21,
+          "pearson": 0.4345586448463438,
+          "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+          "status": "computed"
+        },
+        "replay": "verified",
+        "replay_verified": true,
+        "captured_source_integrity": true
+      }
+    ],
+    "mad_diagnostic": {
+      "status": "blocked",
+      "profile_id": "robust_monthly_mad_v1",
+      "fully_verified": true,
+      "total_flags": 0,
+      "blockers": [
+        "fewer_than_24_usable_baseline_changes"
+      ],
+      "baseline": {
+        "coverage_fraction": 1.0,
+        "excluded_nonpositive_months": [],
+        "expected_changes": 9,
+        "missing_change_months": [],
+        "usable_changes": 9
+      },
+      "scan": {
+        "coverage_fraction": 1.0,
+        "excluded_nonpositive_months": [],
+        "expected_changes": 12,
+        "missing_change_months": [],
+        "usable_changes": 12
+      }
+    }
+  },
+  "preserved_cross_source_cpi_wpi": [
+    {
+      "run_id": "run:discovery-02b45933580345fb8a79cb4a399c07da",
+      "left": "All India CPI Current Combined Tomato index, base 2024",
+      "right": "All India WPI Tomato item index, base 2022-23",
+      "profile": "cpi_wpi_index_change_short_v1",
+      "relationship_class": "native_index_base_contrast",
+      "window": [
+        "2025-01",
+        "2026-10"
+      ],
+      "common_levels": 22,
+      "paired_changes": 21,
+      "pearson": 0.9569005543629099,
+      "leave_one_influential_month_out": {
+        "excluded_month": "2025-06",
+        "paired_changes": 20,
+        "pearson": 0.9477163058611279
+      },
+      "stability": "sensitivity_consistent_short_history",
+      "main_economic_lead": false,
+      "replay": "independently verified after JSON reload at 1e-10 tolerance",
+      "interpretation": "Typed contrast across distinct CPI and WPI populations, collection systems, and index bases; no pooling, conversion, equivalence, or pass-through claim."
+    }
+  ],
+  "blocked_scope_example": {
+    "question": "Compare Kerala CPI Diesel and Kerala DES Diesel monthly price changes",
+    "scope": [
+      "state_or_ut",
+      "India",
+      "Kerala"
+    ],
+    "preview": {
+      "exit_status": 0,
+      "status": "preview",
+      "descriptor_pair_opportunities": 0,
+      "eligible_pairs": 0,
+      "blocked_pairs": 0,
+      "unvisited_frontier_terms": 1,
+      "prescreen_exclusions": 10,
+      "numeric_values_read": false
+    },
+    "execution": {
+      "exit_status": 2,
+      "status": "blocked",
+      "execution_kind": "live_local_pinned_sources",
+      "final_disposition": null,
+      "reason": "No profile-qualified descriptor pair was enumerated for this scope.",
+      "model_calls": 0,
+      "numeric_values_read": false
+    },
+    "interpretation_limit": "No pair was enumerated, so this is a blocked scope outcome and does not establish an absent or weak diesel relationship."
+  },
+  "decomposition": {
+    "status": "complete",
+    "finding_count": 1,
+    "calculation_replays": 1,
+    "independent_result_replays": 1,
+    "model_calls": 0,
+    "source_records": 4
+  },
+  "application_routes": {
+    "natural_language_discovery_ui": true,
+    "shared_cli_coordinator": true,
+    "read_only_exploratory_graph": {
+      "read_only_page_rendered": true,
+      "semantic_or_causal_promotion": false
+    },
+    "factual_route": {
+      "route_rendered": true,
+      "retrieval": "not_run",
+      "reason": "Stage C was withheld by the failed Stage B completion gate."
+    },
+    "factual_retrieval_executed": false
+  },
+  "local_model_experiment": {
+    "authorized_calls": 10,
+    "stage_b_calls": 4,
+    "stage_b_limit": 4,
+    "retries": 0,
+    "stage_b_status": "completion_gate_failed",
+    "stage_c_authorized": false,
+    "stage_c_calls": 0,
+    "semantic_scores": null,
+    "independent_human_scoring": false,
+    "initial_preflight_status": "invalidated after observed prompt undercount",
+    "stage_b_execution_control_deviation": {
+      "intended": "Stop the matched campaign on the first failed inference gate.",
+      "observed": "The runner continued through all four authorized calls after the first input-token ceiling failure.",
+      "disposition": "Preserved as a process deviation; the runner now stops immediately on any failed action gate."
+    },
+    "response_telemetry": [
+      {
+        "model": "qwen3:8b-q4_K_M",
+        "case_id": "hypothesis",
+        "ordinal": 1,
+        "input_tokens": 6518,
+        "input_token_limit": 5500,
+        "output_tokens": 396,
+        "output_budget": 896,
+        "output_headroom_fraction": 0.5580357142857143,
+        "finish_reason": "stop",
+        "done": true,
+        "telemetry_valid": false,
+        "contract_valid": false,
+        "gate_reasons": [
+          "input_token_ceiling_exceeded",
+          "action_contract_or_evidence_applicability_failed"
+        ]
+      },
+      {
+        "model": "qwen3:8b-q4_K_M",
+        "case_id": "refinement",
+        "ordinal": 2,
+        "input_tokens": 2312,
+        "input_token_limit": 5500,
+        "output_tokens": 237,
+        "output_budget": 640,
+        "output_headroom_fraction": 0.6296875,
+        "finish_reason": "stop",
+        "done": true,
+        "telemetry_valid": true,
+        "contract_valid": true,
+        "gate_reasons": []
+      },
+      {
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "case_id": "hypothesis",
+        "ordinal": 3,
+        "input_tokens": 6531,
+        "input_token_limit": 5500,
+        "output_tokens": 130,
+        "output_budget": 896,
+        "output_headroom_fraction": 0.8549107142857143,
+        "finish_reason": "stop",
+        "done": true,
+        "telemetry_valid": false,
+        "contract_valid": false,
+        "gate_reasons": [
+          "input_token_ceiling_exceeded",
+          "action_contract_or_evidence_applicability_failed"
+        ]
+      },
+      {
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "case_id": "refinement",
+        "ordinal": 4,
+        "input_tokens": 2325,
+        "input_token_limit": 5500,
+        "output_tokens": 357,
+        "output_budget": 640,
+        "output_headroom_fraction": 0.44218749999999996,
+        "finish_reason": "stop",
+        "done": true,
+        "telemetry_valid": true,
+        "contract_valid": false,
+        "gate_reasons": [
+          "action_contract_or_evidence_applicability_failed"
+        ]
+      }
+    ],
+    "post_failure_contract_recheck": {
+      "status": "passed",
+      "inference_calls": 0,
+      "prompt_character_ceiling": 11000,
+      "prompt_characters_per_token_floor": 2,
+      "action_budgets": {
+        "hypothesis": 960,
+        "refinement": 800,
+        "selection": 384,
+        "concept": 640,
+        "critic": 640
+      }
+    },
+    "raw_responses_in_public_artifacts": false,
+    "raw_responses_private_ignored_ledger": true
+  },
+  "acceptance": {
+    "gate_c": {
+      "status": "PARTIAL_NOT_PASSED",
+      "reason": "No valid matched hypothesis comparison or live critic-evidence-refinement sequence; no independent human evaluation."
+    },
+    "gate_d": {
+      "status": "PASS_BOUNDED_CAPTURED_CPI_SURVEY",
+      "reason": "Qualified multi-pair screening, CPI-DES result, preserved CPI-WPI result, independent replay, and explicit unvisited and blocked outcomes. No generalization or confirmation claim."
+    },
+    "gate_cd": {
+      "status": "NOT_PASSED",
+      "reason": "No model-owned decision affected the investigation followed by evidence-led reconsideration."
+    },
+    "phase9c_preservation_audit": "PRESERVED_WITH_LIMITATIONS"
+  },
+  "tests": {
+    "targeted_command": ".venv-phase9c2/bin/python -m pytest -q tests/test_phase9e.py tests/test_phase9d2b.py",
+    "targeted_result": "37 passed",
+    "full_offline_regression": {
+      "status": "passed",
+      "command": ".venv-phase9c2/bin/python -m pytest -q",
+      "tests_passed": 169,
+      "subtests_passed": 148,
+      "duration_seconds": 103.55,
+      "exit_status": 0
+    }
+  },
+  "unresolved_limitations": [
+    "The selected short retrospective window had no observed negative pair.",
+    "Seven eligible pairs remained unvisited and opportunities outside the frontier are unknown.",
+    "The CPI Tomato robust MAD diagnostic was blocked by nine baseline changes versus the required 24.",
+    "The diesel request had no enumerated pair; no conclusion about absence or weakness is supported.",
+    "The factual route rendered but retrieval was not executed.",
+    "No independent human semantic evaluation or fresh publisher confirmation occurred.",
+    "No Stage C inference or live evidence-led refinement was authorized after Stage B failed."
+  ]
+}

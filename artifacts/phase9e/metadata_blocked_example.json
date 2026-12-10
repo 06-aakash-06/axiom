@@ -1,0 +1,28 @@
+{
+  "question": "Compare Kerala CPI Diesel and Kerala DES Diesel monthly price changes",
+  "scope": [
+    "state_or_ut",
+    "India",
+    "Kerala"
+  ],
+  "preview": {
+    "exit_status": 0,
+    "status": "preview",
+    "descriptor_pair_opportunities": 0,
+    "eligible_pairs": 0,
+    "blocked_pairs": 0,
+    "unvisited_frontier_terms": 1,
+    "prescreen_exclusions": 10,
+    "numeric_values_read": false
+  },
+  "execution": {
+    "exit_status": 2,
+    "status": "blocked",
+    "execution_kind": "live_local_pinned_sources",
+    "final_disposition": null,
+    "reason": "No profile-qualified descriptor pair was enumerated for this scope.",
+    "model_calls": 0,
+    "numeric_values_read": false
+  },
+  "interpretation_limit": "No pair was enumerated, so this is a blocked scope outcome and does not establish an absent or weak diesel relationship."
+}

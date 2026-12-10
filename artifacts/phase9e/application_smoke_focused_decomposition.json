@@ -1,0 +1,207 @@
+{
+  "phase": "9E",
+  "execution": "production CLI and local UI; inference disabled",
+  "inference_calls": 0,
+  "steps": [
+    {
+      "entry_point": "local_ui_preview",
+      "run_id": "run:discovery-15ba24d930c0417980a8d512bee98c7e",
+      "status": "preview",
+      "scope": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "outcome_values_read": false,
+      "descriptor_pairs_attempted": 16,
+      "eligible_pairs": 16,
+      "blocked_pairs": 0
+    },
+    {
+      "entry_point": "semantic_cli_execute",
+      "exit_status": 2,
+      "status": "partial",
+      "model_calls": 0,
+      "full_pair_evaluations": 2
+    },
+    {
+      "entry_point": "local_ui_execute",
+      "status": "partial",
+      "execution_reused": true,
+      "model_calls": 0,
+      "agent_mode": "deterministic_fallback",
+      "same_run_id": true
+    },
+    {
+      "entry_point": "investigation_decomposition",
+      "status": "complete",
+      "finding_count": 1,
+      "model_calls": 0,
+      "replayed_calculation_count": 1,
+      "independent_result_replay_count": 1
+    },
+    {
+      "entry_point": "exploratory_graph",
+      "read_only_page_rendered": true,
+      "semantic_or_causal_promotion": false
+    }
+  ],
+  "cli_execution": {
+    "run_id": "run:discovery-15ba24d930c0417980a8d512bee98c7e",
+    "status": "partial",
+    "execution_kind": "live_local_pinned_sources",
+    "agent_mode": "deterministic_fallback",
+    "model_calls": 0,
+    "scope": [
+      "state_or_ut",
+      "India",
+      "Kerala"
+    ],
+    "final_disposition": "no_validated_model_hypothesis",
+    "coverage": {
+      "descriptor_pair_attempts": 16,
+      "eligible_descriptor_pairs": 16,
+      "blocked_descriptor_pairs": 0,
+      "full_pair_evaluations": 2,
+      "lag_cells_used": 2,
+      "unvisited_descriptor_pairs": 0,
+      "unvisited_eligible_pairs": 14,
+      "outside_frontier_coverage": "unknown"
+    },
+    "selected_candidate": "investigation:c3742c62bf5268931858be72d88788f5fc7fcd9013ec8b10fe87436ef265845d",
+    "results": [
+      {
+        "profile_id": "cpi_des_price_change_short_v1",
+        "relationship_class": "cross_source_typed_contrast",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "kerala_des",
+          "label": "Tomato (Kg.)",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "price",
+          "unit": "INR/kg"
+        },
+        "pearson": 0.9639846364739013,
+        "usable_paired_changes": 21,
+        "classification": "strong_positive",
+        "verified": true,
+        "replay_receipt": {
+          "fully_verified": true,
+          "replay_verified": true,
+          "source_verified": true,
+          "status": "verified"
+        }
+      },
+      {
+        "profile_id": "monthly_index_change_short_v1",
+        "relationship_class": "within_source_shared_capture",
+        "left": {
+          "dataset": "cpi",
+          "label": "Tomato",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "right": {
+          "dataset": "cpi",
+          "label": "Brinjal",
+          "area": [
+            "state_or_ut",
+            "India",
+            "Kerala"
+          ],
+          "measure": "index",
+          "unit": "index_point"
+        },
+        "pearson": 0.26167259097400636,
+        "usable_paired_changes": 21,
+        "classification": "moderate_positive",
+        "verified": true,
+        "replay_receipt": {
+          "fully_verified": true,
+          "replay_verified": true,
+          "source_verified": true,
+          "status": "verified"
+        }
+      }
+    ],
+    "abnormal_movement_diagnostic": {
+      "status": "blocked",
+      "profile_id": "robust_monthly_mad_v1",
+      "fully_verified": true,
+      "total_flags": 0,
+      "replay": {
+        "artifacts": 22,
+        "captured_artifact_integrity_only": true,
+        "flags_checked": 0,
+        "fully_verified": true,
+        "replay_verified": true,
+        "scores_checked": 0,
+        "source_verified": true,
+        "status": "verified",
+        "tolerance": 1e-10
+      },
+      "interpretation_limit": "Insufficient support or qualified retrospective diagnostic."
+    }
+  },
+  "ui_execution": {
+    "status": "partial",
+    "execution_reused": true,
+    "model_calls": 0,
+    "agent_mode": "deterministic_fallback",
+    "same_run_id": true
+  },
+  "factual_route": {
+    "route_rendered": true,
+    "retrieval": "not_run",
+    "reason": "Stage C was withheld by the failed Stage B completion gate."
+  },
+  "graph_route": {
+    "read_only_page_rendered": true,
+    "semantic_or_causal_promotion": false
+  },
+  "decomposition": {
+    "status": "complete",
+    "run_id": "9fb108752ca1",
+    "termination": "deterministic_calculation_and_independent_replay",
+    "finding_count": 1,
+    "model_calls": 0,
+    "confirmed_scope_preview": true,
+    "replayed_calculation_count": 1,
+    "independent_result_replay_count": 1
+  },
+  "route_receipts": [
+    {
+      "authority": "inherited_existing_route_contract",
+      "kind": "cpi_decomposition",
+      "provenance": {
+        "run_id": "9fb108752ca1",
+        "termination": "deterministic_calculation_and_independent_replay",
+        "verified_findings": 1
+      },
+      "receipt_id": "9fb108752ca1",
+      "status": "attached_verified",
+      "summary": "status=complete; findings=1",
+      "verified": true
+    }
+  ],
+  "status": "partial"
+}
