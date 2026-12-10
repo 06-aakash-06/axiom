@@ -1,0 +1,141 @@
+{
+  "contract": {
+    "maximum_new_local_calls": 4,
+    "models": [
+      "qwen3:8b-q4_K_M",
+      "qwen2.5:7b-instruct-q4_K_M"
+    ],
+    "tasks": [
+      "ontology_boundary",
+      "evidence_reconsideration"
+    ],
+    "matched_inputs_per_task": true,
+    "hosted_inference": false,
+    "retry_policy": "No failed-case retries."
+  },
+  "freeze_sha256": "f2abddba5164c05ce77f70c1f9d0b40f9562ad63e73517c793550b146524527a",
+  "calls": [
+    {
+      "ordinal": 1,
+      "model": "qwen3:8b-q4_K_M",
+      "task_id": "ontology_boundary",
+      "state": "completed",
+      "validation": "rejected",
+      "validation_error": "ValueError: Source assertion evidence card is unavailable.",
+      "guard_violations": [],
+      "input_tokens": 352,
+      "output_tokens": 258,
+      "elapsed_s": 20.99595050001517,
+      "requested_output_tokens": 512,
+      "requested_context_tokens": 8192,
+      "finish_reason": "stop",
+      "done": true,
+      "model_identity": "qwen3:8b-q4_K_M",
+      "decision_summary": {
+        "disposition": null,
+        "relation": null,
+        "source_assertion_count": null,
+        "evidence_handle_count": null
+      },
+      "raw_response_sha256": "0bb93469c6fb405d2cffe65adf312d75c16cf2a65d900c43cd16304f9adb6cbf"
+    },
+    {
+      "ordinal": 2,
+      "model": "qwen3:8b-q4_K_M",
+      "task_id": "evidence_reconsideration",
+      "state": "completed",
+      "validation": "valid",
+      "validation_error": null,
+      "guard_violations": [],
+      "input_tokens": 489,
+      "output_tokens": 167,
+      "elapsed_s": 10.193547875038348,
+      "requested_output_tokens": 768,
+      "requested_context_tokens": 8192,
+      "finish_reason": "stop",
+      "done": true,
+      "model_identity": "qwen3:8b-q4_K_M",
+      "decision_summary": {
+        "disposition": "abstain",
+        "relation": null,
+        "source_assertion_count": 0,
+        "evidence_handle_count": 0
+      },
+      "raw_response_sha256": "b0426999012480934c2ab67a9929a597940ba878fb67522d59c0a88585e2affb"
+    },
+    {
+      "ordinal": 3,
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "task_id": "ontology_boundary",
+      "state": "completed",
+      "validation": "rejected",
+      "validation_error": "ValueError: Source assertion evidence card is unavailable.",
+      "guard_violations": [],
+      "input_tokens": 365,
+      "output_tokens": 284,
+      "elapsed_s": 17.71598429197911,
+      "requested_output_tokens": 512,
+      "requested_context_tokens": 8192,
+      "finish_reason": "stop",
+      "done": true,
+      "model_identity": "qwen2.5:7b-instruct-q4_K_M",
+      "decision_summary": {
+        "disposition": null,
+        "relation": null,
+        "source_assertion_count": null,
+        "evidence_handle_count": null
+      },
+      "raw_response_sha256": "18280722091ea4bc825693f093056ce666fd7740f2c10ceba60099304c720e25"
+    },
+    {
+      "ordinal": 4,
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "task_id": "evidence_reconsideration",
+      "state": "completed",
+      "validation": "valid",
+      "validation_error": null,
+      "guard_violations": [],
+      "input_tokens": 502,
+      "output_tokens": 158,
+      "elapsed_s": 8.822442416916601,
+      "requested_output_tokens": 768,
+      "requested_context_tokens": 8192,
+      "finish_reason": "stop",
+      "done": true,
+      "model_identity": "qwen2.5:7b-instruct-q4_K_M",
+      "decision_summary": {
+        "disposition": "abstain",
+        "relation": null,
+        "source_assertion_count": 0,
+        "evidence_handle_count": 0
+      },
+      "raw_response_sha256": "6ba81ccbfa92b883160bdacdb4f7260412006e88043c1beb008ac85735606417"
+    }
+  ],
+  "runtime_accounting": {
+    "calls_completed": 4,
+    "calls_assigned": 4,
+    "input_tokens": 1708,
+    "output_tokens": 867,
+    "model_elapsed_s": 57.728,
+    "billed_usd": 0
+  },
+  "model_eligibility": {
+    "status": "not_established",
+    "candidate_models": [],
+    "per_model_contracts": {
+      "qwen3:8b-q4_K_M": {
+        "boundary_contract": "fail_or_unverified",
+        "reconsideration_citation_contract": "fail_or_unverified"
+      },
+      "qwen2.5:7b-instruct-q4_K_M": {
+        "boundary_contract": "fail_or_unverified",
+        "reconsideration_citation_contract": "fail_or_unverified"
+      }
+    },
+    "semantic_scoring": "provisional reviewer judgment required; independent human scoring not performed"
+  },
+  "systemic_failure": null,
+  "private_raw_outputs": ".axiom/phase9g2/diagnostics/diagnostic_calls.jsonl",
+  "independent_human_scoring": "not performed"
+}

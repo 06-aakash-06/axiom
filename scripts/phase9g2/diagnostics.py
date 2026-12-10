@@ -223,6 +223,7 @@ def build_cases(path=STORE):
     )
     challenge_schema = comparison_schema(
         term_handles, evidence_handles, allow_counterexample=False,
+        require_abstain_evidence=True,
     )
 
     return {
@@ -339,6 +340,7 @@ def _parse_case(task_id, text, case):
             "term_handles": case["handles"]["term_handles"],
             "evidence_handles": case["handles"]["evidence_handles"],
             "allow_counterexample": False,
+            "require_abstain_evidence": True,
         },
     )
 
@@ -434,34 +436,104 @@ def execute_diagnostics():
             systemic_failure = "provider telemetry or context-bound failure"
             break
 
-    public_results = {
+    public_results = _public_results(public_freeze, calls, systemic_failure)
+    PUBLIC_RESULTS.write_text(json.dumps(public_results, ensure_ascii=False, indent=2) + "\n",
+                              encoding="utf-8")
+    return public_results
+
+
+def _public_results(public_freeze, calls, systemic_failure=None):
+    safe_calls = []
+    for record in calls:
+        call = record.get("call") or {}
+        parsed = record.get("parsed")
+        safe_calls.append({
+            "ordinal": record["ordinal"], "model": record["model"],
+            "task_id": record["task_id"], "state": record["state"],
+            "validation": record.get("validation"),
+            "validation_error": record.get("validation_error"),
+            "guard_violations": record.get("guard_violations", ()),
+            "input_tokens": call.get("input_tokens"),
+            "output_tokens": call.get("output_tokens"),
+            "elapsed_s": call.get("elapsed_s"),
+            "requested_output_tokens": call.get("requested_output_tokens"),
+            "requested_context_tokens": call.get("requested_context_tokens"),
+            "finish_reason": call.get("finish_reason"),
+            "done": call.get("done"),
+            "model_identity": call.get("model_identity"),
+            "decision_summary": {
+                "disposition": (parsed.get("action") or parsed.get("judgment")
+                                or parsed.get("decision")) if isinstance(parsed, dict) else None,
+                "relation": parsed.get("relation") if isinstance(parsed, dict) else None,
+                "source_assertion_count": len(parsed.get("source_assertions", ()))
+                if isinstance(parsed, dict) else None,
+                "evidence_handle_count": len(parsed.get("evidence_handles", ()))
+                if isinstance(parsed, dict) else None,
+            },
+            "raw_response_sha256": _sha(record.get("raw_response", "")),
+        })
+    elapsed = [item["elapsed_s"] for item in safe_calls if isinstance(item["elapsed_s"], (int, float))]
+    per_model = {}
+    for model in public_freeze["contract"]["models"]:
+        model_calls = {item["task_id"]: item for item in safe_calls if item["model"] == model}
+        boundary = model_calls.get(TASK_IDS[0], {})
+        reconsideration = model_calls.get(TASK_IDS[1], {})
+        boundary_ok = (
+            boundary.get("validation") == "valid"
+            and (boundary.get("decision_summary") or {}).get("source_assertion_count", 0) > 0
+        )
+        reconsideration_ok = (
+            reconsideration.get("validation") == "valid"
+            and (reconsideration.get("decision_summary") or {}).get("evidence_handle_count", 0) > 0
+        )
+        per_model[model] = {
+            "boundary_contract": "pass" if boundary_ok else "fail_or_unverified",
+            "reconsideration_citation_contract": "pass" if reconsideration_ok else "fail_or_unverified",
+        }
+    candidate_models = [model for model, status in per_model.items()
+                        if status["boundary_contract"] == "pass"
+                        and status["reconsideration_citation_contract"] == "pass"]
+    return {
         "contract": public_freeze["contract"],
         "freeze_sha256": _sha(json.dumps(
             public_freeze, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
         )),
-        "calls": [
-            {
-                "ordinal": record["ordinal"], "model": record["model"],
-                "task_id": record["task_id"], "state": record["state"],
-                "validation": record.get("validation"),
-                "validation_error": record.get("validation_error"),
-                "guard_violations": record.get("guard_violations", ()),
-                "input_tokens": (record.get("call") or {}).get("input_tokens"),
-                "output_tokens": (record.get("call") or {}).get("output_tokens"),
-                "finish_reason": (record.get("call") or {}).get("finish_reason"),
-                "done": (record.get("call") or {}).get("done"),
-                "model_identity": (record.get("call") or {}).get("model_identity"),
-                "parsed": record.get("parsed"),
-                "raw_response_sha256": _sha(record.get("raw_response", "")),
-            } for record in calls
-        ],
+        "calls": safe_calls,
+        "runtime_accounting": {
+            "calls_completed": sum(item["done"] is True for item in safe_calls),
+            "calls_assigned": len(public_freeze["contract"]["models"])
+            * len(public_freeze["contract"]["tasks"]),
+            "input_tokens": sum(item["input_tokens"] or 0 for item in safe_calls),
+            "output_tokens": sum(item["output_tokens"] or 0 for item in safe_calls),
+            "model_elapsed_s": round(sum(elapsed), 3),
+            "billed_usd": 0,
+        },
+        "model_eligibility": {
+            "status": "not_established" if not candidate_models else "requires_provisional_semantic_review",
+            "candidate_models": candidate_models,
+            "per_model_contracts": per_model,
+            "semantic_scoring": "provisional reviewer judgment required; independent human scoring not performed",
+        },
         "systemic_failure": systemic_failure,
         "private_raw_outputs": str(PRIVATE_LEDGER.relative_to(ROOT)),
         "independent_human_scoring": "not performed",
     }
-    PUBLIC_RESULTS.write_text(json.dumps(public_results, ensure_ascii=False, indent=2) + "\n",
+
+
+def finalize_recorded_diagnostics():
+    """Rebuild the sanitized public summary from the existing private ledger; no inference."""
+    if not PRIVATE_LEDGER.is_file() or not PUBLIC_FREEZE.is_file():
+        raise RuntimeError("An existing frozen run and private call ledger are required.")
+    public_freeze = json.loads(PUBLIC_FREEZE.read_text(encoding="utf-8"))
+    latest = {}
+    for line in PRIVATE_LEDGER.read_text(encoding="utf-8").splitlines():
+        row = json.loads(line)
+        latest[row["ordinal"]] = row
+    calls = [latest[key] for key in sorted(latest)]
+    results = _public_results(public_freeze, calls)
+    PUBLIC_RESULTS.write_text(json.dumps(results, ensure_ascii=False, indent=2) + "\n",
                               encoding="utf-8")
-    return public_results
+    return results
 
 
 def main(argv=None):
@@ -471,8 +543,15 @@ def main(argv=None):
                          help="build matched source-backed tasks and freeze the rubric without inference")
     actions.add_argument("--execute", action="store_true",
                          help="use the one-time four-call local diagnostic budget")
+    actions.add_argument("--finalize", action="store_true",
+                         help="rebuild the sanitized summary from an existing private ledger without inference")
     args = parser.parse_args(argv)
-    result = freeze_diagnostics() if args.freeze else execute_diagnostics()
+    if args.freeze:
+        result = freeze_diagnostics()
+    elif args.execute:
+        result = execute_diagnostics()
+    else:
+        result = finalize_recorded_diagnostics()
     print(json.dumps(result, ensure_ascii=False, indent=2))
 
 

@@ -175,7 +175,7 @@ def main(argv=None):
             "context_window_tokens": 8192,
             "provider_framing_reserve_tokens": 256,
             "schema_and_request_metadata_counted_separately": True,
-            "model_inference_performed": False,
+            "inference_performed_by_this_preflight": False,
             "model_weights_downloaded": False,
         },
         "models": model_reports,

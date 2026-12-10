@@ -316,7 +316,10 @@ def _validate_source_assertions(value, handles, *, max_items=4):
 
 def validate_source_assertions(decision, evidence_cards):
     """Check that each declared source assertion uses evidence with an applicable role."""
-    by_handle = {card.get("handle"): card for card in evidence_cards if card.get("handle")}
+    by_handle = {
+        (card.get("handle") or card.get("evidence_handle")): card for card in evidence_cards
+        if card.get("handle") or card.get("evidence_handle")
+    }
     for item in decision.get("source_assertions", ()):
         card = by_handle.get(item["evidence_handle"])
         if card is None:

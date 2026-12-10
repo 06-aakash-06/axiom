@@ -131,7 +131,8 @@ def pairwise_explorer_schema(term_handles):
     return {"anyOf": [compare, finish]}
 
 
-def comparison_schema(term_handles, evidence_handles, *, allow_counterexample=True):
+def comparison_schema(term_handles, evidence_handles, *, allow_counterexample=True,
+                      require_abstain_evidence=False):
     """Compact second-stage decision for a tool-retrieved pair of exact terms."""
     term_enum = {"type": "string", "enum": list(term_handles)}
     evidence_enum = {"type": "string", "enum": list(evidence_handles)}
@@ -169,6 +170,9 @@ def comparison_schema(term_handles, evidence_handles, *, allow_counterexample=Tr
                              "maxItems": 4},
     }, "required": ["action", "reason", "missing_evidence"],
         "additionalProperties": False}
+    if require_abstain_evidence:
+        abstain["properties"]["evidence_handles"] = evidence_array
+        abstain["required"].append("evidence_handles")
     counterexample = {"type": "object", "properties": {
         "action": {"type": "string", "enum": ["request_counterexample"]},
         "term_handle": term_enum,
@@ -231,13 +235,29 @@ def parse_response(text, schema_kind, *, context=None):
 def _validate_comparison_response(value, context):
     action = value.get("action")
     if action == "abstain":
-        if set(value) != {"action", "reason", "missing_evidence"}:
+        required = {"action", "reason", "missing_evidence"}
+        if context.get("require_abstain_evidence"):
+            required.add("evidence_handles")
+        if set(value) != required:
+            if context.get("require_abstain_evidence"):
+                raise ValueError(
+                    "Evidence-led abstention requires reason, missing evidence, and evidence handles only."
+                )
             raise ValueError("Abstention needs a reason and missing-evidence list only.")
-        if not isinstance(value["reason"], str) or not value["reason"].strip():
+        if (not isinstance(value["reason"], str) or not value["reason"].strip()
+                or len(value["reason"]) > 500):
             raise ValueError("Abstention requires a nonempty reason.")
-        if not isinstance(value["missing_evidence"], list) or not all(
-                isinstance(item, str) for item in value["missing_evidence"]):
+        if (not isinstance(value["missing_evidence"], list)
+                or len(value["missing_evidence"]) > 4
+                or any(not isinstance(item, str) or len(item) > 180
+                       for item in value["missing_evidence"])):
             raise ValueError("Abstention missing-evidence entries must be strings.")
+        if context.get("require_abstain_evidence"):
+            citations = value["evidence_handles"]
+            exposed = set(context.get("evidence_handles", ()))
+            if (not isinstance(citations, list) or not citations or len(citations) > 12
+                    or not all(isinstance(item, str) and item in exposed for item in citations)):
+                raise ValueError("Evidence-led abstention needs applicable exposed evidence handles.")
         return
     if action == "request_counterexample":
         if context.get("allow_counterexample", True) is False:
