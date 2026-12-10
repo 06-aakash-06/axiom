@@ -8,7 +8,10 @@ import unittest
 from dataclasses import replace
 
 from src.discovery.model import ModelCall
-from src.axiom.semantic_agent import SemanticAgents, explorer_schema, parse_response
+from src.axiom.semantic_agent import (
+    PAIRWISE_RELATIONS, RELATION_OBLIGATIONS, SemanticAgents, comparison_schema,
+    explorer_schema, pairwise_explorer_schema, parse_response,
+)
 from src.axiom.semantic_graph import NativeGraphQuery, NativeSemanticGraph
 from src.axiom.semantic_governance import review_claim, validate_claim
 from src.axiom.semantic_projection import project
@@ -411,7 +414,7 @@ class SemanticInductionTests(unittest.TestCase):
                       explorer_prompt)
         self.assertIn("supported_obligations", explorer_prompt)
         self.assertIn("request one counterexample using its T# handle", adjudicator_prompt)
-        self.assertEqual(len(explorer_schema()["anyOf"]), 7)
+        self.assertEqual(len(explorer_schema()["anyOf"]), 8)
         propose_schema = next(item for item in explorer_schema()["anyOf"]
                               if item["properties"]["action"]["enum"] == ["propose"])
         self.assertTrue(set(("subject", "relation", "object", "interpretation", "evidence_handles",
@@ -437,6 +440,128 @@ class SemanticInductionTests(unittest.TestCase):
                 "T0", "denotes", "E0", "A deliberately ill-typed endpoint fixture.",
                 ["E0"], [], [], [], [], [],
             )
+
+    def test_pairwise_contract_scopes_endpoints_and_evidence_to_selected_pair(self):
+        selection = pairwise_explorer_schema(("T0", "T1", "T2"))
+        self.assertEqual(len(selection["anyOf"]), 2)
+        action = selection["anyOf"][0]
+        self.assertEqual(action["properties"]["left_term_handle"]["enum"], ["T0", "T1", "T2"])
+        self.assertNotIn("concept_handle", json.dumps(selection))
+        self.assertNotIn("binding_handle", json.dumps(selection))
+
+        schema = comparison_schema(("T0", "T1"), ("E4", "E7"))
+        proposal_schema = schema["anyOf"][0]
+        self.assertEqual(proposal_schema["properties"]["subject"]["enum"], ["T0", "T1"])
+        self.assertEqual(proposal_schema["properties"]["evidence_handles"]["items"]["enum"],
+                         ["E4", "E7"])
+        payload = {
+            "action": "propose", "subject": "T0", "relation": "related_to", "object": "T1",
+            "interpretation": "A source-grounded relation requiring further review.",
+            "evidence_handles": ["E4"],
+            "supported_obligations": [{"name": RELATION_OBLIGATIONS["related_to"][0],
+                                        "evidence_handles": ["E4"]}],
+            "distinctions": [], "alternatives": [], "missing_evidence": [],
+        }
+        self.assertEqual(parse_response(json.dumps(payload), "comparison", context={
+            "term_handles": ("T0", "T1"), "evidence_handles": ("E4", "E7"),
+        }), payload)
+        payload["object"] = "T2"
+        with self.assertRaises(ValueError):
+            parse_response(json.dumps(payload), "comparison", context={
+                "term_handles": ("T0", "T1"), "evidence_handles": ("E4", "E7"),
+            })
+
+    def test_compare_terms_retrieves_exact_selected_metadata(self):
+        from src.axiom.semantic_store import save_run
+
+        run_id = "run:pairwise-compare-tool"
+        save_run(run_id, self.receipt.id, "targeted", {"explorer_model": "fixture"},
+                 {"max_model_calls": 2}, self.path)
+        tools = SemanticTools(NativeSemanticGraph(self.receipt.id, path=self.path),
+                              run_id, path=self.path)
+        page = tools.model_view(tools.search_terms("tomato", limit=12))
+        handles = tools.known_handles("term")
+        self.assertGreaterEqual(len(handles), 2)
+        result = tools.execute("compare_terms", {
+            "left_term_handle": handles[0], "right_term_handle": handles[1],
+        })
+        self.assertEqual(result["left"]["term"]["term_id"], tools.resolve_term_handle(handles[0]))
+        self.assertEqual(result["right"]["term"]["term_id"], tools.resolve_term_handle(handles[1]))
+        model_packet = tools.model_view(result)
+        evidence = SemanticAgents._packet_handles(model_packet, "evidence_handle")
+        self.assertTrue(evidence)
+        self.assertTrue(set(evidence) <= set(tools.known_handles("evidence")))
+        self.assertIn("terms", page)
+
+    def test_geography_counterexample_retrieves_different_native_levels(self):
+        tools = SemanticTools(NativeSemanticGraph(self.receipt.id, path=self.path),
+                              "run:geography-counterexample", path=self.path)
+        page = tools.model_view(tools.search_terms("coconut", limit=12))
+        state_handle, district_handle = (item["term_handle"] for item in page["terms"][:2])
+        state_id = tools.resolve_term_handle(state_handle)
+        district_id = tools.resolve_term_handle(district_handle)
+        result = tools.find_counterexample(state_id, "geography", 6)
+        self.assertTrue(any(
+            item["term"]["term_id"] == district_id
+            and "geography_levels" in item["differences"]
+            for item in result["counterexamples"]
+        ))
+        repeated_request = json.dumps({
+            "action": "request_counterexample", "term_handle": state_handle,
+            "facet": "geography", "reason": "One more geography search.",
+        })
+        with self.assertRaises(ValueError):
+            parse_response(repeated_request, "comparison", context={
+                "term_handles": (state_handle, district_handle),
+                "allow_counterexample": False,
+            })
+
+    def test_pairwise_orchestration_compiles_claim_and_runs_adjudicator(self):
+        from src.axiom.semantic_graph import NativeSemanticGraph
+
+        def choose_pair(prompt, schema):
+            handles = schema["anyOf"][0]["properties"]["left_term_handle"]["enum"]
+            return json.dumps({"action": "compare_terms", "left_term_handle": handles[0],
+                               "right_term_handle": handles[1]})
+
+        def assess_pair(prompt, schema):
+            proposal = schema["anyOf"][0]
+            terms = proposal["properties"]["subject"]["enum"]
+            evidence = proposal["properties"]["evidence_handles"]["items"]["enum"]
+            return json.dumps({
+                "action": "propose", "subject": terms[0], "relation": "related_to",
+                "object": terms[1], "interpretation": "The two selected publisher terms are related; "
+                "the claim remains exploratory pending semantic review.",
+                "evidence_handles": [evidence[0]],
+                "supported_obligations": [{"name": RELATION_OBLIGATIONS["related_to"][0],
+                                            "evidence_handles": [evidence[0]]}],
+                "distinctions": ["The native publisher labels remain separate."],
+                "alternatives": ["The apparent link may reflect cataloguing rather than an economic relation."],
+                "missing_evidence": ["A fuller source definition is needed."],
+            })
+
+        explorer = ScriptedProvider([choose_pair, assess_pair], "pairwise-fixture")
+        adjudicator = ScriptedProvider([json.dumps({
+            "decision": "unresolved", "reason": "This fixture claim needs stronger semantic evidence.",
+        })], "pairwise-adjudicator-fixture")
+        result = SemanticAgents(explorer, adjudicator, path=self.path).run(
+            self.receipt.id, mode="targeted", query="tomato", max_calls=6,
+            max_tools=8, batches=1, strategy="pairwise", stop_after_first_claim=True,
+        )
+        self.assertEqual(result.model_calls, 3)
+        self.assertEqual(explorer.calls, 2)
+        self.assertEqual(adjudicator.calls, 1)
+        self.assertEqual(len(result.claims), 1)
+        self.assertEqual(result.claims[0]["status"], "draft")
+        self.assertEqual(result.claims[0]["run_id"], result.run_id)
+        graph = NativeSemanticGraph(self.receipt.id, path=self.path)
+        self.assertEqual(graph.claims(run_id=result.run_id), result.claims)
+        self.assertEqual(result.claims[0]["current_status"], "unresolved")
+        edge = next(item for item in graph.ontology.edges
+                    if item.claim_id == result.claims[0]["id"])
+        self.assertEqual(edge.limitations, (
+            "The apparent link may reflect cataloguing rather than an economic relation.",
+        ))
 
     def test_run_results_and_claim_evidence_are_origin_scoped(self):
         from src.axiom.semantic_contracts import Claim, Obligation

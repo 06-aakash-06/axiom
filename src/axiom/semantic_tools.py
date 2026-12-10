@@ -34,6 +34,7 @@ class SemanticTools:
             "find_counterexample": self.find_counterexample,
             "list_bindings": self.list_bindings,
             "inspect_series": self.inspect_series,
+            "compare_terms": self.compare_terms,
             "propose": self.propose,
             "finish": self.finish,
         }.get(action)
@@ -82,6 +83,11 @@ class SemanticTools:
             raise QueryError("Unknown run-scoped source term handle.")
         return self._reverse["term"][handle]
 
+    def known_handles(self, kind):
+        if kind not in self._reverse:
+            raise QueryError("Unknown semantic handle kind.")
+        return tuple(self._reverse[kind])
+
     def claim_handle(self, claim_id):
         return self._handle("claim", claim_id)
 
@@ -90,6 +96,9 @@ class SemanticTools:
         if action in {"inspect_term", "find_counterexample", "list_bindings"}:
             if "term_handle" in resolved:
                 resolved["term_id"] = self.resolve_term_handle(resolved.pop("term_handle"))
+        elif action == "compare_terms":
+            resolved["left_term_id"] = self.resolve_term_handle(resolved.pop("left_term_handle"))
+            resolved["right_term_id"] = self.resolve_term_handle(resolved.pop("right_term_handle"))
         elif action == "inspect_series" and "binding_handle" in resolved:
             key = self._reverse["binding"].get(resolved.pop("binding_handle"))
             if key is None:
@@ -171,6 +180,18 @@ class SemanticTools:
                 "evidence": evidence_rows((term["evidence_id"],), self.path),
                 "parent": self._parent(term)}
 
+    def compare_terms(self, left_term_id, right_term_id):
+        """Retrieve exact publisher metadata for two distinct model-selected terms."""
+        if left_term_id == right_term_id:
+            raise QueryError("A relationship investigation requires two distinct source terms.")
+        left = self.inspect_term(left_term_id)
+        right = self.inspect_term(right_term_id)
+        return {
+            "left": left, "right": right,
+            "instruction": "These are the exact source terms and evidence selected for comparison. "
+                           "Metadata similarity alone does not establish semantic equivalence or an economic link.",
+        }
+
     def find_counterexample(self, term_id, facet="meaning", limit=6):
         if facet not in {"meaning", "grade", "brand", "parent", "geography", "measure", "unit", "dataset"}:
             raise QueryError("Choose a registered counterexample facet.")
@@ -187,6 +208,13 @@ class SemanticTools:
                 score = 3
             else:
                 score = 0
+            if facet == "geography":
+                target_levels = dict(term["attributes"]).get("geography_levels")
+                candidate_levels = dict(candidate["attributes"]).get("geography_levels")
+                if target_levels != candidate_levels and (target_levels or candidate_levels):
+                    score += 2
+                    if candidate["dataset"] == term["dataset"]:
+                        score += 2
             if facet == "dataset" and candidate["dataset"] != term["dataset"]:
                 score += 1
             if facet in {"meaning", "grade", "brand", "unit", "measure"}:

@@ -57,6 +57,7 @@ def _parser():
 
     run = commands.add_parser("run", help="run bounded targeted or general semantic exploration")
     run.add_argument("--mode", choices=("targeted", "survey"), default="targeted")
+    run.add_argument("--strategy", choices=("standard", "pairwise"), default="standard")
     run.add_argument("--query", default="")
     run.add_argument("--explorer-model", default=os.environ.get("AXIOM_EXPLORER_MODEL"))
     run.add_argument("--adjudicator-model", default=os.environ.get("AXIOM_ADJUDICATOR_MODEL"))
@@ -127,6 +128,7 @@ def main(argv=None):
         result = agent.run(
             projection["id"], mode=args.mode, query=args.query or None,
             max_calls=args.max_calls, max_tools=args.max_tools, batches=args.batches,
+            strategy=args.strategy,
         )
         _print({"run": asdict(result), "events": _events(result.run_id, path)})
         return 0

@@ -66,9 +66,12 @@ ACTION_FIELDS = {
     "find_counterexample": (("term_handle",), ("facet", "limit")),
     "list_bindings": (("term_handle",), ("limit", "offset")),
     "inspect_series": (("binding_handle",), ("points",)),
+    "compare_terms": (("left_term_handle", "right_term_handle"), ()),
     "propose": (PROPOSAL_REQUIRED, PROPOSAL_OPTIONAL),
     "finish": ((), ("summary",)),
 }
+
+PAIRWISE_RELATIONS = ("distinct_from", "is_a", "related_to", "semantic_equivalent", "variant_of")
 
 ACTION_PROPERTIES = {
     "search_terms": {
@@ -91,6 +94,10 @@ ACTION_PROPERTIES = {
         "binding_handle": {"type": "string", "maxLength": 8},
         "points": {"type": "integer", "minimum": 1, "maximum": 8},
     },
+    "compare_terms": {
+        "left_term_handle": {"type": "string", "pattern": "^T[0-9]+$", "maxLength": 8},
+        "right_term_handle": {"type": "string", "pattern": "^T[0-9]+$", "maxLength": 8},
+    },
     "propose": PROPOSAL_PROPERTIES,
     "finish": {"summary": {"type": "string", "maxLength": 500}},
 }
@@ -106,6 +113,69 @@ def explorer_schema():
             "required": ["action", *required], "additionalProperties": False,
         })
     return {"anyOf": branches}
+
+
+def pairwise_explorer_schema(term_handles):
+    """Choose two distinct terms from the handles actually exposed in this run."""
+    compare = {"type": "object", "properties": {
+        "action": {"type": "string", "enum": ["compare_terms"]},
+        "left_term_handle": {"type": "string", "enum": list(term_handles)},
+        "right_term_handle": {"type": "string", "enum": list(term_handles)},
+    }, "required": ["action", "left_term_handle", "right_term_handle"],
+        "additionalProperties": False}
+    finish = {"type": "object", "properties": {
+        "action": {"type": "string", "enum": ["finish"]},
+        "summary": {"type": "string", "maxLength": 500},
+    }, "required": ["action"], "additionalProperties": False}
+    return {"anyOf": [compare, finish]}
+
+
+def comparison_schema(term_handles, evidence_handles, *, allow_counterexample=True):
+    """Compact second-stage decision for a tool-retrieved pair of exact terms."""
+    term_enum = {"type": "string", "enum": list(term_handles)}
+    evidence_enum = {"type": "string", "enum": list(evidence_handles)}
+    evidence_array = {"type": "array", "items": evidence_enum, "maxItems": 12}
+    obligation_names = sorted({
+        name for relation in PAIRWISE_RELATIONS for name in RELATION_OBLIGATIONS[relation]
+    })
+    supported_obligations = {"type": "array", "items": {
+        "type": "object", "properties": {
+            "name": {"type": "string", "enum": obligation_names},
+            "evidence_handles": {"type": "array", "items": evidence_enum, "maxItems": 8},
+        }, "required": ["name", "evidence_handles"], "additionalProperties": False,
+    }, "maxItems": 8}
+    proposal = {"type": "object", "properties": {
+        "action": {"type": "string", "enum": ["propose"]},
+        "subject": term_enum,
+        "relation": {"type": "string", "enum": list(PAIRWISE_RELATIONS)},
+        "object": term_enum,
+        "interpretation": {"type": "string", "minLength": 1, "maxLength": 500},
+        "evidence_handles": evidence_array,
+        "supported_obligations": supported_obligations,
+        "distinctions": {"type": "array", "items": {"type": "string", "maxLength": 240},
+                         "maxItems": 4},
+        "alternatives": {"type": "array", "items": {"type": "string", "maxLength": 240},
+                         "maxItems": 4},
+        "missing_evidence": {"type": "array", "items": {"type": "string", "maxLength": 180},
+                             "maxItems": 4},
+    }, "required": ["action", "subject", "relation", "object", "interpretation", "evidence_handles",
+                    "supported_obligations", "distinctions", "alternatives", "missing_evidence"],
+        "additionalProperties": False}
+    abstain = {"type": "object", "properties": {
+        "action": {"type": "string", "enum": ["abstain"]},
+        "reason": {"type": "string", "minLength": 1, "maxLength": 500},
+        "missing_evidence": {"type": "array", "items": {"type": "string", "maxLength": 180},
+                             "maxItems": 4},
+    }, "required": ["action", "reason", "missing_evidence"],
+        "additionalProperties": False}
+    counterexample = {"type": "object", "properties": {
+        "action": {"type": "string", "enum": ["request_counterexample"]},
+        "term_handle": term_enum,
+        "facet": ACTION_PROPERTIES["find_counterexample"]["facet"],
+        "reason": {"type": "string", "minLength": 1, "maxLength": 300},
+    }, "required": ["action", "term_handle", "facet", "reason"],
+        "additionalProperties": False}
+    return {"anyOf": [proposal, abstain, *([counterexample] if allow_counterexample else [])]}
 
 
 def adjudicator_schema():
@@ -140,7 +210,7 @@ def _strict_object(pairs):
     return result
 
 
-def parse_response(text, schema_kind):
+def parse_response(text, schema_kind, *, context=None):
     if not isinstance(text, str) or len(text) > MAX_SCREEN_OR_PIPELINE_RESPONSE:
         raise ValueError("Model response is missing or exceeds the output bound.")
     value = json.loads(text, object_pairs_hook=_strict_object)
@@ -150,9 +220,80 @@ def parse_response(text, schema_kind):
         _action_arguments(value)
     elif schema_kind == "adjudicator":
         _validate_adjudicator_response(value)
+    elif schema_kind == "comparison":
+        _validate_comparison_response(value, context or {})
     else:
         raise ValueError("Unknown response schema kind.")
     return value
+
+
+def _validate_comparison_response(value, context):
+    action = value.get("action")
+    if action == "abstain":
+        if set(value) != {"action", "reason", "missing_evidence"}:
+            raise ValueError("Abstention needs a reason and missing-evidence list only.")
+        if not isinstance(value["reason"], str) or not value["reason"].strip():
+            raise ValueError("Abstention requires a nonempty reason.")
+        if not isinstance(value["missing_evidence"], list) or not all(
+                isinstance(item, str) for item in value["missing_evidence"]):
+            raise ValueError("Abstention missing-evidence entries must be strings.")
+        return
+    if action == "request_counterexample":
+        if context.get("allow_counterexample", True) is False:
+            raise ValueError("The bounded counterexample search has already been used.")
+        if set(value) != {"action", "term_handle", "facet", "reason"}:
+            raise ValueError("Counterexample requests require an exact pair endpoint, facet and reason.")
+        if (value["term_handle"] not in context.get("term_handles", ())
+                or value["facet"] not in ACTION_PROPERTIES["find_counterexample"]["facet"]["enum"]
+                or not isinstance(value["reason"], str) or not value["reason"].strip()):
+            raise ValueError("Counterexample request is outside the selected pair or facet policy.")
+        return
+    required = {
+        "action", "subject", "relation", "object", "interpretation",
+        "evidence_handles", "supported_obligations",
+        "distinctions", "alternatives", "missing_evidence",
+    }
+    if action != "propose" or set(value) != required:
+        raise ValueError("Pair assessment must be one complete proposal or an explicit abstention.")
+    pair = set(context.get("term_handles", ()))
+    if (len(pair) != 2 or value["subject"] not in pair or value["object"] not in pair
+            or value["subject"] == value["object"]):
+        raise ValueError("Pair assessment endpoints must be distinct members of the selected pair.")
+    relation = value["relation"]
+    if relation not in PAIRWISE_RELATIONS:
+        raise ValueError("Pair assessment selected an unsupported relationship type.")
+    if (not isinstance(value["interpretation"], str) or not value["interpretation"].strip()
+            or len(value["interpretation"]) > 500):
+        raise ValueError("Pair assessment requires an interpretation.")
+    exposed = set(context.get("evidence_handles", ()))
+    citations = value["evidence_handles"]
+    if (not isinstance(citations, list) or not citations or len(citations) > 12
+            or not all(isinstance(item, str) for item in citations)
+            or not set(citations) <= exposed):
+        raise ValueError("Pair assessment must cite only evidence returned for the selected pair.")
+    for key in ("distinctions", "alternatives", "missing_evidence"):
+        maximum = 180 if key == "missing_evidence" else 240
+        if (not isinstance(value[key], list) or len(value[key]) > 4
+                or not all(isinstance(item, str) and len(item) <= maximum
+                           for item in value[key])):
+            raise ValueError(f"Pair assessment {key} must contain strings.")
+    supported = value["supported_obligations"]
+    if not isinstance(supported, list) or len(supported) > 8:
+        raise ValueError("Supported obligation judgments must be an array.")
+    names = set()
+    for item in supported:
+        if not isinstance(item, dict) or set(item) != {"name", "evidence_handles"}:
+            raise ValueError("Supported obligations require a name and evidence handles.")
+        if (not isinstance(item["name"], str)
+                or item["name"] not in RELATION_OBLIGATIONS[relation]
+                or item["name"] in names):
+            raise ValueError("Supported obligation does not match this relation or is duplicated.")
+        refs = item["evidence_handles"]
+        if (not isinstance(refs, list) or not refs or len(refs) > 8
+                or not all(isinstance(ref, str) for ref in refs)
+                or not set(refs) <= set(citations)):
+            raise ValueError("Obligation support must cite selected-pair evidence included in the claim.")
+        names.add(item["name"])
 
 
 def _validate_adjudicator_response(value):
@@ -197,6 +338,11 @@ def _action_arguments(value):
         raise ValueError(f"Malformed arguments for {action}.")
     if action == "propose":
         _validate_proposal_payload({key: item for key, item in value.items() if key != "action"})
+    elif action == "compare_terms":
+        if (not all(isinstance(value[key], str) and re.fullmatch(r"T[0-9]+", value[key])
+                    for key in required)
+                or value["left_term_handle"] == value["right_term_handle"]):
+            raise ValueError("Compare two distinct run-scoped source-term handles.")
     return {key: item for key, item in value.items() if key != "action"}, {}
 
 
@@ -251,11 +397,21 @@ class SemanticAgents:
         self.call_limit = MAX_LIVE_CALLS
 
     def run(self, projection_id, *, mode="targeted", query=None, max_calls=MAX_LIVE_CALLS,
-            max_tools=MAX_TOOLS, batches=MAX_BATCHES, stop_after_first_claim=False):
+            max_tools=MAX_TOOLS, batches=MAX_BATCHES, stop_after_first_claim=False,
+            strategy="standard"):
         if mode not in {"targeted", "survey"} or not 1 <= max_calls <= MAX_LIVE_CALLS:
             raise ValueError("Use targeted or survey mode and at most 18 model calls.")
         if not 1 <= max_tools <= MAX_TOOLS or not 1 <= batches <= MAX_BATCHES:
             raise ValueError("Use at most 40 tools and 3 batches.")
+        if strategy not in {"standard", "pairwise"}:
+            raise ValueError("Use the standard or pairwise semantic decision strategy.")
+        if strategy == "pairwise":
+            if max_calls < 4:
+                raise ValueError("Pairwise discovery needs one selection, one assessment and adjudication reserve.")
+            return self._run_pairwise(
+                projection_id, mode=mode, query=query, max_calls=max_calls,
+                max_tools=max_tools, stop_after_first_claim=stop_after_first_claim,
+            )
         graph = NativeSemanticGraph(projection_id, path=self.path)
         self.call_limit = max_calls
         model_config = {
@@ -323,7 +479,106 @@ class SemanticAgents:
         return RunResult(self.run_id, projection_id, status, self.model_calls, tools.calls,
                          claims, tuple(self.failures), model_config)
 
-    def _call(self, provider, prompt, schema, role):
+    def _run_pairwise(self, projection_id, *, mode, query, max_calls, max_tools,
+                      stop_after_first_claim):
+        """Model-select an exact pair, retrieve both definitions, then assess only that pair."""
+        graph = NativeSemanticGraph(projection_id, path=self.path)
+        self.call_limit = max_calls
+        model_config = {
+            "explorer_model": self.explorer_model, "adjudicator_model": self.adjudicator_model,
+            "context_tokens": self.context_tokens, "output_tokens": self.output_tokens,
+            "temperature": 0, "seed": 719, "strategy": "pairwise",
+        }
+        budget = {"max_model_calls": max_calls, "max_tool_calls": max_tools,
+                  "reserved_adjudication_calls": 2,
+                  "obligation_policy_version": OBLIGATION_POLICY_VERSION,
+                  "stop_after_first_claim": bool(stop_after_first_claim),
+                  "strategy": "pairwise", "max_counterexample_round_trips": 1}
+        save_run(self.run_id, projection_id, mode, model_config, budget, self.path)
+        tools = SemanticTools(graph, self.run_id, path=self.path, max_tool_calls=max_tools)
+        initial = tools.execute("search_terms", {
+            "query": query or "" if mode == "targeted" else "", "limit": 12, "offset": 0,
+        })
+        page = tools.model_view(initial)
+        term_handles = tuple(item["term_handle"] for item in page.get("terms", ())
+                             if isinstance(item, dict) and isinstance(item.get("term_handle"), str))
+        completed = False
+        stopped_after_claim = False
+
+        selection = self._call(
+            self.explorer, self._pairwise_selection_prompt(mode, query, page),
+            pairwise_explorer_schema(term_handles), "explorer",
+        )
+        if selection is not None:
+            arguments, _ = _action_arguments(selection)
+            if selection["action"] == "finish":
+                completed = True
+            else:
+                chosen = (arguments["left_term_handle"], arguments["right_term_handle"])
+                retrieved = tools.execute("compare_terms", arguments)
+                pair_packet = tools.model_view(retrieved)
+                evidence_handles = self._packet_handles(pair_packet, "evidence_handle")
+                assessment = None
+                if self.model_calls < max_calls - 1:
+                    assessment = self._call(
+                        self.explorer,
+                        self._pairwise_assessment_prompt(query, pair_packet),
+                        comparison_schema(chosen, evidence_handles), "comparison",
+                        schema_kind="comparison",
+                        context={"term_handles": chosen, "evidence_handles": evidence_handles},
+                    )
+                if assessment and assessment["action"] == "request_counterexample":
+                    evidence_result = tools.execute("find_counterexample", {
+                        "term_handle": assessment["term_handle"],
+                        "facet": assessment["facet"], "limit": 6,
+                    })
+                    pair_packet = {
+                        "selected_pair": pair_packet,
+                        "counterexample": tools.model_view(evidence_result),
+                    }
+                    evidence_handles = self._packet_handles(pair_packet, "evidence_handle")
+                    # Preserve two calls for adjudication, including a possible counterexample review.
+                    if self.model_calls < max_calls - 2:
+                        assessment = self._call(
+                            self.explorer,
+                            self._pairwise_assessment_prompt(
+                                query, pair_packet, reconsider=True, counterexample_exhausted=True,
+                            ),
+                            comparison_schema(chosen, evidence_handles, allow_counterexample=False), "comparison",
+                            schema_kind="comparison",
+                            context={"term_handles": chosen, "evidence_handles": evidence_handles,
+                                     "allow_counterexample": False},
+                        )
+                    else:
+                        assessment = None
+                        self.failures.append("comparison_reconsideration_budget_exhausted")
+                if assessment and assessment["action"] == "propose":
+                    compiled = {key: value for key, value in assessment.items() if key != "action"}
+                    compiled["concepts"] = []
+                    result = tools.execute("propose", compiled)
+                    if "claim_id" in result:
+                        self._adjudicate(result, tools, [
+                            ("selected_pair", pair_packet), ("comparison", assessment),
+                        ], max_calls)
+                        graph = NativeSemanticGraph(projection_id, path=self.path)
+                        tools.graph = graph
+                        if stop_after_first_claim:
+                            stopped_after_claim = True
+                    else:
+                        self.failures.append("proposal_rejected:" + str(result.get("error", "unknown")))
+                elif assessment and assessment["action"] == "abstain":
+                    completed = True
+                elif assessment is None and not self.failures:
+                    self.failures.append("pair_assessment_failed")
+
+        claims = graph.claims(run_id=self.run_id)
+        status = "complete" if (completed or stopped_after_claim) and not self.failures else "partial"
+        summary = f"model_calls={self.model_calls}; tool_calls={tools.calls}; claims={len(claims)}"
+        finish_run(self.run_id, status, summary, self.path)
+        return RunResult(self.run_id, projection_id, status, self.model_calls, tools.calls,
+                         claims, tuple(self.failures), model_config)
+
+    def _call(self, provider, prompt, schema, role, *, schema_kind=None, context=None):
         if self.model_calls >= self.call_limit:
             return None
         self.model_calls += 1
@@ -332,7 +587,7 @@ class SemanticAgents:
             call = provider.propose(prompt, schema)
             receipt = asdict(call)
             try:
-                response = parse_response(call.response, role)
+                response = parse_response(call.response, schema_kind or role, context=context)
             except (ValueError, json.JSONDecodeError) as error:
                 receipt["validation_error"] = str(error)
                 response = None
@@ -345,6 +600,60 @@ class SemanticAgents:
         if response is None:
             self.failures.append(f"{role}_failed")
         return response
+
+    @staticmethod
+    def _pairwise_selection_prompt(mode, query, page):
+        scope = (f"Investigate the requested topic {query!r}." if mode == "targeted"
+                 else "Survey this official economic catalogue page.")
+        packet = json.dumps(page, ensure_ascii=False, separators=(",", ":"))
+        return (
+            "Axiom Semantic Explorer. " + scope + " Select two distinct source-term handles for a "
+            "potentially substantive economic-semantic relationship. Choose from the returned catalogue "
+            "terms only. Do not select a pair merely because labels share words. If this page gives no "
+            "defensible pair, finish. `compare_terms` retrieves each selected term's exact publisher meaning. "
+            "Do not decide the relationship before reading that evidence. T# means source term. Return one "
+            "action only. Catalogue page: " + packet
+        )
+
+    @staticmethod
+    def _pairwise_assessment_prompt(query, packet, reconsider=False, counterexample_exhausted=False):
+        topic = f" Requested scope: {query!r}." if query else ""
+        reconsideration = " Reconsider the earlier assessment in light of the retrieved counterexample." if reconsider else ""
+        exhausted = (
+            " The one permitted counterexample search is complete; do not request another. An empty result "
+            "provides no new positive evidence. Decide from the returned source material or abstain."
+            if counterexample_exhausted else ""
+        )
+        return (
+            "Axiom Semantic Explorer. Assess the exact two official source terms and evidence below. "
+            "Choose subject and object from the selected pair; choose a relationship only if its economic "
+            "meaning is supported by the source evidence. The available relationships are: distinct_from "
+            "(the native terms denote different concepts), is_a (one concept is a subtype of the other), "
+            "related_to (a meaningful non-equivalence relation whose basis you explain), semantic_equivalent "
+            "(same meaning and scope), and variant_of (same underlying concept with a specified variant). "
+            "Do not turn lexical overlap, shared dataset, or publisher adjacency into an economic link. Preserve "
+            "geography, grade, measure and unit distinctions. If no meaningful relationship is supported, abstain. "
+            "If one specific missing comparison would change the decision, request one counterexample. For a "
+            "proposal, cite only returned E# evidence, explain the interpretation, name distinctions and plausible "
+            "alternatives, and list evidence still missing. Obligation judgments are unverified model assertions; "
+            "never claim statistical association or causation from metadata. You cannot publish. Return one "
+            "schema-valid action only." + topic + reconsideration + exhausted + " Packet: " +
+            json.dumps(packet, ensure_ascii=False, separators=(",", ":"))
+        )
+
+    @staticmethod
+    def _packet_handles(packet, field):
+        found = []
+        if isinstance(packet, dict):
+            for key, value in packet.items():
+                if key == field and isinstance(value, str):
+                    found.append(value)
+                else:
+                    found.extend(SemanticAgents._packet_handles(value, field))
+        elif isinstance(packet, (list, tuple)):
+            for value in packet:
+                found.extend(SemanticAgents._packet_handles(value, field))
+        return tuple(dict.fromkeys(found))
 
     def _explorer_prompt(self, mode, query, context, batch, turn):
         evidence = json.dumps(context[-6:], ensure_ascii=False, separators=(",", ":"))

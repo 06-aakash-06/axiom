@@ -388,7 +388,7 @@ def compose_ontology(projection_id, *, catalogue=None, path=STORE, include_draft
         edge = Edge(
             claim["subject_id"], relation, claim["object_id"], claim["rationale"],
             evidence_ids[0] if evidence_ids else claim["id"],
-            preconditions=scope_text, limitations=tuple(claim["alternatives"]),
+            preconditions=scope_text, limitations=tuple(json.loads(claim["alternatives"])),
             evidence_requirements=requirements, status=edge_status, version=claim["version"],
             claim_id=claim["id"],
         )
