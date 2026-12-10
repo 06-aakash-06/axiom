@@ -1,0 +1,38 @@
+{
+  "authorized_maximum": 4,
+  "executed": 1,
+  "freeze_sha256": "44c1ecc0e8205df6ee79a5ac78208264b64a79ac06fbcad7c3cedcdb2d2c2669",
+  "phase": "9D.2B",
+  "results": [
+    {
+      "case_id": "hypothesis",
+      "cited_evidence_handles": [],
+      "cited_receipt_handles": [],
+      "decision_disposition": null,
+      "decision_sha256": null,
+      "done": true,
+      "finish_reason": "stop",
+      "independent_human_score": null,
+      "input_tokens": 1108,
+      "model": "qwen3:8b-q4_K_M",
+      "ordinal": 1,
+      "output_budget": 768,
+      "output_headroom_fraction": 0.5403645833333333,
+      "output_tokens": 353,
+      "packet_sha256": "6e4f4aab5945982d432dc72d14e6b94979fc656d9f4ae72c83bd313e9e799013",
+      "status": "schema_or_semantic_validation_failed",
+      "validation_error": "An unbound mechanism variable cannot carry a binding handle.",
+      "raw_response_sha256": "92de5e7e0a947b98522d2c78e25443abf4496781de40b99dc744a21bd8c6e0c8",
+      "raw_response_preserved_private": true
+    }
+  ],
+  "semantic_scoring": "not_independent_human_scoring; developer rubric required before Stage 3",
+  "stage": "matched_completion_gate",
+  "status": "stopped_partial",
+  "stop_reason": "schema_or_semantic_validation_failed",
+  "unrun": 3,
+  "private_raw_response_location": ".axiom/phase9d2b/runtime.jsonl (ignored; response text is not published)",
+  "retry_count": 0,
+  "hosted_calls": 0,
+  "downloaded_models": 0
+}

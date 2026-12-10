@@ -1,0 +1,256 @@
+{
+  "phase": "9D.2B",
+  "generated_date": "2026-12-10",
+  "evidence_policy": {
+    "source_state": "Pinned local captures; artifact integrity checks are not fresh publisher confirmation.",
+    "raw_observations_in_this_file": false,
+    "private_packets_or_raw_model_response_in_this_file": false,
+    "outside_frontier_coverage": "unknown",
+    "association_authority": "Descriptive co-movement only; no semantic equivalence, causality, forecasting, or confirmation."
+  },
+  "focused_production_runs": [
+    {
+      "run_id": "run:discovery-cb33ba0ec12f45a39a71306c228ed5f6",
+      "entry_point": "Local application POST /discovery",
+      "question": "Compare tomato CPI and market prices in Kerala",
+      "mode": "focused_pre_outcome",
+      "scope": ["state_or_ut", "India", "Kerala"],
+      "status": "partial",
+      "terminal_disposition": "no_validated_model_hypothesis",
+      "model_provider": "not configured; deterministic metadata fallback used",
+      "coverage": {
+        "frontier_terms": 17,
+        "descriptor_pair_opportunities": 16,
+        "descriptor_pair_attempts": 16,
+        "eligible": 16,
+        "blocked": 0,
+        "full_pair_evaluations": 2,
+        "lag_cells_used": 2,
+        "history_cache_loads": 3,
+        "unvisited_eligible_pairs": 14,
+        "unvisited_descriptor_pairs": 0,
+        "outside_frontier_coverage": "unknown"
+      },
+      "selection": {
+        "choice": "C9",
+        "decision_owner": "deterministic frontier-relevance and coverage comparator",
+        "outcome_values_read_before_selection": false,
+        "model_selected": false
+      },
+      "verified_analyses": [
+        {
+          "left": "CPI Current Combined Tomato index, base 2024",
+          "right": "Kerala DES Tomato (Kg.) retail price, INR/kg",
+          "profile": "cpi_des_price_change_short_v1",
+          "relationship_class": "cross_source_typed_contrast",
+          "window": ["2025-01", "2026-10"],
+          "common_levels": 22,
+          "paired_changes": 21,
+          "pearson": 0.9639846364739013,
+          "leave_one_influential_month_out": {
+            "excluded_month": "2025-11",
+            "paired_changes": 20,
+            "pearson": 0.9590128087055005
+          },
+          "stability": "sensitivity_consistent_short_history",
+          "replay": "independently verified after JSON reload at 1e-10 tolerance",
+          "source_check": "captured artifact integrity verified; DES population and vintage remain unknown under the frozen snapshot-only policy",
+          "interpretation": "Different consumer-index and market-quote measures co-move in this short captured window; this is not a pass-through or causal estimate."
+        },
+        {
+          "left": "CPI Current Combined Tomato index, base 2024",
+          "right": "CPI Current Combined Brinjal index, base 2024",
+          "profile": "monthly_index_change_short_v1",
+          "relationship_class": "within_source_shared_capture",
+          "window": ["2025-01", "2026-10"],
+          "common_levels": 22,
+          "paired_changes": 21,
+          "pearson": 0.26167259097400636,
+          "leave_one_influential_month_out": {
+            "excluded_month": "2025-11",
+            "paired_changes": 20,
+            "pearson": 0.11198493427731304
+          },
+          "stability": "sensitivity_magnitude_instability",
+          "replay": "independently verified after JSON reload at 1e-10 tolerance",
+          "interpretation": "Weakens materially under the predeclared influential-month sensitivity; not promoted as an independent economic lead."
+        }
+      ],
+      "abnormal_movement": {
+        "profile": "robust_monthly_mad_v1",
+        "status": "blocked",
+        "baseline_usable_changes": 9,
+        "baseline_expected_changes": 9,
+        "scan_usable_changes": 12,
+        "scan_expected_changes": 12,
+        "blocker": "fewer_than_24_usable_baseline_changes",
+        "displayed_flags": 0,
+        "in_run_replay": "verified; no flags were eligible to display",
+        "persisted_plan_and_full_receipt": "added for subsequent runs; the original run predates this persistence change"
+      },
+      "semantic_workflow": {
+        "model_hypothesis": "none",
+        "critic_and_evidence_refinement": "not reached",
+        "semantic_publication": "human review required"
+      }
+    },
+    {
+      "run_id": "run:discovery-02b45933580345fb8a79cb4a399c07da",
+      "entry_point": "Natural-language discovery CLI",
+      "question": "Compare All India tomato CPI with WPI movement",
+      "mode": "focused_pre_outcome",
+      "scope": ["national", "India"],
+      "status": "partial",
+      "terminal_disposition": "no_validated_model_hypothesis",
+      "model_provider": "not configured; deterministic metadata fallback used",
+      "coverage": {
+        "descriptor_pair_opportunities": 44,
+        "descriptor_pair_attempts": 24,
+        "eligible": 16,
+        "blocked": 8,
+        "unvisited_descriptor_pairs": 20,
+        "full_pair_evaluations": 2,
+        "lag_cells_used": 2,
+        "history_cache_loads": 3,
+        "unvisited_eligible_pairs": 14,
+        "outside_frontier_coverage": "unknown"
+      },
+      "selection": {
+        "decision_owner": "deterministic metadata coverage comparator",
+        "outcome_values_read_before_selection": false,
+        "model_selected": false
+      },
+      "verified_analyses": [
+        {
+          "left": "All India CPI Current Combined Tomato index, base 2024",
+          "right": "All India WPI Tomato item index, base 2022-23",
+          "profile": "cpi_wpi_index_change_short_v1",
+          "relationship_class": "native_index_base_contrast",
+          "window": ["2025-01", "2026-10"],
+          "common_levels": 22,
+          "paired_changes": 21,
+          "pearson": 0.9569005543629099,
+          "leave_one_influential_month_out": {
+            "excluded_month": "2025-06",
+            "paired_changes": 20,
+            "pearson": 0.9477163058611279
+          },
+          "stability": "sensitivity_consistent_short_history",
+          "main_economic_lead": false,
+          "replay": "independently verified after JSON reload at 1e-10 tolerance",
+          "interpretation": "Typed contrast across distinct CPI and WPI populations, collection systems, and index bases; no pooling, conversion, equivalence, or pass-through claim."
+        },
+        {
+          "left": "All India CPI Current Combined Tomato index, base 2024",
+          "right": "All India CPI Current Combined Gourd, pumpkin index, base 2024",
+          "profile": "monthly_index_change_short_v1",
+          "window": ["2025-01", "2026-10"],
+          "common_levels": 22,
+          "paired_changes": 21,
+          "pearson": 0.2343079875902713,
+          "leave_one_influential_month_out": {
+            "excluded_month": "2025-07",
+            "paired_changes": 20,
+            "pearson": 0.032540986567965
+          },
+          "stability_recorded_at_execution": "sensitivity_consistent_short_history",
+          "stability_under_final_rule": "sensitivity_magnitude_instability",
+          "replay": "independently verified after JSON reload at 1e-10 tolerance",
+          "post_run_audit": "Final short-history magnitude-collapse rule was applied to the stored receipt after the run. The original run result and ranking were preserved."
+        }
+      ],
+      "semantic_workflow": {
+        "model_hypothesis": "none",
+        "critic_and_evidence_refinement": "not reached",
+        "semantic_publication": "human review required"
+      }
+    }
+  ],
+  "retrospective_multi_pair_run": {
+    "run_id": "run:discovery-ec13affd279f47e099a2cb40a0495a73",
+    "question": "What does tomato movement in Kerala show?",
+    "mode": "retrospective_after_screen",
+    "scope": ["state_or_ut", "India", "Kerala"],
+    "model_provider": "not configured; deterministic metadata fallback selected the next test after screening",
+    "coverage": {
+      "descriptor_pair_opportunities": 16,
+      "descriptor_pair_attempts": 16,
+      "eligible": 16,
+      "blocked": 0,
+      "initial_screen_evaluations": 8,
+      "post_screen_selected_evaluation": 1,
+      "total_full_pair_evaluations": 9,
+      "lag_cells_used": 9,
+      "history_cache_loads": 7,
+      "unvisited_eligible_pairs": 7,
+      "unvisited_descriptor_pairs": 0,
+      "outside_frontier_coverage": "unknown"
+    },
+    "results": {
+      "all_nine_replayed_after_JSON_reload": true,
+      "association_bands": {
+        "strong_positive": 2,
+        "moderate_positive": 6,
+        "weak_positive": 1,
+        "negative": 0
+      },
+      "final_rule_stability": {
+        "sensitivity_consistent_short_history": 7,
+        "sensitivity_magnitude_instability": 2
+      },
+      "window": ["2025-01", "2026-10"],
+      "paired_changes_per_result": 21,
+      "selection_exposure": "post-outcome screening; not confirmatory"
+    },
+    "diagnostic": {
+      "status": "blocked",
+      "usable_baseline_changes": 9,
+      "required_baseline_changes": 24,
+      "replay": "verified in run; no flags displayed"
+    },
+    "semantic_workflow": {
+      "model_hypothesis": "none",
+      "selection_delta_vs_agent": "none; the fallback is deterministic and no model was configured",
+      "critic_and_evidence_refinement": "not reached"
+    }
+  },
+  "metadata_only_coverage": [
+    {
+      "question": "Compare coconut prices in Kerala",
+      "descriptor_attempts": 24,
+      "descriptor_opportunities": 55,
+      "eligible_attempts": 24,
+      "unvisited_descriptor_opportunities": 31,
+      "numeric_values_read": false
+    },
+    {
+      "question": "Compare rice prices in Kerala",
+      "descriptor_attempts": 24,
+      "descriptor_opportunities": 73,
+      "eligible_attempts": 24,
+      "unvisited_descriptor_opportunities": 49,
+      "numeric_values_read": false
+    },
+    {
+      "question": "Compare diesel prices in All India",
+      "profile_version": "after monthly_wpi_index_change_short_v1 was added",
+      "descriptor_attempts": 10,
+      "descriptor_opportunities": 10,
+      "eligible_attempts": 10,
+      "blocked_attempts": 0,
+      "frontier_terms": 12,
+      "unvisited_frontier_terms": 1,
+      "prescreen_exclusions": 45,
+      "numeric_values_read": false,
+      "limitation": "These are lexical/topic-frontier WPI item-pair opportunities, not verified diesel mechanisms; none were numerically executed."
+    },
+    {
+      "probe": "All India same-source WPI short-profile qualification",
+      "eligible_example": "Potato WPI item index versus Tomato WPI item index",
+      "common_positive_calendar_levels": 22,
+      "window": ["2025-01", "2026-10"],
+      "numeric_values_read": false,
+      "status": "metadata qualification only; no numerical execution or replay"
+    }
+  ]
+}
