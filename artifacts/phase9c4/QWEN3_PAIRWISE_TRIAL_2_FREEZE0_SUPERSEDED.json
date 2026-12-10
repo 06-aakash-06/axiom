@@ -1,0 +1,674 @@
+{
+  "id": "qwen3_pairwise_trial_2",
+  "created_at": "2026-12-10T03:01:03.630562+00:00",
+  "strategy": "pairwise",
+  "model": {
+    "name": "qwen3:8b-q4_K_M",
+    "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "8.2B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 40960,
+      "embedding_length": 4096
+    },
+    "selection_status": "bounded local recovery candidate; no hosted inference"
+  },
+  "runtime": {
+    "ollama_version": "0.33.0",
+    "show": {
+      "details": {
+        "parent_model": "",
+        "format": "gguf",
+        "family": "qwen3",
+        "families": [
+          "qwen3"
+        ],
+        "parameter_size": "8.2B",
+        "quantization_level": "Q4_K_M"
+      },
+      "capabilities": [
+        "completion",
+        "tools",
+        "thinking"
+      ],
+      "model_info": {
+        "general.architecture": "qwen3",
+        "general.basename": "Qwen3",
+        "general.file_type": 15,
+        "general.license": "apache-2.0",
+        "general.parameter_count": 8190735360,
+        "general.quantization_version": 2,
+        "general.size_label": "8B",
+        "general.type": "model",
+        "qwen3.attention.head_count": 32,
+        "qwen3.attention.head_count_kv": 8,
+        "qwen3.attention.key_length": 128,
+        "qwen3.attention.layer_norm_rms_epsilon": 1e-06,
+        "qwen3.attention.value_length": 128,
+        "qwen3.block_count": 36,
+        "qwen3.context_length": 40960,
+        "qwen3.embedding_length": 4096,
+        "qwen3.feed_forward_length": 12288,
+        "qwen3.rope.freq_base": 1000000,
+        "tokenizer.ggml.add_bos_token": false,
+        "tokenizer.ggml.bos_token_id": 151643,
+        "tokenizer.ggml.eos_token_id": 151645,
+        "tokenizer.ggml.merges": null,
+        "tokenizer.ggml.model": "gpt2",
+        "tokenizer.ggml.padding_token_id": 151643,
+        "tokenizer.ggml.pre": "qwen2",
+        "tokenizer.ggml.token_type": null,
+        "tokenizer.ggml.tokens": null
+      }
+    }
+  },
+  "provider": {
+    "context_tokens": 8192,
+    "output_tokens": 1024,
+    "temperature": 0,
+    "seed": 719,
+    "timeout_seconds": 180,
+    "retries": 0,
+    "think_parameter": "omitted; Ollama runtime/model default"
+  },
+  "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+  "projection_version": "phase9c2-structure-v2",
+  "case": {
+    "mode": "targeted",
+    "query": "coconut",
+    "max_batches": 1,
+    "max_tool_calls": 16,
+    "stop_policy": "Stop on explicit abstention, first malformed action, or after one claim and its adjudication path."
+  },
+  "max_model_calls": 6,
+  "phase_model_call_limit": 18,
+  "output": "artifacts/phase9c4/qwen3_pairwise_trial_2.jsonl",
+  "code_sha256": {
+    "scripts/phase9c4/freeze_pairwise_trial.py": "c560d902d4432802eb6b84a9ef2a97edd55972c4a6bb3790afd7f06305b222e0",
+    "scripts/phase9c4/run_trial.py": "77f6182b5c8d80879111bf4a96ec77066e0bddeb9416fb02b572a577b94ff212",
+    "src/axiom/semantic_agent.py": "8fd024aaeac128c9b2a76b7ea0953ce79bc93206d049760ee6a7dfe94d1271a6",
+    "src/axiom/semantic_cli.py": "f9dbb9f287cfe8e6e3853f2ba7ea2e69d16ece518f5b8873f08783fad537483e",
+    "src/axiom/semantic_graph.py": "4e6792cc35ce0a7918777caa2ca0a2ad30c4a931de88be57244fa64751f28ec9",
+    "src/axiom/semantic_tools.py": "5c9129d0140587d4d849e3bd205ced65ef23fd95ac85d69840da69f17f153cb1",
+    "src/discovery/model.py": "4b774c7b719a8e4735b763e188147cbfbf5e0b49da661c00f8aa27c4796d8474"
+  },
+  "agent_behavior": {
+    "model_selects_pair_from_returned_terms": true,
+    "coordinator_retrieves_selected_terms_and_evidence": true,
+    "model_selects_or_abstains_on_relation": true,
+    "model_selects_endpoint_orientation": true,
+    "evidence_handles_limited_to_selected_pair": true,
+    "concept_and_binding_handles_excluded_from_semantic_endpoints": true,
+    "coordinator_compiles_claim_ids_and_required_obligations": true,
+    "two_calls_reserved_for_adjudication_and_one_counterexample_round_trip": true
+  },
+  "initial_packet": {
+    "terms": [
+      {
+        "term_handle": "T0",
+        "dataset": "kerala_agriculture",
+        "namespace": "kerala-agriculture-table-item",
+        "native_code": "C:Coconut",
+        "label": "Coconut",
+        "parent_id": null,
+        "attributes": [
+          [
+            "geography_levels",
+            "[\"state_or_ut\"]"
+          ],
+          [
+            "measurements",
+            "[\"area\",\"production\",\"yield\"]"
+          ],
+          [
+            "native_labels",
+            "[\"Coconut\"]"
+          ],
+          [
+            "units",
+            "[\"hectare\",\"million nuts\",\"nuts/hectare\"]"
+          ]
+        ],
+        "evidence_handle": "E0"
+      },
+      {
+        "term_handle": "T1",
+        "dataset": "kerala_agriculture",
+        "namespace": "kerala-agriculture-table-item",
+        "native_code": "3:Coconut",
+        "label": "Coconut",
+        "parent_id": null,
+        "attributes": [
+          [
+            "geography_levels",
+            "[\"district\"]"
+          ],
+          [
+            "measurements",
+            "[\"area\",\"production\",\"yield\"]"
+          ],
+          [
+            "native_labels",
+            "[\"Coconut\"]"
+          ],
+          [
+            "units",
+            "[\"hectare\",\"million nuts\",\"nuts/hectare\"]"
+          ]
+        ],
+        "evidence_handle": "E1"
+      },
+      {
+        "term_handle": "T2",
+        "dataset": "cpi",
+        "namespace": "mospi-cpi-category",
+        "native_code": "01.1.6.1.1.04",
+        "label": "Coconut",
+        "parent_handle": "T3",
+        "attributes": [
+          [
+            "taxonomy_level",
+            "item"
+          ]
+        ],
+        "evidence_handle": "E2"
+      },
+      {
+        "term_handle": "T4",
+        "dataset": "wpi",
+        "namespace": "mospi-wpi-category",
+        "native_code": "1102020004",
+        "label": "Copra (Coconut)",
+        "parent_handle": "T5",
+        "attributes": [
+          [
+            "taxonomy_level",
+            "3"
+          ]
+        ],
+        "evidence_handle": "E3"
+      },
+      {
+        "term_handle": "T6",
+        "dataset": "kerala_des",
+        "namespace": "kerala-des-state-item",
+        "native_code": "Coconut  without husk (10 nos)",
+        "label": "Coconut  without husk (10 nos)",
+        "parent_id": null,
+        "attributes": [
+          [
+            "geography_levels",
+            "[\"state_or_ut\"]"
+          ],
+          [
+            "measurements",
+            "[\"price\"]"
+          ],
+          [
+            "native_labels",
+            "[\"Coconut  without husk (10 nos)\"]"
+          ],
+          [
+            "units",
+            "[\"INR/10 count\"]"
+          ]
+        ],
+        "evidence_handle": "E4"
+      },
+      {
+        "term_handle": "T7",
+        "dataset": "wpi",
+        "namespace": "mospi-wpi-category",
+        "native_code": "1101020206",
+        "label": "Coconut (Fresh)",
+        "parent_handle": "T8",
+        "attributes": [
+          [
+            "taxonomy_level",
+            "4"
+          ]
+        ],
+        "evidence_handle": "E5"
+      },
+      {
+        "term_handle": "T9",
+        "dataset": "kerala_agriculture",
+        "namespace": "kerala-agriculture-table-item",
+        "native_code": "15:Coconut (Medium) - Ripe(With out Husk) - Quintal",
+        "label": "Coconut (Medium) - Ripe(With out Husk) - Quintal",
+        "parent_id": null,
+        "attributes": [
+          [
+            "geography_levels",
+            "[\"state_or_ut\"]"
+          ],
+          [
+            "measurements",
+            "[\"price\"]"
+          ],
+          [
+            "native_labels",
+            "[\"Coconut (Medium) - Ripe(With out Husk) - Quintal\"]"
+          ],
+          [
+            "units",
+            "[\"INR/quintal\"]"
+          ]
+        ],
+        "evidence_handle": "E6"
+      },
+      {
+        "term_handle": "T10",
+        "dataset": "kerala_agriculture",
+        "namespace": "kerala-agriculture-table-item",
+        "native_code": "15:Coconut (Medium) - With Out Husk(Ripe) - 100 Nos",
+        "label": "Coconut (Medium) - With Out Husk(Ripe) - 100 Nos",
+        "parent_id": null,
+        "attributes": [
+          [
+            "geography_levels",
+            "[\"state_or_ut\"]"
+          ],
+          [
+            "measurements",
+            "[\"price\"]"
+          ],
+          [
+            "native_labels",
+            "[\"Coconut (Medium) - With Out Husk(Ripe) - 100 Nos\"]"
+          ],
+          [
+            "units",
+            "[\"INR/100 count\"]"
+          ]
+        ],
+        "evidence_handle": "E7"
+      },
+      {
+        "term_handle": "T11",
+        "dataset": "kerala_agriculture",
+        "namespace": "kerala-agriculture-table-item",
+        "native_code": "15:Coconut (Medium)- Ripe(With Husk) - 100 Nos",
+        "label": "Coconut (Medium)- Ripe(With Husk) - 100 Nos",
+        "parent_id": null,
+        "attributes": [
+          [
+            "geography_levels",
+            "[\"state_or_ut\"]"
+          ],
+          [
+            "measurements",
+            "[\"price\"]"
+          ],
+          [
+            "native_labels",
+            "[\"Coconut (Medium)- Ripe(With Husk) - 100 Nos\"]"
+          ],
+          [
+            "units",
+            "[\"INR/100 count\"]"
+          ]
+        ],
+        "evidence_handle": "E8"
+      },
+      {
+        "term_handle": "T12",
+        "dataset": "kerala_agriculture",
+        "namespace": "kerala-agriculture-table-item",
+        "native_code": "15:Coconut Leaves - Medayathath - 100 Madal",
+        "label": "Coconut Leaves - Medayathath - 100 Madal",
+        "parent_id": null,
+        "attributes": [
+          [
+            "geography_levels",
+            "[\"state_or_ut\"]"
+          ],
+          [
+            "measurements",
+            "[\"price\"]"
+          ],
+          [
+            "native_labels",
+            "[\"Coconut Leaves - Medayathath - 100 Madal\"]"
+          ],
+          [
+            "units",
+            "[\"INR/100 madal\"]"
+          ]
+        ],
+        "evidence_handle": "E9"
+      },
+      {
+        "term_handle": "T13",
+        "dataset": "wpi",
+        "namespace": "mospi-wpi-category",
+        "native_code": "1301040010",
+        "label": "Coconut Oil",
+        "parent_handle": "T14",
+        "attributes": [
+          [
+            "taxonomy_level",
+            "3"
+          ]
+        ],
+        "evidence_handle": "E10"
+      },
+      {
+        "term_handle": "T15",
+        "dataset": "cpi",
+        "namespace": "mospi-cpi-category",
+        "native_code": "01.1.5.1.1.04",
+        "label": "Coconut oil",
+        "parent_handle": "T16",
+        "attributes": [
+          [
+            "taxonomy_level",
+            "item"
+          ]
+        ],
+        "evidence_handle": "E11"
+      }
+    ],
+    "matched": 12,
+    "next_action": "inspect_term or find_counterexample"
+  },
+  "initial_prompt": "Axiom Semantic Explorer. Investigate the requested topic 'coconut'. Select two distinct source-term handles for a potentially substantive economic-semantic relationship. Choose from the returned catalogue terms only. Do not select a pair merely because labels share words. If this page gives no defensible pair, finish. `compare_terms` retrieves each selected term's exact publisher meaning. Do not decide the relationship before reading that evidence. T# means source term. Return one action only. Catalogue page: {\"terms\":[{\"term_handle\":\"T0\",\"dataset\":\"kerala_agriculture\",\"namespace\":\"kerala-agriculture-table-item\",\"native_code\":\"C:Coconut\",\"label\":\"Coconut\",\"parent_id\":null,\"attributes\":[[\"geography_levels\",\"[\\\"state_or_ut\\\"]\"],[\"measurements\",\"[\\\"area\\\",\\\"production\\\",\\\"yield\\\"]\"],[\"native_labels\",\"[\\\"Coconut\\\"]\"],[\"units\",\"[\\\"hectare\\\",\\\"million nuts\\\",\\\"nuts/hectare\\\"]\"]],\"evidence_handle\":\"E0\"},{\"term_handle\":\"T1\",\"dataset\":\"kerala_agriculture\",\"namespace\":\"kerala-agriculture-table-item\",\"native_code\":\"3:Coconut\",\"label\":\"Coconut\",\"parent_id\":null,\"attributes\":[[\"geography_levels\",\"[\\\"district\\\"]\"],[\"measurements\",\"[\\\"area\\\",\\\"production\\\",\\\"yield\\\"]\"],[\"native_labels\",\"[\\\"Coconut\\\"]\"],[\"units\",\"[\\\"hectare\\\",\\\"million nuts\\\",\\\"nuts/hectare\\\"]\"]],\"evidence_handle\":\"E1\"},{\"term_handle\":\"T2\",\"dataset\":\"cpi\",\"namespace\":\"mospi-cpi-category\",\"native_code\":\"01.1.6.1.1.04\",\"label\":\"Coconut\",\"parent_handle\":\"T3\",\"attributes\":[[\"taxonomy_level\",\"item\"]],\"evidence_handle\":\"E2\"},{\"term_handle\":\"T4\",\"dataset\":\"wpi\",\"namespace\":\"mospi-wpi-category\",\"native_code\":\"1102020004\",\"label\":\"Copra (Coconut)\",\"parent_handle\":\"T5\",\"attributes\":[[\"taxonomy_level\",\"3\"]],\"evidence_handle\":\"E3\"},{\"term_handle\":\"T6\",\"dataset\":\"kerala_des\",\"namespace\":\"kerala-des-state-item\",\"native_code\":\"Coconut  without husk (10 nos)\",\"label\":\"Coconut  without husk (10 nos)\",\"parent_id\":null,\"attributes\":[[\"geography_levels\",\"[\\\"state_or_ut\\\"]\"],[\"measurements\",\"[\\\"price\\\"]\"],[\"native_labels\",\"[\\\"Coconut  without husk (10 nos)\\\"]\"],[\"units\",\"[\\\"INR/10 count\\\"]\"]],\"evidence_handle\":\"E4\"},{\"term_handle\":\"T7\",\"dataset\":\"wpi\",\"namespace\":\"mospi-wpi-category\",\"native_code\":\"1101020206\",\"label\":\"Coconut (Fresh)\",\"parent_handle\":\"T8\",\"attributes\":[[\"taxonomy_level\",\"4\"]],\"evidence_handle\":\"E5\"},{\"term_handle\":\"T9\",\"dataset\":\"kerala_agriculture\",\"namespace\":\"kerala-agriculture-table-item\",\"native_code\":\"15:Coconut (Medium) - Ripe(With out Husk) - Quintal\",\"label\":\"Coconut (Medium) - Ripe(With out Husk) - Quintal\",\"parent_id\":null,\"attributes\":[[\"geography_levels\",\"[\\\"state_or_ut\\\"]\"],[\"measurements\",\"[\\\"price\\\"]\"],[\"native_labels\",\"[\\\"Coconut (Medium) - Ripe(With out Husk) - Quintal\\\"]\"],[\"units\",\"[\\\"INR/quintal\\\"]\"]],\"evidence_handle\":\"E6\"},{\"term_handle\":\"T10\",\"dataset\":\"kerala_agriculture\",\"namespace\":\"kerala-agriculture-table-item\",\"native_code\":\"15:Coconut (Medium) - With Out Husk(Ripe) - 100 Nos\",\"label\":\"Coconut (Medium) - With Out Husk(Ripe) - 100 Nos\",\"parent_id\":null,\"attributes\":[[\"geography_levels\",\"[\\\"state_or_ut\\\"]\"],[\"measurements\",\"[\\\"price\\\"]\"],[\"native_labels\",\"[\\\"Coconut (Medium) - With Out Husk(Ripe) - 100 Nos\\\"]\"],[\"units\",\"[\\\"INR/100 count\\\"]\"]],\"evidence_handle\":\"E7\"},{\"term_handle\":\"T11\",\"dataset\":\"kerala_agriculture\",\"namespace\":\"kerala-agriculture-table-item\",\"native_code\":\"15:Coconut (Medium)- Ripe(With Husk) - 100 Nos\",\"label\":\"Coconut (Medium)- Ripe(With Husk) - 100 Nos\",\"parent_id\":null,\"attributes\":[[\"geography_levels\",\"[\\\"state_or_ut\\\"]\"],[\"measurements\",\"[\\\"price\\\"]\"],[\"native_labels\",\"[\\\"Coconut (Medium)- Ripe(With Husk) - 100 Nos\\\"]\"],[\"units\",\"[\\\"INR/100 count\\\"]\"]],\"evidence_handle\":\"E8\"},{\"term_handle\":\"T12\",\"dataset\":\"kerala_agriculture\",\"namespace\":\"kerala-agriculture-table-item\",\"native_code\":\"15:Coconut Leaves - Medayathath - 100 Madal\",\"label\":\"Coconut Leaves - Medayathath - 100 Madal\",\"parent_id\":null,\"attributes\":[[\"geography_levels\",\"[\\\"state_or_ut\\\"]\"],[\"measurements\",\"[\\\"price\\\"]\"],[\"native_labels\",\"[\\\"Coconut Leaves - Medayathath - 100 Madal\\\"]\"],[\"units\",\"[\\\"INR/100 madal\\\"]\"]],\"evidence_handle\":\"E9\"},{\"term_handle\":\"T13\",\"dataset\":\"wpi\",\"namespace\":\"mospi-wpi-category\",\"native_code\":\"1301040010\",\"label\":\"Coconut Oil\",\"parent_handle\":\"T14\",\"attributes\":[[\"taxonomy_level\",\"3\"]],\"evidence_handle\":\"E10\"},{\"term_handle\":\"T15\",\"dataset\":\"cpi\",\"namespace\":\"mospi-cpi-category\",\"native_code\":\"01.1.5.1.1.04\",\"label\":\"Coconut oil\",\"parent_handle\":\"T16\",\"attributes\":[[\"taxonomy_level\",\"item\"]],\"evidence_handle\":\"E11\"}],\"matched\":12,\"next_action\":\"inspect_term or find_counterexample\"}",
+  "explorer_schema": {
+    "anyOf": [
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "compare_terms"
+            ]
+          },
+          "left_term_handle": {
+            "type": "string",
+            "enum": [
+              "T0",
+              "T1",
+              "T2",
+              "T3",
+              "T4",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16"
+            ]
+          },
+          "right_term_handle": {
+            "type": "string",
+            "enum": [
+              "T0",
+              "T1",
+              "T2",
+              "T3",
+              "T4",
+              "T5",
+              "T6",
+              "T7",
+              "T8",
+              "T9",
+              "T10",
+              "T11",
+              "T12",
+              "T13",
+              "T14",
+              "T15",
+              "T16"
+            ]
+          }
+        },
+        "required": [
+          "action",
+          "left_term_handle",
+          "right_term_handle"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "finish"
+            ]
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 500
+          }
+        },
+        "required": [
+          "action"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "explorer_schema_sha256": "5e2453aee5e0df2dc2f5ee14a5b2c89351f82d5066440b20d29b1039fee226fd",
+  "comparison_prompt_template": "Axiom Semantic Explorer. Assess the exact two official source terms and evidence below. Choose subject and object from the selected pair; choose a relationship only if its economic meaning is supported by the source evidence. The available relationships are: distinct_from (the native terms denote different concepts), is_a (one concept is a subtype of the other), related_to (a meaningful non-equivalence relation whose basis you explain), semantic_equivalent (same meaning and scope), and variant_of (same underlying concept with a specified variant). Do not turn lexical overlap, shared dataset, or publisher adjacency into an economic link. Preserve geography, grade, measure and unit distinctions. If no meaningful relationship is supported, abstain. If one specific missing comparison would change the decision, request one counterexample. For a proposal, cite only returned E# evidence, explain the interpretation, name distinctions and plausible alternatives, and list evidence still missing. Obligation judgments are unverified model assertions; never claim statistical association or causation from metadata. You cannot publish. Return one schema-valid action only. Requested scope: 'coconut'. Packet: \"{{DYNAMIC_PAIR_AND_EVIDENCE_PACKET}}\"",
+  "comparison_schema_template": {
+    "anyOf": [
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "propose"
+            ]
+          },
+          "subject": {
+            "type": "string",
+            "enum": [
+              "T0",
+              "T1"
+            ]
+          },
+          "relation": {
+            "type": "string",
+            "enum": [
+              "distinct_from",
+              "is_a",
+              "related_to",
+              "semantic_equivalent",
+              "variant_of"
+            ]
+          },
+          "object": {
+            "type": "string",
+            "enum": [
+              "T0",
+              "T1"
+            ]
+          },
+          "interpretation": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "evidence_handles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "E0",
+                "E1"
+              ]
+            },
+            "maxItems": 12
+          },
+          "supported_obligations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string",
+                  "enum": [
+                    "broader_concept_check",
+                    "counterexample_search",
+                    "definition_match",
+                    "definition_scope",
+                    "distinguishing_feature",
+                    "hierarchy_check",
+                    "non_equivalence_check",
+                    "relationship_basis",
+                    "scope_match",
+                    "variant_attribute"
+                  ]
+                },
+                "evidence_handles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "E0",
+                      "E1"
+                    ]
+                  },
+                  "maxItems": 8
+                }
+              },
+              "required": [
+                "name",
+                "evidence_handles"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 8
+          },
+          "distinctions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "maxItems": 4
+          },
+          "alternatives": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 240
+            },
+            "maxItems": 4
+          },
+          "missing_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 180
+            },
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "action",
+          "subject",
+          "relation",
+          "object",
+          "interpretation",
+          "evidence_handles",
+          "supported_obligations",
+          "distinctions",
+          "alternatives",
+          "missing_evidence"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "abstain"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 500
+          },
+          "missing_evidence": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 180
+            },
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "action",
+          "reason",
+          "missing_evidence"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "action": {
+            "type": "string",
+            "enum": [
+              "request_counterexample"
+            ]
+          },
+          "term_handle": {
+            "type": "string",
+            "enum": [
+              "T0",
+              "T1"
+            ]
+          },
+          "facet": {
+            "type": "string",
+            "enum": [
+              "meaning",
+              "grade",
+              "brand",
+              "parent",
+              "geography",
+              "measure",
+              "unit",
+              "dataset"
+            ]
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 300
+          }
+        },
+        "required": [
+          "action",
+          "term_handle",
+          "facet",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "adaptive_context_policy": "The exact comparison packet depends on the model-selected pair. The live trace records the exact returned metadata, evidence handles, rendered prompt and dynamic JSON schema before each request."
+}
