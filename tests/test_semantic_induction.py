@@ -88,6 +88,28 @@ class SemanticInductionTests(unittest.TestCase):
             binding.dataset, binding.series_id, binding.capture_id,
         ) for item in result.nodes))
 
+    def test_phase9d_binding_inspection_exposes_descriptor_without_observations(self):
+        from src.axiom.semantic_store import save_run
+
+        run_id = "run:test-phase9d-binding-inspection"
+        save_run(run_id, self.receipt.id, "targeted", {"model": None},
+                 {"max_model_calls": 0}, self.path)
+        graph = NativeSemanticGraph(self.receipt.id, path=self.path)
+        bindings, next_offset = graph.bindings(self.tomato["id"], limit=1)
+        self.assertIsNone(next_offset)
+        binding = bindings[0]
+        tools = SemanticTools(graph, run_id, path=self.path)
+        descriptor = tools.execute("inspect_binding", {
+            "dataset": binding.dataset, "series_id": binding.series_id,
+            "capture_id": binding.capture_id,
+        })
+        self.assertEqual(descriptor["series_id"], binding.series_id)
+        self.assertEqual(descriptor["capture_id"], binding.capture_id)
+        self.assertEqual(descriptor["descriptor_digest"], binding.descriptor_digest)
+        self.assertTrue(descriptor["evidence_id"])
+        self.assertNotIn("observations", descriptor)
+        self.assertNotIn("value", descriptor)
+
     def test_publication_and_versioned_native_graph_query(self):
         run_id = "run:test-review"
         from src.axiom.semantic_store import save_run, save_claim

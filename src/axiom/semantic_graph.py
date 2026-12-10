@@ -64,6 +64,24 @@ class RelationshipCandidate:
     status: str
 
 
+@dataclass(frozen=True)
+class InvestigationCandidate:
+    id: str
+    run_id: str
+    projection_id: str
+    origin: str
+    left: NativeBinding
+    right: NativeBinding
+    profile_id: str
+    qualification: dict
+    selection_lineage: dict
+    semantic_authority: dict
+    hypothesis_id: str | None
+    claim_id: str | None
+    status: str
+    blockers: tuple[str, ...]
+
+
 class NativeSemanticGraph(SemanticGraph):
     """Axiom SemanticGraph with exact EconomicSeries identities and claim queries."""
 
@@ -277,6 +295,23 @@ class NativeSemanticGraph(SemanticGraph):
                             ))
                         if paired >= 24:
                             break
+        return tuple(output)
+
+    def investigations(self, *, run_id=None, statuses=None):
+        """Read exploratory investigations without adding semantic graph edges."""
+        from src.axiom.semantic_store import investigation_candidates
+        output = []
+        for row in investigation_candidates(
+                run_id=run_id, projection_id=self.projection_id, statuses=statuses, path=self.path):
+            output.append(InvestigationCandidate(
+                row["id"], row["run_id"], row["projection_id"], row["origin"],
+                NativeBinding(**json.loads(row["left_binding"])),
+                NativeBinding(**json.loads(row["right_binding"])),
+                row["profile_id"], json.loads(row["qualification"]),
+                json.loads(row["selection_lineage"]), json.loads(row["semantic_authority"]),
+                row["hypothesis_id"], row["claim_id"], row["status"],
+                tuple(json.loads(row["blockers"])),
+            ))
         return tuple(output)
 
 

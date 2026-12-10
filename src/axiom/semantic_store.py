@@ -96,6 +96,25 @@ CREATE TABLE IF NOT EXISTS semantic_concept(
  id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES semantic_run(id), label TEXT NOT NULL,
  definition TEXT NOT NULL, source_term_ids TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS investigation_candidate(
+ id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES semantic_run(id),
+ projection_id TEXT NOT NULL REFERENCES projection(id), origin TEXT NOT NULL,
+ left_binding TEXT NOT NULL, right_binding TEXT NOT NULL, profile_id TEXT NOT NULL,
+ qualification TEXT NOT NULL, selection_lineage TEXT NOT NULL,
+ semantic_authority TEXT NOT NULL, hypothesis_id TEXT, claim_id TEXT,
+ status TEXT NOT NULL, blockers TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS investigation_candidate_run
+ ON investigation_candidate(run_id,origin,status);
+CREATE TABLE IF NOT EXISTS investigation_hypothesis(
+ id TEXT PRIMARY KEY, run_id TEXT NOT NULL REFERENCES semantic_run(id),
+ projection_id TEXT NOT NULL REFERENCES projection(id), version INTEGER NOT NULL,
+ predecessor TEXT, payload TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS investigation_plan(
+ id TEXT PRIMARY KEY, candidate_id TEXT NOT NULL REFERENCES investigation_candidate(id),
+ plan TEXT NOT NULL, outcome TEXT NOT NULL, replay TEXT NOT NULL, created_at TEXT NOT NULL
+);
 """
 
 
@@ -259,6 +278,76 @@ def save_concept(concept_id, run_id, label, definition, source_term_ids, path=ST
     with writer(path) as db:
         db.execute("INSERT OR IGNORE INTO semantic_concept VALUES (?,?,?,?,?)",
                    (concept_id, run_id, label, definition, canonical(tuple(sorted(source_term_ids)))))
+
+
+def save_investigation_candidate(candidate, path=STORE):
+    """Persist an exploratory candidate without changing semantic graph authority."""
+    with writer(path) as db:
+        db.execute(
+            "INSERT OR IGNORE INTO investigation_candidate VALUES "
+            "(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            (candidate.id, candidate.run_id, candidate.projection_id, candidate.origin,
+             canonical(candidate.left.__dict__), canonical(candidate.right.__dict__),
+             candidate.profile_id, canonical(candidate.qualification),
+             canonical(candidate.selection_lineage), canonical(candidate.semantic_authority),
+             candidate.hypothesis_id, candidate.claim_id, candidate.status,
+             canonical(candidate.blockers), now()),
+        )
+
+
+def save_investigation_hypothesis(hypothesis, *, run_id, projection_id, version=1,
+                                 predecessor=None, status="proposed", path=STORE):
+    with writer(path) as db:
+        db.execute(
+            "INSERT OR IGNORE INTO investigation_hypothesis VALUES (?,?,?,?,?,?,?,?)",
+            (hypothesis["id"], run_id, projection_id, version, predecessor,
+             canonical(hypothesis), status, now()),
+        )
+
+
+def save_investigation_plan(plan_id, candidate_id, plan, outcome, replay, path=STORE):
+    with writer(path) as db:
+        db.execute(
+            "INSERT OR IGNORE INTO investigation_plan VALUES (?,?,?,?,?,?)",
+            (plan_id, candidate_id, canonical(plan), canonical(outcome), canonical(replay), now()),
+        )
+
+
+def investigation_candidates(*, run_id=None, projection_id=None, statuses=None, path=STORE):
+    query = "SELECT * FROM investigation_candidate WHERE 1=1"
+    values = []
+    if run_id is not None:
+        query += " AND run_id=?"
+        values.append(run_id)
+    if projection_id is not None:
+        query += " AND projection_id=?"
+        values.append(projection_id)
+    if statuses:
+        query += " AND status IN (" + ",".join("?" for _ in statuses) + ")"
+        values.extend(statuses)
+    with reader(path) as db:
+        return tuple(dict(row) for row in db.execute(query + " ORDER BY created_at,id", values))
+
+
+def investigation_hypotheses(*, run_id=None, projection_id=None, path=STORE):
+    query = "SELECT * FROM investigation_hypothesis WHERE 1=1"
+    values = []
+    if run_id is not None:
+        query += " AND run_id=?"
+        values.append(run_id)
+    if projection_id is not None:
+        query += " AND projection_id=?"
+        values.append(projection_id)
+    with reader(path) as db:
+        return tuple(dict(row) for row in db.execute(query + " ORDER BY created_at,id", values))
+
+
+def investigation_plans(candidate_id, path=STORE):
+    with reader(path) as db:
+        return tuple(dict(row) for row in db.execute(
+            "SELECT * FROM investigation_plan WHERE candidate_id=? ORDER BY created_at,id",
+            (candidate_id,),
+        ))
 
 
 def set_claim_status(claim_id, status, reason, projection_id, path=STORE):

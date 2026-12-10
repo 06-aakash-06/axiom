@@ -7,6 +7,10 @@ import os
 from pathlib import Path
 
 from src.axiom.semantic_agent import SemanticAgents
+from src.axiom.semantic_discovery import (
+    candidate_summary, discover_coverage, investigate_candidate,
+)
+from src.axiom.semantic_frontier import search_frontier
 from src.axiom.semantic_graph import NativeGraphQuery, NativeSemanticGraph
 from src.axiom.semantic_governance import review_claim
 from src.axiom.semantic_projection import project
@@ -100,6 +104,26 @@ def _parser():
 
     trace = commands.add_parser("trace", help="read a run's model and typed-tool event log")
     trace.add_argument("run_id")
+
+    frontier = commands.add_parser("frontier", help="inspect one diverse semantic frontier page")
+    frontier.add_argument("--query", default="")
+    frontier.add_argument("--limit", type=int, default=12)
+    frontier.add_argument("--offset", type=int, default=0)
+
+    discover = commands.add_parser("discover", help="generate claim-independent coverage candidates")
+    discover.add_argument("--query", default="")
+    discover.add_argument("--pages", type=int, default=2)
+    discover.add_argument("--max-pairs", type=int, default=24)
+
+    investigations = commands.add_parser("investigations", help="list exploratory statistical candidates")
+    investigations.add_argument("--projection")
+    investigations.add_argument("--status", action="append", default=[])
+
+    investigate = commands.add_parser("investigate", help="analyze and independently replay one candidate")
+    investigate.add_argument("candidate_id")
+    investigate.add_argument("--projection")
+    investigate.add_argument("--selected-by", default="operator")
+    investigate.add_argument("--selection-reason", default="")
     return parser
 
 
@@ -174,6 +198,45 @@ def main(argv=None):
         return 0
     if args.command == "trace":
         _print({"run_id": args.run_id, "events": _events(args.run_id, path)})
+        return 0
+    if args.command == "frontier":
+        projection = _latest_projection(path)["id"]
+        _print(search_frontier(projection, query=args.query, limit=args.limit,
+                               offset=args.offset, path=path))
+        return 0
+    if args.command == "discover":
+        result = discover_coverage(
+            args.query, pages=args.pages, max_pair_attempts=args.max_pairs, path=path,
+        )
+        _print({
+            "run_id": result["run_id"], "projection_id": result["projection_id"],
+            "query": result["query"],
+            "frontier_pages": [{
+                "offset": page["offset"], "next_offset": page["next_offset"],
+                "source_counts": page["source_counts"],
+                "unvisited_opportunities": page["unvisited_opportunities"],
+            } for page in result["frontier_pages"]],
+            "candidates": [candidate_summary(item) for item in result["candidates"]],
+            "semantic_graph_mutated": result["semantic_graph_mutated"],
+        })
+        return 0
+    if args.command == "investigations":
+        projection = args.projection or _latest_projection(path)["id"]
+        graph = NativeSemanticGraph(projection, path=path)
+        candidates = graph.investigations(statuses=tuple(args.status) if args.status else None)
+        _print({"projection_id": projection,
+                "candidates": [candidate_summary(item) for item in candidates]})
+        return 0
+    if args.command == "investigate":
+        result = investigate_candidate(
+            args.candidate_id, projection_id=args.projection, path=path,
+            selected_by=args.selected_by, selection_reason=args.selection_reason,
+        )
+        _print({
+            "candidate": candidate_summary(result["candidate"]),
+            "plan": result["plan"], "outcome": result["outcome"],
+            "replay": result["replay"],
+        })
         return 0
     raise AssertionError("unreachable command")
 

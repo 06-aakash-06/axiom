@@ -1,0 +1,52 @@
+{
+  "freeze_sha256": "9ee87630533f50679b562f5d495daa5de02a87b6a01b95e614c9ae1133279d10",
+  "frozen_input_file": ".axiom/phase9d1/frozen_inputs.json (local-only, not committed)",
+  "M_cases": [
+    "coconut_product_scope",
+    "coconut_production_to_index",
+    "rice_native_variants",
+    "oil_vs_oil_cake"
+  ],
+  "L_topics": [
+    "coconut",
+    "rice"
+  ],
+  "M_planned_calls": 12,
+  "L_planned_calls": 8,
+  "total_ceiling": 20,
+  "retrieval_gate": {
+    "status": "pass",
+    "full_status": "partial_reviewer_case_unavailable",
+    "inference_calls": 0,
+    "historical_recall_only": true
+  },
+  "human_scoring": "No reviewer-selected hidden case or independent evaluator is available; blind score packets are prepared, developer assessment cannot count as independent acceptance.",
+  "code_sha256": {
+    "src/axiom/semantic_cli.py": "93e46aa08fe6232b2f410eba8c7804a0f8eaad4070900102fb0bcc044154220f",
+    "src/axiom/semantic_graph.py": "6b4e6a247ef3b5c5738f48b959920f5fbb85d84ee19727eebcab563d1e8ca620",
+    "src/axiom/semantic_store.py": "a33ed83d971bbdc1c96108e98ddf16b5a45a61d6eaf128029fdbf2587b6ca34b",
+    "src/axiom/semantic_agent.py": "d2013f7ecaa891853e6a58e479dadac461c9e06f4c554c56398851e582aef174",
+    "src/axiom/semantic_frontier.py": "108001211214aed2db9edd0d8e951e069a6ba677701bee03e38a6a35d95b0141",
+    "src/axiom/semantic_tools.py": "b183e83ad16d21f7de1a001332f96b67ec2bd477fe49bedefbf3ebaf02b7ec07",
+    "src/axiom/semantic_documents.py": "99e3f53cd3bf8e8f3ee3c426f9d7e9dd7b70820fa91b05f0b642654afafae6b4",
+    "src/axiom/semantic_intelligence.py": "890460e02ef0daa90e8268db8e4941b3d78e9717074c3ea9eb7d3ae6ee95df1e",
+    "src/axiom/discovery_statistics.py": "547cd2c27082ea1b3d8c6e115e9525b78227eba7d9ceb3497c284bf85a2fa6dc",
+    "src/axiom/discovery_verification.py": "8cd4983a1a2cc9a40b7628177c7ef60c1c0c184f56bfd4c22c3169b200ca52d5",
+    "src/axiom/semantic_discovery.py": "e20d29d4762615ed2ed07d59c2e2c16bb4ea4790d31b5dd20d7fafeae59ec731",
+    "scripts/phase9d1/freeze_experiments.py": "45c5f67a3c21b9f437961e5f513385224d3b7f3cc4195f346e0487a78cde2af3",
+    "scripts/phase9d1/run_experiments.py": "2e76b48a0dad16afafbbf7af435eac8077abf793ddf6642943f2cf809596af67",
+    "scripts/phase9d1/gate_r.py": "890a3b869ed8b5d0a20c340e8ba5bcb0381786285d14c27ddcf31ca3ed49cb2c"
+  },
+  "packet_sha256": {
+    "M": [
+      "c6ae05a65b9b699203590955a9329ecdd03c7dd576fd3957dd972ad34948b2fa",
+      "7ed5cb39b35e21ff62c4b589a872de8327faa95cf5128d367d1fffb2efb9fe08",
+      "7959a2b8983ae89a4f498ab30688ac0be25aed72ca138cbfc1c833af8a301304",
+      "de1f540b170a2618a24cfeec26813ae754538145fc17e6929692a7872e2e61a5"
+    ],
+    "L": [
+      "0f690167053ed9ea27c5dbbfaef11daa9b65acbc84841e3418d32f73ae2766ac",
+      "d85344b5d8da438a3293547ba5e0e981430577f7b7175aaeecccfaa63a4138eb"
+    ]
+  }
+}

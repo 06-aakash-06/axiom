@@ -1,0 +1,1292 @@
+{
+  "schema_version": 1,
+  "gate": "R-zero-call-retrieval-and-authority-preflight",
+  "created_at": "2026-12-10T06:51:18.998823+00:00",
+  "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+  "projected_source_term_count": 2161,
+  "projected_sources": [
+    "cpi",
+    "kerala_agriculture",
+    "kerala_des",
+    "kerala_market",
+    "ppac",
+    "wpi"
+  ],
+  "inference_calls": 0,
+  "retrieval_policy": {
+    "version": "frontier-v1",
+    "candidate_cap_per_source": 16,
+    "exact_query_token_required": true,
+    "source_limit_per_page": 4,
+    "opportunity_floor_months": 25,
+    "ranking_inputs": [
+      "exact_phrase_match",
+      "exact_query_token_matches",
+      "lexical_rank",
+      "compatible_term_pairs",
+      "same_geography",
+      "frequency",
+      "calendar",
+      "measure",
+      "common_observed_months"
+    ],
+    "numeric_values_read": false
+  },
+  "recall_check_scope": "The Phase 9A dataset 85 item labels are used only to check whether generic retrieval exposes two known item groups. They are not ranking inputs, runtime seeds or model answer keys.",
+  "topics": {
+    "coconut": {
+      "cards": [
+        {
+          "dataset": "cpi",
+          "native_code": "01.1.6.1.1.04",
+          "literal_label": "Coconut",
+          "retrieval_rank": 13,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 13
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1102020004",
+          "literal_label": "Copra (Coconut)",
+          "retrieval_rank": 13,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 13
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_agriculture",
+          "native_code": "C:Coconut",
+          "literal_label": "Coconut",
+          "retrieval_rank": 13,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 13
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_agriculture",
+          "native_code": "3:Coconut",
+          "literal_label": "Coconut",
+          "retrieval_rank": 13,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 13
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Coconut Oil Cake (Expeller) (Quintal)",
+          "literal_label": "Coconut Oil Cake (Expeller) (Quintal)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 10,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Coconut Oil (Nadan) (Quintal)",
+          "literal_label": "Coconut Oil (Nadan) (Quintal)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 8,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Coconut With Husk (W H) (1000 Nos)",
+          "literal_label": "Coconut With Husk (W H) (1000 Nos)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 7,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Coconut Without Husk (W O H) (1000 Nos)",
+          "literal_label": "Coconut Without Husk (W O H) (1000 Nos)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 7,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Coconut  without husk (10 nos)",
+          "literal_label": "Coconut  without husk (10 nos)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Coconut oil( Kera) (Ltr.)",
+          "literal_label": "Coconut oil( Kera) (Ltr.)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Coconut oil(Loose) (Kg)",
+          "literal_label": "Coconut oil(Loose) (Kg)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Coconut without Husk (Kg)",
+          "literal_label": "Coconut without Husk (Kg)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Coconut Without Husk (W O H) (Quintal)",
+          "literal_label": "Coconut Without Husk (W O H) (Quintal)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 7,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Coconut without Husk(W O H)2 (Quintal)",
+          "literal_label": "Coconut without Husk(W O H)2 (Quintal)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 7,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Coconut Oil (Pandy) (Quintal)",
+          "literal_label": "Coconut Oil (Pandy) (Quintal)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 6,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Coconut Oil Cake (Rotery) (Quintal)",
+          "literal_label": "Coconut Oil Cake (Rotery) (Quintal)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 6,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "cpi",
+          "native_code": "01.1.5.1.1.04",
+          "literal_label": "Coconut oil",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "cpi",
+          "native_code": "01.1.6.7.1.03",
+          "literal_label": "Coconut: copra",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "cpi",
+          "native_code": "01.1.6.1.1.03",
+          "literal_label": "Green coconut",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Coconut oil( KLF Nirmal) (Ltr.)",
+          "literal_label": "Coconut oil( KLF Nirmal) (Ltr.)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1101020206",
+          "literal_label": "Coconut (Fresh)",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1301040010",
+          "literal_label": "Coconut Oil",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_agriculture",
+          "native_code": "15:Coconut (Medium) - Ripe(With out Husk) - Quintal",
+          "literal_label": "Coconut (Medium) - Ripe(With out Husk) - Quintal",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_agriculture",
+          "native_code": "15:Coconut (Medium) - With Out Husk(Ripe) - 100 Nos",
+          "literal_label": "Coconut (Medium) - With Out Husk(Ripe) - 100 Nos",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        }
+      ],
+      "source_counts": {
+        "cpi": 4,
+        "kerala_agriculture": 4,
+        "kerala_des": 5,
+        "kerala_market": 8,
+        "wpi": 3
+      },
+      "page_source_counts": [
+        {
+          "cpi": 1,
+          "kerala_agriculture": 2,
+          "kerala_des": 4,
+          "kerala_market": 4,
+          "wpi": 1
+        },
+        {
+          "cpi": 3,
+          "kerala_agriculture": 2,
+          "kerala_des": 1,
+          "kerala_market": 4,
+          "wpi": 2
+        }
+      ],
+      "page_source_limits_pass": true,
+      "continuation_offsets": [
+        0,
+        12
+      ],
+      "unvisited_shortlist_opportunities": 6,
+      "coverage_run_id": "run:discovery-8b662cf0ede549108a1b5873d4d65f65",
+      "coverage_candidates": {
+        "count": 24,
+        "eligible": 20,
+        "blocked": 4,
+        "attempt_limit": 24,
+        "within_limit": true,
+        "authority_boundary_pass": true,
+        "graph_version_before": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "graph_version_after": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "semantic_graph_mutated": false,
+        "candidate_ids": [
+          "investigation:b281170ee87b88a3dbf3c67178f03349f481deacb0bbd732833eafc0f808ee88",
+          "investigation:536d9dbb418f3f3b5baa6c863f7724b207be9946c05d9b422b08019cd574aa45",
+          "investigation:b853013d98847e9dbd29602f8d13993e9b61291556f30ab0d344cab574284766",
+          "investigation:92c697822839b4d50c77ee4113e4eda032ddb8f78b5af34c7acc11b4e5324112",
+          "investigation:bce63fd45f461938160d0da030f9d9b8e5bf4d9c68dc84308546213fccf8d715",
+          "investigation:08f03168adfd1393f4176cc7247fb10c94edd9c5b27aad1b3dee865d1b04c83c",
+          "investigation:269cf3644d59c5b3edc8d46b608f1c914988f6b02770d7a115437dffe6bad700",
+          "investigation:511ea7205cca3e23b910323c610c4381591279b78461cd7207df5fff5762a1f1",
+          "investigation:0d3b29a8565c986540c67fc80e6ba05b9dcd28bbc4adc8f7c3175b58dc381b94",
+          "investigation:5677bf08a4307f4c3c48f999a4dea0183c139a7669c2a67fb94ada94b5bbf0ca",
+          "investigation:c75fca88f2340e81ecdc4be866c6be71d7bbcd8e83c6dd8eedfd4717f5a3a26c",
+          "investigation:ae085608c4ce25777a75d6cf7ef49e867473f629ed8590b18e8bda6cd4a6fb6e",
+          "investigation:2b25e3c7e3cb5bab0f30cd6b1564d90aef842e9bf3adca344c4faab70d4bcd0e",
+          "investigation:322edfcb7622b243694d7360216c7be21c09f5d80911d583da2ec9072e22fd2a",
+          "investigation:e6c73f8fd031a4ffa3ec8e862f0dfce48044de3596bf8789d0cdb5d4ecbeccbd",
+          "investigation:5d827f9e5b27caf56bb897d847d2cc0d8e4e8ee8ddc552a62d438b5f414ef4c7",
+          "investigation:37428b0f276053b974c5108902e6694bce99f685b91b2808864afc190c794dd3",
+          "investigation:58b95294260891ac73dc66b06f798579b49806cdcc093e927e5d268ac95376c2",
+          "investigation:5596ac56b44505cb8a5d23baf86d8a2f086b343e90997c64761335a2d1a860e8",
+          "investigation:27d425ce4604b883fb8f21c722b7428580562abfed194cef8cd5d7903b12725c",
+          "investigation:ab84d89408d180e6a9fda3fd2c625ed1f7c9da5054a138c9ec15184b2357b600",
+          "investigation:bd22cb05beedc2b830c3e167b7eea71cd35d5f5ac5b6148ff9d4e24dbfc0f174",
+          "investigation:c3cbef4faf4294f086f12ed44b378122a7bac433c393d08eaf1924e51c298537",
+          "investigation:0a76d18beea138f4f8f95a3f22c33d5bef513c12c3f1cab85d71e858fa707633"
+        ]
+      }
+    },
+    "rice": {
+      "cards": [
+        {
+          "dataset": "cpi",
+          "native_code": "01.1.1.1.1.01",
+          "literal_label": "Rice",
+          "retrieval_rank": 10,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 10
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Rice(red)open market  Chamba (Kg.)",
+          "literal_label": "Rice(red)open market  Chamba (Kg.)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 8,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Rice(red)open market  Massoori (Kg.)",
+          "literal_label": "Rice(red)open market  Massoori (Kg.)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 8,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Rice(red)open market  Matta (Kg.)",
+          "literal_label": "Rice(red)open market  Matta (Kg.)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 8,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Rice(red)open market  Nadan (Kg.)",
+          "literal_label": "Rice(red)open market  Nadan (Kg.)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 8,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Rice Bodhana (Quintal)",
+          "literal_label": "Rice Bodhana (Quintal)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 6,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Rice Jaya (Quintal)",
+          "literal_label": "Rice Jaya (Quintal)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 4,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Raw Rice Sortex IR-8 (Andra) (Quintal)",
+          "literal_label": "Raw Rice Sortex IR-8 (Andra) (Quintal)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Raw Rice Sortex IR-8 (UP) (Quintal)",
+          "literal_label": "Raw Rice Sortex IR-8 (UP) (Quintal)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "cpi",
+          "native_code": "01.1.1.1.1.11",
+          "literal_label": "Rice PDS",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1301060004",
+          "literal_label": "Rice (Other Than Basmati)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1301060008",
+          "literal_label": "Rice Bran",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Rice(red)open market  Rose (Kg.)",
+          "literal_label": "Rice(red)open market  Rose (Kg.)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 8,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Rice(white)open mrkt  Andhra Vella (Kg.)",
+          "literal_label": "Rice(white)open mrkt  Andhra Vella (Kg.)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 8,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Rice(white)open mrkt  Nepal Vella (Kg.)",
+          "literal_label": "Rice(white)open mrkt  Nepal Vella (Kg.)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 8,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Rice(white)open mrkt  Palakkadan Jaya (Kg.)",
+          "literal_label": "Rice(white)open mrkt  Palakkadan Jaya (Kg.)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 8,
+            "longest_common_months": 31,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Rice C O (Quintal)",
+          "literal_label": "Rice C O (Quintal)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Rice Cherumani (Quintal)",
+          "literal_label": "Rice Cherumani (Quintal)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Rice Common (Quintal)",
+          "literal_label": "Rice Common (Quintal)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_market",
+          "native_code": "Rice Fine (Quintal)",
+          "literal_label": "Rice Fine (Quintal)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 3,
+            "longest_common_months": 47,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1318130002",
+          "literal_label": "Rice Mill Machinery",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1301060011",
+          "literal_label": "Rice Products Incl. Chira/Chidwa/Poha/Muri",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1301060003",
+          "literal_label": "Rice(Basmati)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1301060002",
+          "literal_label": "Rice(Broken)",
+          "retrieval_rank": 9,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 9
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        }
+      ],
+      "source_counts": {
+        "cpi": 2,
+        "kerala_des": 8,
+        "kerala_market": 8,
+        "wpi": 6
+      },
+      "page_source_counts": [
+        {
+          "cpi": 2,
+          "kerala_des": 4,
+          "kerala_market": 4,
+          "wpi": 2
+        },
+        {
+          "kerala_des": 4,
+          "kerala_market": 4,
+          "wpi": 4
+        }
+      ],
+      "page_source_limits_pass": true,
+      "continuation_offsets": [
+        0,
+        12
+      ],
+      "unvisited_shortlist_opportunities": 11,
+      "coverage_run_id": "run:discovery-547697dfc4114ab39b3f4b2a1411bcbb",
+      "coverage_candidates": {
+        "count": 24,
+        "eligible": 20,
+        "blocked": 4,
+        "attempt_limit": 24,
+        "within_limit": true,
+        "authority_boundary_pass": true,
+        "graph_version_before": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "graph_version_after": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "semantic_graph_mutated": false,
+        "candidate_ids": [
+          "investigation:24b3d25915d4575fe17c6050dddf863e14fa275fb99e1d0646a344513ad6e7bc",
+          "investigation:9dd0320669e0ca8bc4a9be5f7dca8ca967679b02b6c243233bb4810abcf48974",
+          "investigation:35cb6366fef88e256ba72ae913e3375089db0b646582a6831884fc3cd1a745eb",
+          "investigation:2573cb484a1b3517f5a76438353bfa8e9d1790df716d3134a3fea30cf9d8ac3a",
+          "investigation:4124f66fbff319299a62f49284f03c30386a62fd811e2153814758df97d222a0",
+          "investigation:b64f034cdc81ae8b9f9af4bcab67cb7c4e1b7cd30537f766d194237dfd31a0b8",
+          "investigation:af8042c6fa3be6e71b309d2b4a138e398175ce69f357f7cf6f9bbfb6a46ce78e",
+          "investigation:f819e23e3dbbd593a79d72c27d969b1d1f2c220a45ce4c7ede842e3659d7b125",
+          "investigation:fd2cd787f2062bc33d4049dd715497a3b21aa34c0ae52ab1cc431541d73ce24b",
+          "investigation:7196420540248d60d8f9dee45bfe731406e4b8705e7694ede81ae2e88d061198",
+          "investigation:2004347f112f70810d15936729a43e59ef01707e5e5add42693d3849f5d4fd34",
+          "investigation:178a6838a79ef2cb42ffe0b6a6d10fead032a66fcce313bcd95332184f81fa7e",
+          "investigation:a2339645958bc8743678c9bc211ef8926cdc88798cf103171053355e17688cf7",
+          "investigation:3f6bb7681cad2fe117a81b0ab48e92b397fa6013b93ea82f06c42050826b706e",
+          "investigation:903d5072bd4e1030c642a24c994881fbd103a49f115cb9c66b49229788e50958",
+          "investigation:03dc127455bbc4a46540bae52d5b0ed0b086cfc9bf2b2ba7f93f0009281bf695",
+          "investigation:c530e2e3ff06af8ce50237250d5e1850fdd51770b2467d60288b4c89d4402e32",
+          "investigation:6361dd79283f8867ae92d7eae9355abb6a2a664770c2d3a929d47c9010dea835",
+          "investigation:af7df0fe3b3dcfc0a8aee5a450bbad18495e94facdb8c04e2c869970b66fa409",
+          "investigation:b9780810fddff1a1948e64045e97d0ab4f1ef59f33739f35dfc3c110f0e1fca1",
+          "investigation:8d57d3617139f26617df57f90bfc5a3adf3610409c610a45e1874cba148f0ea0",
+          "investigation:03a020a0db7a3fce729c83a49f6b865f66248d0d25864cda246d00e2a658def9",
+          "investigation:d09d8271cad8e705d76e8328860abcee32f6e09d3d070663f62a96b89a584532",
+          "investigation:a82d141a29562bea7207cf3f1c6b025f381cbdc94dd6ec7273e8deed15e9ee76"
+        ]
+      }
+    },
+    "diesel": {
+      "cards": [
+        {
+          "dataset": "cpi",
+          "native_code": "07.2.2.1",
+          "literal_label": "Diesel",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "cpi",
+          "native_code": "07.2.2.1.1.01",
+          "literal_label": "Diesel",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "ppac",
+          "native_code": "diesel",
+          "literal_label": "Diesel",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1319010006",
+          "literal_label": "Bus/Minibus (Diesel/Petrol)",
+          "retrieval_rank": 11,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 11
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1320020002",
+          "literal_label": "Diesel/Electric Locomotive",
+          "retrieval_rank": 11,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 11
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1202010005",
+          "literal_label": "High Speed Diesel (HSD)",
+          "retrieval_rank": 10,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 10
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1319030005",
+          "literal_label": "Injection Pumps Incl. Diesel Engines",
+          "retrieval_rank": 10,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 10
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1319010003",
+          "literal_label": "Motor Car (Diesel/Petrol) - Personal/Private Uses",
+          "retrieval_rank": 10,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 10
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        }
+      ],
+      "source_counts": {
+        "cpi": 2,
+        "ppac": 1,
+        "wpi": 5
+      },
+      "page_source_counts": [
+        {
+          "cpi": 2,
+          "ppac": 1,
+          "wpi": 4
+        },
+        {
+          "wpi": 1
+        }
+      ],
+      "page_source_limits_pass": true,
+      "continuation_offsets": [
+        0,
+        7
+      ],
+      "unvisited_shortlist_opportunities": 0,
+      "coverage_run_id": "run:discovery-e0116591e9f34000925d8450bd95594a",
+      "coverage_candidates": {
+        "count": 24,
+        "eligible": 0,
+        "blocked": 24,
+        "attempt_limit": 24,
+        "within_limit": true,
+        "authority_boundary_pass": true,
+        "graph_version_before": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "graph_version_after": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "semantic_graph_mutated": false,
+        "candidate_ids": [
+          "investigation:82f43cd543bc28145093c6a97e4fad9992c2e5c4d206f7ffe2d42902ef10bae7",
+          "investigation:95d0a8fe299431c81b7be5c790c10587557e33474fe04f26c00876915ed6a55c",
+          "investigation:423fa3c6bcbe6f665f0bee05bc4b3aa83ba0e9897cc40a47ba59e3517cf2cec4",
+          "investigation:1e7c892acd37fbbfa91e714c2f9af69aad2f51254f9d82d87db1111f21180351",
+          "investigation:ae30654c4a0c375720799f354e2f455e73f840a0bf8a0f9a4c8ed89718b33bc5",
+          "investigation:df00b67ac3c69dcb3ccd9120e38cafd85352fcf5621520ebd64251f780645ca1",
+          "investigation:b42b5d7180ee0527e1e7065b0a92ecd0a5db70b91d1fa3455d4171ac603fe808",
+          "investigation:3430eb52cac67af3fa796a40601e97335714231da9ce83d7e247990f9dfab199",
+          "investigation:a4481b4ca0559716a19dec37e141a5cd9fb28bee0472e212b4ed446cd4f0bf9d",
+          "investigation:f95a197d915e8272e2c266efc2ff5b7f62905f3b5a685f922ef183936b13ff6d",
+          "investigation:59ff06e9b98b4901aafc7ccbb0603122a3a229d605c76b08dc29b3463a75b172",
+          "investigation:818c9f723654bb3f6c3facd93221d45846a9475d7c83a92f0d491d09cd86ee17",
+          "investigation:c5addded441c47f5b6c12c576eb11c97f900fb32ee7d4194da225bc2e585c079",
+          "investigation:0909912c37ce3832651dfd8977d57fa6fc96148b0badf1811c7c3463d06d72eb",
+          "investigation:fac08d811896dafe582aae037712090aaa08bef2aea613ea4c121c833466f4d9",
+          "investigation:4300e37996592ca9bb99225ad2ff90ff06f63acf8624a096dc4a3bf77363a277",
+          "investigation:74c56531fb5ef935625080c48e3da06499e2bc0144a5172f36682d8441378901",
+          "investigation:d2d2da8631db4f777df34750a6e17042848f726dbdd950b89c27f57be9638e1e",
+          "investigation:7775e6847d4a6b1dd98d3ff93ca4139057e59c9148dcc1425be4eccbd07b87c8",
+          "investigation:d3a78d4fe3d721b74b3487ef5012586a5dc340f8bb0251bb5ab3cdbec53a8f75",
+          "investigation:97d005aa7eb3dfa62fc9050b933907a57109e91f69e6cd194b6ed2c763485421",
+          "investigation:a56d0d80d18acd2639e9bb6fab10ea7cc8285185b18f07475bf5235d1a63889b",
+          "investigation:c42cb08ba66402511435456d92727358491a222f9c1e5da26b458692d404dbdb",
+          "investigation:04c62ba4516f0b8221399da4bdbf37e7bde8510e21ee1d53fdcf8fe8e261a670"
+        ]
+      }
+    },
+    "tomato": {
+      "cards": [
+        {
+          "dataset": "cpi",
+          "native_code": "01.1.7.2.1.01",
+          "literal_label": "Tomato",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1101020102",
+          "literal_label": "Tomato",
+          "retrieval_rank": 12,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 12
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "kerala_des",
+          "native_code": "Tomato (Kg.)",
+          "literal_label": "Tomato (Kg.)",
+          "retrieval_rank": 11,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 11
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1301130007",
+          "literal_label": "Tomato Sauce/Ketchup",
+          "retrieval_rank": 11,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 11
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        },
+        {
+          "dataset": "wpi",
+          "native_code": "1301030010",
+          "literal_label": "Sauces All Type Excl. Tomato Sauce/Ketchup",
+          "retrieval_rank": 10,
+          "retrieval_relevance": {
+            "exact_phrase_match": true,
+            "exact_query_token_matches": 1,
+            "lexical_rank": 10
+          },
+          "coverage_opportunity": {
+            "compatible_term_pairs": 0,
+            "longest_common_months": 0,
+            "basis": "native descriptors and calendar coverage only"
+          }
+        }
+      ],
+      "source_counts": {
+        "cpi": 1,
+        "kerala_des": 1,
+        "wpi": 3
+      },
+      "page_source_counts": [
+        {
+          "cpi": 1,
+          "kerala_des": 1,
+          "wpi": 3
+        }
+      ],
+      "page_source_limits_pass": true,
+      "continuation_offsets": [
+        0
+      ],
+      "unvisited_shortlist_opportunities": 0,
+      "coverage_run_id": "run:discovery-c8ed5ed7f8f1420ba7f7ec18d30309d0",
+      "coverage_candidates": {
+        "count": 10,
+        "eligible": 0,
+        "blocked": 10,
+        "attempt_limit": 24,
+        "within_limit": true,
+        "authority_boundary_pass": true,
+        "graph_version_before": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "graph_version_after": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "semantic_graph_mutated": false,
+        "candidate_ids": [
+          "investigation:17c2a2286ba33e01eff733447c237136456ce2318232f5dcde713439a6307d68",
+          "investigation:76ab2b2a466d21bae7a8df2599c843c99e55e4f19072a7a9f27d8d6ce0ced87e",
+          "investigation:6b987a38a6994333661f12327c4ce2b3a5913457f138a87cd4e297039829f4b0",
+          "investigation:89ba4d51b8e9043188521c8c3f1d2d0eae28bdf5508825b04ae0f802fd98c0a8",
+          "investigation:4e1dafb68b9f32487ef46720f00398241405de367612f7a8069bdfbeb0bdd678",
+          "investigation:ce7a3592713f91974c4182291ed1fe350fcd6b9a26fb3b28144fbf13b4030c5e",
+          "investigation:4146eefca64c26d5d404573c778d9971b0dc4422cb3d33145611f7159ee6d1c3",
+          "investigation:b8ffead385ef29a270a43672a76489e594b2948c97e5acc4334c23deed091833",
+          "investigation:0dd5ffd14ab8ad95352f9b4ac16dc56745df0c866aacc33ae10ac46a488fa588",
+          "investigation:c76172556165a8314418dd11112cb38a651619ceaeab12fa306995ab8890d4ad"
+        ]
+      }
+    }
+  },
+  "coverage_runs": [
+    "run:discovery-8b662cf0ede549108a1b5873d4d65f65",
+    "run:discovery-547697dfc4114ab39b3f4b2a1411bcbb",
+    "run:discovery-e0116591e9f34000925d8450bd95594a",
+    "run:discovery-c8ed5ed7f8f1420ba7f7ec18d30309d0"
+  ],
+  "recovered_zero_call_failures": [
+    {
+      "id": "run:discovery-1f1a0968edac43e181e3440a3b2dc841",
+      "status": "failed",
+      "summary": "coverage screen failed: frontier adapter lacked native_code",
+      "started_at": "2026-12-10T05:34:45.148617+00:00"
+    }
+  ],
+  "residual_running_preflight_runs": [],
+  "assertions": {
+    "historical_pair_recall_only": true,
+    "coconut_relevant_sources_at_least_three": true,
+    "coconut_two_pages_available": true,
+    "source_diversity_caps_pass": true,
+    "relevance_and_opportunity_ranking_exposed": true,
+    "native_term_identities_preserved": true,
+    "generic_candidates_respect_limits_and_authority": true,
+    "four_source_families_exercised": true,
+    "all_six_sources_available": true,
+    "all_zero_call_preflight_attempts_terminal": true
+  },
+  "retrieval_and_authority_subgate": "pass",
+  "full_R_status": "partial_reviewer_case_unavailable",
+  "reviewer_selected_hidden_family": null,
+  "reviewer_verified_opportunities": null,
+  "limitation": "Rice, diesel and tomato are local breadth probes, not reviewer-selected hidden cases. No independent reviewer opportunity list was available, so recall on a hidden family cannot be assessed and full gate R remains partial."
+}

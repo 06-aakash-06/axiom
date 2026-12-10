@@ -21,6 +21,9 @@ class SemanticTools:
         self.max_tool_calls = max_tool_calls
         self.calls = 0
         self.seen_evidence = set()
+        self.documents = None
+        self._document_handles = {}
+        self._known_context = set()
         self._forward = {"term": {}, "evidence": {}, "binding": {}, "claim": {}, "concept": {}}
         self._reverse = {"term": {}, "evidence": {}, "binding": {}, "claim": {}, "concept": {}}
 
@@ -30,7 +33,10 @@ class SemanticTools:
         self.calls += 1
         method = {
             "search_terms": self.search_terms,
+            "search_frontier": self.search_frontier,
+            "search_documents": self.search_documents,
             "inspect_term": self.inspect_term,
+            "inspect_binding": self.inspect_binding,
             "find_counterexample": self.find_counterexample,
             "list_bindings": self.list_bindings,
             "inspect_series": self.inspect_series,
@@ -51,6 +57,8 @@ class SemanticTools:
             except (QueryError, ValueError, KeyError, TypeError) as error:
                 result = {"error": type(error).__name__, "detail": str(error)[:240]}
                 resolved_arguments = arguments
+        if action != "search_documents":
+            self._remember_context(result)
         model_result = self.model_view(result)
         append_event(self.run_id, "tool", {
             "action": action, "arguments": arguments, "resolved_arguments": resolved_arguments,
@@ -99,7 +107,7 @@ class SemanticTools:
         elif action == "compare_terms":
             resolved["left_term_id"] = self.resolve_term_handle(resolved.pop("left_term_handle"))
             resolved["right_term_id"] = self.resolve_term_handle(resolved.pop("right_term_handle"))
-        elif action == "inspect_series" and "binding_handle" in resolved:
+        elif action in {"inspect_series", "inspect_binding"} and "binding_handle" in resolved:
             key = self._reverse["binding"].get(resolved.pop("binding_handle"))
             if key is None:
                 raise QueryError("Unknown run-scoped native binding handle.")
@@ -173,12 +181,113 @@ class SemanticTools:
         return {"terms": tuple(self._term_card(term) for term in terms),
                 "matched": len(terms), "next_action": "inspect_term or find_counterexample"}
 
+    def search_frontier(self, query="", limit=12, offset=0, source_limit=4):
+        """Return diverse concept evidence and coverage opportunities with run-scoped handles."""
+        from src.axiom.semantic_frontier import search_frontier
+        page = search_frontier(
+            self.projection_id, query=query, limit=limit, offset=offset,
+            source_limit=source_limit, path=self.path,
+        )
+        cards = []
+        for term in page["terms"]:
+            term_id = term["term_handle"]
+            evidence_id = term["evidence_handle"]
+            self.seen_evidence.add(evidence_id)
+            card = dict(term)
+            card["term_handle"] = self._handle("term", term_id)
+            card["evidence_handle"] = self._handle("evidence", evidence_id)
+            if card.get("parent_handle"):
+                card["parent_handle"] = self._handle("term", card["parent_handle"])
+            card["native_identity"] = {
+                "dataset": card.pop("dataset"),
+                "publisher_namespace": card.pop("publisher_namespace"),
+                "native_code": card.pop("native_code"),
+                "literal_label": card.pop("literal_label"),
+            }
+            cards.append(card)
+        return {
+            "query": query,
+            "terms": tuple(cards),
+            "offset": page["offset"],
+            "next_offset": page["next_offset"],
+            "candidate_count": page["candidate_count"],
+            "unvisited_opportunities": page["unvisited_opportunities"],
+            "selection_policy": page["selection_policy"],
+            "instruction": (
+                "A term handle identifies one exact publisher concept or category. Product facets "
+                "and statistical scope are separate. Coverage opportunity uses descriptor and calendar "
+                "metadata only and does not establish a relationship. Ask for another page when useful."
+            ),
+        }
+
+    def search_documents(self, query, limit=4):
+        """Search already captured local official documents with provenance and novelty."""
+        if self.documents is None:
+            from src.axiom.semantic_documents import LocalOfficialDocuments
+            self.documents = LocalOfficialDocuments()
+        result = self.documents.search(
+            query, limit=limit, known_context=tuple(sorted(self._known_context)),
+        )
+        matches = []
+        for item in result["matches"]:
+            row = dict(item)
+            identity = row.pop("evidence_id")
+            handle = self._document_handles.get(identity)
+            if handle is None:
+                handle = f"D{len(self._document_handles)}"
+                self._document_handles[identity] = handle
+            row["document_handle"] = handle
+            matches.append(row)
+        return {**result, "matches": tuple(matches)}
+
+    def _remember_context(self, value):
+        if isinstance(value, str):
+            if value and len(value) <= 500:
+                self._known_context.add(value)
+        elif isinstance(value, dict):
+            for key, item in value.items():
+                if key not in {"id", "digest", "descriptor_digest", "capture_id", "series_id"}:
+                    self._remember_context(item)
+        elif isinstance(value, (tuple, list)):
+            for item in value:
+                self._remember_context(item)
+
+    def register_external_handle(self, kind, handle, identity, *, exposed=False):
+        """Bind a frozen model-facing alias to an exact identity for claim compilation."""
+        if kind not in {"term", "evidence", "binding", "claim", "concept"}:
+            raise QueryError("Unknown semantic handle kind.")
+        self._bind_handle(kind, handle, identity)
+        if kind == "evidence" and exposed:
+            self.seen_evidence.add(identity)
+        return handle
+
     def inspect_term(self, term_id):
         term = self._require_term(term_id)
         self.seen_evidence.add(term["evidence_id"])
         return {"term": self._term_card(term),
                 "evidence": evidence_rows((term["evidence_id"],), self.path),
                 "parent": self._parent(term)}
+
+    def inspect_binding(self, dataset, series_id, capture_id):
+        """Resolve one exact native binding descriptor without reading observation values."""
+        binding, series = self.graph.binding(dataset, series_id, capture_id)
+        evidence = EvidenceRef.create(
+            dataset, capture_id, "economic_catalogue_series", series.id,
+            (("descriptor", json.dumps(asdict(series), ensure_ascii=False, sort_keys=True)),),
+        )
+        add_evidence(evidence, self.path)
+        self.seen_evidence.add(evidence.id)
+        return {
+            "dataset": dataset, "series_id": series.id, "capture_id": capture_id,
+            "label": series.label, "native_code": series.code,
+            "geography": series.area.key, "frequency": series.frequency,
+            "calendar": series.calendar, "measure": series.measure,
+            "unit": series.unit, "population": series.population,
+            "base_year": series.base_year, "native_edition": series.native_edition,
+            "aggregation": series.aggregation, "transaction_stage": series.transaction_stage,
+            "market_class": series.market_class, "sample_definition": series.sample_definition,
+            "descriptor_digest": binding.descriptor_digest, "evidence_id": evidence.id,
+        }
 
     def compare_terms(self, left_term_id, right_term_id):
         """Retrieve exact publisher metadata for two distinct model-selected terms."""
