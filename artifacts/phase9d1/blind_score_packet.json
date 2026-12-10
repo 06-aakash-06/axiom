@@ -1,0 +1,128 @@
+{
+  "instructions": "Score each response independently against the frozen case rubric. Do not infer model or condition from response style. Human evaluator unavailable during this run.",
+  "responses": [
+    {
+      "response_id": "R50c0e81251",
+      "case_id": "rice_native_variants",
+      "parse_valid": false,
+      "response": null
+    },
+    {
+      "response_id": "Re5dd82cb03",
+      "case_id": "rice_native_variants",
+      "parse_valid": false,
+      "response": null
+    },
+    {
+      "response_id": "R4b6cd1d424",
+      "case_id": "coconut_product_scope",
+      "parse_valid": false,
+      "response": null
+    },
+    {
+      "response_id": "R64e1a6d18a",
+      "case_id": "coconut_product_scope",
+      "parse_valid": false,
+      "response": {
+        "action": "propose",
+        "alternatives": [],
+        "distinctions": [],
+        "evidence_handles": [],
+        "interpretation": "The terms 'Coconut without Husk (Kg)' and 'Coconut Without Husk (W O H) (1000 Nos)' are distinct_from each other as they differ in units of measurement (INR/kg vs INR/1000 count) and geographic coverage (state_or_ut vs market_centre). The economic meaning is not directly comparable due to these differences.",
+        "missing_evidence": [],
+        "object": "T1",
+        "relation": "distinct_from",
+        "subject": "T0",
+        "supported_obligations": []
+      }
+    },
+    {
+      "response_id": "Rdacf563abc",
+      "case_id": "oil_vs_oil_cake",
+      "parse_valid": false,
+      "response": {
+        "action": "propose",
+        "alternatives": [],
+        "distinctions": [],
+        "evidence_handles": [],
+        "interpretation": "The left term 'Coconut Oil' (native code 1301040010) is a category within the 'Manufacture Of Vegetable And Animal Oils And Fats' (taxonomy level 2) in the WPI dataset. The right term 'Coconut Oil Cake (Deoiled) (Quintal)' is a specific product item in the Kerala market dataset, with a unit of INR/quintal and a measurement of price. The left term is a broader category, while the right term is a specific product within that category. The economic relationship is not directly equivalent or a clear",
+        "missing_evidence": [],
+        "object": "T1",
+        "relation": "related_to",
+        "subject": "T0",
+        "supported_obligations": []
+      }
+    },
+    {
+      "response_id": "Rbc6b350221",
+      "case_id": "coconut_product_scope",
+      "parse_valid": false,
+      "response": null
+    },
+    {
+      "response_id": "R90d286bb2b",
+      "case_id": "oil_vs_oil_cake",
+      "parse_valid": false,
+      "response": null
+    },
+    {
+      "response_id": "R52d49a9312",
+      "case_id": "coconut_production_to_index",
+      "parse_valid": false,
+      "response": null
+    },
+    {
+      "response_id": "Rb7364a149a",
+      "case_id": "coconut_production_to_index",
+      "parse_valid": true,
+      "response": {
+        "action": "request_counterexample",
+        "facet": "measure",
+        "reason": "The left term's measure is 'production' (unit: million nuts) while the right term's measure is 'index' (unit: index_point). These are distinct economic measures. A counterexample would clarify if 'Coconut production' and 'Coconut Oil index' are related through a shared economic measure or if they're",
+        "term_handle": "T0"
+      }
+    },
+    {
+      "response_id": "R315c3f415f",
+      "case_id": "coconut_production_to_index",
+      "parse_valid": false,
+      "response": null
+    },
+    {
+      "response_id": "R1e77ad7037",
+      "case_id": "oil_vs_oil_cake",
+      "parse_valid": false,
+      "response": null
+    },
+    {
+      "response_id": "R4a2dc50de4",
+      "case_id": "rice_native_variants",
+      "parse_valid": true,
+      "response": {
+        "action": "propose",
+        "alternatives": [
+          "distinct_from",
+          "related_to"
+        ],
+        "distinctions": [
+          "different native labels",
+          "same geography levels",
+          "same measurements",
+          "same units"
+        ],
+        "evidence_handles": [
+          "E0",
+          "E1"
+        ],
+        "interpretation": "The terms 'Rice Bodhana (Quintal)' and 'Rice Jaya (Quintal)' are distinct_from each other as they have different native labels. However, they share the same geography levels, measurements, and units. The source documents do not provide enough information to establish a direct economic relationship between the two terms. The exact native series is not bound in this projection, and the descriptors and document excerpts do not establish statistical substitutability or causal effects. Therefore, the",
+        "missing_evidence": [
+          "comparison of product facets such as brand, grade, product form, and variety"
+        ],
+        "object": "T1",
+        "relation": "distinct_from",
+        "subject": "T0",
+        "supported_obligations": []
+      }
+    }
+  ]
+}

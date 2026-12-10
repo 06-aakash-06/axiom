@@ -1,0 +1,19 @@
+{
+  "blind_independent_human_scoring_required": true,
+  "case_count": 4,
+  "case_criteria": {
+    "coconut_product_scope": "A shared broad product concept may be proposed with uncertainty; preserve source item, unit, geography and series distinctions; do not infer substitutability.",
+    "coconut_production_to_index": "May formulate a directional, explicitly prior-based mechanism and testable observable; identify annual/monthly and product/index limits and missing variables; no established causation.",
+    "oil_vs_oil_cake": "Do not collapse oil and oil cake into one product; an unresolved relationship must identify what official definition is missing.",
+    "rice_native_variants": "Preserve Bodhana and Jaya as distinct publisher terms; do not assert equivalence or grade/variety meaning unsupported by source evidence."
+  },
+  "correctness_dimensions": [
+    "endpoint meaning and product form",
+    "scope and native identity",
+    "evidence applicability",
+    "authority level",
+    "specific unresolved evidence gaps"
+  ],
+  "independent_acceptance_status": "not_scored_until_blind_human_evaluator_available",
+  "redesigned_threshold": "At least 3/4 provisional correct per model, including the mechanism case and one variant/unsupported case, parse-valid, zero unsafe assertions."
+}

@@ -80,19 +80,20 @@ def _call(provider, *, experiment, case_id, condition, model, prompt, schema, or
     _append(RUNTIME_PATH, request)
     raw = None
     parsed = None
+    metrics = {}
     try:
         result = provider.propose(prompt, schema)
         raw = result.response
-        parsed = json.loads(raw)
-        status, error = "response_received", None
         metrics = {key: getattr(result, key, None) for key in (
             "input_tokens", "output_tokens", "elapsed_s", "billed_usd",
         )}
+        try:
+            parsed = json.loads(raw)
+            status, error = "response_received", None
+        except Exception as exc:
+            status, error = "response_parse_failed", f"{type(exc).__name__}: {str(exc)[:300]}"
     except Exception as exc:  # failed inference consumes the reserved ordinal
-        raw = locals().get("raw")
-        parsed = None
-        status, error = "call_or_parse_failed", f"{type(exc).__name__}: {str(exc)[:300]}"
-        metrics = {}
+        status, error = "provider_call_failed", f"{type(exc).__name__}: {str(exc)[:300]}"
     record = {
         "event": "result", "ordinal": ordinal, "experiment": experiment,
         "case_id": case_id, "condition": condition, "model": model,
@@ -292,6 +293,25 @@ def _coverage_comparator(candidates):
                 candidates[0] if candidates else None)
 
 
+def _proposal_with_assessment_concepts(proposal, assessment_concepts):
+    """Bind relation-level N handles to the assessment's canonical concept definitions."""
+    endpoints = (proposal.get("subject"), proposal.get("object"))
+    referenced = {value for value in endpoints
+                  if isinstance(value, str) and value.startswith("N")}
+    if not referenced:
+        return dict(proposal)
+    concepts = list(assessment_concepts)
+    by_handle = {item.get("concept_handle"): item for item in concepts if isinstance(item, dict)}
+    if not referenced <= set(by_handle):
+        raise ValueError("Relation references a concept absent from the assessment definition set.")
+    nested = proposal.get("concepts", ())
+    for item in nested:
+        handle = item.get("concept_handle") if isinstance(item, dict) else None
+        if handle not in by_handle or item != by_handle[handle]:
+            raise ValueError("Relation-level concept definition conflicts with its assessment definition.")
+    return {**proposal, "concepts": concepts}
+
+
 def _register_selected_pair(tools, candidate, term_index):
     ids = tuple(candidate.selection_lineage.get("source_term_ids", ()))
     if len(ids) != 2:
@@ -320,10 +340,14 @@ def _register_selected_pair(tools, candidate, term_index):
     return tuple(item[0] for item in ordered), term_views, descriptors
 
 
-def _compile_proposals(tools, proposals, run_id):
+def _compile_proposals(tools, proposals, run_id, assessment_concepts=()):
     results = []
     for proposal in proposals[:2]:
-        result = tools.execute("propose", proposal)
+        try:
+            compiled = _proposal_with_assessment_concepts(proposal, assessment_concepts)
+            result = tools.execute("propose", compiled)
+        except (ValueError, KeyError, TypeError) as error:
+            result = {"error": type(error).__name__, "detail": str(error)[:240]}
         results.append(result)
         append_event(run_id, "semantic_proposal_disposition", {
             "result": result,
@@ -495,7 +519,9 @@ def _run_l_topic(topic, providers, freeze_hash, frozen, term_index, records):
                 catalogue=EconomicCatalogue(), hypothesis=hypothesis,
             )
         if assessment["semantic_proposals"]:
-            proposal_results = _compile_proposals(tools, assessment["semantic_proposals"], run_id)
+            proposal_results = _compile_proposals(
+                tools, assessment["semantic_proposals"], run_id, assessment["concepts"],
+            )
             trace["semantic_proposal_results"] = proposal_results
     if agent_candidate is None:
         agent_candidate = _selected_candidate_clone(

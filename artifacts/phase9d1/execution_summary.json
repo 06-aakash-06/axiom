@@ -1,0 +1,26 @@
+{
+  "freeze_sha256": "9ee87630533f50679b562f5d495daa5de02a87b6a01b95e614c9ae1133279d10",
+  "calls_reserved": 20,
+  "M_expected_calls": 12,
+  "M_records": 12,
+  "M_parse_valid": 2,
+  "L_expected_calls": 8,
+  "L_topics_completed": 2,
+  "L_topic_statuses": {
+    "coconut": "workflow_executed",
+    "rice": "workflow_executed"
+  },
+  "independent_human_scoring": "not available; responses are provisional developer assessment only",
+  "reviewer_selected_hidden_family": "not available; rice is a declared additional family, not a hidden holdout",
+  "raw_operands_in_public_trace": false,
+  "raw_model_prompts_or_source_packets_in_public_trace": false,
+  "private_runtime_ledger": ".axiom/phase9d1/runtime.jsonl",
+  "public_trace_paths": [
+    "artifacts/phase9d1/model_comparison.jsonl",
+    "artifacts/phase9d1/agent_traces.jsonl"
+  ],
+  "run_code_revision": "090ffba79d5d346e75d7940c5e6f74d2cf476812",
+  "all_20_calls_reserved": true,
+  "M_redesigned_comparison": "non_evaluable_due_to_incomplete_json_responses",
+  "private_failure_metrics_note": "Exact output token metrics were omitted when the as-run collector raised during JSON parsing."
+}

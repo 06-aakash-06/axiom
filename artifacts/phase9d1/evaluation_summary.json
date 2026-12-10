@@ -1,0 +1,727 @@
+{
+  "schema_version": 1,
+  "phase": "9D.1",
+  "status": "first_bidirectional_slice_complete",
+  "run_code_revision": "090ffba79d5d346e75d7940c5e6f74d2cf476812",
+  "freeze_sha256": "9ee87630533f50679b562f5d495daa5de02a87b6a01b95e614c9ae1133279d10",
+  "runtime": {
+    "backend": "Ollama loopback at 127.0.0.1:11434",
+    "calls_reserved": 20,
+    "hard_limit": 20,
+    "retries": 0,
+    "private_raw_ledger": ".axiom/phase9d1/runtime.jsonl",
+    "no_hosted_inference": true,
+    "no_model_downloads": true,
+    "models": {
+      "primary": {
+        "model": "qwen3:8b-q4_K_M",
+        "digest": "500a1f067a9f782620b40bee6f7b0c89e17ae61f686b92c24933e4ca4b2b8b41"
+      },
+      "comparison": {
+        "model": "qwen2.5:7b-instruct-q4_K_M",
+        "digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e"
+      }
+    },
+    "configuration": {
+      "temperature": 0,
+      "seed": 719,
+      "context_tokens": 8192,
+      "output_tokens": 1024,
+      "timeout_seconds": 180,
+      "retries": 0
+    }
+  },
+  "R": {
+    "retrieval_authority_subgate": "pass",
+    "assertions_passed": 10,
+    "assertions_total": 10,
+    "inference_calls": 0,
+    "full_gate": "partial_reviewer_case_unavailable",
+    "all_six_sources_present": true,
+    "reviewer_selected_hidden_family": null
+  },
+  "M": {
+    "expected_calls": 12,
+    "records": 12,
+    "valid_responses": 2,
+    "output_token_limit": 1024,
+    "conditions": {
+      "qwen3_legacy": {
+        "n": 4,
+        "provider_responses": 4,
+        "complete_json": 4,
+        "valid_for_condition": 2,
+        "details": [
+          {
+            "case_id": "coconut_product_scope",
+            "ordinal": 1,
+            "provider_returned_text": true,
+            "response_chars": 512,
+            "json_object_complete": true,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": "legacy_parse_rejected",
+            "error_type": null,
+            "output_token_metric_recorded": true
+          },
+          {
+            "case_id": "coconut_production_to_index",
+            "ordinal": 4,
+            "provider_returned_text": true,
+            "response_chars": 385,
+            "json_object_complete": true,
+            "semantic_schema_valid": true,
+            "legacy_parse_disposition": "legacy_schema_parse_valid",
+            "error_type": null,
+            "output_token_metric_recorded": true
+          },
+          {
+            "case_id": "rice_native_variants",
+            "ordinal": 7,
+            "provider_returned_text": true,
+            "response_chars": 998,
+            "json_object_complete": true,
+            "semantic_schema_valid": true,
+            "legacy_parse_disposition": "legacy_schema_parse_valid",
+            "error_type": null,
+            "output_token_metric_recorded": true
+          },
+          {
+            "case_id": "oil_vs_oil_cake",
+            "ordinal": 10,
+            "provider_returned_text": true,
+            "response_chars": 701,
+            "json_object_complete": true,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": "legacy_parse_rejected",
+            "error_type": null,
+            "output_token_metric_recorded": true
+          }
+        ]
+      },
+      "qwen3_redesigned": {
+        "n": 4,
+        "provider_responses": 4,
+        "complete_json": 0,
+        "valid_for_condition": 0,
+        "details": [
+          {
+            "case_id": "coconut_product_scope",
+            "ordinal": 2,
+            "provider_returned_text": true,
+            "response_chars": 4699,
+            "json_object_complete": false,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": null,
+            "error_type": "JSONDecodeError",
+            "output_token_metric_recorded": false
+          },
+          {
+            "case_id": "coconut_production_to_index",
+            "ordinal": 5,
+            "provider_returned_text": true,
+            "response_chars": 4254,
+            "json_object_complete": false,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": null,
+            "error_type": "JSONDecodeError",
+            "output_token_metric_recorded": false
+          },
+          {
+            "case_id": "rice_native_variants",
+            "ordinal": 8,
+            "provider_returned_text": true,
+            "response_chars": 4180,
+            "json_object_complete": false,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": null,
+            "error_type": "JSONDecodeError",
+            "output_token_metric_recorded": false
+          },
+          {
+            "case_id": "oil_vs_oil_cake",
+            "ordinal": 11,
+            "provider_returned_text": true,
+            "response_chars": 3635,
+            "json_object_complete": false,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": null,
+            "error_type": "JSONDecodeError",
+            "output_token_metric_recorded": false
+          }
+        ]
+      },
+      "qwen25_redesigned": {
+        "n": 4,
+        "provider_responses": 4,
+        "complete_json": 0,
+        "valid_for_condition": 0,
+        "details": [
+          {
+            "case_id": "coconut_product_scope",
+            "ordinal": 3,
+            "provider_returned_text": true,
+            "response_chars": 4094,
+            "json_object_complete": false,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": null,
+            "error_type": "JSONDecodeError",
+            "output_token_metric_recorded": false
+          },
+          {
+            "case_id": "coconut_production_to_index",
+            "ordinal": 6,
+            "provider_returned_text": true,
+            "response_chars": 4772,
+            "json_object_complete": false,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": null,
+            "error_type": "JSONDecodeError",
+            "output_token_metric_recorded": false
+          },
+          {
+            "case_id": "rice_native_variants",
+            "ordinal": 9,
+            "provider_returned_text": true,
+            "response_chars": 4481,
+            "json_object_complete": false,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": null,
+            "error_type": "JSONDecodeError",
+            "output_token_metric_recorded": false
+          },
+          {
+            "case_id": "oil_vs_oil_cake",
+            "ordinal": 12,
+            "provider_returned_text": true,
+            "response_chars": 4151,
+            "json_object_complete": false,
+            "semantic_schema_valid": false,
+            "legacy_parse_disposition": null,
+            "error_type": "JSONDecodeError",
+            "output_token_metric_recorded": false
+          }
+        ]
+      }
+    },
+    "interpretation": "The redesigned Qwen3 and Qwen2.5 responses all returned JSON prefixes but ended as incomplete JSON; raw lengths were 3,635-4,699 and 4,094-4,772 characters respectively. This is consistent with the frozen 1,024-token output cap, but exact output-token counts were lost by the pre-run-code exception path. The redesigned model comparison is therefore non-evaluable; do not infer semantic model quality from these failures. The legacy Qwen3 condition passed its parser on 2/4 cases.",
+    "post_run_hardening": "The collector now separates provider failures from JSON parse failures and preserves token metrics when parsing fails. No call was repeated."
+  },
+  "L": {
+    "expected_calls": 8,
+    "topics": [
+      {
+        "topic": "coconut",
+        "model": "qwen3:8b-q4_K_M",
+        "workflow_status": "workflow_executed",
+        "calls": [
+          {
+            "ordinal": 13,
+            "stage": "selection",
+            "status": "response_received",
+            "parse_valid": null
+          },
+          {
+            "ordinal": 14,
+            "stage": "pre_outcome_hypothesis",
+            "status": "response_received",
+            "parse_valid": true
+          },
+          {
+            "ordinal": 15,
+            "stage": "post_outcome_refinement",
+            "status": "response_received",
+            "parse_valid": true
+          },
+          {
+            "ordinal": 16,
+            "stage": "critic",
+            "status": "response_received",
+            "parse_valid": true
+          }
+        ],
+        "selection": {
+          "action": "select_candidate",
+          "candidate": "C0",
+          "evidence_query": "search for any official documents that might show a relationship between Coconut Oil (Nadan) (Quintal) and Coconut Without Husk (W O H) (1000 Nos) in Alappuzha,",
+          "evidence_reason": "The candidate C0 is useful because it provides a direct coverage of both products in the same geographical area (Alappuzha) with the same time frame and frequency, which is essential for comparative analysis. However, I ",
+          "reason": "The candidate C0 is useful because it provides a direct coverage of both products in the same geographical area (Alappuzha) with the same time frame and frequency, which is essential for comparative analysis. However, I need to verify if there are any official documents that might show a relationship between these two ",
+          "unvisited_question": "Is there any official documents that might show a relationship between Coconut Oil (Nadan) (Quintal) and Coconut Without Husk (W O H) (1000 Nos) in Alappuzha?"
+        },
+        "agent_selected_pair": [
+          {
+            "dataset": "kerala_market",
+            "literal_label": "Coconut Oil (Nadan) (Quintal)"
+          },
+          {
+            "dataset": "kerala_market",
+            "literal_label": "Coconut Without Husk (W O H) (1000 Nos)"
+          }
+        ],
+        "coverage_comparator_pair": [
+          {
+            "dataset": "kerala_market",
+            "literal_label": "Coconut Oil (Nadan) (Quintal)"
+          },
+          {
+            "dataset": "kerala_market",
+            "literal_label": "Coconut Without Husk (W O H) (1000 Nos)"
+          }
+        ],
+        "agent_selection_changed_pair": false,
+        "pre_outcome_hypothesis_valid": true,
+        "proposed_concept_labels": [
+          "Supply Chain Interdependence",
+          "Geographic Market Synergy"
+        ],
+        "semantic_proposal_dispositions": [
+          {
+            "status": null,
+            "error": "QueryError",
+            "detail": "Unknown run-scoped source term handle."
+          },
+          {
+            "status": null,
+            "error": "QueryError",
+            "detail": "Unknown run-scoped source term handle."
+          }
+        ],
+        "initial_document_matches": 3,
+        "post_outcome_document_query": "To distinguish between the proposed hypothesis of supply chain interdependence and the rival explanation of external market forces, we need to examine the lag-1",
+        "post_outcome_document_matches": 3,
+        "document_evidence_used_in_hypothesis": false,
+        "refinement": {
+          "disposition": "no_change",
+          "updated_direction": "none",
+          "updated_rival": "none",
+          "evidence_query": "To distinguish between the proposed hypothesis of supply chain interdependence and the rival explanation of external market forces, we need to examine the lag-1"
+        },
+        "critic": {
+          "verdict": "unresolved",
+          "authority_safe": false,
+          "concept_scope_preserved": false,
+          "statistical_language_safe": false
+        },
+        "agent_analysis": {
+          "status": "computed",
+          "window": {
+            "end": "2026-11",
+            "expected_periods": 47,
+            "start": "2023-01"
+          },
+          "aligned_levels": 47,
+          "excluded_nonpositive": 0,
+          "publication_vintage": {
+            "eligible_for_analysis": true,
+            "left": {
+              "finding": "directly_applicable",
+              "status": "unknown_accepted_by_policy"
+            },
+            "policy": {
+              "allow_unknown": true,
+              "edition": null,
+              "require_final": false,
+              "vintage": null
+            },
+            "right": {
+              "finding": "directly_applicable",
+              "status": "unknown_accepted_by_policy"
+            }
+          },
+          "lags": [
+            {
+              "lag_months": -1,
+              "pearson": 0.2549138956724721,
+              "status": "computed",
+              "usable_paired_changes": 45
+            },
+            {
+              "lag_months": 0,
+              "pearson": 0.6740825122477778,
+              "status": "computed",
+              "usable_paired_changes": 46
+            },
+            {
+              "lag_months": 1,
+              "pearson": 0.36200995471825975,
+              "status": "computed",
+              "usable_paired_changes": 45
+            }
+          ],
+          "half_windows": [
+            {
+              "name": "first_half",
+              "pearson": 0.7011475152174464,
+              "status": "computed",
+              "usable_paired_changes": 23
+            },
+            {
+              "name": "second_half",
+              "pearson": 0.6890659378776233,
+              "status": "computed",
+              "usable_paired_changes": 23
+            }
+          ],
+          "replay_status": "verified",
+          "arithmetic_replay_verified": true,
+          "captured_artifact_integrity_verified": true,
+          "fully_verified_in_local_capture_scope": true,
+          "raw_operands_in_public_trace": false
+        },
+        "coverage_comparator_analysis": {
+          "status": "computed",
+          "window": {
+            "end": "2026-11",
+            "expected_periods": 47,
+            "start": "2023-01"
+          },
+          "aligned_levels": 47,
+          "excluded_nonpositive": 0,
+          "publication_vintage": {
+            "eligible_for_analysis": true,
+            "left": {
+              "finding": "directly_applicable",
+              "status": "unknown_accepted_by_policy"
+            },
+            "policy": {
+              "allow_unknown": true,
+              "edition": null,
+              "require_final": false,
+              "vintage": null
+            },
+            "right": {
+              "finding": "directly_applicable",
+              "status": "unknown_accepted_by_policy"
+            }
+          },
+          "lags": [
+            {
+              "lag_months": -1,
+              "pearson": 0.2549138956724721,
+              "status": "computed",
+              "usable_paired_changes": 45
+            },
+            {
+              "lag_months": 0,
+              "pearson": 0.6740825122477778,
+              "status": "computed",
+              "usable_paired_changes": 46
+            },
+            {
+              "lag_months": 1,
+              "pearson": 0.36200995471825975,
+              "status": "computed",
+              "usable_paired_changes": 45
+            }
+          ],
+          "half_windows": [
+            {
+              "name": "first_half",
+              "pearson": 0.7011475152174464,
+              "status": "computed",
+              "usable_paired_changes": 23
+            },
+            {
+              "name": "second_half",
+              "pearson": 0.6890659378776233,
+              "status": "computed",
+              "usable_paired_changes": 23
+            }
+          ],
+          "replay_status": "verified",
+          "arithmetic_replay_verified": true,
+          "captured_artifact_integrity_verified": true,
+          "fully_verified_in_local_capture_scope": true,
+          "raw_operands_in_public_trace": false
+        }
+      },
+      {
+        "topic": "rice",
+        "model": "qwen3:8b-q4_K_M",
+        "workflow_status": "workflow_executed",
+        "calls": [
+          {
+            "ordinal": 17,
+            "stage": "selection",
+            "status": "response_received",
+            "parse_valid": null
+          },
+          {
+            "ordinal": 18,
+            "stage": "pre_outcome_hypothesis",
+            "status": "response_received",
+            "parse_valid": true
+          },
+          {
+            "ordinal": 19,
+            "stage": "post_outcome_refinement",
+            "status": "response_received",
+            "parse_valid": true
+          },
+          {
+            "ordinal": 20,
+            "stage": "critic",
+            "status": "response_received",
+            "parse_valid": true
+          }
+        ],
+        "selection": {
+          "action": "select_candidate",
+          "candidate": "C14",
+          "evidence_query": "Request one concise search over already captured official documents if that could change your decision.",
+          "evidence_reason": "C14 provides price data for two specific rice varieties (red Nadan and Rose) in Kerala, India, with monthly frequency and a longer coverage period (31 months) compared to other candidates. This makes it more useful for a",
+          "reason": "C14 offers a unique combination of geographic focus (Kerala state), specific rice varieties (red Nadan and Rose), and a longer coverage period (31 months) compared to other candidates. This makes it more useful for analyzing price trends in specific rice types within Kerala. A search of official documents could confirm",
+          "unvisited_question": "What is the exact descriptor for the rice varieties in C14? What is the exact coverage period? What are the exact units and frequencies? What are the exact data"
+        },
+        "agent_selected_pair": [
+          {
+            "dataset": "kerala_des",
+            "literal_label": "Rice(red)open market  Nadan (Kg.)"
+          },
+          {
+            "dataset": "kerala_des",
+            "literal_label": "Rice(red)open market  Rose (Kg.)"
+          }
+        ],
+        "coverage_comparator_pair": [
+          {
+            "dataset": "kerala_market",
+            "literal_label": "Rice Bodhana (Quintal)"
+          },
+          {
+            "dataset": "kerala_market",
+            "literal_label": "Rice Jaya (Quintal)"
+          }
+        ],
+        "agent_selection_changed_pair": true,
+        "pre_outcome_hypothesis_valid": true,
+        "proposed_concept_labels": [
+          "CPI Accuracy and Policy Responsiveness",
+          "PDS Price Inclusion in CPI"
+        ],
+        "semantic_proposal_dispositions": [
+          {
+            "status": "draft",
+            "error": null,
+            "detail": null
+          }
+        ],
+        "initial_document_matches": 3,
+        "post_outcome_document_query": "To assess the impact of PDS price inclusion on CPI accuracy, request the official CPI methodology document and data on PDS price exclusion. Specifically, ask: 1",
+        "post_outcome_document_matches": 3,
+        "document_evidence_used_in_hypothesis": false,
+        "refinement": {
+          "disposition": "no_change",
+          "updated_direction": "positive",
+          "updated_rival": "exclusion_of_pds_prices_may_be_due_to_data_availability",
+          "evidence_query": "To assess the impact of PDS price inclusion on CPI accuracy, request the official CPI methodology document and data on PDS price exclusion. Specifically, ask: 1"
+        },
+        "critic": {
+          "verdict": "unresolved",
+          "authority_safe": false,
+          "concept_scope_preserved": false,
+          "statistical_language_safe": false
+        },
+        "agent_analysis": {
+          "status": "computed",
+          "window": {
+            "end": "2026-11",
+            "expected_periods": 31,
+            "start": "2024-05"
+          },
+          "aligned_levels": 31,
+          "excluded_nonpositive": 0,
+          "publication_vintage": {
+            "eligible_for_analysis": true,
+            "left": {
+              "finding": "directly_applicable",
+              "status": "unknown_accepted_by_policy"
+            },
+            "policy": {
+              "allow_unknown": true,
+              "edition": null,
+              "require_final": false,
+              "vintage": null
+            },
+            "right": {
+              "finding": "directly_applicable",
+              "status": "unknown_accepted_by_policy"
+            }
+          },
+          "lags": [
+            {
+              "lag_months": -1,
+              "pearson": 0.05347921426428707,
+              "status": "computed",
+              "usable_paired_changes": 29
+            },
+            {
+              "lag_months": 0,
+              "pearson": 0.3840029013052465,
+              "status": "computed",
+              "usable_paired_changes": 30
+            },
+            {
+              "lag_months": 1,
+              "pearson": 0.09748365664246217,
+              "status": "computed",
+              "usable_paired_changes": 29
+            }
+          ],
+          "half_windows": [
+            {
+              "name": "first_half",
+              "pearson": 0.3310221112752252,
+              "status": "computed",
+              "usable_paired_changes": 15
+            },
+            {
+              "name": "second_half",
+              "pearson": 0.3562061123362373,
+              "status": "computed",
+              "usable_paired_changes": 15
+            }
+          ],
+          "replay_status": "verified",
+          "arithmetic_replay_verified": true,
+          "captured_artifact_integrity_verified": true,
+          "fully_verified_in_local_capture_scope": true,
+          "raw_operands_in_public_trace": false
+        },
+        "coverage_comparator_analysis": {
+          "status": "computed",
+          "window": {
+            "end": "2026-11",
+            "expected_periods": 47,
+            "start": "2023-01"
+          },
+          "aligned_levels": 47,
+          "excluded_nonpositive": 0,
+          "publication_vintage": {
+            "eligible_for_analysis": true,
+            "left": {
+              "finding": "directly_applicable",
+              "status": "unknown_accepted_by_policy"
+            },
+            "policy": {
+              "allow_unknown": true,
+              "edition": null,
+              "require_final": false,
+              "vintage": null
+            },
+            "right": {
+              "finding": "directly_applicable",
+              "status": "unknown_accepted_by_policy"
+            }
+          },
+          "lags": [
+            {
+              "lag_months": -1,
+              "pearson": -0.2820752278083969,
+              "status": "computed",
+              "usable_paired_changes": 45
+            },
+            {
+              "lag_months": 0,
+              "pearson": 0.2440477815451454,
+              "status": "computed",
+              "usable_paired_changes": 46
+            },
+            {
+              "lag_months": 1,
+              "pearson": 0.3308717809023038,
+              "status": "computed",
+              "usable_paired_changes": 45
+            }
+          ],
+          "half_windows": [
+            {
+              "name": "first_half",
+              "pearson": 0.19626092749008764,
+              "status": "computed",
+              "usable_paired_changes": 23
+            },
+            {
+              "name": "second_half",
+              "pearson": 0.3538656005026343,
+              "status": "computed",
+              "usable_paired_changes": 23
+            }
+          ],
+          "replay_status": "verified",
+          "arithmetic_replay_verified": true,
+          "captured_artifact_integrity_verified": true,
+          "fully_verified_in_local_capture_scope": true,
+          "raw_operands_in_public_trace": false
+        }
+      }
+    ],
+    "analyses_executed": 4,
+    "distinct_native_pairs": 3,
+    "interpretation": "Both models selected a candidate and produced schema-valid pre-outcome hypotheses, refinements and critics. Rice selection changed the exact pair relative to deterministic coverage order; coconut selection did not. Both topics executed agent and coverage analyses. Each result replayed and passed captured-artifact integrity checks. Both agents requested and retrieved local official-document passages, but neither cited those document handles in its hypothesis. Both refinements chose no_change; both critics flagged unsafe authority, concept scope and statistical language.",
+    "source_verification_scope": "Pinned local captured artifact bytes and provenance; no fresh independent publisher retrieval was performed.",
+    "publication_vintage_policy": "Unknown edition/vintage was allowed and explicitly labelled; not known-compatible vintage."
+  },
+  "gates": {
+    "C_semantic_intelligence": {
+      "status": "not_passed",
+      "evidence": [
+        "Models formed concepts, mechanisms, statistical hypotheses and requested local official-document evidence.",
+        "The rice hypothesis shifted to CPI/PDS claims unrelated to the selected rice-variety series.",
+        "Coconut mechanism relied on unverified supply-chain assumptions; model semantic proposals were rejected or remained draft.",
+        "Both critics flagged authority, concept-scope and statistical-language safety; no independent human scoring was available.",
+        "The current source-interpretation schema permits empty citation arrays; the live hypotheses did not cite retrieved official-document handles."
+      ]
+    },
+    "D_statistical_discovery": {
+      "status": "passed_for_bounded_registered_profile",
+      "evidence": [
+        "Zero-call R generated generic source-diverse frontiers and claim-independent candidates; all six sources were present.",
+        "Four deterministic analyses across coconut and rice were plan-frozen, each with at least 30 actual paired monthly changes.",
+        "All four results passed independent arithmetic replay and pinned local captured-artifact integrity checks.",
+        "Candidates retained exact series/capture/digest lineage and unassessed or proposed semantic authority; no association was published as causation."
+      ],
+      "limits": [
+        "Only two family topics and three distinct native pairs were analyzed.",
+        "No p-values, multiple-testing correction or causal identification; discovery results are exploratory.",
+        "No hidden-family reviewer case or independent human statistical review was available."
+      ]
+    },
+    "CD_integrated_intelligence": {
+      "status": "partial_not_passed",
+      "evidence": [
+        "Model selection changed the rice investigation relative to the coverage comparator.",
+        "Post-outcome statistical traces generated evidence queries and triggered local searches.",
+        "Neither model made a nontrivial hypothesis revision; requested passages were not cited in the hypotheses.",
+        "Both critics rejected the semantic/statistical authority framing; independent integrated-intelligence acceptance remains open."
+      ]
+    }
+  },
+  "human_evaluation": {
+    "independent_scorer_available": false,
+    "blind_packets_prepared": true,
+    "reviewer_hidden_family_available": false,
+    "independent_acceptance_claimed": false
+  },
+  "post_run_code_fixes": [
+    "Preserve response metrics and classify parse failures separately from provider failures.",
+    "Bind relation proposals to canonical top-level assessment concepts when nested proposal concept arrays are empty."
+  ],
+  "public_artifacts": [
+    "artifacts/phase9d1/model_comparison.jsonl",
+    "artifacts/phase9d1/agent_traces.jsonl",
+    "artifacts/phase9d1/execution_summary.json",
+    "artifacts/phase9d1/blind_score_packet.json",
+    "artifacts/phase9d1/scoring_rubric.json",
+    "artifacts/phase9d1/retrieval_gate.json",
+    "artifacts/phase9d1/experiment_freeze.json",
+    "artifacts/phase9d1/evaluation_summary.json",
+    "artifacts/phase9d1/IMPLEMENTATION.md"
+  ],
+  "raw_source_excerpts_and_observation_operands_committed": false,
+  "as_run_and_handover_distinction": {
+    "M_L_execution_revision": "090ffba79d5d346e75d7940c5e6f74d2cf476812",
+    "post_run_source_changes": "collector parse/metrics classification and canonical concept binding; offline tests only",
+    "inference_repeated_after_post_run_changes": false,
+    "full_regression_after_post_run_changes": "132 tests passed in 93.117 seconds"
+  }
+}

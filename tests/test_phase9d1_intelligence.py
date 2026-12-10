@@ -8,7 +8,8 @@ from src.axiom.semantic_agent import ACTION_FIELDS, ACTION_PROPERTIES
 from src.axiom.semantic_frontier import _diverse_order, search_frontier
 from src.axiom.semantic_tools import SemanticTools
 from scripts.phase9d1.run_experiments import (
-    _coverage_candidates_without_recall_pair, _coverage_comparator,
+    _call, _coverage_candidates_without_recall_pair, _coverage_comparator,
+    _proposal_with_assessment_concepts,
 )
 
 
@@ -126,6 +127,43 @@ class Phase9D1IntelligenceContractTests(unittest.TestCase):
         self.assertEqual([item.id for item in selected], ["allowed-blocked", "allowed-eligible"])
         self.assertEqual(_coverage_comparator(selected).id, "allowed-eligible")
         self.assertIsNone(_coverage_comparator(()))
+
+    def test_relation_proposal_uses_canonical_assessment_concepts(self):
+        concepts = [
+            {"concept_handle": "N0", "label": "Input", "definition": "An input.",
+             "source_terms": ["T0"]},
+            {"concept_handle": "N1", "label": "Output", "definition": "An output.",
+             "source_terms": ["T1"]},
+        ]
+        proposal = {"subject": "N0", "relation": "potentially_influences",
+                    "object": "N1", "concepts": []}
+        compiled = _proposal_with_assessment_concepts(proposal, concepts)
+        self.assertEqual(compiled["concepts"], concepts)
+        self.assertEqual(proposal["concepts"], [])
+        with self.assertRaises(ValueError):
+            _proposal_with_assessment_concepts(
+                {**proposal, "concepts": [{**concepts[0], "definition": "Conflicting."}]},
+                concepts,
+            )
+
+    def test_parse_failure_keeps_local_model_token_metrics(self):
+        result = type("Result", (), {
+            "response": '{"incomplete":', "input_tokens": 500,
+            "output_tokens": 1024, "elapsed_s": 2.5, "billed_usd": 0.0,
+        })()
+        provider = type("Provider", (), {"propose": lambda self, prompt, schema: result})()
+        with patch("scripts.phase9d1.run_experiments._reservations", return_value=0), \
+                patch("scripts.phase9d1.run_experiments._append") as append:
+            call = _call(
+                provider, experiment="M", case_id="fixture", condition="redesigned",
+                model="qwen3:8b-q4_K_M", prompt="frozen", schema={"type": "object"},
+                ordinal_base=12,
+            )
+        self.assertEqual(call["status"], "response_parse_failed")
+        self.assertEqual(call["metrics"]["output_tokens"], 1024)
+        self.assertEqual(call["raw_response"], '{"incomplete":')
+        self.assertEqual([item.args[1]["event"] for item in append.call_args_list],
+                         ["reserved", "result"])
 
     def test_local_document_search_returns_bounded_hash_linked_evidence(self):
         search = LocalOfficialDocuments()
