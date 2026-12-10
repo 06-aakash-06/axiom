@@ -83,7 +83,8 @@ def _corpus_pages(file_state):
     for extract_relative, source_relative, _size, _mtime, _source_size, _source_mtime in file_state:
         extract_path, source_path = ROOT / extract_relative, ROOT / source_relative
         try:
-            text, source_bytes = _plain(extract_path)
+            text, _extract_raw = _plain(extract_path)
+            _source_text, source_bytes = _plain(source_path)
         except (OSError, subprocess.SubprocessError):
             continue
         if not text or not source_bytes:
@@ -150,6 +151,7 @@ class LocalOfficialDocuments:
                 "match": {
                     "evidence_id": evidence_id,
                     "source": source_relative,
+                    "extraction_path": _extract_relative,
                     "source_sha256": source_digest,
                     "extraction_sha256": extract_digest,
                     "locator": (f"page:{page_number}" if page_number is not None else "document:text"),
@@ -183,6 +185,56 @@ class LocalOfficialDocuments:
             "status": "matches" if output else "no_local_source_match",
             "search_scope": "already captured local official documents only; no network retrieval",
         }
+
+
+def validate_document_match(match):
+    """Recheck captured document bytes, extracted text and the cited page locally."""
+    if not isinstance(match, dict):
+        return {"verified": False, "reason": "evidence card is malformed"}
+    relative = match.get("source")
+    if not isinstance(relative, str):
+        return {"verified": False, "reason": "source path is absent"}
+    source_path = (ROOT / relative).resolve()
+    allowed_source = any((ROOT / folder).resolve() in source_path.parents for folder in _DOC_ROOTS)
+    if not allowed_source or not source_path.is_file():
+        return {"verified": False, "reason": "source is outside the local captured-document roots"}
+    try:
+        _source_text, raw = _plain(source_path)
+    except (OSError, subprocess.SubprocessError) as error:
+        return {"verified": False, "reason": f"source read failed: {type(error).__name__}"}
+    extraction_relative = match.get("extraction_path", relative)
+    extraction_path = (ROOT / extraction_relative).resolve()
+    allowed_extract = any((ROOT / folder).resolve() in extraction_path.parents for folder in _DOC_ROOTS)
+    allowed_extract = allowed_extract or any(
+        extraction_path == (ROOT / extract).resolve() for extract, _source in _TEXT_EXTRACTS
+    )
+    if not allowed_extract or not extraction_path.is_file():
+        return {"verified": False, "reason": "extraction is outside captured source roots"}
+    try:
+        text, _extract_raw = _plain(extraction_path)
+    except (OSError, subprocess.SubprocessError) as error:
+        return {"verified": False, "reason": f"extraction read failed: {type(error).__name__}"}
+    if not text or not raw:
+        return {"verified": False, "reason": "source text could not be read"}
+    source_digest = sha256(raw).hexdigest()
+    extraction_digest = sha256(text.encode("utf-8")).hexdigest()
+    if source_digest != match.get("source_sha256"):
+        return {"verified": False, "reason": "captured source digest mismatch"}
+    if extraction_digest != match.get("extraction_sha256"):
+        return {"verified": False, "reason": "captured extraction digest mismatch"}
+    locator = str(match.get("locator", ""))
+    page_number = int(locator[5:]) if locator.startswith("page:") and locator[5:].isdigit() else None
+    pages = _pages(text)
+    page = next((content for number, content in pages if number == page_number), None)
+    if page is None and page_number is None:
+        page = text
+    excerpt = re.sub(r"\s+", " ", str(match.get("excerpt", "")).strip())
+    normalized_page = re.sub(r"\s+", " ", (page or "").strip())
+    if not excerpt or excerpt not in normalized_page:
+        return {"verified": False, "reason": "cited passage does not match its local source page"}
+    return {"verified": True, "reason": "captured artifact and passage match locally",
+            "source_sha256": source_digest, "extraction_sha256": extraction_digest,
+            "locator": locator, "fresh_publisher_confirmation": False}
 
 
 def _best_context(page, tokens, max_chars):

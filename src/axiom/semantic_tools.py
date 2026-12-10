@@ -8,7 +8,7 @@ from src.axiom.semantic_contracts import Claim, EvidenceRef, Obligation, RELATIO
 from src.axiom.semantic_governance import REQUIRED_OBLIGATIONS
 from src.axiom.semantic_store import (
     STORE, add_evidence, append_event, evidence_rows, lookup_term, projection_terms, save_claim,
-    save_concept, search_terms,
+    reader, save_concept, search_terms,
 )
 
 
@@ -643,5 +643,16 @@ class SemanticTools:
             return
         from src.axiom.semantic_store import concepts_for_run
         if any(item["id"] == node_id for item in concepts_for_run(self.run_id, self.path)):
+            return
+        with reader(self.path) as db:
+            published = db.execute(
+                "SELECT 1 FROM semantic_concept c JOIN claim cl ON cl.object_id=c.id "
+                "WHERE c.id=? AND cl.relation='denotes' "
+                "AND COALESCE((SELECT e.status FROM claim_status_event e "
+                "WHERE e.claim_id=cl.id ORDER BY e.sequence DESC LIMIT 1),cl.status) "
+                "IN ('reviewed','published') LIMIT 1",
+                (node_id,),
+            ).fetchone()
+        if published:
             return
         raise QueryError("A claim endpoint is not an available source term or draft concept.")

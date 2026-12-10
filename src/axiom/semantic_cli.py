@@ -10,6 +10,7 @@ from src.axiom.semantic_agent import SemanticAgents
 from src.axiom.semantic_discovery import (
     candidate_summary, discover_coverage, investigate_candidate,
 )
+from src.axiom.discovery_workflow import DiscoveryCoordinator
 from src.axiom.semantic_frontier import search_frontier
 from src.axiom.semantic_graph import NativeGraphQuery, NativeSemanticGraph
 from src.axiom.semantic_governance import review_claim
@@ -17,7 +18,7 @@ from src.axiom.semantic_projection import project
 from src.axiom.semantic_store import (
     STORE, latest_projection, reader,
 )
-from src.discovery.model import Ollama
+from src.discovery.model import Ollama, local_discovery_provider
 
 
 def _json(value):
@@ -115,6 +116,20 @@ def _parser():
     discover.add_argument("--pages", type=int, default=2)
     discover.add_argument("--max-pairs", type=int, default=24)
 
+    discovery = commands.add_parser("discovery", help="preview or execute a natural-language economic survey")
+    discovery_commands = discovery.add_subparsers(dest="discovery_action", required=True)
+    preview = discovery_commands.add_parser("preview", help="resolve scope and enumerate metadata only")
+    preview.add_argument("question", help="natural-language economic question, up to 500 characters")
+    preview.add_argument("--scope", default=None,
+                         help="exact geography, for example Kerala or All India")
+    preview.add_argument("--mode", choices=("focused", "retrospective"), default="retrospective")
+    execute = discovery_commands.add_parser("execute", help="confirm and run a saved preview")
+    execute.add_argument("preview_run_id")
+    execute.add_argument("--scope", default=None, required=True,
+                         help="confirm the exact geographic scope shown in the preview")
+    execute.add_argument("--model", default=None,
+                         help="optional already-installed local Ollama model")
+
     investigations = commands.add_parser("investigations", help="list exploratory statistical candidates")
     investigations.add_argument("--projection")
     investigations.add_argument("--status", action="append", default=[])
@@ -130,6 +145,17 @@ def _parser():
 def main(argv=None):
     args = _parser().parse_args(argv)
     path = args.store
+    if args.command == "discovery":
+        coordinator = DiscoveryCoordinator(path=path)
+        if args.discovery_action == "preview":
+            result = coordinator.preview(args.question, scope=args.scope, mode=args.mode)
+            _print(result)
+            return 0
+        if args.model:
+            coordinator.provider = local_discovery_provider(args.model)
+        result = coordinator.execute(args.preview_run_id, scope=args.scope)
+        _print(result)
+        return 0 if result.get("status") == "complete" else 2
     if args.command == "project":
         receipt, coverage = project(path=path)
         _print({"receipt": asdict(receipt), "coverage": coverage})

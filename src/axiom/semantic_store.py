@@ -235,6 +235,28 @@ def finish_run(run_id, status, summary, path=STORE):
                    (status, summary, run_id))
 
 
+def reserve_discovery_execution(run_id, scope, limits, path=STORE):
+    """Atomically consume a metadata preview so repeated UI posts cannot rerun work."""
+    with writer(path) as db:
+        updated = db.execute(
+            "UPDATE semantic_run SET status='executing' WHERE id=? "
+            "AND status IN ('preview_ready','needs_clarification')", (run_id,),
+        )
+        if updated.rowcount != 1:
+            return False
+        sequence = db.execute(
+            "SELECT COALESCE(max(sequence),0)+1 FROM run_event WHERE run_id=?", (run_id,),
+        ).fetchone()[0]
+        rows = (
+            ("scope_confirmed", {"scope": scope, "input_immutable": True}),
+            ("execution_started", limits),
+        )
+        for offset, (kind, payload) in enumerate(rows):
+            db.execute("INSERT INTO run_event VALUES(?,?,?,?,?)",
+                       (run_id, sequence + offset, kind, canonical(payload), now()))
+        return True
+
+
 def save_claim(claim, path=STORE):
     with writer(path) as db:
         values = (

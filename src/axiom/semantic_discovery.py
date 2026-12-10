@@ -1,15 +1,21 @@
 """End-to-end deterministic entry points for claim-independent economic discovery."""
 from datetime import datetime, timezone
+from itertools import combinations
 import json
+import re
 from uuid import uuid4
 
 from src.axiom.data import QueryError
 from src.axiom.discovery_statistics import (
-    MONTHLY_CHANGE_PROFILE, generate_coverage_candidates, run_investigation,
+    CPI_DES_CROSS_SOURCE_PROFILE, CPI_WPI_CROSS_SOURCE_PROFILE,
+    MONTHLY_CHANGE_PROFILE, PROFILES, SHORT_INDEX_PROFILE, WPI_INDEX_SHORT_PROFILE,
+    create_coverage_candidate, generate_coverage_candidates, qualify_pair, run_investigation,
 )
 from src.axiom.economic_catalogue import EconomicCatalogue
+from src.axiom.economic_model import Geography
 from src.axiom.semantic_frontier import search_frontier
-from src.axiom.semantic_graph import NativeSemanticGraph
+from src.axiom.semantic_graph import NativeGraphQuery, NativeSemanticGraph
+from src.axiom.semantic_projection import resolve_binding
 from src.axiom.semantic_store import (
     STORE, append_event, finish_run, latest_projection, save_run,
 )
@@ -154,4 +160,348 @@ def candidate_summary(candidate):
         "claim_id": candidate.claim_id,
         "status": candidate.status,
         "blockers": candidate.blockers,
+    }
+
+
+SURVEY_PROFILES = (
+    MONTHLY_CHANGE_PROFILE, SHORT_INDEX_PROFILE, WPI_INDEX_SHORT_PROFILE,
+    CPI_DES_CROSS_SOURCE_PROFILE, CPI_WPI_CROSS_SOURCE_PROFILE,
+)
+
+
+def _label_key(label):
+    value = re.sub(r"\s*\([^()]*\)\s*$", "", label.casefold()).strip()
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+
+def _cpi_item_index(series):
+    return (series.dataset == "cpi" and series.measure == "index"
+            and series.base_year == "2024" and series.population == "Combined"
+            and series.native_edition == "Current" and series.category_level == "item"
+            and not series.derived and len(series.code.split(".")) >= 5)
+
+
+def _wpi_item_index(series):
+    return (series.dataset == "wpi" and series.measure == "index"
+            and series.base_year == "2022-23"
+            and series.area.key == ("national", "India")
+            and series.category_level == "item" and not series.derived)
+
+
+def _supported_pair_profile(left, right):
+    if left.dataset == right.dataset == "cpi":
+        if (_cpi_item_index(left) and _cpi_item_index(right)
+                and left.area == right.area and left.base_year == right.base_year):
+            return MONTHLY_CHANGE_PROFILE
+        return None
+    if left.dataset == right.dataset == "wpi":
+        if _wpi_item_index(left) and _wpi_item_index(right) and left.area == right.area:
+            return WPI_INDEX_SHORT_PROFILE
+        return None
+    pair = (left, right)
+    cpi = next((series for series in pair if series.dataset == "cpi"), None)
+    other = next((series for series in pair if series.dataset != "cpi"), None)
+    if cpi is not None and other is not None and _label_key(cpi.label) == _label_key(other.label):
+        if (other.dataset == "kerala_des" and other.measure == "price"
+                and cpi.area == other.area
+                and cpi.area.key == ("state_or_ut", "India", "Kerala")
+                and _cpi_item_index(cpi)):
+            return CPI_DES_CROSS_SOURCE_PROFILE
+        if (_wpi_item_index(other) and cpi.area == other.area
+                and cpi.area.key == ("national", "India") and _cpi_item_index(cpi)):
+            return CPI_WPI_CROSS_SOURCE_PROFILE
+    if (left.dataset == right.dataset and left.area == right.area
+            and left.measure in {"price", "index"} and right.measure in {"price", "index"}):
+        return MONTHLY_CHANGE_PROFILE
+    return None
+
+
+def _source_pair(left, right):
+    return tuple(sorted((left.dataset, right.dataset)))
+
+
+def _round_robin_groups(groups, limit):
+    keys = sorted(groups)
+    selected = []
+    depth = 0
+    while len(selected) < limit:
+        added = False
+        for key in keys:
+            rows = groups[key]
+            if depth < min(4, len(rows)):
+                selected.append(rows[depth])
+                added = True
+                if len(selected) == limit:
+                    return selected
+        if not added:
+            return selected
+        depth += 1
+    return selected
+
+
+def _term_bindings(graph, term, *, geography_key=None, per_stratum=4):
+    filters = {"frequency": "monthly"}
+    if geography_key is not None:
+        filters["area"] = Geography(geography_key[0], tuple(geography_key[1:]))
+    if term["dataset"] == "cpi":
+        filters.update(measure="index", population="Combined",
+                       native_edition="Current", base_year="2024")
+    elif term["dataset"] == "wpi":
+        filters.update(measure="index", base_year="2022-23")
+    elif term["dataset"] in {"kerala_des", "kerala_market", "ppac"}:
+        filters.update(measure="price")
+    else:
+        return (), None
+    bindings, next_offset = graph.bindings(
+        term["term_handle"], limit=50, **filters,
+    )
+    grouped = {}
+    for binding in bindings:
+        series = resolve_binding(binding, graph.catalogue)
+        if geography_key is not None and tuple(series.area.key) != tuple(geography_key):
+            continue
+        key = (series.dataset, tuple(series.area.key), series.measure,
+               series.population, series.native_edition)
+        grouped.setdefault(key, []).append((binding, series))
+    selected = []
+    for key in sorted(grouped):
+        rows = sorted(grouped[key], key=lambda row: (
+            0 if row[1].measure == "index" else 1,
+            0 if row[1].population == "Combined" else 1,
+            0 if row[1].native_edition == "Current" else 1,
+            row[1].code, row[1].id,
+        ))
+        selected.extend(binding for binding, _series in rows[:per_stratum])
+    return tuple(selected), next_offset
+
+
+def _profiled_candidates(projection_id, run_id, terms, *, path, catalogue,
+                         max_pair_attempts=24, scope_geography=None, binding_limit=4,
+                         graph_paths=None):
+    graph = NativeSemanticGraph(projection_id, catalogue=catalogue, path=path)
+    binding_rows = {}
+    truncations = []
+    for term in terms:
+        bindings, next_offset = _term_bindings(
+            graph, term, geography_key=scope_geography, per_stratum=binding_limit,
+        )
+        binding_rows[term["term_handle"]] = bindings
+        if next_offset is not None:
+            truncations.append({"term_handle": term["term_handle"], "next_offset": next_offset})
+
+    grouped = {}
+    considered = set()
+    prescreen_excluded = 0
+    for left_term, right_term in combinations(terms, 2):
+        for left_binding in binding_rows[left_term["term_handle"]]:
+            left = resolve_binding(left_binding, catalogue)
+            for right_binding in binding_rows[right_term["term_handle"]]:
+                right = resolve_binding(right_binding, catalogue)
+                identity = tuple(sorted((
+                    (left_binding.dataset, left_binding.series_id, left_binding.capture_id),
+                    (right_binding.dataset, right_binding.series_id, right_binding.capture_id),
+                )))
+                if identity in considered:
+                    continue
+                considered.add(identity)
+                profile = _supported_pair_profile(left, right)
+                if profile is None:
+                    prescreen_excluded += 1
+                    continue
+                geography_pair = tuple(sorted((tuple(left.area.key), tuple(right.area.key))))
+                product_family = tuple(sorted({_label_key(left.label), _label_key(right.label)}))
+                key = (_source_pair(left, right), geography_pair, product_family, profile.id)
+                grouped.setdefault(key, []).append({
+                    "left_binding": left_binding, "right_binding": right_binding,
+                    "left": left, "right": right, "profile": profile,
+                    "term_ids": (left_term["term_handle"], right_term["term_handle"]),
+                    "retrieval_rank": max(left_term.get("retrieval_rank", 0),
+                                          right_term.get("retrieval_rank", 0)),
+                    "stratum_key": key,
+                })
+    for rows in grouped.values():
+        rows.sort(key=lambda row: (
+            0 if row["profile"].scope in {"cpi_des", "cpi_wpi"} else 1,
+            row["retrieval_rank"], row["left"].label.casefold(), row["right"].label.casefold(),
+            row["left"].series_id if hasattr(row["left"], "series_id") else row["left"].id,
+            row["right"].id,
+        ))
+    attempts = _round_robin_groups(grouped, max_pair_attempts)
+    output = []
+    for ordinal, item in enumerate(attempts, start=1):
+        profile = item["profile"]
+        _, _, periods, qualification = qualify_pair(
+            item["left_binding"], item["right_binding"],
+            profile=profile, catalogue=catalogue,
+        )
+        if (profile.id == MONTHLY_CHANGE_PROFILE.id
+                and item["left"].dataset == item["right"].dataset == "cpi"
+                and qualification["blockers"] == ("fewer_than_25_common_monthly_levels",)):
+            profile = SHORT_INDEX_PROFILE
+            _, _, periods, qualification = qualify_pair(
+                item["left_binding"], item["right_binding"],
+                profile=profile, catalogue=catalogue,
+            )
+        lineage = {
+            "method": "bounded_stratified_survey",
+            "attempt_ordinal": ordinal,
+            "frontier_term_ids": item["term_ids"],
+            "frontier_rank": item["retrieval_rank"],
+            "profile_scope": profile.scope,
+            "numeric_values_read_for_selection": False,
+            "pair_attempt_limit": max_pair_attempts,
+            "binding_limit_per_term": binding_limit,
+            "stratum_key": item["stratum_key"],
+            "graph_paths": {
+                term_id: (graph_paths or {}).get(term_id)
+                for term_id in item["term_ids"] if term_id in (graph_paths or {})
+            },
+        }
+        candidate = create_coverage_candidate(
+            projection_id, run_id, item["left_binding"], item["right_binding"],
+            lineage, profile=profile, path=path, catalogue=catalogue,
+            qualification=qualification,
+        )
+        output.append(candidate)
+    profile_pair_count = sum(len(rows) for rows in grouped.values())
+    strata = []
+    for key in sorted(grouped):
+        attempted = [row for row in output if tuple(row.selection_lineage.get("stratum_key", ())) == key]
+        strata.append({
+            "source_pair": key[0], "geography_pair": key[1],
+            "product_family": key[2], "profile_id": key[3],
+            "descriptor_pair_opportunities": len(grouped[key]),
+            "attempted": len(attempted),
+            "eligible": sum(row.status == "eligible" for row in attempted),
+            "blocked": sum(row.status == "blocked" for row in attempted),
+            "unvisited_opportunities": len(grouped[key]) - len(attempted),
+        })
+    append_event(run_id, "stratified_coverage_screen", {
+            "profile_ids": [profile.id for profile in SURVEY_PROFILES],
+        "descriptor_pair_opportunities": profile_pair_count,
+        "descriptor_prescreen_exclusions": prescreen_excluded,
+        "attempted_pairs": len(output),
+        "attempt_limit": max_pair_attempts,
+        "eligible_pairs": sum(candidate.status == "eligible" for candidate in output),
+        "blocked_pairs": sum(candidate.status == "blocked" for candidate in output),
+        "unvisited_opportunities": max(0, profile_pair_count - len(output)),
+        "binding_enumeration_truncations": truncations,
+        "strata": strata,
+        "numeric_values_read": False,
+    }, path)
+    return tuple(output), profile_pair_count, prescreen_excluded, tuple(strata)
+
+
+def _expand_graph_terms(projection_id, terms, *, path, catalogue, limit=12):
+    graph = NativeSemanticGraph(projection_id, catalogue=catalogue, path=path)
+    discovered = {term["term_handle"]: term for term in terms}
+    paths = {}
+    query_edges = ("classified_under", "denotes", "is_a", "related_to",
+                   "variant_of", "distinct_from")
+    for term in terms[:2]:
+        result = graph.query_native(NativeGraphQuery(
+            term["term_handle"], max_depth=2, limit=limit + 1,
+            relation_types=query_edges, include_drafts=False,
+        ))
+        edges = tuple(edge for edge in result.edges if edge.status.value == "accepted")
+        for node in result.nodes:
+            if node.kind.value != "source_term" or node.id in discovered or len(paths) >= limit:
+                continue
+            try:
+                native = graph.source_term(node.id)
+            except Exception:
+                continue
+            discovered[node.id] = {
+                "term_handle": native["id"], "dataset": native["dataset"],
+                "native_code": native["code"], "literal_label": native["label"],
+                "retrieval_rank": 0, "graph_expansion": True,
+            }
+            paths[node.id] = {
+                "seed_term": term["term_handle"],
+                "edges": tuple({"id": edge.id, "relation": edge.relation.value,
+                                "status": edge.status.value, "subject": edge.subject,
+                                "object": edge.object} for edge in edges
+                               if node.id in {edge.subject, edge.object}),
+            }
+    return tuple(discovered.values()), paths
+
+
+def discover_survey(query="", *, scope_geography=None, projection_id=None, pages=2,
+                    max_pair_attempts=24, path=STORE, catalogue=None, expand_graph=True,
+                    run_id=None, question=None, mode="retrospective", finish=True):
+    """Build a bounded multi-profile candidate survey without reading numeric values."""
+    if not 1 <= pages <= 2 or not 1 <= max_pair_attempts <= 24:
+        raise ValueError("Survey permits one or two frontier pages and at most 24 pair attempts.")
+    projection = latest_projection(path)
+    projection_id = projection_id or (projection["id"] if projection else None)
+    if not projection_id:
+        raise QueryError("Build a pinned semantic projection before discovery.")
+    catalogue = catalogue or EconomicCatalogue()
+    run_id = run_id or "run:survey-" + uuid4().hex
+    budget = {"frontier_pages": pages, "graph_neighbours": 12,
+              "descriptor_pair_attempts": max_pair_attempts,
+              "full_pair_evaluations": 12, "lag_cells": 36,
+              "profile_ids": tuple(profile.id for profile in SURVEY_PROFILES)}
+    save_run(run_id, projection_id, mode, {"strategy": "bounded_stratified"}, budget, path)
+    append_event(run_id, "discovery_request", {
+        "question": (question or query)[:500], "frontier_query": query[:160],
+        "scope_geography": scope_geography, "analytical_mode": mode,
+        "outcome_exposed_at_request": False,
+    }, path)
+    graph = NativeSemanticGraph(projection_id, catalogue=catalogue, path=path)
+    graph_before = graph.graph_version()
+    frontier = []
+    offset = 0
+    for _ in range(pages):
+        page = search_frontier(projection_id, query=query, limit=12, offset=offset,
+                               path=path, catalogue=catalogue)
+        frontier.append(page)
+        append_event(run_id, "frontier_page", {
+            "query": query, "offset": page["offset"], "next_offset": page["next_offset"],
+            "candidate_count": page["candidate_count"], "source_counts": page["source_counts"],
+            "term_ids": [term["term_handle"] for term in page["terms"]],
+            "unvisited_opportunities": page["unvisited_opportunities"],
+            "selection_policy": page["selection_policy"],
+        }, path)
+        if page["next_offset"] is None:
+            break
+        offset = page["next_offset"]
+    terms = tuple(term for page in frontier for term in page["terms"])
+    graph_paths = {}
+    if expand_graph and terms:
+        terms, graph_paths = _expand_graph_terms(
+            projection_id, terms, path=path, catalogue=catalogue,
+        )
+        append_event(run_id, "graph_frontier_expansion", {
+            "seed_count": min(2, sum(len(page["terms"]) for page in frontier)),
+            "neighbour_count": len(graph_paths), "graph_paths": graph_paths,
+            "max_depth": 2, "neighbour_limit": 12,
+        }, path)
+    try:
+        candidates, candidate_opportunities, prescreen_exclusions, strata = _profiled_candidates(
+            projection_id, run_id, terms, path=path, catalogue=catalogue,
+            max_pair_attempts=max_pair_attempts, scope_geography=scope_geography,
+            graph_paths=graph_paths,
+        ) if terms else ((), 0, 0, ())
+    except Exception as error:
+        append_event(run_id, "survey_failure", {
+            "error_type": type(error).__name__, "detail": str(error)[:240],
+        }, path)
+        finish_run(run_id, "failed", f"survey failed: {type(error).__name__}", path)
+        raise
+    graph_after = NativeSemanticGraph(projection_id, catalogue=catalogue, path=path).graph_version()
+    status = "complete" if terms else "needs_clarification"
+    if finish:
+        finish_run(run_id, status, f"terms={len(terms)}; attempts={len(candidates)}", path)
+    return {
+        "run_id": run_id, "projection_id": projection_id, "query": query,
+        "frontier_pages": tuple(frontier), "terms": terms, "graph_paths": graph_paths,
+        "candidates": candidates,
+        "unvisited_opportunities": sum(page["unvisited_opportunities"] for page in frontier),
+        "candidate_opportunities": candidate_opportunities,
+        "prescreen_exclusions": prescreen_exclusions,
+        "strata": strata,
+        "unvisited_pair_opportunities": max(0, candidate_opportunities - len(candidates)),
+        "graph_version_before": graph_before, "graph_version_after": graph_after,
+        "semantic_graph_mutated": graph_before != graph_after,
     }

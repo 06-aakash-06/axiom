@@ -19,6 +19,14 @@ class ModelCall:
     output_tokens: int
     elapsed_s: float
     billed_usd: float
+    finish_reason: str | None = None
+    done: bool | None = None
+    thinking_tokens: int | None = None
+    model_identity: str | None = None
+    requested_output_tokens: int | None = None
+    requested_context_tokens: int | None = None
+    requested_thinking: bool | str | None = None
+    provider_metadata: dict | None = None
 
 
 class ProposalProvider(Protocol):
@@ -26,27 +34,63 @@ class ProposalProvider(Protocol):
 
 
 class Ollama:
-    def __init__(self, model, *, num_ctx=4096, num_predict=180, temperature=0, seed=719, timeout=180):
+    def __init__(self, model, *, num_ctx=4096, num_predict=180, temperature=0, seed=719,
+                 timeout=180, think=None):
         self.model = model
         self.num_ctx = num_ctx
         self.num_predict = num_predict
         self.temperature = temperature
         self.seed = seed
         self.timeout = timeout
+        if think is not None and not isinstance(think, (bool, str)):
+            raise ValueError("Thinking configuration must be true, false, or a supported model string.")
+        self.think = think
+
+    def with_output_budget(self, num_predict):
+        if type(num_predict) is not int or not 1 <= num_predict <= 2048:
+            raise ValueError("Ollama output budget must be between 1 and 2048 tokens.")
+        return Ollama(self.model, num_ctx=self.num_ctx, num_predict=num_predict,
+                      temperature=self.temperature, seed=self.seed, timeout=self.timeout,
+                      think=self.think)
 
     def propose(self, prompt, schema):
         start = perf_counter()
-        body = json.dumps({
+        request_body = {
             "model": self.model, "prompt": prompt, "format": schema, "stream": False,
             "options": {"temperature": self.temperature, "seed": self.seed,
                         "num_predict": self.num_predict, "num_ctx": self.num_ctx},
-        }).encode()
+        }
+        if self.think is not None:
+            request_body["think"] = self.think
+        body = json.dumps(request_body).encode()
         request = Request("http://127.0.0.1:11434/api/generate", data=body,
                           headers={"Content-Type": "application/json"})
         with urlopen(request, timeout=self.timeout) as response:
             result = json.load(response)
-        return ModelCall(result["response"], result.get("prompt_eval_count", 0),
-                         result.get("eval_count", 0), perf_counter() - start, 0.0)
+        metadata = {key: result.get(key) for key in (
+            "model", "created_at", "done_reason", "total_duration", "load_duration",
+            "prompt_eval_duration", "eval_duration", "prompt_eval_count", "eval_count",
+        ) if key in result}
+        return ModelCall(
+            result["response"], result.get("prompt_eval_count", 0),
+            result.get("eval_count", 0), perf_counter() - start, 0.0,
+            finish_reason=result.get("done_reason"), done=result.get("done"),
+            thinking_tokens=result.get("thinking_eval_count"),
+            model_identity=result.get("model", self.model),
+            requested_output_tokens=self.num_predict,
+            requested_context_tokens=self.num_ctx,
+            requested_thinking=self.think,
+            provider_metadata=metadata,
+        )
+
+
+def local_discovery_provider(model, *, timeout=120):
+    """Use the frozen discovery settings and disable Qwen3 thinking explicitly."""
+    if not isinstance(model, str) or not model.strip():
+        raise ValueError("An installed local model name is required.")
+    think = False if model.split(":", 1)[0].casefold() == "qwen3" else None
+    return Ollama(model, num_ctx=8192, num_predict=768, temperature=0,
+                  seed=719, timeout=timeout, think=think)
 
 
 def anonymous_examples(task):

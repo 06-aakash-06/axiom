@@ -4,13 +4,13 @@ from dataclasses import asdict, dataclass
 import json
 
 from src.axiom.data import QueryError
-from src.axiom.economic_catalogue import EconomicCatalogue
+from src.axiom.economic_catalogue import EconomicCatalogue, SeriesFilter
 from src.axiom.graph import SemanticGraph
 from src.axiom.semantic_contracts import EvidenceRef, NativeBinding, digest
 from src.axiom.semantic_ontology import (
     Edge, EdgeScope, Kind, Node, Ontology, Relation, Review, seed_ontology,
 )
-from src.axiom.semantic_projection import list_bindings, resolve_binding
+from src.axiom.semantic_projection import _selector, list_bindings, resolve_binding
 from src.axiom.semantic_store import (
     add_evidence,
     STORE, bindings_for_term, concepts_for_run, evidence_rows, list_claims, lookup_term,
@@ -161,7 +161,8 @@ class NativeSemanticGraph(SemanticGraph):
             raise QueryError("Unknown source-term handle.")
         return record
 
-    def bindings(self, term_id, *, limit=12, offset=0):
+    def bindings(self, term_id, *, limit=12, offset=0, area=None, measure=None,
+                 population=None, native_edition=None, base_year=None, frequency=None):
         term = self.source_term(term_id)
         with reader(self.path) as db:
             row = db.execute("SELECT datasets FROM projection WHERE id=?", (self.projection_id,)).fetchone()
@@ -169,7 +170,22 @@ class NativeSemanticGraph(SemanticGraph):
         capture = next((item[1] for item in manifest if item[0] == term["dataset"]), None)
         if capture is None:
             return (), None
-        items, next_offset = list_bindings(term, capture, self.catalogue, limit=limit, offset=offset)
+        if any(value is not None for value in (
+                area, measure, population, native_edition, base_year, frequency)):
+            page = self.catalogue.series(SeriesFilter(
+                term["dataset"], code=term["code"], area=area, measure=measure,
+                population=population, native_edition=native_edition,
+                base_year=base_year, frequency=frequency,
+            ), limit=limit, offset=offset, capture=capture)
+            items = tuple(NativeBinding(
+                series.dataset, series.id, capture, _selector(series),
+                digest(asdict(series)),
+            ) for series in page.series)
+            next_offset = page.next_offset
+        else:
+            items, next_offset = list_bindings(
+                term, capture, self.catalogue, limit=limit, offset=offset,
+            )
         for item in items:
             from src.axiom.semantic_store import put_binding
             series = resolve_binding(item, self.catalogue)

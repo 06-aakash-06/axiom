@@ -1,5 +1,6 @@
 """Independent source checks and arithmetic replay for discovery investigations."""
 from fractions import Fraction
+import json
 import math
 
 from src.axiom.data import QueryError
@@ -13,6 +14,13 @@ from src.axiom.semantic_projection import resolve_binding
 
 def _value(value):
     return value if isinstance(value, Fraction) else Fraction(str(value))
+
+
+def _json_equal(left, right):
+    """Compare persisted JSON receipts independently of tuple/list representation."""
+    return json.dumps(left, ensure_ascii=False, sort_keys=True, separators=(",", ":")) == json.dumps(
+        right, ensure_ascii=False, sort_keys=True, separators=(",", ":"),
+    )
 
 
 def _month_number(period):
@@ -62,16 +70,66 @@ def _lag_pairs(left_changes, right_changes, lag):
     return tuple(output)
 
 
+def _influential_sensitivity_replay(pairs, minimum_remaining):
+    rows = tuple(pairs)
+    if len(rows) < minimum_remaining + 1:
+        return {"method": "leave_one_influential_month_out", "status": "insufficient_pairs",
+                "observations_before": len(rows), "minimum_after_removal": minimum_remaining}
+    left = tuple(_value(row[2]) for row in rows)
+    right = tuple(_value(row[3]) for row in rows)
+    mean_left = sum(left, Fraction()) / len(left)
+    mean_right = sum(right, Fraction()) / len(right)
+    influential = max(
+        range(len(rows)),
+        key=lambda index: (abs((left[index] - mean_left) * (right[index] - mean_right)), -index),
+    )
+    retained = tuple(row for index, row in enumerate(rows) if index != influential)
+    pearson = _pearson_independent(
+        tuple(_value(row[2]) for row in retained),
+        tuple(_value(row[3]) for row in retained),
+    )
+    return {
+        "method": "leave_one_influential_month_out",
+        "status": "computed" if pearson is not None else "constant_series",
+        "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+        "excluded_month": rows[influential][0],
+        "excluded_right_month": rows[influential][1],
+        "observations_before": len(rows),
+        "observations_after": len(retained),
+        "minimum_after_removal": minimum_remaining,
+        "pearson": pearson,
+    }
+
+
 def replay_analysis(plan, outcome, *, catalogue=None, tolerance=1e-10):
     """Re-resolve captures, operands and lag results using separate arithmetic."""
     if plan.get("status") != "frozen" or outcome.get("plan_id") != plan.get("id"):
         return {"status": "rejected", "reason": "plan/result identity mismatch"}
     catalogue = catalogue or EconomicCatalogue()
     try:
+        from src.axiom.discovery_statistics import PROFILES, qualify_pair
         left_binding = NativeBinding(**plan["left_binding"])
         right_binding = NativeBinding(**plan["right_binding"])
+        profile = PROFILES.get(plan.get("profile_id"))
+        if profile is None or (
+            plan.get("profile_version") != profile.version
+            or plan.get("minimum_usable_changes") != profile.minimum_usable_changes
+            or tuple(plan.get("lags", ())) != profile.lags
+            or plan.get("sensitivity", "half_windows") != profile.sensitivity
+            or plan.get("profile_scope", "same_native") != profile.scope
+            or bool(plan.get("complete_positive_levels_required", False))
+            != (profile.sensitivity != "half_windows")
+        ):
+            return {"status": "rejected", "reason": "analysis profile contract mismatch"}
         left_series = resolve_binding(left_binding, catalogue)
         right_series = resolve_binding(right_binding, catalogue)
+        if profile.scope != "same_native" or hasattr(left_series, "area"):
+            _, _, _, qualification = qualify_pair(
+                left_binding, right_binding, profile=profile, catalogue=catalogue,
+            )
+            if not qualification["eligible"]:
+                return {"status": "rejected", "reason": "native profile qualification no longer passes",
+                        "blockers": qualification["blockers"]}
         if (left_series.id != outcome["source_series"]["left"]["series_id"]
                 or right_series.id != outcome["source_series"]["right"]["series_id"]
                 or left_binding.descriptor_digest != outcome["source_series"]["left"]["descriptor_digest"]
@@ -98,6 +156,18 @@ def replay_analysis(plan, outcome, *, catalogue=None, tolerance=1e-10):
 
     aligned_levels = tuple(period for period in expected
                            if period in left_levels and period in right_levels)
+    nonpositive_periods = tuple(
+        period for period in aligned_levels
+        if _value(left_levels[period].value) <= 0 or _value(right_levels[period].value) <= 0
+    )
+    strict_profile = plan.get("complete_positive_levels_required", False)
+    strict_blockers = tuple(
+        reason for reason, failed in (
+            ("left_level_missing_from_frozen_window", any(period not in left_levels for period in expected)),
+            ("right_level_missing_from_frozen_window", any(period not in right_levels for period in expected)),
+            ("nonpositive_level_in_frozen_window", bool(nonpositive_periods)),
+        ) if strict_profile and failed
+    )
     policy = VintagePolicy(**plan["vintage_policy"])
     left_vintage, left_finding = publication_qualification(
         tuple(left_levels[period] for period in aligned_levels), policy=policy,
@@ -109,7 +179,7 @@ def replay_analysis(plan, outcome, *, catalogue=None, tolerance=1e-10):
         left_vintage in {VintageStatus.COMPATIBLE, VintageStatus.ALLOWED_UNKNOWN}
         and right_vintage in {VintageStatus.COMPATIBLE, VintageStatus.ALLOWED_UNKNOWN}
     )
-    if not vintage_qualified:
+    if not vintage_qualified or strict_blockers:
         left_changes, right_changes = {}, {}
     mismatches = []
     expected_coverage = outcome["coverage"]
@@ -140,12 +210,14 @@ def replay_analysis(plan, outcome, *, catalogue=None, tolerance=1e-10):
             "vintage": str(by_period[period].vintage) if period in by_period else None,
         } for period in expected)
 
-    if tuple(outcome.get("operand_receipt", {}).get("left", ())) != expected_receipt(
-            left_rows, left_binding):
+    if not _json_equal(outcome.get("operand_receipt", {}).get("left", ()), expected_receipt(
+            left_rows, left_binding)):
         mismatches.append("left observation keys, locators or level operands")
-    if tuple(outcome.get("operand_receipt", {}).get("right", ())) != expected_receipt(
-            right_rows, right_binding):
+    if not _json_equal(outcome.get("operand_receipt", {}).get("right", ()), expected_receipt(
+            right_rows, right_binding)):
         mismatches.append("right observation keys, locators or level operands")
+    if tuple(outcome["coverage"].get("strict_window_blockers", ())) != strict_blockers:
+        mismatches.append("strict complete-positive window disposition")
     recorded_vintage = outcome.get("publication_vintage", {})
     expected_vintage = {
         "left": {"status": left_vintage.value, "finding": left_finding.status.value},
@@ -179,6 +251,27 @@ def replay_analysis(plan, outcome, *, catalogue=None, tolerance=1e-10):
             "recomputed_pearson": correlation,
             "tolerance": tolerance,
         })
+
+    if plan.get("sensitivity") == "leave_one_influential_month_out":
+        contemporaneous = next((item for item in outcome["lag_results"]
+                                if item["lag_months"] == 0), None)
+        expected_sensitivity = _influential_sensitivity_replay(
+            contemporaneous["paired_changes"] if contemporaneous else (),
+            minimum_remaining=plan["minimum_usable_changes"] - 1,
+        )
+        recorded_sensitivity = outcome.get("sensitivity", {})
+        for field in ("method", "status", "excluded_month", "excluded_right_month",
+                      "observations_before", "observations_after", "minimum_after_removal",
+                      "selection_rule"):
+            if expected_sensitivity.get(field) != recorded_sensitivity.get(field):
+                mismatches.append("influential observation sensitivity " + field)
+        expected_r = expected_sensitivity.get("pearson")
+        recorded_r = recorded_sensitivity.get("pearson")
+        if expected_r is None:
+            if recorded_r is not None:
+                mismatches.append("influential observation sensitivity absent result")
+        elif recorded_r is None or abs(expected_r - recorded_r) > tolerance:
+            mismatches.append("influential observation sensitivity Pearson tolerance")
 
     artifacts = {}
     for row in (*left_rows, *right_rows):

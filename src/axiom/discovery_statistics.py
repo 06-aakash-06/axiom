@@ -3,6 +3,7 @@ from dataclasses import asdict, dataclass
 from fractions import Fraction
 from itertools import combinations
 import math
+import re
 
 from src.axiom.data import QueryError
 from src.axiom.dataset_qualification import VintagePolicy, VintageStatus
@@ -27,12 +28,33 @@ class AnalysisProfile:
     lags: tuple[int, ...]
     minimum_half_window_changes: int
     allow_index_price_growth: bool = False
+    scope: str = "same_native"
+    sensitivity: str = "half_windows"
 
 
 MONTHLY_CHANGE_PROFILE = AnalysisProfile(
     "monthly_percent_change_lags_v1", 1, 24, (-1, 0, 1), 12, False,
 )
-PROFILES = {MONTHLY_CHANGE_PROFILE.id: MONTHLY_CHANGE_PROFILE}
+SHORT_INDEX_PROFILE = AnalysisProfile(
+    "monthly_index_change_short_v1", 1, 18, (0,), 0, False,
+    "cpi_index", "leave_one_influential_month_out",
+)
+WPI_INDEX_SHORT_PROFILE = AnalysisProfile(
+    "monthly_wpi_index_change_short_v1", 1, 18, (0,), 0, False,
+    "wpi_index", "leave_one_influential_month_out",
+)
+CPI_DES_CROSS_SOURCE_PROFILE = AnalysisProfile(
+    "cpi_des_price_change_short_v1", 1, 18, (0,), 0, True,
+    "cpi_des", "leave_one_influential_month_out",
+)
+CPI_WPI_CROSS_SOURCE_PROFILE = AnalysisProfile(
+    "cpi_wpi_index_change_short_v1", 1, 18, (0,), 0, True,
+    "cpi_wpi", "leave_one_influential_month_out",
+)
+PROFILES = {profile.id: profile for profile in (
+    MONTHLY_CHANGE_PROFILE, SHORT_INDEX_PROFILE, WPI_INDEX_SHORT_PROFILE,
+    CPI_DES_CROSS_SOURCE_PROFILE, CPI_WPI_CROSS_SOURCE_PROFILE,
+)}
 
 
 def register_profile(profile):
@@ -40,7 +62,10 @@ def register_profile(profile):
             or type(profile.version) is not int or profile.version < 1
             or type(profile.minimum_usable_changes) is not int or profile.minimum_usable_changes < 1
             or type(profile.minimum_half_window_changes) is not int
-            or profile.minimum_half_window_changes < 1
+            or (profile.sensitivity == "half_windows" and profile.minimum_half_window_changes < 1)
+            or (profile.sensitivity != "half_windows" and profile.minimum_half_window_changes != 0)
+            or profile.scope not in {"same_native", "cpi_index", "wpi_index", "cpi_des", "cpi_wpi"}
+            or profile.sensitivity not in {"half_windows", "leave_one_influential_month_out"}
             or tuple(sorted(set(profile.lags))) != profile.lags
             or any(type(lag) is not int or abs(lag) > 12 for lag in profile.lags)):
         raise ValueError("Invalid analysis profile.")
@@ -56,7 +81,67 @@ def _is_contiguous(periods):
     return tuple(periods) == expected
 
 
-def _profile_blockers(left, right, overlap, *, min_levels=25, allow_index_price=False):
+def _product_key(label):
+    value = re.sub(r"\s*\([^()]*\)\s*$", "", label.casefold()).strip()
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+
+def _cpi_item(series):
+    return (series.dataset == "cpi" and series.measure == "index"
+            and series.base_year == "2024" and series.population == "Combined"
+            and series.native_edition == "Current" and series.category_level == "item"
+            and not series.derived and len(series.code.split(".")) >= 5)
+
+
+def _profile_scope_blockers(left, right, profile):
+    if profile.scope == "same_native":
+        return ()
+    if profile.scope == "cpi_index":
+        if not (_cpi_item(left) and _cpi_item(right)):
+            return ("cpi_current_combined_base_2024_item_indices_required",)
+        if left.base_year != right.base_year or left.population != right.population:
+            return ("cpi_index_scope_mismatch",)
+        return ()
+    if profile.scope == "wpi_index":
+        if not (_wpi_item(left, require_scope=False) and _wpi_item(right, require_scope=False)):
+            return ("all_india_wpi_base_2022_23_item_indices_required",)
+        if left.area.key != ("national", "India") or right.area.key != ("national", "India"):
+            return ("exact_all_india_scope_required",)
+        return ()
+
+    pair = (left, right)
+    cpi = next((series for series in pair if series.dataset == "cpi"), None)
+    other = next((series for series in pair if series.dataset != "cpi"), None)
+    if cpi is None or other is None or not _cpi_item(cpi):
+        return ("cpi_current_combined_base_2024_item_index_required",)
+    if _product_key(cpi.label) != _product_key(other.label):
+        return ("literal_item_name_mapping_required",)
+    if profile.scope == "cpi_des":
+        if other.dataset != "kerala_des" or other.measure != "price":
+            return ("kerala_des_monthly_price_required",)
+        if cpi.area.key != ("state_or_ut", "India", "Kerala"):
+            return ("kerala_cpi_scope_required",)
+        if other.area.key != cpi.area.key:
+            return ("exact_kerala_state_scope_required",)
+        if str(other.unit) == "unknown" or str(other.native_unit) == "unknown":
+            return ("known_native_price_unit_required",)
+        return ()
+    if not _wpi_item(other, require_scope=False):
+        return ("all_india_wpi_base_2022_23_item_index_required",)
+    if cpi.area.key != ("national", "India") or other.area.key != cpi.area.key:
+        return ("exact_all_india_scope_required",)
+    return ()
+
+
+def _wpi_item(series, *, require_scope=True):
+    eligible = (series.dataset == "wpi" and series.measure == "index"
+                and series.base_year == "2022-23"
+                and series.category_level == "item" and not series.derived)
+    return eligible and (not require_scope or series.area.key == ("national", "India"))
+
+
+def _profile_blockers(left, right, overlap, *, min_levels=25, allow_index_price=False,
+                     allow_index_base_difference=False):
     blockers = []
     if left.id == right.id:
         blockers.append("same_native_series")
@@ -74,7 +159,8 @@ def _profile_blockers(left, right, overlap, *, min_levels=25, allow_index_price=
             left.native_unit == "unknown" or right.native_unit == "unknown"
             or left.unit == "unknown" or right.unit == "unknown"):
         blockers.append("unknown_price_unit")
-    if left.measure == right.measure == "index" and left.base_year != right.base_year:
+    if (left.measure == right.measure == "index" and left.base_year != right.base_year
+            and not allow_index_base_difference):
         blockers.append("index_base_mismatch")
     if len(overlap.periods) < min_levels:
         blockers.append(f"fewer_than_{min_levels}_common_monthly_levels")
@@ -92,10 +178,13 @@ def qualify_pair(left_binding, right_binding, *, profile=MONTHLY_CHANGE_PROFILE,
     overlap = catalogue.intersection(
         left, right, left_capture=left_binding.capture_id, right_capture=right_binding.capture_id,
     )
-    blockers = _profile_blockers(
+    blockers = list(_profile_blockers(
         left, right, overlap, min_levels=profile.minimum_usable_changes + 1,
         allow_index_price=profile.allow_index_price_growth,
-    )
+        allow_index_base_difference=profile.scope == "cpi_wpi",
+    ))
+    blockers.extend(_profile_scope_blockers(left, right, profile))
+    blockers = tuple(dict.fromkeys(blockers))
     qualification = {
         "profile_id": profile.id,
         "profile_version": profile.version,
@@ -114,6 +203,9 @@ def qualify_pair(left_binding, right_binding, *, profile=MONTHLY_CHANGE_PROFILE,
         "common_start": overlap.periods[0] if overlap.periods else None,
         "common_end": overlap.periods[-1] if overlap.periods else None,
         "raw_level_comparison": "not_authorized_by_monthly_change_profile",
+        "product_name_mapping": "literal_normalized_item_label_only",
+        "interpretation_limits": ("Distinct native measures and collection stages remain separate.",
+                                  "No semantic equivalence, unit conversion or causal authority."),
         "causal_authority": False,
     }
     return left, right, overlap.periods, qualification
@@ -158,6 +250,27 @@ def _candidate_from_pair(projection_id, run_id, origin, left_binding, right_bind
         qualification["profile_id"], qualification, lineage, authority,
         hypothesis_id, claim_id, status, blockers,
     )
+
+
+def create_coverage_candidate(projection_id, run_id, left_binding, right_binding,
+                             selection_lineage, *, profile, path=STORE, catalogue=None,
+                             qualification=None):
+    if profile.id not in PROFILES or PROFILES[profile.id] != profile:
+        raise QueryError("The analysis profile is not registered.")
+    if qualification is None:
+        _, _, periods, qualification = qualify_pair(
+            left_binding, right_binding, profile=profile, catalogue=catalogue,
+        )
+    else:
+        periods = tuple(range(qualification["common_period_count"]))
+    candidate = _candidate_from_pair(
+        projection_id, run_id, "coverage_screen", left_binding, right_binding,
+        qualification,
+        {**selection_lineage, "common_calendar_levels": len(periods),
+         "numeric_values_read_for_selection": False},
+    )
+    save_investigation_candidate(candidate, path)
+    return candidate
 
 
 def _prequalify(left_binding, right_binding, left_series, right_series, common, profile):
@@ -420,6 +533,47 @@ def _pearson(left, right):
     return covariance / math.sqrt(xx * yy), "computed"
 
 
+def _influential_month_sensitivity(pairs, *, minimum_remaining):
+    rows = tuple(pairs)
+    if len(rows) < minimum_remaining + 1:
+        return {"method": "leave_one_influential_month_out", "status": "insufficient_pairs",
+                "observations_before": len(rows), "minimum_after_removal": minimum_remaining}
+    left = tuple(float(_fraction(row[2])) for row in rows)
+    right = tuple(float(_fraction(row[3])) for row in rows)
+    mean_left = math.fsum(left) / len(left)
+    mean_right = math.fsum(right) / len(right)
+    sd_left = math.sqrt(math.fsum((value - mean_left) ** 2 for value in left) / len(left))
+    sd_right = math.sqrt(math.fsum((value - mean_right) ** 2 for value in right) / len(right))
+    if sd_left == 0 or sd_right == 0:
+        return {"method": "leave_one_influential_month_out", "status": "constant_series",
+                "observations_before": len(rows), "minimum_after_removal": minimum_remaining}
+    influential = max(
+        range(len(rows)),
+        key=lambda index: (abs((left[index] - mean_left) / sd_left
+                               * ((right[index] - mean_right) / sd_right)),
+                           -index),
+    )
+    retained = tuple(row for index, row in enumerate(rows) if index != influential)
+    correlation, status = _pearson(
+        tuple(_fraction(row[2]) for row in retained),
+        tuple(_fraction(row[3]) for row in retained),
+    )
+    if len(retained) < minimum_remaining:
+        status = "insufficient_pairs"
+        correlation = None
+    return {
+        "method": "leave_one_influential_month_out",
+        "status": status,
+        "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+        "excluded_month": rows[influential][0],
+        "excluded_right_month": rows[influential][1],
+        "observations_before": len(rows),
+        "observations_after": len(retained),
+        "minimum_after_removal": minimum_remaining,
+        "pearson": correlation,
+    }
+
+
 def _shift_period(period, months):
     from src.axiom.economic_model import calendar_periods
     start = calendar_periods(period, period, "monthly", "calendar")[0]
@@ -498,6 +652,9 @@ def freeze_analysis_plan(candidate, *, start=None, end=None, vintage_policy=None
         "minimum_usable_changes": profile.minimum_usable_changes,
         "lags": profile.lags,
         "minimum_half_window_changes": profile.minimum_half_window_changes,
+        "sensitivity": profile.sensitivity,
+        "profile_scope": profile.scope,
+        "complete_positive_levels_required": profile.sensitivity != "half_windows",
         "lag_convention": (
             "lag k pairs left change at month t with right change at month t+k. "
             "Positive k means the left series leads the right series."
@@ -538,6 +695,14 @@ def execute_analysis_plan(plan, *, catalogue=None, path=STORE, verify_sources=Tr
         if _fraction(left_map[period].value) <= 0 or _fraction(right_map[period].value) <= 0
     )
     positive_periods = tuple(period for period in aligned_periods if period not in set(nonpositive))
+    strict_profile = plan.get("complete_positive_levels_required", False)
+    actual_level_blockers = tuple(
+        reason for reason, failed in (
+            ("left_level_missing_from_frozen_window", bool(left_missing)),
+            ("right_level_missing_from_frozen_window", bool(right_missing)),
+            ("nonpositive_level_in_frozen_window", bool(nonpositive)),
+        ) if strict_profile and failed
+    )
     changes = {}
     for series_map in (left_map, right_map):
         changes[id(series_map)] = {}
@@ -559,7 +724,7 @@ def execute_analysis_plan(plan, *, catalogue=None, path=STORE, verify_sources=Tr
     )
     allowed_vintages = {VintageStatus.COMPATIBLE, VintageStatus.ALLOWED_UNKNOWN}
     vintage_qualified = left_vintage in allowed_vintages and right_vintage in allowed_vintages
-    if not vintage_qualified:
+    if not vintage_qualified or actual_level_blockers:
         left_changes, right_changes = {}, {}
     source_checks = []
     verified_digests = set()
@@ -611,6 +776,8 @@ def execute_analysis_plan(plan, *, catalogue=None, path=STORE, verify_sources=Tr
         usable = len(pairs)
         if not vintage_qualified:
             correlation, status = None, "publication_vintage_not_qualified"
+        elif actual_level_blockers:
+            correlation, status = None, "strict_window_qualification_failed"
         elif usable < plan["minimum_usable_changes"]:
             correlation, status = None, "insufficient_usable_paired_changes"
         else:
@@ -630,7 +797,8 @@ def execute_analysis_plan(plan, *, catalogue=None, path=STORE, verify_sources=Tr
 
     contemporaneous = next((item for item in lag_results if item["lag_months"] == 0), None)
     half_windows = []
-    if contemporaneous and contemporaneous["usable_paired_changes"] >= 2 * plan["minimum_half_window_changes"]:
+    if (plan.get("sensitivity", "half_windows") == "half_windows" and contemporaneous
+            and contemporaneous["usable_paired_changes"] >= 2 * plan["minimum_half_window_changes"]):
         rows = contemporaneous["paired_changes"]
         midpoint = len(rows) // 2
         for name, subset in (("first_half", rows[:midpoint]), ("second_half", rows[midpoint:])):
@@ -643,6 +811,12 @@ def execute_analysis_plan(plan, *, catalogue=None, path=STORE, verify_sources=Tr
                     "name": name, "usable_paired_changes": len(subset),
                     "pearson": correlation, "status": status,
                 })
+    sensitivity = {"method": plan.get("sensitivity", "half_windows"), "status": "not_applicable"}
+    if plan.get("sensitivity") == "leave_one_influential_month_out":
+        sensitivity = _influential_month_sensitivity(
+            contemporaneous["paired_changes"] if contemporaneous else (),
+            minimum_remaining=plan["minimum_usable_changes"] - 1,
+        )
     if not contemporaneous or contemporaneous["status"] != "computed":
         result_status = contemporaneous["status"] if contemporaneous else "profile_has_no_lag_zero"
     else:
@@ -667,6 +841,7 @@ def execute_analysis_plan(plan, *, catalogue=None, path=STORE, verify_sources=Tr
             "aligned_periods": len(aligned_periods),
             "left_missing_periods": left_missing, "right_missing_periods": right_missing,
             "excluded_nonpositive_periods": nonpositive,
+            "strict_window_blockers": actual_level_blockers,
         },
         "operand_receipt": {
             "left": observation_receipt(left_rows, left_map),
@@ -681,6 +856,7 @@ def execute_analysis_plan(plan, *, catalogue=None, path=STORE, verify_sources=Tr
         "lag_convention": plan["lag_convention"],
         "lag_results": tuple(lag_results),
         "half_windows": tuple(half_windows),
+        "sensitivity": sensitivity,
         "source_verification": {
             "status": "source_verified" if source_verified else "source_unverified",
             "checks": tuple(source_checks),
@@ -701,7 +877,8 @@ def execute_analysis_plan(plan, *, catalogue=None, path=STORE, verify_sources=Tr
     return outcome
 
 
-def run_investigation(candidate, *, catalogue=None, path=STORE, verify_sources=True):
+def run_investigation(candidate, *, catalogue=None, replay_catalogue=None, path=STORE,
+                      verify_sources=True):
     plan = freeze_analysis_plan(candidate, catalogue=catalogue)
     if plan.get("status") != "frozen":
         result = execute_analysis_plan(plan, catalogue=catalogue, path=path, verify_sources=verify_sources)
@@ -713,7 +890,7 @@ def run_investigation(candidate, *, catalogue=None, path=STORE, verify_sources=T
         plan, catalogue=catalogue, path=path, verify_sources=verify_sources,
     )
     from src.axiom.discovery_verification import replay_analysis
-    replay = replay_analysis(plan, result, catalogue=catalogue)
+    replay = replay_analysis(plan, result, catalogue=replay_catalogue or catalogue)
     save_investigation_plan(plan["id"], candidate.id, plan, result, replay, path)
     append_event(candidate.run_id, "investigation_replay", {
         "candidate_id": candidate.id,

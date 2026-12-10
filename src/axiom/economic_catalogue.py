@@ -409,3 +409,33 @@ class EconomicCatalogue:
             checked_bytes(dict(path=observation.source.path, sha256=observation.source.digest))
             return True
         return sha256(path.read_bytes()).hexdigest() == observation.source.digest
+
+
+class CachedMonthlyHistory:
+    """Share each pinned monthly series read during one bounded survey batch."""
+
+    def __init__(self, catalogue):
+        self.catalogue = catalogue
+        self._histories = {}
+        self.loads = 0
+
+    def __getattr__(self, name):
+        return getattr(self.catalogue, name)
+
+    def history(self, series, *, start=None, end=None, capture=None, limit=120):
+        if series.frequency != "monthly":
+            return self.catalogue.history(
+                series, start=start, end=end, capture=capture, limit=limit,
+            )
+        key = (series.dataset, series.id, capture)
+        if key not in self._histories:
+            self._histories[key] = self.catalogue.history(
+                series, capture=capture, limit=400,
+            )
+            self.loads += 1
+        rows = tuple(row for row in self._histories[key]
+                     if (start is None or row.period >= start)
+                     and (end is None or row.period <= end))
+        if len(rows) > limit:
+            raise QueryError("History exceeds the requested limit; supply narrower date bounds.")
+        return rows
