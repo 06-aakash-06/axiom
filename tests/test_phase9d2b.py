@@ -495,12 +495,12 @@ class SemanticDecisionTests(unittest.TestCase):
         handles = {"candidates": ("C0",), "terms": (), "evidence": (),
                    "bindings": ("B0", "B1")}
         decision = {"status": "abstain", "reason": "The available packet cannot distinguish a mechanism.",
-                    "evidence_handles": []}
+                    "source_assertions": []}
         schema = decision_schema("hypothesis", handles)
         self.assertEqual(len(schema["oneOf"]), 3)
         self.assertEqual(parse_decision(json.dumps(decision), "hypothesis", handles), decision)
-        blocked = {"status": "blocked", "left_binding": "B0", "right_binding": "B1",
-                   "statement": "Transport exposure is unbound.", "evidence_handles": []}
+        blocked = {"status": "blocked", "statement": "Transport exposure is unbound.",
+                   "source_assertions": []}
         self.assertEqual(parse_decision(json.dumps(blocked), "hypothesis", handles), blocked)
 
     def test_mechanism_guard_rejects_scope_replacement_but_preserves_unbound_followup(self):
@@ -517,46 +517,45 @@ class SemanticDecisionTests(unittest.TestCase):
         self.assertEqual(enforce_mechanism_scope(
             hypothesis, selected_bindings=("B0", "B1"))["status"], "rejected")
 
-    def test_mechanism_variable_binding_states_cannot_contradict_their_handles(self):
+    def test_discriminated_mechanism_variables_prevent_contradictory_bindings(self):
         handles = {"candidates": ("C0",), "terms": (), "evidence": (),
                    "bindings": ("B0", "B1")}
-        def decision(variable):
-            return {"status": "proposed", "left_binding": "B0", "right_binding": "B1",
+        def decision(variables):
+            return {"status": "proposed",
                     "statement": "The exact selected series may co-move.", "direction": "either",
                     "mechanism_hypothesis": "A shared market exposure may affect both series.",
                     "rival_explanation": "A seasonal shock may affect both series.",
                     "discriminating_observable": "A qualified same-scope control series.",
-                    "variables": [variable], "evidence_handles": [], "domain_prior": ""}
-        selected = {"name": "CPI Tomato", "role": "selected_operand",
-                    "binding_state": "bound_selected", "binding_handle": "B0",
-                    "qualified_candidate": None}
-        self.assertEqual(parse_decision(json.dumps(decision(selected)), "hypothesis", handles),
-                         decision(selected))
-        unbound = {"name": "market supply", "role": "mechanism_construct",
-                   "binding_state": "unbound", "binding_handle": None,
-                   "qualified_candidate": None}
-        self.assertEqual(parse_decision(json.dumps(decision(unbound)), "hypothesis", handles),
-                         decision(unbound))
-        contradictory = {**unbound, "binding_handle": "B0"}
-        with self.assertRaisesRegex(ValueError, "unbound mechanism variable"):
-            parse_decision(json.dumps(decision(contradictory)), "hypothesis", handles)
-        qualified = {"name": "Kerala rainfall", "role": "followup_variable",
-                     "binding_state": "separately_qualified", "binding_handle": None,
-                     "qualified_candidate": "C0"}
-        self.assertEqual(parse_decision(json.dumps(decision(qualified)), "hypothesis", handles),
-                         decision(qualified))
+                    "variables": variables, "source_assertions": [], "domain_prior": ""}
+        selected = {"kind": "selected_operand", "operand_ref": "B0", "economic_role": "consumer price index"}
+        valid_selected = decision([selected])
+        self.assertEqual(parse_decision(json.dumps(valid_selected), "hypothesis", handles), valid_selected)
+        missing = {"kind": "missing", "name": "market supply", "measure": "tonnes",
+                   "grain": "monthly Kerala total", "economic_role": "possible common driver"}
+        valid_missing = decision([missing])
+        self.assertEqual(parse_decision(json.dumps(valid_missing), "hypothesis", handles), valid_missing)
+        qualified = {"kind": "qualified_followup", "candidate_ref": "C0",
+                     "economic_role": "same-scope control price"}
+        valid_qualified = decision([qualified])
+        self.assertEqual(parse_decision(json.dumps(valid_qualified), "hypothesis", handles), valid_qualified)
+        contradictory = {**selected, "binding_handle": "B1"}
+        with self.assertRaisesRegex(ValueError, "contradictory"):
+            parse_decision(json.dumps(decision([contradictory])), "hypothesis", handles)
+        unavailable = {**qualified, "candidate_ref": "C9"}
+        with self.assertRaises(ValueError):
+            parse_decision(json.dumps(decision([unavailable])), "hypothesis", handles)
 
     def test_malformed_nested_decisions_fail_as_contract_errors(self):
         handles = {"candidates": ("C0",), "terms": (), "evidence": (),
                    "bindings": ("B0", "B1")}
-        decision = {"status": "proposed", "left_binding": "B0", "right_binding": "B1",
+        decision = {"status": "proposed",
                     "statement": "Both series vary together.", "direction": "positive",
                     "mechanism_hypothesis": "A shared seasonal exposure may affect both.",
                     "rival_explanation": "A common macro shock may explain it.",
                     "discriminating_observable": "A same-scope noncomponent control.",
-                    "variables": [{"name": "driver", "role": ["bad"], "binding_state": "unbound",
-                                   "binding_handle": None, "qualified_candidate": None}],
-                    "evidence_handles": [], "domain_prior": ""}
+                    "variables": [{"kind": "missing", "name": "driver", "measure": "units",
+                                   "grain": "monthly", "economic_role": ["bad"]}],
+                    "source_assertions": [], "domain_prior": ""}
         with self.assertRaises(ValueError):
             parse_decision(json.dumps(decision), "hypothesis", handles)
 
@@ -565,7 +564,7 @@ class SemanticDecisionTests(unittest.TestCase):
                    "bindings": (), "receipts": ("R0",)}
         critic = {"verdict": "overstated", "finding": "The initial result is retrospective.",
                   "requested_action": "test_rival", "evidence_query": "",
-                  "rival_candidate": "C0", "evidence_handles": [], "receipt_handles": ["R0"]}
+                  "rival_candidate": "C0", "source_assertions": [], "receipt_handles": ["R0"]}
         self.assertEqual(parse_decision(json.dumps(critic), "critic", handles), critic)
         critic["receipt_handles"] = ["R9"]
         with self.assertRaises(ValueError):
@@ -618,10 +617,11 @@ class SemanticDecisionTests(unittest.TestCase):
             decision = {"disposition": "test_rival", "statement": "Keep both explanations open.",
                         "mechanism_hypothesis": "The rival pattern remains plausible.",
                         "evidence_handles": [], "receipt_handles": ["R0"],
+                        "source_assertions": [],
                         "new_evidence_effect": "The independent replay disagrees in direction.",
                         "reason": "The new result is not decisive."}
             with patch.object(coordinator, "_selected_context",
-                              return_value={"term_handles": (), "evidence_handles": ()}), \
+                              return_value={"term_handles": (), "evidence_handles": (), "evidence": ()}), \
                     patch.object(coordinator, "_preview_scope", return_value=("state_or_ut", "India", "Kerala")), \
                     patch.object(coordinator, "_call_action", return_value=decision) as call:
                 result = coordinator._refine(

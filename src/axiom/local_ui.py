@@ -3,27 +3,50 @@ from html import escape
 from http.server import BaseHTTPRequestHandler
 from socketserver import TCPServer
 import argparse
+from concurrent.futures import ThreadPoolExecutor
+from dataclasses import asdict
+from hashlib import sha256
 import json
 import os
 from http.cookies import SimpleCookie
 from secrets import token_urlsafe
 from urllib.parse import parse_qs, quote, urlsplit
+from uuid import uuid4
 
 from src.axiom.impact import ClaimStore, impact
 from src.axiom.factual import Session, run
-from src.axiom.investigation_agent import confirm, encode, stage_question
-from src.axiom.investigation_contracts import InvestigationSession
+from src.axiom.investigation_agent import bind_findings, confirm, encode, stage_question
+from src.axiom.investigation_contracts import Budget, InvestigationSession
+from src.axiom.investigation_tools import AvailableSources, InvestigationTools
 from src.axiom.platform import DEMO
 from src.axiom.registry import DEFAULT, Registry
-from src.axiom.discovery_workflow import DiscoveryCoordinator, attach_verified_receipt
-from src.discovery.model import local_discovery_provider
+from src.axiom.discovery_workflow import DiscoveryCoordinator, WorkflowLimits, attach_verified_receipt
+from src.axiom.exploratory_graph import build_exploratory_graph
+from src.axiom.discovery_runtime import append_runtime_record, reserve_runtime_call
+from src.axiom.semantic_store import reader
+from src.discovery.model import Ollama, local_discovery_provider
 
-VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/registry":"Knowledge registry","/impact":"Impact analysis"}
+VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/registry":"Knowledge registry","/impact":"Impact analysis"}
 
 
 
 INVESTIGATION_EXAMPLE = ("Explain Tomato CPI annual inflation in Kerala (Rural) from "
                          "2026-09 to 2026-10 with qualified context.")
+
+
+def _same_decomposition_identity(index_series, target_series):
+    """Match the exact CPI item/scope while permitting the rate-to-index operation bridge."""
+    return (
+        index_series.dataset == target_series.dataset == "cpi"
+        and index_series.code == target_series.code
+        and index_series.geography == target_series.geography
+        and index_series.population == target_series.population
+        and index_series.frequency == target_series.frequency
+        and index_series.base_year == target_series.base_year
+        and index_series.measure == "index"
+        and target_series.measure == "yoy"
+        and target_series.unit == "percent_yoy"
+    )
 
 
 def investigation_view(parameters, session):
@@ -33,19 +56,57 @@ def investigation_view(parameters, session):
             + (f'<input type="hidden" name="from_discovery" value="{escape(origin)}">' if origin else "")
             + '<button>Preview scope</button></form>'
             + '<form method="post"><button name="reset" value="1">Reset investigation</button></form>')
-    if "reset" in parameters:
+    action = parameters.get("action", [""])[0]
+    if action == "preview_decomposition":
+        question = parameters.get("decomposition_question", [""])[0][:500]
+        staged = InvestigationSession()
+        pending = stage_question(staged, question)
+        session.decomposition_request = pending.request
+        session.decomposition_token = pending.token
+        session.decomposition_issues = pending.issues
+    elif action == "execute_decomposition":
+        token = parameters.get("decomposition_token", [""])[0]
+        request = getattr(session, "decomposition_request", None)
+        if not request or token != getattr(session, "decomposition_token", None):
+            raise ValueError("Preview and confirm the exact decomposition scope first.")
+        session.current = _run_verified_decomposition(request)
+        session.decomposition_request = None
+        session.decomposition_token = None
+    elif "reset" in parameters:
         session.reset()
+        session.decomposition_request = None
+        session.decomposition_token = None
     elif "scope" in parameters:
         stage_question(session, parameters["scope"][0][:500])
     elif "confirm" in parameters:
         confirm(session, parameters["confirm"][0])
+    decomposition_form = (
+        '<section><h2>Verified CPI decomposition</h2>'
+        '<form method="post"><input type="hidden" name="action" value="preview_decomposition">'
+        '<label for="decomposition_question">CPI movement question</label>'
+        f'<input id="decomposition_question" name="decomposition_question" maxlength="500" value="{escape(INVESTIGATION_EXAMPLE)}">'
+        '<button>Preview exact scope</button></form>'
+    )
+    pending_request = getattr(session, "decomposition_request", None)
+    pending_token = getattr(session, "decomposition_token", None)
+    if pending_request:
+        decomposition_form += ('<p>Confirm the exact scope before retrieving and replaying this decomposition.</p>'
+                               '<pre>' + escape(json.dumps(pending_request, default=encode, indent=2)) + '</pre>'
+                               '<form method="post"><input type="hidden" name="action" value="execute_decomposition">'
+                               f'<input type="hidden" name="decomposition_token" value="{escape(pending_token or "")}">'
+                               + (f'<input type="hidden" name="from_discovery" value="{escape(origin)}">' if origin else "")
+                               + '<button>Run verified decomposition</button></form>')
+    elif getattr(session, "decomposition_issues", ()):
+        decomposition_form += '<p>Scope needs clarification: ' + escape("; ".join(session.decomposition_issues)) + '</p>'
+    decomposition_form += '</section>'
+    form += decomposition_form
     if session.pending:
         pending = session.pending
         if pending.token:
             form += ('<form method="post"><p>Review the proposed scope below before running.</p>'
                      + (f'<input type="hidden" name="from_discovery" value="{escape(origin)}">' if origin else "")
                      + f'<button name="confirm" value="{escape(pending.token)}">Confirm and run</button></form>')
-        return form, {"status": "confirmation_required" if pending.request else "clarification_required",
+            return form, {"status": "confirmation_required" if pending.request else "clarification_required",
                       "scope": pending.request, "issues": pending.issues}
     if session.current:
         result = session.current
@@ -56,23 +117,68 @@ def investigation_view(parameters, session):
                 and getattr(item, "verification", "") == "calculation_replayed"
                 for item in trace
             )
-            findings = result.get("findings", ())
-            verified = (result.get("status") == "complete" and bool(findings)
-                        and all(bool(item.get("verified", item.get("verification", {}).get("verified", False)))
-                                for item in findings))
+            findings = result.get("findings", {})
+            finding_items = ([item for rows in findings.values() for item in rows]
+                             if isinstance(findings, dict) else list(findings))
+            verified = (result.get("status") == "complete" and bool(finding_items)
+                        and all(item.get("verification") == "scope_and_operands_replayed"
+                                for item in finding_items))
             attach_verified_receipt(
                 origin, receipt_id=str(result.get("run_id", "scoped-investigation")),
                 kind="cpi_decomposition" if decomposition else "scoped_cpi_investigation",
-                summary=f"status={result.get('status')}; findings={len(findings)}",
+                summary=f"status={result.get('status')}; findings={len(finding_items)}",
                 verified=verified,
                 provenance={"run_id": result.get("run_id"),
                             "termination": result.get("termination"),
-                            "verified_findings": sum(bool(item.get("verified", item.get("verification", {}).get("verified", False)))
-                                                      for item in findings)},
+                            "verified_findings": sum(item.get("verification") == "scope_and_operands_replayed"
+                                                      for item in finding_items)},
             )
         return form, {key: result[key] for key in (
-            "status", "request", "completeness", "findings", "hypotheses", "sources", "termination")}
+            "status", "request", "completeness", "findings", "hypotheses", "sources", "termination")
+            if key in result}
     return form, {"example": INVESTIGATION_EXAMPLE}
+
+
+def _run_verified_decomposition(request):
+    """Run existing CPI decomposition tools and independent replay without model inference."""
+    tools = InvestigationTools(request, Budget(rounds=1, tools=48, workers=2, batch=2),
+                               source_factory=AvailableSources)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        tools.execute(["discover"], executor)
+        exact_target = tools.target
+        choices = []
+        for action in tools.actions():
+            if not action.startswith("decompose "):
+                continue
+            candidate = tools.candidates().get(action.split()[1])
+            if candidate and any(_same_decomposition_identity(tools.data.series(native), exact_target)
+                                 for native in candidate.requests):
+                choices.append(action)
+        if not choices:
+            return {"status": "blocked", "run_id": tools.run_id, "request": request,
+                    "findings": {}, "trace": tuple(tools.trace),
+                    "termination": "no_qualified_cpi_decomposition_candidate"}
+        action = sorted(choices)[0]
+        tools.execute([action], executor)
+        calculation = tools.history.get(action)
+        if calculation is None or not calculation.success or calculation.verification != "calculation_replayed":
+            return {"status": "blocked", "run_id": tools.run_id, "request": request,
+                    "findings": {}, "trace": tuple(tools.trace),
+                    "termination": "decomposition_calculation_failed"}
+        verify_action = f"verify {calculation.id}"
+        tools.execute([verify_action], executor)
+        replay = tools.history.get(verify_action)
+        if replay is None or not replay.success or replay.verification != "result_replayed":
+            return {"status": "blocked", "run_id": tools.run_id, "request": request,
+                    "findings": {}, "trace": tuple(tools.trace),
+                    "termination": "independent_decomposition_replay_failed"}
+        findings, sources = bind_findings(tools, [calculation.id])
+    return {"status": "complete", "run_id": tools.run_id, "request": request,
+            "completeness": {"status": "complete", "verified_tool": calculation.id,
+                             "replay_tool": replay.id},
+            "findings": findings, "sources": sources, "trace": tuple(tools.trace),
+            "model_calls": 0, "termination": "deterministic_calculation_and_independent_replay",
+            "authority": "verified CPI decomposition; arithmetic, not causation"}
 
 
 def discovery_view(parameters, state):
@@ -96,12 +202,30 @@ def discovery_view(parameters, state):
             scope = scope_value
         model_name = os.environ.get("AXIOM_DISCOVERY_MODEL")
         provider = local_discovery_provider(model_name) if model_name else None
-        state["result"] = DiscoveryCoordinator(provider=provider).execute(run_id, scope=scope)
+        call_limit = int(os.environ.get("AXIOM_DISCOVERY_MAX_MODEL_CALLS", "6"))
+        if not 0 <= call_limit <= 6:
+            raise ValueError("AXIOM_DISCOVERY_MAX_MODEL_CALLS must be between zero and six.")
+        result = DiscoveryCoordinator(
+            provider=provider, limits=WorkflowLimits(max_model_calls=call_limit),
+        ).execute(run_id, scope=scope)
+        result["agent_mode"] = ("model_assisted_live" if result.get("model_calls", 0) > 0
+                                else "deterministic_fallback_after_model_failure"
+                                if result.get("model_failed") else "deterministic_fallback")
+        result["model_identity"] = model_name
+        state["result"] = result
     elif action == "reset":
         state.clear()
 
     preview = state.get("preview")
     result = state.get("result")
+    if result and result.get("run_id"):
+        with reader() as db:
+            result["existing_route_receipts"] = [
+                json.loads(row["payload"]) for row in db.execute(
+                    "SELECT payload FROM run_event WHERE run_id=? AND kind='existing_route_receipt' ORDER BY sequence",
+                    (result["run_id"],),
+                )
+            ]
     question = (result or preview or {}).get("question", "")
     mode = (result or preview or {}).get("mode", "retrospective")
     form = (
@@ -137,9 +261,48 @@ def discovery_view(parameters, state):
     return form, {"preview": preview, "result": result}
 
 
+class _MeteredFactualProvider:
+    """Preserve loopback factual responses before parsing when a phase ledger is configured."""
+    def __init__(self, model, ledger):
+        self.model = model
+        self.ledger = ledger
+        think = False if model.split(":", 1)[0].casefold() == "qwen3" else None
+        self.provider = Ollama(model, num_ctx=4096, num_predict=180, temperature=0,
+                               seed=719, timeout=120, think=think)
+
+    def propose(self, prompt, schema):
+        run_id = "run:factual-" + uuid4().hex
+        prompt_sha = sha256(prompt.encode()).hexdigest()
+        ordinal, status = reserve_runtime_call(
+            self.ledger, run_id=run_id, action="factual_retrieval", model=self.model,
+            output_tokens=180, prompt_sha256=prompt_sha,
+        )
+        if ordinal is None:
+            raise ValueError(f"Local inference reservation failed: {status}")
+        try:
+            call = self.provider.propose(prompt, schema)
+            append_runtime_record(self.ledger, {"event": "response", "run_id": run_id,
+                                                "ordinal": ordinal, "action": "factual_retrieval",
+                                                "model": self.model, "call": asdict(call),
+                                                "prompt_sha256": prompt_sha})
+        except Exception as error:
+            append_runtime_record(self.ledger, {"event": "provider_error", "run_id": run_id,
+                                                "ordinal": ordinal, "action": "factual_retrieval",
+                                                "model": self.model,
+                                                "error": f"{type(error).__name__}: {str(error)[:180]}"})
+            raise
+        if (call.finish_reason not in {"stop", "end_turn", "completed"} or call.done is not True
+                or call.model_identity != self.model or call.requested_output_tokens != 180
+                or call.requested_context_tokens != 4096):
+            raise ValueError("Factual model completion telemetry failed the integration gate.")
+        return call
+
+
 def view(path,parameters,registry,session=None):
     if path=="/discovery":
         return discovery_view(parameters, session)
+    if path=="/discovery/graph":
+        return "", build_exploratory_graph(run_id=parameters.get("run_id", [None])[0])
     if path=="/investigation":
         return investigation_view(parameters, session if session is not None else InvestigationSession())
     if path=="/":
@@ -153,12 +316,15 @@ def view(path,parameters,registry,session=None):
             session.reset()
             return form,{"status":"reset"}
         if question:
-            result=run(question[:500],registry,session=session)
+            model_name = os.environ.get("AXIOM_FACTUAL_MODEL", "qwen2.5:7b-instruct-q4_K_M")
+            ledger = os.environ.get("AXIOM_PHASE9E_RUNTIME_LEDGER")
+            provider = _MeteredFactualProvider(model_name, ledger) if ledger else Ollama(model_name)
+            result=run(question[:500],registry,session=session,provider=provider)
             if run_link:
                 claims=result.get("claims",())
                 verified=bool(claims) and all(bool(item.get("verification",{}).get("verified")) for item in claims)
                 attach_verified_receipt(
-                    run_link, receipt_id=str(result.get("run_id", "factual-run")),
+                    run_link, receipt_id=str(result.get("run_id") or "factual-" + uuid4().hex),
                     kind="factual_retrieval",
                     summary=f"status={result.get('status')}; verified_claims={sum(bool(item.get('verification',{}).get('verified')) for item in claims)}",
                     verified=verified,
@@ -186,6 +352,35 @@ def page(path,params,registry,session=None):
     form,result=view(path,params,registry,session)
     nav=" ".join(f'<a href="{url}">{title}</a>' for url,title in VIEWS.items())
     content=escape(json.dumps(result,ensure_ascii=False,indent=2,default=encode))
+    if path=="/discovery/graph":
+        nodes=result.get("nodes", ())
+        edges=result.get("edges", ())
+        node_rows="".join(
+            '<tr><td>' + escape(str(item.get("kind", ""))) + '</td><td>'
+            + escape(str(item.get("id", ""))) + '</td><td>'
+            + escape(str(item.get("status", ""))) + '</td><td>'
+            + escape(str(item.get("authority", ""))) + '</td><td>'
+            + escape(str(item.get("label") or item.get("statement") or item.get("relation") or ""))
+            + '</td></tr>' for item in nodes
+        )
+        edge_rows="".join(
+            '<tr><td>' + escape(str(item.get("source", ""))) + '</td><td>'
+            + escape(str(item.get("relation", ""))) + '</td><td>'
+            + escape(str(item.get("target", ""))) + '</td><td>'
+            + escape(str(item.get("authority", ""))) + '</td></tr>' for item in edges
+        )
+        panel=(f'<p>READ ONLY · projection {escape(str(result.get("projection_id")))} · '
+               f'{len(nodes)} nodes · {len(edges)} edges · truncated={result.get("truncated")}</p>'
+               '<p>Replayed associations remain exploratory statistical relationships. They do not alter '
+               'semantic mappings, causal claims or human publication state.</p>'
+               '<h2>Nodes</h2><table><thead><tr><th>Type</th><th>Identity</th><th>Status</th>'
+               '<th>Authority</th><th>Description</th></tr></thead><tbody>'+node_rows+'</tbody></table>'
+               '<h2>Edges</h2><table><thead><tr><th>From</th><th>Relation</th><th>To</th>'
+               '<th>Authority</th></tr></thead><tbody>'+edge_rows+'</tbody></table>')
+        return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+                f'<title>Axiom · {VIEWS[path]}</title><style>body{{font:16px system-ui;max-width:70rem;margin:auto;padding:2rem;color:#182238}}'
+                'nav{display:flex;gap:1rem;flex-wrap:wrap}table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ccd5e1;padding:.4rem;text-align:left;vertical-align:top}a{color:#16488b}</style>'
+                f'<nav aria-label="Views">{nav}</nav><main><h1>{VIEWS[path]}</h1>{panel}</main></html>')
     if path=="/discovery":
         preview=result.get("preview") if isinstance(result,dict) else None
         run=result.get("result") if isinstance(result,dict) else None
@@ -221,17 +416,26 @@ def page(path,params,registry,session=None):
             execution_label = (f"RECORDED · saved result reused; origin: {origin}"
                                if run.get("execution_reused") else origin)
             hypothesis = run.get("initial_hypothesis")
-            semantic_label = ("model hypothesis recorded" if hypothesis else
-                              "no model hypothesis; semantic disposition remains unresolved")
+            mode_labels = {"model_assisted_live": "LIVE MODEL-ASSISTED",
+                           "deterministic_fallback": "DETERMINISTIC FALLBACK",
+                           "deterministic_fallback_after_model_failure": "MODEL FAILED · DETERMINISTIC FALLBACK"}
+            agent_label = mode_labels.get(run.get("agent_mode"), "RECORDED EXECUTION")
+            if run.get("model_identity"):
+                agent_label += " · " + str(run["model_identity"])
+            semantic_label = ("exploratory hypothesis; not an authoritative fact" if hypothesis else
+                              "no validated model hypothesis; disposition unresolved")
             panel.append(f'<section><h2>Investigation result</h2><p>{escape(run.get("status",""))} · '
                          f'{escape(str(run.get("final_disposition","")))}</p>'
-                         f'<p>{escape(execution_label)} · {escape(semantic_label)} · '
+                         f'<p>{escape(execution_label)} · {escape(agent_label)} · {escape(semantic_label)} · '
                          f'{run.get("model_calls",0)} model calls</p>'
+                         f'<p>Human-reviewed concepts and claims alone carry publication authority.</p>'
                          f'<p>Confirmed scope: {escape(" / ".join(map(str,run.get("scope",())[1:])))}</p>'
-                         f'<p>{cov.get("full_pair_evaluations",0)} pair evaluations · '
-                         f'{cov.get("unvisited_descriptor_pairs",0)} unvisited enumerated opportunities · '
+                         f'<p>{cov.get("full_pair_evaluations",0)}/{cov.get("full_pair_limit",12)} pair evaluations · '
+                         f'{cov.get("lag_cells_used",0)}/{cov.get("lag_cell_limit",36)} lag cells · '
+                         f'{cov.get("unvisited_eligible_pairs",0)} eligible pairs left unvisited · '
+                         f'{cov.get("unvisited_descriptor_pairs",0)} descriptor opportunities unvisited · '
                          f'{cov.get("outside_frontier_coverage","unknown")} outside the frontier</p>')
-            panel.append('<table><thead><tr><th>Relationship</th><th>Profile and relation</th><th>Association</th><th>Replay</th></tr></thead><tbody>')
+            panel.append('<table><thead><tr><th>Relationship</th><th>Profile and relation</th><th>Association, sensitivity and stability</th><th>Replay</th></tr></thead><tbody>')
             for row in run.get("results", ()):
                 operands=row.get("operands",{})
                 left,right=operands.get("left",{}),operands.get("right",{})
@@ -239,6 +443,12 @@ def page(path,params,registry,session=None):
                        f'{right.get("dataset", "")}: {right.get("label", "")}')
                 association=(f'r={row.get("pearson"):.4f}, n={row.get("usable_paired_changes")}'
                              if row.get("pearson") is not None else row.get("status", "blocked"))
+                sensitivity=row.get("sensitivity") or {}
+                if sensitivity.get("pearson") is not None:
+                    association += (f'; leave-one-out r={sensitivity["pearson"]:.4f} '
+                                    f'({sensitivity.get("excluded_month", "date unavailable")})')
+                if row.get("stability"):
+                    association += f'; {row["stability"]}'
                 receipt=row.get("replay_receipt",{})
                 panel.append(f'<tr><td>{escape(label)}</td><td>{escape(row.get("profile_id",""))} · '
                              f'{escape(row.get("relationship_class",""))} · {escape(row.get("classification",""))}</td>'
@@ -247,7 +457,14 @@ def page(path,params,registry,session=None):
             panel.append('</tbody></table>')
             links=run.get("application_links",{})
             panel.append(f'<p><a href="/?q={quote(run.get("question", ""))}&amp;from_discovery={quote(run["run_id"])}">Run factual CPI retrieval</a> · '
-                         f'<a href="/investigation?from_discovery={quote(run["run_id"])}">Open scoped CPI investigation</a></p>')
+                         f'<a href="/investigation?from_discovery={quote(run["run_id"])}">Open scoped CPI investigation and decomposition</a> · '
+                         f'<a href="/discovery/graph?run_id={quote(run["run_id"])}">Read-only exploratory graph</a></p>')
+            if run.get("existing_route_receipts"):
+                panel.append('<h3>Verified application receipts</h3><ul>')
+                for receipt in run["existing_route_receipts"]:
+                    label=(f'{receipt.get("kind")} · verified={receipt.get("verified")} · {receipt.get("summary")}')
+                    panel.append('<li>'+escape(label)+'</li>')
+                panel.append('</ul>')
             if run.get("delivered_evidence"):
                 panel.append('<h3>Evidence delivered after criticism</h3>')
                 for evidence in run["delivered_evidence"]:
@@ -338,7 +555,9 @@ def make_server(registry,port=0):
             self.send_header("Content-Length",str(len(body)))
             self.end_headers()
             self.wfile.write(body)
-    return TCPServer(("127.0.0.1",port),Handler)
+    server = TCPServer(("127.0.0.1",port),Handler)
+    server.axiom_sessions = sessions
+    return server
 
 
 def main():

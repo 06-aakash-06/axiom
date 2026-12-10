@@ -10,9 +10,10 @@ from src.axiom.semantic_agent import SemanticAgents
 from src.axiom.semantic_discovery import (
     candidate_summary, discover_coverage, investigate_candidate,
 )
-from src.axiom.discovery_workflow import DiscoveryCoordinator
+from src.axiom.discovery_workflow import DiscoveryCoordinator, WorkflowLimits
 from src.axiom.semantic_frontier import search_frontier
 from src.axiom.semantic_graph import NativeGraphQuery, NativeSemanticGraph
+from src.axiom.exploratory_graph import build_exploratory_graph
 from src.axiom.semantic_governance import review_claim
 from src.axiom.semantic_projection import project
 from src.axiom.semantic_store import (
@@ -82,6 +83,12 @@ def _parser():
     graph.add_argument("--include-drafts", action="store_true")
     graph.add_argument("--relation", action="append", default=[])
 
+    exploratory_graph = commands.add_parser(
+        "exploratory-graph", help="read the bounded semantic and statistical exploration graph"
+    )
+    exploratory_graph.add_argument("--run-id", default=None)
+    exploratory_graph.add_argument("--limit", type=int, default=24)
+
     bindings = commands.add_parser("bindings", help="resolve exact native series for one source term")
     bindings.add_argument("term_id")
     bindings.add_argument("--projection")
@@ -129,6 +136,8 @@ def _parser():
                          help="confirm the exact geographic scope shown in the preview")
     execute.add_argument("--model", default=None,
                          help="optional already-installed local Ollama model")
+    execute.add_argument("--max-model-calls", type=int, default=6,
+                         help="per-investigation local action ceiling, at most six")
 
     investigations = commands.add_parser("investigations", help="list exploratory statistical candidates")
     investigations.add_argument("--projection")
@@ -146,16 +155,28 @@ def main(argv=None):
     args = _parser().parse_args(argv)
     path = args.store
     if args.command == "discovery":
-        coordinator = DiscoveryCoordinator(path=path)
         if args.discovery_action == "preview":
+            coordinator = DiscoveryCoordinator(path=path)
             result = coordinator.preview(args.question, scope=args.scope, mode=args.mode)
             _print(result)
             return 0
-        if args.model:
-            coordinator.provider = local_discovery_provider(args.model)
+        if not 0 <= args.max_model_calls <= 6:
+            raise SystemExit("--max-model-calls must be between zero and six.")
+        provider = local_discovery_provider(args.model) if args.model else None
+        coordinator = DiscoveryCoordinator(
+            path=path, provider=provider,
+            limits=WorkflowLimits(max_model_calls=args.max_model_calls),
+        )
         result = coordinator.execute(args.preview_run_id, scope=args.scope)
+        result["agent_mode"] = ("model_assisted_live" if result.get("model_calls", 0) > 0
+                                else "deterministic_fallback_after_model_failure" if args.model
+                                else "deterministic_fallback")
+        result["model_identity"] = args.model
         _print(result)
         return 0 if result.get("status") == "complete" else 2
+    if args.command == "exploratory-graph":
+        _print(build_exploratory_graph(run_id=args.run_id, limit=args.limit, path=path))
+        return 0
     if args.command == "project":
         receipt, coverage = project(path=path)
         _print({"receipt": asdict(receipt), "coverage": coverage})
