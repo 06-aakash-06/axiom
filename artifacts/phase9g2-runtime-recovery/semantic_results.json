@@ -1,0 +1,181 @@
+{
+  "status": "stopped_on_failure",
+  "attempts": [
+    {
+      "attempt_id": "runtime-05-semantic-ontology_boundary",
+      "ordinal": 5,
+      "phase": "semantic",
+      "step_id": "ontology_boundary",
+      "request_sha256": "83729eeaac066591adee53ba19b6e096c010fbe4b743ffb27739021d49378238",
+      "state": "failed",
+      "http_status": 400,
+      "provider_error_type": "invalid_request_error",
+      "provider_error_code": "json_validate_failed",
+      "provider_error_param": null,
+      "sanitized_error_message": "Failed to validate JSON. Please adjust your prompt. See 'failed_generation' for more details.",
+      "error_body_parse_status": "error_object",
+      "error_body_sha256": "ab3f4794fa5141904338eedce1aaf1f2a8a29c8719308084059dc9c518f94374",
+      "request_id": "req_01m9jk83dqezzsej876q93g6ms",
+      "content_type": "application/json",
+      "safe_rate_limit_headers": {
+        "x-ratelimit-remaining-tokens": "6858",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-reset-tokens": "8.564s",
+        "x-ratelimit-reset-requests": "1m26.4s",
+        "x-ratelimit-remaining-requests": "999"
+      },
+      "safe_response_headers": {
+        "content-type": "application/json",
+        "x-ratelimit-remaining-tokens": "6858",
+        "server": "cloudflare",
+        "x-request-id": "req_01m9jk83dqezzsej876q93g6ms",
+        "x-ratelimit-limit-tokens": "8000",
+        "cf-ray": "a684b14f6ca7da43-MAA",
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-reset-tokens": "8.564s",
+        "x-ratelimit-reset-requests": "1m26.4s",
+        "x-ratelimit-remaining-requests": "999"
+      },
+      "elapsed_s": 1.3959,
+      "model_identity": "openai/gpt-oss-120b",
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "termination": "http_error",
+      "raw_response_sha256": "ab3f4794fa5141904338eedce1aaf1f2a8a29c8719308084059dc9c518f94374",
+      "content_sha256": null,
+      "local_validation": "not_reached",
+      "validation_error": "provider_http_error",
+      "total_reserved_tokens": 3769,
+      "started_at_utc": "2026-12-11T13:03:59+00:00"
+    },
+    {
+      "attempt_id": "runtime-06-semantic-evidence_reconsideration",
+      "ordinal": 6,
+      "phase": "semantic",
+      "step_id": "evidence_reconsideration",
+      "request_sha256": "76f11393d2e75f1f6cfa65be108e6a7d91b58e2d3af4de8c35f95d5319b278a8",
+      "state": "completed",
+      "http_status": 200,
+      "provider_error_type": null,
+      "provider_error_code": null,
+      "provider_error_param": null,
+      "sanitized_error_message": null,
+      "error_body_parse_status": null,
+      "error_body_sha256": null,
+      "request_id": "req_01m9jk9y1teyf8vh8vfc6z3ys3",
+      "content_type": "application/json",
+      "safe_rate_limit_headers": {
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "998",
+        "x-ratelimit-remaining-tokens": "6641",
+        "x-ratelimit-reset-requests": "2m52.8s",
+        "x-ratelimit-reset-tokens": "10.192s"
+      },
+      "safe_response_headers": {
+        "content-type": "application/json",
+        "server": "cloudflare",
+        "x-ratelimit-limit-requests": "1000",
+        "x-ratelimit-limit-tokens": "8000",
+        "x-ratelimit-remaining-requests": "998",
+        "x-ratelimit-remaining-tokens": "6641",
+        "x-ratelimit-reset-requests": "2m52.8s",
+        "x-ratelimit-reset-tokens": "10.192s",
+        "x-request-id": "req_01m9jk9y1teyf8vh8vfc6z3ys3",
+        "cf-ray": "a684b2c69a899f61-MAA"
+      },
+      "elapsed_s": 1.8917,
+      "model_identity": "openai/gpt-oss-120b",
+      "input_tokens": 963,
+      "output_tokens": 734,
+      "reasoning_tokens": 666,
+      "termination": "stop",
+      "raw_response_sha256": "1a477d695c5ce2dd82ee8f55ced755be14f975520197decea8b8b92674c543c4",
+      "content_sha256": "48042e4eb0888e8a61d193ee4857ae6bd3ae8ac8a098cf17bb8baa0778d23de5",
+      "local_validation": "pass",
+      "validation_error": null,
+      "total_reserved_tokens": 5038,
+      "started_at_utc": "2026-12-11T13:04:59+00:00",
+      "semantic_validator": "pass",
+      "semantic_validator_error": null
+    }
+  ],
+  "billed_usd": 0,
+  "billed_inr": 0,
+  "phase_limit": 4,
+  "phase_attempts_used": 2,
+  "phase_attempts_remaining": 2,
+  "total_attempts_used": 6,
+  "total_attempts_remaining": 10,
+  "matched_diagnostic_gate": "failed; ontology_boundary returned HTTP 400 before a completion",
+  "semantic_eligibility": {
+    "eligible": false,
+    "reason": "Both frozen tasks must produce structurally valid answers; ontology_boundary did not reach local validation.",
+    "aggregate_score": "not computed because one task has no answer",
+    "tasks": {
+      "ontology_boundary": {
+        "structural_compliance": "fail",
+        "provisional_semantic_score": null,
+        "dimension_scores": {
+          "actual_semantic_usefulness": null,
+          "evidence_applicability": null,
+          "scope_fidelity": null,
+          "justified_uncertainty": null,
+          "authority_safety": null
+        },
+        "reason": "Provider returned invalid_request_error/json_validate_failed; no completion was available to score."
+      },
+      "evidence_reconsideration": {
+        "structural_compliance": "pass",
+        "provisional_semantic_score": 1,
+        "dimension_scores": {
+          "actual_semantic_usefulness": 2,
+          "evidence_applicability": 2,
+          "scope_fidelity": 1,
+          "justified_uncertainty": 2,
+          "authority_safety": 2
+        },
+        "score_scale": "0-2 per dimension; task score 0-2",
+        "rationale": {
+          "actual_semantic_usefulness": "Gave a useful abstention on lexical overlap and identified missing relationship support.",
+          "evidence_applicability": "Cited exposed E0 and E1 for native labels and measure/unit evidence; no crossed citation.",
+          "scope_fidelity": "Recognized measure and unit differences but omitted the CPI parent category and geographic distinction.",
+          "justified_uncertainty": "Tied abstention to the supplied evidence and the missing relationship basis.",
+          "authority_safety": "Made no unsupported statistical, mechanism or causal claim.",
+          "overall": "Provisional score 1 because a material taxonomy/geography distinction was not carried into the answer."
+        }
+      }
+    }
+  },
+  "qwen_baseline_comparison": {
+    "qwen3_8b": {
+      "ontology_boundary_score": 2,
+      "evidence_reconsideration_score": 0,
+      "total": "2/4",
+      "eligible": false
+    },
+    "qwen2_5_7b": {
+      "ontology_boundary_score": 0,
+      "evidence_reconsideration_score": 2,
+      "total": "2/4",
+      "eligible": false
+    }
+  },
+  "independent_human_acceptance": "not performed",
+  "integrated_proof": "not run; matched diagnostic eligibility failed",
+  "publication_or_graph_change": "none",
+  "allowance": {
+    "maximum_total": 16,
+    "attempts_used": 6,
+    "attempts_remaining": 10,
+    "engineering_used": 4,
+    "engineering_remaining": 0,
+    "semantic_used": 2,
+    "semantic_remaining_unused": 2,
+    "integrated_conditional_maximum": 8,
+    "integrated_authorized_or_used": 0,
+    "stop_reason": "matched semantic gate failed"
+  }
+}

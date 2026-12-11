@@ -1,0 +1,197 @@
+{
+  "version": 1,
+  "created_at_utc": "2026-12-11T12:54:21+00:00",
+  "model": "openai/gpt-oss-120b",
+  "phase": "engineering",
+  "step_id": "semantic_wire_envelope",
+  "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+  "previous_attempt_id": "runtime-03-engineering-semantic_wire_schema",
+  "previous_request_sha256": "38a70d2693618942a673fc46380eb3c3669ec4b6cb81ed1e8f1fae6a372c1951",
+  "provider_error": {
+    "http_status": 400,
+    "type": "invalid_request_error",
+    "code": null,
+    "param": "response_format",
+    "sanitized_message": "invalid JSON schema for response_format: 'semantic_wire_schema': Invalid schema for function 'response_format: 'semantic_wire_schema'': schema must have type 'object' and not have 'oneOf'/'anyOf'/'enum'/'not' at the top level."
+  },
+  "change": "Wrap the unchanged root anyOf schema in a required result property under a closed root object; all other prompt and request settings are retained.",
+  "local_validation": "Validate the closed wrapper, unwrap result, then validate the exact original root-union schema and the requested right/null synthetic outcome.",
+  "original_schema": {
+    "anyOf": [
+      {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "left"
+            ]
+          },
+          "selected_scope": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "decision",
+          "selected_scope"
+        ],
+        "additionalProperties": false
+      },
+      {
+        "type": "object",
+        "properties": {
+          "decision": {
+            "type": "string",
+            "enum": [
+              "right"
+            ]
+          },
+          "selected_scope": {
+            "type": "null"
+          }
+        },
+        "required": [
+          "decision",
+          "selected_scope"
+        ],
+        "additionalProperties": false
+      }
+    ]
+  },
+  "original_schema_sha256": "79eeb50a81151806046ef07b5db63e4e96375009018a4d88019f0c48292d1070",
+  "wire_schema": {
+    "type": "object",
+    "properties": {
+      "result": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "left"
+                ]
+              },
+              "selected_scope": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "decision",
+              "selected_scope"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "right"
+                ]
+              },
+              "selected_scope": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "decision",
+              "selected_scope"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    },
+    "required": [
+      "result"
+    ],
+    "additionalProperties": false
+  },
+  "wire_schema_sha256": "2d206984c1f32cc3cdfbf11a3d5eac506d29fb3487a0ca907fd3db05984fe1c3",
+  "prompt": "Synthetic request: choose the right branch. Keep selected_scope null.",
+  "prompt_sha256": "6e0c9aef23f288d7ca8e6177220beaa5bc2324d7f92721b6b6f9c7fb87b73895",
+  "request_body": {
+    "model": "openai/gpt-oss-120b",
+    "messages": [
+      {
+        "role": "user",
+        "content": "Synthetic request: choose the right branch. Keep selected_scope null."
+      }
+    ],
+    "max_completion_tokens": 192,
+    "include_reasoning": false,
+    "stream": false,
+    "temperature": 0,
+    "seed": 719,
+    "reasoning_effort": "medium",
+    "response_format": {
+      "type": "json_schema",
+      "json_schema": {
+        "name": "semantic_wire_envelope",
+        "strict": true,
+        "schema": {
+          "type": "object",
+          "properties": {
+            "result": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "string",
+                      "enum": [
+                        "left"
+                      ]
+                    },
+                    "selected_scope": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "selected_scope"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "string",
+                      "enum": [
+                        "right"
+                      ]
+                    },
+                    "selected_scope": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "selected_scope"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "result"
+          ],
+          "additionalProperties": false
+        }
+      }
+    }
+  },
+  "request_body_sha256": "83ed417575a2e5b5a96794ed5069eb20ac1720bd1624b95ee8769308ecbd31d7",
+  "budget": {
+    "input_token_upper_bound": 1102,
+    "completion_token_limit_including_reasoning": 192,
+    "total_reserved_tokens": 1294
+  },
+  "reasoning_content_requested": false,
+  "retry_policy": "No retries; this is the one remaining engineering correction attempt."
+}

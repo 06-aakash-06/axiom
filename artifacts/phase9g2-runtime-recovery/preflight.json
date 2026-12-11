@@ -1,0 +1,100 @@
+{
+  "verified_at_utc": "2026-12-11T12:46:20+00:00",
+  "base_revision": "ce59784a02828eafe44b368d6bc6bdd1288ccf5e",
+  "branch": "codex/phase9g2-hosted-final",
+  "provider": "GroqCloud",
+  "model": "openai/gpt-oss-120b",
+  "account_state": {
+    "plan": "Free",
+    "plan_and_no_paid_billing_confirmed_by_user": true,
+    "confirmation_source": "prior user confirmation and the attached recovery instruction to retain Free plan",
+    "zdr": "enabled per prior user confirmation and attached instruction to retain global ZDR",
+    "account_rate_limits": {
+      "requests_per_minute": 30,
+      "requests_per_day": 1000,
+      "tokens_per_minute": 8000,
+      "tokens_per_day": 200000
+    },
+    "rate_limit_source": "account console recorded in artifacts/phase9g2-hosted/preflight.json; public docs checked again",
+    "no_paid_fallback": true,
+    "absolute_spend_limit_usd": 0,
+    "absolute_spend_limit_inr": 0
+  },
+  "privacy": {
+    "global_zdr": "enabled per user confirmation",
+    "free_plan_only": true,
+    "excluded_features": [
+      "batch",
+      "fine-tuning",
+      "LoRA"
+    ],
+    "policy_reference": "https://console.groq.com/docs/your-data",
+    "input_output_training_reference": "https://console.groq.com/docs/legal/services-agreement"
+  },
+  "credential": {
+    "available_to_this_process": true,
+    "external_key_file_mode": "0600",
+    "key_or_auth_header_logged": false
+  },
+  "model_access": {
+    "available": true,
+    "status": 200,
+    "preferred_model_listed": true,
+    "request_id": "req_01m9jj7rpfeq5anrdnpn4att6n",
+    "safe_rate_limit_headers": {}
+  },
+  "previous_diagnostic": {
+    "immutable_failed_experiment": true,
+    "inference_attempts": 2,
+    "task_statuses": [
+      400,
+      400
+    ],
+    "new_experiment_ledger": ".axiom/phase9g2-runtime-recovery/attempts.jsonl"
+  },
+  "offline_fixtures": {
+    "request_freeze": "pass",
+    "authorized_outbound_fields": "pass",
+    "groq_documented_schema_subset_check": "pass",
+    "groq_server_side_schema_acceptance": "not_reached",
+    "offline_request_to_validator_fixtures": {
+      "boundary_valid": "pass",
+      "wrong_publisher_citation": "rejected",
+      "reconsideration_abstention_with_evidence": "pass",
+      "reconsideration_abstention_without_evidence": "rejected"
+    },
+    "network_calls": 0,
+    "hosted_inference_calls": 0
+  },
+  "call_allowance": {
+    "total": 16,
+    "by_phase": {
+      "engineering": 4,
+      "semantic": 4,
+      "integrated": 8
+    },
+    "used": 0,
+    "remaining": 16,
+    "failed_attempts_count": true,
+    "automatic_retries": false,
+    "minimum_seconds_between_requests": 60,
+    "maximum_reserved_tokens_per_minute": 8000
+  },
+  "documentation": {
+    "structured_outputs": "https://console.groq.com/docs/structured-outputs",
+    "reasoning": "https://console.groq.com/docs/reasoning",
+    "chat_api_reference": "https://console.groq.com/docs/api-reference",
+    "rate_limits": "https://console.groq.com/docs/rate-limits",
+    "errors": "https://console.groq.com/docs/errors"
+  },
+  "request_configuration_review": {
+    "temperature_0": "documented range includes 0",
+    "seed_719": "documented as best-effort deterministic sampling",
+    "reasoning_effort_medium": "supported by GPT-OSS 120B",
+    "include_reasoning_false": "supported; mutually exclusive only with reasoning_format, which is absent",
+    "strict_json_schema": "supported for openai/gpt-oss-120b",
+    "max_completion_tokens": "documented Chat Completions request field; reserves generation including reasoning tokens",
+    "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+    "content_type": "application/json"
+  }
+}

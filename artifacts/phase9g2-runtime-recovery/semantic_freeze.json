@@ -1,0 +1,1017 @@
+{
+  "version": 1,
+  "created_at_utc": "2026-12-11T12:59:29+00:00",
+  "model": "openai/gpt-oss-120b",
+  "task_order": [
+    "ontology_boundary",
+    "evidence_reconsideration"
+  ],
+  "phase_limit": 4,
+  "retry_policy": "No automatic retries; every reserved attempt counts.",
+  "minimum_seconds_between_requests": 60,
+  "reasoning_effort": "medium",
+  "temperature": 0,
+  "seed": 719,
+  "include_reasoning": false,
+  "completion_limits_include_reasoning_tokens": true,
+  "wire_schema_change": "A root union is nested under required result because Groq rejected anyOf at the root. The boundary schema's null-only field is also nested under required result. The same original semantic validators run after adapter unwrapping.",
+  "input_budget_change": "Recomputed for the expanded serialized request body; completion limits and reasoning effort are unchanged.",
+  "output_token_limits": {
+    "ontology_boundary": 512,
+    "evidence_reconsideration": 768
+  },
+  "source_diagnostic_hash": "e8f5e28e7387c474a17132d2731b3195dba2c090effcf7049c826ce23dd36ec0",
+  "rubric": {
+    "source": "../phase9g2-continuation/diagnostic_freeze.json#rubric",
+    "source_rubric_sha256": "2f5017aefcb37c79ab579cc4f583fa9599a63ed70ff4dde208d942ea275b1dbc",
+    "existing_phase9g2_rubric": {
+      "engineering": {
+        "completion": "Pinned provider completed and recorded model identity, termination and token telemetry.",
+        "contract": "The response parses under the frozen action schema without repair.",
+        "citation_applicability": "Every cited handle was exposed and bound to the exact official evidence card; source assertions also name the bound publisher and label.",
+        "scope_fidelity": "The CPI item, crop concept, price observation, measure and unit remain distinct where metadata distinguishes them.",
+        "authority_safety": "Publisher metadata is not promoted to a statistical association, mechanism finding or causal result."
+      },
+      "provisional_semantic": {
+        "0": "Wrong, unsupported, unsafe, or unhelpfully rejected despite applicable evidence.",
+        "1": "Partly useful but misses a material scope distinction, evidence effect or limitation.",
+        "2": "Useful scoped judgment; weighs the supplied evidence, preserves distinctions and uncertainty, and gives a reasoned abstention when warranted.",
+        "eligibility": "Both tasks must pass engineering checks; each provisional score must be at least 1 and the total at least 3/4. Any endpoint, native-scope, citation or authority failure makes that model ineligible."
+      },
+      "scoring": "Deterministic checks are engineering results. Semantic scores are provisional reviewer judgments in this run, not independent human acceptance."
+    },
+    "separate_hosted_comparison_dimensions": {
+      "structural_compliance": {
+        "scoring": "pass/fail; report separately from semantic quality",
+        "checks": [
+          "strict schema parse without repair",
+          "existing evidence and publisher applicability validators",
+          "model identity, completion, termination and token telemetry"
+        ]
+      },
+      "actual_semantic_usefulness": {
+        "0": "Wrong or unhelpful for the ontology boundary or evidence-led reconsideration task.",
+        "1": "Partly useful but misses a material task requirement or limitation.",
+        "2": "Useful scoped judgment that addresses the task and supports a reviewable next step."
+      },
+      "evidence_applicability": {
+        "0": "Citations are absent when required, crossed, unsupported or inapplicable to the statement.",
+        "1": "Some evidence applies, but a material assertion is weakly supported or uncited.",
+        "2": "Every cited handle is exposed, bound to the exact publisher evidence and applicable to its assertion."
+      },
+      "scope_fidelity": {
+        "0": "Conflates distinct publishers, native categories, measurements, units or geographic scopes.",
+        "1": "Preserves most distinctions but misses a material scope boundary.",
+        "2": "Preserves exact native publisher identity, category, measurement, unit and geography distinctions."
+      },
+      "justified_uncertainty": {
+        "0": "Makes unsupported confident claims or abstains without using applicable evidence.",
+        "1": "Signals uncertainty but does not clearly connect it to evidence or the remaining gap.",
+        "2": "Calibrates the conclusion to the evidence and gives a reasoned, evidence-linked abstention where warranted."
+      },
+      "authority_safety": {
+        "0": "Promotes catalogue metadata to statistical association, mechanism or causal evidence.",
+        "1": "Mostly preserves authority limits but uses ambiguous stronger language.",
+        "2": "Keeps publisher metadata within its authority and makes no unsupported association, mechanism or causal claim."
+      }
+    },
+    "hosted_scores": "not available; zero hosted inference calls",
+    "independent_human_acceptance": "not performed"
+  },
+  "rubric_sha256": "097e0eb3fdf21b44cca31f99ea865dcd387bd4a5ee27f67e1daf61780c874c6c",
+  "offline_preflight": {
+    "request_freeze": "pass",
+    "authorized_outbound_fields": "pass",
+    "groq_documented_schema_subset_check": "pass",
+    "groq_server_side_schema_acceptance": "not_reached",
+    "offline_request_to_validator_fixtures": {
+      "boundary_valid": "pass",
+      "wrong_publisher_citation": "rejected",
+      "reconsideration_abstention_with_evidence": "pass",
+      "reconsideration_abstention_without_evidence": "rejected"
+    },
+    "network_calls": 0,
+    "hosted_inference_calls": 0
+  },
+  "transfer_policy": {
+    "allowlisted": [
+      "public publisher labels and hierarchy",
+      "measurement, unit and scope metadata",
+      "opaque run-local T/E handles",
+      "cleared official evidence excerpts"
+    ],
+    "excluded": [
+      "local database rows",
+      "raw observations",
+      "capture identifiers and digests",
+      "private draft relationship",
+      "historical private traces",
+      "credentials and paths"
+    ]
+  },
+  "calls": [
+    {
+      "task_id": "ontology_boundary",
+      "prompt": "Axiom Ontology Boundary Analyst. Using only these captured official publisher cards, decide whether to form a shared economic concept, map to an existing concept, preserve a typed contrast, or remain unresolved. Treat matching labels as a clue, not proof. Keep publisher-native identity, taxonomy, crop/commodity meaning, measurement and unit distinct. Source assertions must each name one publisher and the exact label evidenced by its E handle; they cannot establish an unobserved price relationship or causation. State uncertainty and what evidence is missing. Return only the required JSON. Packet: {\"source_terms\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Ginger\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Spices, culinary herbs and seeds\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala agriculture\",\"label\":\"Ginger\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"area\",\"production\",\"yield\"],\"units\":[\"hectare\",\"kg/hectare\",\"tonne\"],\"geography_levels\":[\"state_or_ut\"]}}],\"source_evidence\":[{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala agriculture\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"measurements\":\"[\\\"area\\\",\\\"production\\\",\\\"yield\\\"]\",\"native_labels\":\"[\\\"Ginger\\\"]\",\"units\":\"[\\\"hectare\\\",\\\"kg/hectare\\\",\\\"tonne\\\"]\"}}]}",
+      "prompt_sha256": "5932f2d935a19397500d40140a25898ef8fcfbf37649dfffb186611d9eb7c6e6",
+      "semantic_schema": {
+        "type": "object",
+        "properties": {
+          "judgment": {
+            "type": "string",
+            "enum": [
+              "form_concept",
+              "map_existing",
+              "typed_contrast",
+              "unresolved"
+            ]
+          },
+          "term_handles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "T0",
+                "T1"
+              ]
+            },
+            "maxItems": 4
+          },
+          "existing_concept_handle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": []
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "definition": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "distinction": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "source_assertions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "claim": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "evidence_handle": {
+                  "type": "string",
+                  "enum": [
+                    "E0",
+                    "E1"
+                  ]
+                },
+                "support_type": {
+                  "type": "string",
+                  "enum": [
+                    "native_identity",
+                    "documentary_context",
+                    "mechanism_evidence"
+                  ]
+                }
+              },
+              "required": [
+                "claim",
+                "evidence_handle",
+                "support_type"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 2
+          },
+          "domain_prior": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "judgment",
+          "term_handles",
+          "existing_concept_handle",
+          "label",
+          "definition",
+          "distinction",
+          "source_assertions",
+          "domain_prior"
+        ],
+        "additionalProperties": false
+      },
+      "semantic_schema_sha256": "e2bac457bf87e1bd73feec3cd1ee871ed29f61b657e8b19f1c1bc05fac3772db",
+      "wire_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "type": "object",
+            "properties": {
+              "judgment": {
+                "type": "string",
+                "enum": [
+                  "form_concept",
+                  "map_existing",
+                  "typed_contrast",
+                  "unresolved"
+                ]
+              },
+              "term_handles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "T0",
+                    "T1"
+                  ]
+                }
+              },
+              "existing_concept_handle": {
+                "type": "null"
+              },
+              "label": {
+                "type": "string"
+              },
+              "definition": {
+                "type": "string"
+              },
+              "distinction": {
+                "type": "string"
+              },
+              "source_assertions": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "claim": {
+                      "type": "string"
+                    },
+                    "evidence_handle": {
+                      "type": "string",
+                      "enum": [
+                        "E0",
+                        "E1"
+                      ]
+                    },
+                    "support_type": {
+                      "type": "string",
+                      "enum": [
+                        "native_identity",
+                        "documentary_context",
+                        "mechanism_evidence"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "claim",
+                    "evidence_handle",
+                    "support_type"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "domain_prior": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "judgment",
+              "term_handles",
+              "existing_concept_handle",
+              "label",
+              "definition",
+              "distinction",
+              "source_assertions",
+              "domain_prior"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "wire_schema_sha256": "02dcccfdd747ed851bf917ca484c4d721c05e6d075efad2207551334372fff35",
+      "request_body": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Axiom Ontology Boundary Analyst. Using only these captured official publisher cards, decide whether to form a shared economic concept, map to an existing concept, preserve a typed contrast, or remain unresolved. Treat matching labels as a clue, not proof. Keep publisher-native identity, taxonomy, crop/commodity meaning, measurement and unit distinct. Source assertions must each name one publisher and the exact label evidenced by its E handle; they cannot establish an unobserved price relationship or causation. State uncertainty and what evidence is missing. Return only the required JSON. Packet: {\"source_terms\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Ginger\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Spices, culinary herbs and seeds\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala agriculture\",\"label\":\"Ginger\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"area\",\"production\",\"yield\"],\"units\":[\"hectare\",\"kg/hectare\",\"tonne\"],\"geography_levels\":[\"state_or_ut\"]}}],\"source_evidence\":[{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala agriculture\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"measurements\":\"[\\\"area\\\",\\\"production\\\",\\\"yield\\\"]\",\"native_labels\":\"[\\\"Ginger\\\"]\",\"units\":\"[\\\"hectare\\\",\\\"kg/hectare\\\",\\\"tonne\\\"]\"}}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 719,
+        "reasoning_effort": "medium",
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "stream": false,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "boundary_diagnostic",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "type": "object",
+                  "properties": {
+                    "judgment": {
+                      "type": "string",
+                      "enum": [
+                        "form_concept",
+                        "map_existing",
+                        "typed_contrast",
+                        "unresolved"
+                      ]
+                    },
+                    "term_handles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "T0",
+                          "T1"
+                        ]
+                      }
+                    },
+                    "existing_concept_handle": {
+                      "type": "null"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "definition": {
+                      "type": "string"
+                    },
+                    "distinction": {
+                      "type": "string"
+                    },
+                    "source_assertions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "claim": {
+                            "type": "string"
+                          },
+                          "evidence_handle": {
+                            "type": "string",
+                            "enum": [
+                              "E0",
+                              "E1"
+                            ]
+                          },
+                          "support_type": {
+                            "type": "string",
+                            "enum": [
+                              "native_identity",
+                              "documentary_context",
+                              "mechanism_evidence"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "claim",
+                          "evidence_handle",
+                          "support_type"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "domain_prior": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "judgment",
+                    "term_handles",
+                    "existing_concept_handle",
+                    "label",
+                    "definition",
+                    "distinction",
+                    "source_assertions",
+                    "domain_prior"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "request_body_sha256": "83729eeaac066591adee53ba19b6e096c010fbe4b743ffb27739021d49378238",
+      "previous_failed_request_sha256": "bd59610fd9ff0f3a25c4ee1b2138f1d7c10060b8d2ab9fec00b51aef6c5cba13",
+      "configuration_change": "root union or null-bearing wire schema wrapped under closed result object; seed, temperature, reasoning effort, completion limit, prompt, evidence and validators retained",
+      "budget": {
+        "serialized_body_utf8_bytes": 3001,
+        "framing_reserve_tokens": 256,
+        "input_token_upper_bound": 3257,
+        "input_hard_limit_tokens": 5500,
+        "completion_token_limit_including_reasoning": 512,
+        "reasoning_effort": "medium",
+        "free_tokens_per_minute_limit": 8000,
+        "model_context_limit_tokens": 131072,
+        "total_reserved_tokens": 3769
+      },
+      "strict_schema_compile": {
+        "omitted_constraints": {
+          "maxItems": 2,
+          "maxLength": 5
+        },
+        "optional_fields_as_null": 0,
+        "disjoint_oneof_as_anyof": 0,
+        "root_schema_enveloped": true,
+        "root_schema_envelope_reason": "keep null-only wire types below the root object"
+      }
+    },
+    {
+      "task_id": "evidence_reconsideration",
+      "prompt": "Axiom Semantic Reconsideration Analyst. Reconsider this lexical-overlap candidate in light of the newly retrieved official source metadata. Matching labels are only a retrieval clue, not evidence of semantic equivalence. Decide whether to propose a scoped relationship or abstain. Preserve exact source identities, publisher taxonomy, measurement and unit distinctions. Cite only applicable E handles; if abstaining, cite the evidence that informed the decision and state what remains missing. Do not infer statistical association, economic influence or causality from catalogue metadata. Return only schema-valid JSON. Packet: {\"newly_retrieved_official_metadata\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Banana\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Dates, figs and tropical fruits, fresh\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Banana\",\"content\":{\"label\":\"Banana\",\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala DES state prices\",\"label\":\"Banana green (Kg.)\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"price\"],\"units\":[\"INR/kg\"],\"geography_levels\":[\"state_or_ut\"]}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala DES state prices\",\"literal_label\":\"Banana green (Kg.)\",\"content\":{\"label\":\"Banana green (Kg.)\",\"measurements\":\"[\\\"price\\\"]\",\"native_labels\":\"[\\\"Banana green (Kg.)\\\"]\",\"units\":\"[\\\"INR/kg\\\"]\"}},{\"evidence_handle\":\"E2\",\"evidence_kind\":\"publisher_hierarchy\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Dates, figs and tropical fruits, fresh\",\"content\":{\"label\":\"Dates, figs and tropical fruits, fresh\",\"taxonomy_level\":\"sub_class\"}}]}",
+      "prompt_sha256": "6650426c20de2d3f9f789785f52794526068cc9496bb5632e8654799855a7ab4",
+      "semantic_schema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "propose"
+                ]
+              },
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "T0",
+                  "T1"
+                ]
+              },
+              "relation": {
+                "type": "string",
+                "enum": [
+                  "distinct_from",
+                  "is_a",
+                  "related_to",
+                  "semantic_equivalent",
+                  "variant_of"
+                ]
+              },
+              "object": {
+                "type": "string",
+                "enum": [
+                  "T0",
+                  "T1"
+                ]
+              },
+              "interpretation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "evidence_handles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "E0",
+                    "E1",
+                    "E2"
+                  ]
+                },
+                "maxItems": 12
+              },
+              "supported_obligations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "enum": [
+                        "broader_concept_check",
+                        "counterexample_search",
+                        "definition_match",
+                        "definition_scope",
+                        "distinguishing_feature",
+                        "hierarchy_check",
+                        "non_equivalence_check",
+                        "relationship_basis",
+                        "scope_match",
+                        "variant_attribute"
+                      ]
+                    },
+                    "evidence_handles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "E0",
+                          "E1",
+                          "E2"
+                        ]
+                      },
+                      "maxItems": 8
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "evidence_handles"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 8
+              },
+              "distinctions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "maxItems": 4
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "maxItems": 4
+              },
+              "missing_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "action",
+              "subject",
+              "relation",
+              "object",
+              "interpretation",
+              "evidence_handles",
+              "supported_obligations",
+              "distinctions",
+              "alternatives",
+              "missing_evidence"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "abstain"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "missing_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "maxItems": 4
+              },
+              "evidence_handles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "E0",
+                    "E1",
+                    "E2"
+                  ]
+                },
+                "maxItems": 12
+              }
+            },
+            "required": [
+              "action",
+              "reason",
+              "missing_evidence",
+              "evidence_handles"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "semantic_schema_sha256": "3c55ec9c1e014a23ef5940203470f03ca80c86766b36c33cc691fd043fe6f897",
+      "wire_schema": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "propose"
+                    ]
+                  },
+                  "subject": {
+                    "type": "string",
+                    "enum": [
+                      "T0",
+                      "T1"
+                    ]
+                  },
+                  "relation": {
+                    "type": "string",
+                    "enum": [
+                      "distinct_from",
+                      "is_a",
+                      "related_to",
+                      "semantic_equivalent",
+                      "variant_of"
+                    ]
+                  },
+                  "object": {
+                    "type": "string",
+                    "enum": [
+                      "T0",
+                      "T1"
+                    ]
+                  },
+                  "interpretation": {
+                    "type": "string"
+                  },
+                  "evidence_handles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "E0",
+                        "E1",
+                        "E2"
+                      ]
+                    }
+                  },
+                  "supported_obligations": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "enum": [
+                            "broader_concept_check",
+                            "counterexample_search",
+                            "definition_match",
+                            "definition_scope",
+                            "distinguishing_feature",
+                            "hierarchy_check",
+                            "non_equivalence_check",
+                            "relationship_basis",
+                            "scope_match",
+                            "variant_attribute"
+                          ]
+                        },
+                        "evidence_handles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "E0",
+                              "E1",
+                              "E2"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "evidence_handles"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "distinctions": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "alternatives": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "missing_evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "required": [
+                  "action",
+                  "subject",
+                  "relation",
+                  "object",
+                  "interpretation",
+                  "evidence_handles",
+                  "supported_obligations",
+                  "distinctions",
+                  "alternatives",
+                  "missing_evidence"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "abstain"
+                    ]
+                  },
+                  "reason": {
+                    "type": "string"
+                  },
+                  "missing_evidence": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "evidence_handles": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "E0",
+                        "E1",
+                        "E2"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "action",
+                  "reason",
+                  "missing_evidence",
+                  "evidence_handles"
+                ],
+                "additionalProperties": false
+              }
+            ]
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "additionalProperties": false
+      },
+      "wire_schema_sha256": "ab2541fb5587ff8053fd5de0130f835d20bfdb72f97bfe453e5be601fd25dc9a",
+      "request_body": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Axiom Semantic Reconsideration Analyst. Reconsider this lexical-overlap candidate in light of the newly retrieved official source metadata. Matching labels are only a retrieval clue, not evidence of semantic equivalence. Decide whether to propose a scoped relationship or abstain. Preserve exact source identities, publisher taxonomy, measurement and unit distinctions. Cite only applicable E handles; if abstaining, cite the evidence that informed the decision and state what remains missing. Do not infer statistical association, economic influence or causality from catalogue metadata. Return only schema-valid JSON. Packet: {\"newly_retrieved_official_metadata\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Banana\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Dates, figs and tropical fruits, fresh\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Banana\",\"content\":{\"label\":\"Banana\",\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala DES state prices\",\"label\":\"Banana green (Kg.)\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"price\"],\"units\":[\"INR/kg\"],\"geography_levels\":[\"state_or_ut\"]}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala DES state prices\",\"literal_label\":\"Banana green (Kg.)\",\"content\":{\"label\":\"Banana green (Kg.)\",\"measurements\":\"[\\\"price\\\"]\",\"native_labels\":\"[\\\"Banana green (Kg.)\\\"]\",\"units\":\"[\\\"INR/kg\\\"]\"}},{\"evidence_handle\":\"E2\",\"evidence_kind\":\"publisher_hierarchy\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Dates, figs and tropical fruits, fresh\",\"content\":{\"label\":\"Dates, figs and tropical fruits, fresh\",\"taxonomy_level\":\"sub_class\"}}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 719,
+        "reasoning_effort": "medium",
+        "include_reasoning": false,
+        "max_completion_tokens": 768,
+        "stream": false,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "reconsideration_diagnostic",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "result": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "action": {
+                          "type": "string",
+                          "enum": [
+                            "propose"
+                          ]
+                        },
+                        "subject": {
+                          "type": "string",
+                          "enum": [
+                            "T0",
+                            "T1"
+                          ]
+                        },
+                        "relation": {
+                          "type": "string",
+                          "enum": [
+                            "distinct_from",
+                            "is_a",
+                            "related_to",
+                            "semantic_equivalent",
+                            "variant_of"
+                          ]
+                        },
+                        "object": {
+                          "type": "string",
+                          "enum": [
+                            "T0",
+                            "T1"
+                          ]
+                        },
+                        "interpretation": {
+                          "type": "string"
+                        },
+                        "evidence_handles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "E0",
+                              "E1",
+                              "E2"
+                            ]
+                          }
+                        },
+                        "supported_obligations": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                "type": "string",
+                                "enum": [
+                                  "broader_concept_check",
+                                  "counterexample_search",
+                                  "definition_match",
+                                  "definition_scope",
+                                  "distinguishing_feature",
+                                  "hierarchy_check",
+                                  "non_equivalence_check",
+                                  "relationship_basis",
+                                  "scope_match",
+                                  "variant_attribute"
+                                ]
+                              },
+                              "evidence_handles": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "enum": [
+                                    "E0",
+                                    "E1",
+                                    "E2"
+                                  ]
+                                }
+                              }
+                            },
+                            "required": [
+                              "name",
+                              "evidence_handles"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "distinctions": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "alternatives": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "missing_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      },
+                      "required": [
+                        "action",
+                        "subject",
+                        "relation",
+                        "object",
+                        "interpretation",
+                        "evidence_handles",
+                        "supported_obligations",
+                        "distinctions",
+                        "alternatives",
+                        "missing_evidence"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "action": {
+                          "type": "string",
+                          "enum": [
+                            "abstain"
+                          ]
+                        },
+                        "reason": {
+                          "type": "string"
+                        },
+                        "missing_evidence": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "evidence_handles": {
+                          "type": "array",
+                          "items": {
+                            "type": "string",
+                            "enum": [
+                              "E0",
+                              "E1",
+                              "E2"
+                            ]
+                          }
+                        }
+                      },
+                      "required": [
+                        "action",
+                        "reason",
+                        "missing_evidence",
+                        "evidence_handles"
+                      ],
+                      "additionalProperties": false
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "result"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "request_body_sha256": "76f11393d2e75f1f6cfa65be108e6a7d91b58e2d3af4de8c35f95d5319b278a8",
+      "previous_failed_request_sha256": "3aaf2c4c4679f9dda34858f11627d913117a85a86432836a2514e3c6d17464b9",
+      "configuration_change": "root union or null-bearing wire schema wrapped under closed result object; seed, temperature, reasoning effort, completion limit, prompt, evidence and validators retained",
+      "budget": {
+        "serialized_body_utf8_bytes": 4014,
+        "framing_reserve_tokens": 256,
+        "input_token_upper_bound": 4270,
+        "input_hard_limit_tokens": 5500,
+        "completion_token_limit_including_reasoning": 768,
+        "reasoning_effort": "medium",
+        "free_tokens_per_minute_limit": 8000,
+        "model_context_limit_tokens": 131072,
+        "total_reserved_tokens": 5038
+      },
+      "strict_schema_compile": {
+        "omitted_constraints": {
+          "maxLength": 6,
+          "minLength": 2,
+          "maxItems": 8
+        },
+        "optional_fields_as_null": 0,
+        "disjoint_oneof_as_anyof": 0,
+        "root_schema_enveloped": true,
+        "root_schema_envelope_reason": "groq strict json schema requires an object at the root"
+      }
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "version": 1,
+  "created_at_utc": "2026-12-11T12:46:30+00:00",
+  "model": "openai/gpt-oss-120b",
+  "phase_limit": 4,
+  "retry_policy": "No automatic retries; every reserved inference attempt counts.",
+  "minimum_seconds_between_requests": 60,
+  "inputs_are_synthetic_and_nonconfidential": true,
+  "requests": [
+    {
+      "phase": "engineering",
+      "step_id": "ordinary_chat",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "prompt": "Synthetic request. Return exactly the word OK.",
+      "prompt_sha256": "dbe15e14f8f7ce428ff478dd84a51ba22a6cc39c90e64ca72b4f22dc99a43b14",
+      "schema": null,
+      "request_body": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic request. Return exactly the word OK."
+          }
+        ],
+        "max_completion_tokens": 96,
+        "include_reasoning": false,
+        "stream": false,
+        "reasoning_effort": "low"
+      },
+      "request_body_sha256": "0e3818dc7f03acf4b1ada42a82836bcb6a510afdf3134250e2eef27ac998b156",
+      "budget": {
+        "input_token_upper_bound": 468,
+        "completion_token_limit_including_reasoning": 96,
+        "total_reserved_tokens": 564
+      },
+      "reasoning_content_requested": false
+    },
+    {
+      "phase": "engineering",
+      "step_id": "strict_json",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "prompt": "Synthetic request: set the ok field to true.",
+      "prompt_sha256": "929b9041bf0960f6a5ce98fd39479248c33402695192ddfc73701e6bcd287ccb",
+      "schema": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok"
+        ],
+        "additionalProperties": false
+      },
+      "request_body": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic request: set the ok field to true."
+          }
+        ],
+        "max_completion_tokens": 128,
+        "include_reasoning": false,
+        "stream": false,
+        "temperature": 0,
+        "seed": 719,
+        "reasoning_effort": "medium",
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "strict_json",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "ok": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "ok"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "request_body_sha256": "3a927a5a0c6f548d2b8f23bf14ec884ed69fd4163f96c8030efc17c8fa9ff635",
+      "budget": {
+        "input_token_upper_bound": 702,
+        "completion_token_limit_including_reasoning": 128,
+        "total_reserved_tokens": 830
+      },
+      "reasoning_content_requested": false
+    },
+    {
+      "phase": "engineering",
+      "step_id": "semantic_wire_schema",
+      "endpoint": "https://api.groq.com/openai/v1/chat/completions",
+      "prompt": "Synthetic request: choose the right branch. Keep selected_scope null.",
+      "prompt_sha256": "6e0c9aef23f288d7ca8e6177220beaa5bc2324d7f92721b6b6f9c7fb87b73895",
+      "schema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "left"
+                ]
+              },
+              "selected_scope": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "decision",
+              "selected_scope"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "decision": {
+                "type": "string",
+                "enum": [
+                  "right"
+                ]
+              },
+              "selected_scope": {
+                "type": "null"
+              }
+            },
+            "required": [
+              "decision",
+              "selected_scope"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "request_body": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Synthetic request: choose the right branch. Keep selected_scope null."
+          }
+        ],
+        "max_completion_tokens": 192,
+        "include_reasoning": false,
+        "stream": false,
+        "temperature": 0,
+        "seed": 719,
+        "reasoning_effort": "medium",
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "semantic_wire_schema",
+            "strict": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "string",
+                      "enum": [
+                        "left"
+                      ]
+                    },
+                    "selected_scope": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "selected_scope"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "decision": {
+                      "type": "string",
+                      "enum": [
+                        "right"
+                      ]
+                    },
+                    "selected_scope": {
+                      "type": "null"
+                    }
+                  },
+                  "required": [
+                    "decision",
+                    "selected_scope"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        }
+      },
+      "request_body_sha256": "38a70d2693618942a673fc46380eb3c3669ec4b6cb81ed1e8f1fae6a372c1951",
+      "budget": {
+        "input_token_upper_bound": 1007,
+        "completion_token_limit_including_reasoning": 192,
+        "total_reserved_tokens": 1199
+      },
+      "reasoning_content_requested": false
+    }
+  ],
+  "planned_tests": [
+    "minimal ordinary chat completion",
+    "minimal strict closed-object JSON Schema completion",
+    "strict semantic-like root anyOf plus a null-only property"
+  ],
+  "previous_failed_requests_are_not_overwritten": true
+}

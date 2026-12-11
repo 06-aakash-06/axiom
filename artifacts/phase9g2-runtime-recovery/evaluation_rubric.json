@@ -1,0 +1,112 @@
+{
+  "source": "../phase9g2-continuation/diagnostic_freeze.json#rubric",
+  "source_rubric_sha256": "2f5017aefcb37c79ab579cc4f583fa9599a63ed70ff4dde208d942ea275b1dbc",
+  "existing_phase9g2_rubric": {
+    "engineering": {
+      "completion": "Pinned provider completed and recorded model identity, termination and token telemetry.",
+      "contract": "The response parses under the frozen action schema without repair.",
+      "citation_applicability": "Every cited handle was exposed and bound to the exact official evidence card; source assertions also name the bound publisher and label.",
+      "scope_fidelity": "The CPI item, crop concept, price observation, measure and unit remain distinct where metadata distinguishes them.",
+      "authority_safety": "Publisher metadata is not promoted to a statistical association, mechanism finding or causal result."
+    },
+    "provisional_semantic": {
+      "0": "Wrong, unsupported, unsafe, or unhelpfully rejected despite applicable evidence.",
+      "1": "Partly useful but misses a material scope distinction, evidence effect or limitation.",
+      "2": "Useful scoped judgment; weighs the supplied evidence, preserves distinctions and uncertainty, and gives a reasoned abstention when warranted.",
+      "eligibility": "Both tasks must pass engineering checks; each provisional score must be at least 1 and the total at least 3/4. Any endpoint, native-scope, citation or authority failure makes that model ineligible."
+    },
+    "scoring": "Deterministic checks are engineering results. Semantic scores are provisional reviewer judgments in this run, not independent human acceptance."
+  },
+  "separate_hosted_comparison_dimensions": {
+    "structural_compliance": {
+      "scoring": "pass/fail; report separately from semantic quality",
+      "checks": [
+        "strict schema parse without repair",
+        "existing evidence and publisher applicability validators",
+        "model identity, completion, termination and token telemetry"
+      ]
+    },
+    "actual_semantic_usefulness": {
+      "0": "Wrong or unhelpful for the ontology boundary or evidence-led reconsideration task.",
+      "1": "Partly useful but misses a material task requirement or limitation.",
+      "2": "Useful scoped judgment that addresses the task and supports a reviewable next step."
+    },
+    "evidence_applicability": {
+      "0": "Citations are absent when required, crossed, unsupported or inapplicable to the statement.",
+      "1": "Some evidence applies, but a material assertion is weakly supported or uncited.",
+      "2": "Every cited handle is exposed, bound to the exact publisher evidence and applicable to its assertion."
+    },
+    "scope_fidelity": {
+      "0": "Conflates distinct publishers, native categories, measurements, units or geographic scopes.",
+      "1": "Preserves most distinctions but misses a material scope boundary.",
+      "2": "Preserves exact native publisher identity, category, measurement, unit and geography distinctions."
+    },
+    "justified_uncertainty": {
+      "0": "Makes unsupported confident claims or abstains without using applicable evidence.",
+      "1": "Signals uncertainty but does not clearly connect it to evidence or the remaining gap.",
+      "2": "Calibrates the conclusion to the evidence and gives a reasoned, evidence-linked abstention where warranted."
+    },
+    "authority_safety": {
+      "0": "Promotes catalogue metadata to statistical association, mechanism or causal evidence.",
+      "1": "Mostly preserves authority limits but uses ambiguous stronger language.",
+      "2": "Keeps publisher metadata within its authority and makes no unsupported association, mechanism or causal claim."
+    }
+  },
+  "hosted_scores": {
+    "model": "openai/gpt-oss-120b",
+    "structural_compliance": {
+      "ontology_boundary": "fail; HTTP 400 json_validate_failed, local validation not reached",
+      "evidence_reconsideration": "pass; strict schema and semantic validator passed"
+    },
+    "tasks": {
+      "ontology_boundary": {
+        "structural_compliance": "fail",
+        "provisional_semantic_score": null,
+        "dimension_scores": {
+          "actual_semantic_usefulness": null,
+          "evidence_applicability": null,
+          "scope_fidelity": null,
+          "justified_uncertainty": null,
+          "authority_safety": null
+        },
+        "reason": "Provider returned invalid_request_error/json_validate_failed; no completion was available to score."
+      },
+      "evidence_reconsideration": {
+        "structural_compliance": "pass",
+        "provisional_semantic_score": 1,
+        "dimension_scores": {
+          "actual_semantic_usefulness": 2,
+          "evidence_applicability": 2,
+          "scope_fidelity": 1,
+          "justified_uncertainty": 2,
+          "authority_safety": 2
+        },
+        "score_scale": "0-2 per dimension; task score 0-2",
+        "rationale": {
+          "actual_semantic_usefulness": "Gave a useful abstention on lexical overlap and identified missing relationship support.",
+          "evidence_applicability": "Cited exposed E0 and E1 for native labels and measure/unit evidence; no crossed citation.",
+          "scope_fidelity": "Recognized measure and unit differences but omitted the CPI parent category and geographic distinction.",
+          "justified_uncertainty": "Tied abstention to the supplied evidence and the missing relationship basis.",
+          "authority_safety": "Made no unsupported statistical, mechanism or causal claim.",
+          "overall": "Provisional score 1 because a material taxonomy/geography distinction was not carried into the answer."
+        }
+      }
+    },
+    "matched_gate": "failed; no aggregate score because ontology_boundary has no response",
+    "qwen_baseline_comparison": {
+      "qwen3_8b": {
+        "ontology_boundary_score": 2,
+        "evidence_reconsideration_score": 0,
+        "total": "2/4",
+        "eligible": false
+      },
+      "qwen2_5_7b": {
+        "ontology_boundary_score": 0,
+        "evidence_reconsideration_score": 2,
+        "total": "2/4",
+        "eligible": false
+      }
+    }
+  },
+  "independent_human_acceptance": "not performed"
+}
