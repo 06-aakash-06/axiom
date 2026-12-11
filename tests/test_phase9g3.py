@@ -8,7 +8,7 @@ from src.axiom.discovery_statistics import PROFILES
 from src.axiom.discovery_workflow import (
     DiscoveryCoordinator, _scope_from_question, frontier_query,
 )
-from src.axiom.semantic_discovery import _round_robin_groups
+from src.axiom.semantic_discovery import _round_robin_groups, discover_survey
 from src.axiom.semantic_frontier import _catalogue_seed_pool, _diverse_order
 from src.axiom.survey_selection import (
     DeterministicSurveyComparator, FollowupSelection,
@@ -53,6 +53,38 @@ class CatalogueDiscoveryContractTests(unittest.TestCase):
         self.assertEqual(frontier_query(QUESTION, geography_names=geographies), "")
         self.assertEqual(_scope_from_question(QUESTION, geographies),
                          ("state_or_ut", "India", "Kerala"))
+
+    def test_topic_survey_accepts_absent_catalogue_frame_summary(self):
+        class Graph:
+            def graph_version(self):
+                return None
+
+        page = {
+            "offset": 0, "next_offset": None, "candidate_count": 0,
+            "source_counts": {}, "terms": (), "unvisited_opportunities": 0,
+            "selection_policy": "fixture", "catalogue_frame": None,
+            "catalogue_frame_unvisited": None,
+            "catalogue_candidate_frame_terms": (),
+        }
+        with (
+            patch("src.axiom.semantic_discovery.latest_projection",
+                  return_value={"id": "projection:test"}),
+            patch("src.axiom.semantic_discovery.EconomicCatalogue", return_value=object()),
+            patch("src.axiom.semantic_discovery.NativeSemanticGraph",
+                  side_effect=lambda *_args, **_kwargs: Graph()),
+            patch("src.axiom.semantic_discovery.search_frontier", return_value=page),
+            patch("src.axiom.semantic_discovery.save_run"),
+            patch("src.axiom.semantic_discovery.append_event"),
+            patch("src.axiom.semantic_discovery.finish_run"),
+        ):
+            result = discover_survey(
+                "tomato", projection_id="projection:test", pages=1, finish=False,
+            )
+
+        self.assertEqual(result["survey_kind"], "topic_scoped")
+        self.assertEqual(result["catalogue_term_count"], 0)
+        self.assertEqual(result["seed_frame_term_count"], 0)
+        self.assertEqual(result["unvisited_catalogue_terms"], 0)
 
     def test_catalogue_frame_is_deterministic_bounded_and_preserves_native_terms(self):
         rows = (

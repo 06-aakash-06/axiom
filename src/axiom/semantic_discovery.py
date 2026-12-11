@@ -575,11 +575,11 @@ def discover_survey(query="", *, scope_geography=None, projection_id=None, pages
         "unvisited_pair_opportunities": max(0, candidate_opportunities - len(candidates)),
         "graph_version_before": graph_before, "graph_version_after": graph_after,
         "semantic_graph_mutated": graph_before != graph_after,
-        "catalogue_term_count": max((page.get("catalogue_frame", {}).get("catalogue_term_count", 0)
+        "catalogue_term_count": max(((page.get("catalogue_frame") or {}).get("catalogue_term_count", 0)
                                       for page in frontier), default=0),
-        "seed_frame_term_count": max((page.get("catalogue_frame", {}).get("frame_term_count", 0)
+        "seed_frame_term_count": max(((page.get("catalogue_frame") or {}).get("frame_term_count", 0)
                                        for page in frontier), default=0),
-        "unvisited_catalogue_terms": max((page.get("catalogue_frame", {}).get("unvisited_outside_frame", 0)
+        "unvisited_catalogue_terms": max(((page.get("catalogue_frame") or {}).get("unvisited_outside_frame", 0)
                                           for page in frontier), default=0),
         "seed_count": sum(len(page["terms"]) for page in frontier),
         "additional_graph_neighbours": len(graph_paths),
