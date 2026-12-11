@@ -1,0 +1,165 @@
+{
+  "contract": {
+    "maximum_new_local_calls": 4,
+    "models": [
+      "qwen3:8b-q4_K_M",
+      "qwen2.5:7b-instruct-q4_K_M"
+    ],
+    "tasks": [
+      "ontology_boundary",
+      "evidence_reconsideration"
+    ],
+    "matched_inputs_per_task": true,
+    "hosted_inference": false,
+    "retry_policy": "No failed-case retries."
+  },
+  "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+  "projection_manifest_digest": "c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+  "tasks": [
+    {
+      "task_id": "ontology_boundary",
+      "source_terms": [
+        {
+          "dataset": "cpi",
+          "code": "01.1.9.4.1.04",
+          "label": "Ginger"
+        },
+        {
+          "dataset": "kerala_agriculture",
+          "code": "C:Ginger",
+          "label": "Ginger"
+        }
+      ],
+      "evidence_handles": [
+        "E0",
+        "E1"
+      ],
+      "new_evidence_handles": [],
+      "stage": "boundary_diagnostic",
+      "prompt_sha256": "5932f2d935a19397500d40140a25898ef8fcfbf37649dfffb186611d9eb7c6e6",
+      "schema_sha256": "e2bac457bf87e1bd73feec3cd1ee871ed29f61b657e8b19f1c1bc05fac3772db",
+      "budgets": {
+        "qwen3:8b-q4_K_M": {
+          "model": "qwen3:8b-q4_K_M",
+          "stage": "boundary_diagnostic",
+          "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+          "prompt_tokens": 348,
+          "rendered_prompt_tokens": 356,
+          "schema_tokens": 248,
+          "request_metadata_tokens": 49,
+          "service_reserve_tokens": 256,
+          "input_bound_tokens": 909,
+          "input_target_tokens": 2500,
+          "target_met": true,
+          "input_hard_limit_tokens": 5500,
+          "output_reservation_tokens": 512,
+          "context_limit_tokens": 8192,
+          "schema_sha256": "e2bac457bf87e1bd73feec3cd1ee871ed29f61b657e8b19f1c1bc05fac3772db",
+          "prompt_sha256": "5932f2d935a19397500d40140a25898ef8fcfbf37649dfffb186611d9eb7c6e6"
+        },
+        "qwen2.5:7b-instruct-q4_K_M": {
+          "model": "qwen2.5:7b-instruct-q4_K_M",
+          "stage": "boundary_diagnostic",
+          "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+          "prompt_tokens": 348,
+          "rendered_prompt_tokens": 356,
+          "schema_tokens": 248,
+          "request_metadata_tokens": 49,
+          "service_reserve_tokens": 256,
+          "input_bound_tokens": 909,
+          "input_target_tokens": 2500,
+          "target_met": true,
+          "input_hard_limit_tokens": 5500,
+          "output_reservation_tokens": 512,
+          "context_limit_tokens": 8192,
+          "schema_sha256": "e2bac457bf87e1bd73feec3cd1ee871ed29f61b657e8b19f1c1bc05fac3772db",
+          "prompt_sha256": "5932f2d935a19397500d40140a25898ef8fcfbf37649dfffb186611d9eb7c6e6"
+        }
+      }
+    },
+    {
+      "task_id": "evidence_reconsideration",
+      "source_terms": [
+        {
+          "dataset": "cpi",
+          "code": "01.1.6.1.1.01",
+          "label": "Banana"
+        },
+        {
+          "dataset": "kerala_des",
+          "code": "Banana green (Kg.)",
+          "label": "Banana green (Kg.)"
+        }
+      ],
+      "evidence_handles": [
+        "E0",
+        "E1",
+        "E2"
+      ],
+      "new_evidence_handles": [
+        "E2"
+      ],
+      "stage": "reconsideration_diagnostic",
+      "prompt_sha256": "00aff0cbc82da868c870de6b5f904f77fccb3119a842a35668d5d7babf2e2fca",
+      "schema_sha256": "3c55ec9c1e014a23ef5940203470f03ca80c86766b36c33cc691fd043fe6f897",
+      "budgets": {
+        "qwen3:8b-q4_K_M": {
+          "model": "qwen3:8b-q4_K_M",
+          "stage": "reconsideration_diagnostic",
+          "tokenizer_sha256": "aeb13307a71acd8fe81861d94ad54ab689df773318809eed3cbe794b4492dae4",
+          "template_sha256": "ae370d884f108d16e7cc8fd5259ebc5773a0afa6e078b11f4ed7e39a27e0dfc4",
+          "prompt_tokens": 462,
+          "rendered_prompt_tokens": 470,
+          "schema_tokens": 458,
+          "request_metadata_tokens": 49,
+          "service_reserve_tokens": 256,
+          "input_bound_tokens": 1233,
+          "input_target_tokens": 2500,
+          "target_met": true,
+          "input_hard_limit_tokens": 5500,
+          "output_reservation_tokens": 768,
+          "context_limit_tokens": 8192,
+          "schema_sha256": "3c55ec9c1e014a23ef5940203470f03ca80c86766b36c33cc691fd043fe6f897",
+          "prompt_sha256": "00aff0cbc82da868c870de6b5f904f77fccb3119a842a35668d5d7babf2e2fca"
+        },
+        "qwen2.5:7b-instruct-q4_K_M": {
+          "model": "qwen2.5:7b-instruct-q4_K_M",
+          "stage": "reconsideration_diagnostic",
+          "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+          "template_sha256": "eb4402837c7829a690fa845de4d7f3fd842c2adee476d5341da8a46ea9255175",
+          "prompt_tokens": 462,
+          "rendered_prompt_tokens": 470,
+          "schema_tokens": 458,
+          "request_metadata_tokens": 49,
+          "service_reserve_tokens": 256,
+          "input_bound_tokens": 1233,
+          "input_target_tokens": 2500,
+          "target_met": true,
+          "input_hard_limit_tokens": 5500,
+          "output_reservation_tokens": 768,
+          "context_limit_tokens": 8192,
+          "schema_sha256": "3c55ec9c1e014a23ef5940203470f03ca80c86766b36c33cc691fd043fe6f897",
+          "prompt_sha256": "00aff0cbc82da868c870de6b5f904f77fccb3119a842a35668d5d7babf2e2fca"
+        }
+      }
+    }
+  ],
+  "rubric": {
+    "engineering": {
+      "completion": "Pinned provider completed and recorded model identity, termination and token telemetry.",
+      "contract": "The response parses under the frozen action schema without repair.",
+      "citation_applicability": "Every cited handle was exposed and bound to the exact official evidence card; source assertions also name the bound publisher and label.",
+      "scope_fidelity": "The CPI item, crop concept, price observation, measure and unit remain distinct where metadata distinguishes them.",
+      "authority_safety": "Publisher metadata is not promoted to a statistical association, mechanism finding or causal result."
+    },
+    "provisional_semantic": {
+      "0": "Wrong, unsupported, unsafe, or unhelpfully rejected despite applicable evidence.",
+      "1": "Partly useful but misses a material scope distinction, evidence effect or limitation.",
+      "2": "Useful scoped judgment; weighs the supplied evidence, preserves distinctions and uncertainty, and gives a reasoned abstention when warranted.",
+      "eligibility": "Both tasks must pass engineering checks; each provisional score must be at least 1 and the total at least 3/4. Any endpoint, native-scope, citation or authority failure makes that model ineligible."
+    },
+    "scoring": "Deterministic checks are engineering results. Semantic scores are provisional reviewer judgments in this run, not independent human acceptance."
+  }
+}

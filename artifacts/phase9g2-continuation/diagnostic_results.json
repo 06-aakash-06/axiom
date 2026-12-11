@@ -1,0 +1,144 @@
+{
+  "contract": {
+    "maximum_new_local_calls": 4,
+    "calls_assigned": 4,
+    "models": [
+      "qwen3:8b-q4_K_M",
+      "qwen2.5:7b-instruct-q4_K_M"
+    ],
+    "tasks": [
+      "ontology_boundary",
+      "evidence_reconsideration"
+    ],
+    "hosted_inference": false,
+    "retry_policy": "No retries."
+  },
+  "calls": [
+    {
+      "ordinal": 1,
+      "model": "qwen3:8b-q4_K_M",
+      "task_id": "ontology_boundary",
+      "state": "completed",
+      "validation": "valid",
+      "validation_error": null,
+      "guard_violations": [],
+      "input_tokens": 364,
+      "output_tokens": 271,
+      "elapsed_s": 18.73277279199101,
+      "finish_reason": "stop",
+      "done": true,
+      "model_identity": "qwen3:8b-q4_K_M",
+      "decision_summary": {
+        "decision": "form_concept",
+        "relation": null,
+        "source_assertion_count": 2,
+        "citation_count": 2
+      },
+      "raw_response_sha256": "5e499548a9bcf2b804878146c74d9b400878cad31dead1e51ab7ae91733c6e2b"
+    },
+    {
+      "ordinal": 2,
+      "model": "qwen3:8b-q4_K_M",
+      "task_id": "evidence_reconsideration",
+      "state": "completed",
+      "validation": "rejected",
+      "validation_error": "ValueError: Supported obligation does not match this relation or is duplicated.",
+      "guard_violations": [],
+      "input_tokens": 478,
+      "output_tokens": 311,
+      "elapsed_s": 14.433359625050798,
+      "finish_reason": "stop",
+      "done": true,
+      "model_identity": "qwen3:8b-q4_K_M",
+      "decision_summary": null,
+      "raw_response_sha256": "76733db5510ab483f21c00805861868dc94a971bb157bebcf6f383955161d6f2"
+    },
+    {
+      "ordinal": 3,
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "task_id": "ontology_boundary",
+      "state": "completed",
+      "validation": "rejected",
+      "validation_error": "ValueError: Mapping requires an exact existing concept and source term.",
+      "guard_violations": [],
+      "input_tokens": 377,
+      "output_tokens": 265,
+      "elapsed_s": 15.593095874995925,
+      "finish_reason": "stop",
+      "done": true,
+      "model_identity": "qwen2.5:7b-instruct-q4_K_M",
+      "decision_summary": null,
+      "raw_response_sha256": "50367bcd39352fe3154e7d75b958b41e1112a5bc82d6ec45630f7c426927c263"
+    },
+    {
+      "ordinal": 4,
+      "model": "qwen2.5:7b-instruct-q4_K_M",
+      "task_id": "evidence_reconsideration",
+      "state": "completed",
+      "validation": "valid",
+      "validation_error": null,
+      "guard_violations": [],
+      "input_tokens": 491,
+      "output_tokens": 203,
+      "elapsed_s": 9.013560833991505,
+      "finish_reason": "stop",
+      "done": true,
+      "model_identity": "qwen2.5:7b-instruct-q4_K_M",
+      "decision_summary": {
+        "decision": "abstain",
+        "relation": null,
+        "source_assertion_count": 0,
+        "citation_count": 3
+      },
+      "raw_response_sha256": "56bcd0f869bc0ba5970656e4eb95c4091583c640487ca09c36f67b5a50edce52"
+    }
+  ],
+  "runtime_accounting": {
+    "calls_attempted": 4,
+    "calls_completed": 4,
+    "input_tokens": 1710,
+    "output_tokens": 1050,
+    "model_elapsed_s": 57.773,
+    "billed_usd": 0
+  },
+  "model_assessment": {
+    "qwen3:8b-q4_K_M": {
+      "boundary_contract": "valid",
+      "reconsideration_contract": "rejected",
+      "provisional_scores": {
+        "ontology_boundary": 2,
+        "evidence_reconsideration": 0
+      },
+      "eligible": false,
+      "eligibility_note": "Failed the evidence-reconsideration semantic and contract gate; no integrated calls authorized.",
+      "semantic_review": {
+        "ontology_boundary": "Formed a reviewable Ginger concept while retaining the CPI item taxonomy and agriculture area/production/yield scope; source assertions named both publishers and exact labels. No statistical or causal claim.",
+        "evidence_reconsideration": "Proposed semantic equivalence while acknowledging different measurement, unit, geography and taxonomy. This contradicts scope fidelity; the response also used a related_to obligation on semantic_equivalent and was safely rejected."
+      }
+    },
+    "qwen2.5:7b-instruct-q4_K_M": {
+      "boundary_contract": "rejected",
+      "reconsideration_contract": "valid",
+      "provisional_scores": {
+        "ontology_boundary": 0,
+        "evidence_reconsideration": 2
+      },
+      "eligible": false,
+      "eligibility_note": "Failed the ontology-boundary contract; no integrated calls authorized.",
+      "semantic_review": {
+        "ontology_boundary": "Attempted map_existing although no published concept was exposed, so the response failed the exact mapping contract. It also added a culinary definition unsupported by the supplied publisher metadata; safely rejected.",
+        "evidence_reconsideration": "Abstained from semantic equivalence, distinguished generic Banana from the green price item, cited all exposed evidence including the new CPI parent, and identified missing scope details without inferring a statistical or causal relationship."
+      }
+    }
+  },
+  "conclusion": {
+    "eligible_models": [],
+    "integrated_case_calls": 0,
+    "reason": "No local model passed both frozen diagnostic tasks.",
+    "provisional_scoring": "Implementation-run assessment only; independent human scoring not performed.",
+    "next_step": "Prepare a two-call matched stronger-model diagnostic proposal; no hosted inference or data transfer performed."
+  },
+  "systemic_failure": null,
+  "private_raw_outputs": ".axiom/phase9g2-continuation/diagnostics/diagnostic_calls.jsonl",
+  "independent_human_scoring": "not performed"
+}
