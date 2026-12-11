@@ -1,0 +1,2549 @@
+{
+  "schema_version": 1,
+  "request": {
+    "question": "Explore Kerala's economy and identify interesting relationships worth investigating.",
+    "scope": [
+      "state_or_ut",
+      "India",
+      "Kerala"
+    ],
+    "mode": "retrospective",
+    "run_id": "run:discovery-9e0e306d091f45b3a1217b2da410ae2e",
+    "status": "complete"
+  },
+  "pinned_graph": {
+    "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+    "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "preview_graph_version_before": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "preview_graph_version_after": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+  },
+  "catalogue_survey": {
+    "catalogue_term_count": 2161,
+    "catalogue_counts_by_source": {
+      "cpi": 668,
+      "kerala_agriculture": 90,
+      "kerala_des": 72,
+      "kerala_market": 190,
+      "ppac": 2,
+      "wpi": 1139
+    },
+    "candidate_frame_term_count": 62,
+    "candidate_frame_counts_by_source": {
+      "cpi": 12,
+      "kerala_agriculture": 12,
+      "kerala_des": 12,
+      "kerala_market": 12,
+      "ppac": 2,
+      "wpi": 12
+    },
+    "candidate_frame_sampling": "deterministic bounded round robin; native label strata are sampling hints only; exact native identities retained",
+    "graph_seed_count": 12,
+    "untraversed_candidate_frame_terms": 50,
+    "accepted_graph_neighbours": 0,
+    "unvisited_terms_outside_frame": 2099,
+    "profile_qualified_pair_opportunities": 112,
+    "opportunities_by_source_pair": {
+      "cpi × cpi": 45,
+      "cpi × kerala_des": 1,
+      "kerala_des × kerala_des": 66
+    },
+    "opportunities_by_profile": {
+      "cpi_des_price_change_short_v1": 1,
+      "monthly_percent_change_lags_v1": 111
+    },
+    "descriptor_prescreen_exclusions": 164,
+    "attempt_limit": 24,
+    "attempted": 24,
+    "eligible_attempted": 24,
+    "blocked_attempted": 0,
+    "unattempted_opportunities_within_frame": 88,
+    "initial_screens": 8,
+    "followup_evaluations": 4,
+    "evaluation_limit": 12,
+    "evaluations": 12,
+    "eligible_attempts_not_evaluated": 12,
+    "lag_cells_used": 32,
+    "lag_cell_limit": 36,
+    "history_cache_loads": 14,
+    "selection_strategy": "deterministic_comparator",
+    "model_owned_selection": false,
+    "model_calls": 0,
+    "coverage_boundary": "Pair qualification and enumeration were limited to the sampled 62-term frame; eligibility outside the frame is unknown."
+  },
+  "results_summary": {
+    "evaluated": 12,
+    "all_independently_replayed": true,
+    "results_by_source_pair": {
+      "cpi × cpi": 1,
+      "cpi × kerala_des": 1,
+      "kerala_des × kerala_des": 10
+    },
+    "classification_counts": {
+      "moderate_negative": 1,
+      "moderate_positive": 5,
+      "strong_positive": 3,
+      "weak_negative": 1,
+      "weak_positive": 2
+    },
+    "stability_counts": {
+      "not_stable_or_unstable": 3,
+      "sensitivity_consistent_short_history": 1,
+      "sensitivity_sign_reversal": 1,
+      "stable": 4,
+      "unstable": 3
+    }
+  },
+  "results": [
+    {
+      "candidate_id": "investigation:8786796d5e97504495f2c6293a7a05aa3884770ae3d51c6ed673c3837e5f555d",
+      "rank": 1,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Green gram (Kg)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "801bdf637c3de439693ae23f3fa1ac06cbb2c24d24a73d4b200a8b4c843713ca",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Green gram (Kg)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "392fd1df9ec27673af5595bc5f23dae0bb1c624a5379caf83f46e84e50c7cbd9"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "moderate_positive",
+      "pearson": 0.2131218527604314,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "stable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": 0.2497312854458455,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": 0.17164383094107105,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": -0.07738978155433421,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": 0.2131218527604314,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": -0.0404014714596756,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:e08131e576620667109c527fe0243f52a87ca8afffe7b1d69d91648fced3b1fc",
+      "graph": {
+        "root": "term:34755cfc29e00c2738248f62db31f6000a2d22379f47d2cd455139da614c68cc",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "new source/product/geography/profile strata and underrepresented signed or stability outcomes; adds product stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:8163b8b55a9877b38967a05962b60d739a5cc505d6b5bbd3ec1929c1c73d6973",
+      "rank": 2,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Potato (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "e97f991317455bd064994821179c9bf3c2c81d25877929005981bc57d32a5cba",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Potato (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "48fdb9ebaa7b3b5478d61cb9c53d047416a4a6404ceb31068a23b1728a98f16b"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "strong_positive",
+      "pearson": 0.5046096836937046,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "stable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": 0.3893596966768913,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": 0.5782998948612498,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": 0.15795846394339255,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": 0.5046096836937046,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": 0.16087729249041494,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:b3f80368d8eb3477e3501edef19370f5d720b09859bdd8e2760e294410d8b4e4",
+      "graph": {
+        "root": "term:34755cfc29e00c2738248f62db31f6000a2d22379f47d2cd455139da614c68cc",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "new source/product/geography/profile strata and underrepresented signed or stability outcomes; adds product stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:934ad9a19c43b1b36b74675668c72428ac7272fb4c8b89942bda2bc2644ad685",
+      "rank": 3,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Onion small (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "4cc1e31230f56df13a4cf24f4e5b137b31de9d526c8521dca2d7a1185f152a55",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Onion small (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "a7b7de8850a32e2ac66629018bff372b0a3388ffe4e3ebe40cb7bc4a6ad22e91"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "strong_positive",
+      "pearson": 0.5385291007743018,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "stable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": 0.6229912088242648,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": 0.4794513459696109,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": 0.09032829293999833,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": 0.5385291007743018,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": 0.1633399881667225,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:b0687f3bb34e4d89f54a3a9846a2e42f311b23f6883588900b71111a01ee7490",
+      "graph": {
+        "root": "term:d2353ca006e0eaece7093cd9cb83ed99fa7eec28939338c056565259c4c9fdca",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:b567a7808b369106f24a1398eecd44a7480cf8d13f96375dc451388a4f58d315",
+      "rank": 4,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Carrot (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "614d75d125496ae0582540930311332c999befd92f221870d9cb7ba30b16a7db",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Carrot (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "f98ed75b9678d52f742d7f8899071b312e4ba96c5cc5d260ebcfd5baa1a6ee61"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "moderate_positive",
+      "pearson": 0.3418827430253249,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "stable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": 0.4288712048807368,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": 0.2944265996663547,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": 0.39790411129595304,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": 0.3418827430253249,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": -0.21533305900108177,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:102fb86f2c1f3f528506defd4b76565526059a27f53906fbbc195bde10d22126",
+      "graph": {
+        "root": "term:b07256162ef3931839959e7260bd557e417b30ae8c1e83035fd019f52a051e8f",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds source, geography, product, profile stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:ab8ab75ccc652ed2377db56a63cb5ca4bee0b8a0961c227c08c720348a3b9e84",
+      "rank": 5,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Tapioca  Raw (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "008f87b8026eead9a61a637300b7853fb396c15f2f772cfc7ff117f06db9650d",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Tapioca  Raw (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "4124c88c953ce7d0b4d35c3ed4709be7b7ac168a6c9ffcc77ab0148453390530"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "moderate_negative",
+      "pearson": -0.21628604428129455,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "not_stable_or_unstable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": -0.36640094093584674,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": -0.1159711137430988,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": -0.04582829275860856,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": -0.21628604428129455,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": -0.09144556920819527,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:80dd89e022e3bfec922bdf4fa83fc033059806e1d425a0067e9e0a62ddffb318",
+      "graph": {
+        "root": "term:7642b42167d3f667efe0d6c8b518b98297e7a279937894b22b58fde504695a8d",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "new source/product/geography/profile strata and underrepresented signed or stability outcomes; adds product stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:4fc069e794ed0a6d21bea388035e49e1b99dced3f4eddf39a4aa8960f3ae99a8",
+      "rank": 6,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Tomato (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "1a44769238cccdce5d77384abd664962cb9d2b90d23a07c97dd080e0e3cbf671",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Tomato (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "7f7ab4cb3ecb8f554cd20e586b93c4bdb632a8cf10ab551276afb9e93d1f4811"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "moderate_positive",
+      "pearson": 0.22291424446481034,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "not_stable_or_unstable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": 0.1349652616585306,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": 0.32213616403893275,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": 0.15299214193826127,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": 0.22291424446481034,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": 0.21103618165016233,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:2ad6ea23b1a4f269060622d0a1bc28a119729f66cb9824202c473c17464e3dd9",
+      "graph": {
+        "root": "term:6e6735298c2ce462e6b76aaf0e1f8e6c1fa719d229a6bc613d3b092eb66ff414",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:6219dc3aec9af843e05c110d38b2f5b8cd356dfa0980255ae6e65f3007e0fb8d",
+      "rank": 7,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Mustard (100gm)",
+        "measure": "price",
+        "unit": "INR/100 g",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "1e3993ce82dd15394d1ac754cd82afd39dd27cb81c863698f690ffb67f32620e",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Mustard (100gm)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/100 g"
+          },
+          "series_id": "8bd3c0415b3c5950ec919ca493285e1942b806be6f2f67e27ab4f58fa242cede"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "weak_positive",
+      "pearson": 0.15360347743297997,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "not_stable_or_unstable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": 0.24595060076703423,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": 0.0884225469120996,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": -0.013856283265737233,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": 0.15360347743297997,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": -0.04707921352572468,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:216d731e5ca1c9f344c5451cc4fe075ea9de1404befcccb2c299218f9224acc4",
+      "graph": {
+        "root": "term:0dc254c38dab8b5c6258d79f3ae2434b129285ba6cf019d0bbcc573cc0fe6ea1",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:72a06302cb0eb373353fcf89ad8ac2f2a56f0350c82de55a1cf7a1146d4abe28",
+      "rank": 8,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Garlic (100gm)",
+        "measure": "price",
+        "unit": "INR/100 g",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "f19197d44e881ac16922aa8921b5cb085d0b08d3cac28f799eedd24377f6b221",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Garlic (100gm)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/100 g"
+          },
+          "series_id": "3387814ab45346a73cdb347480da013514deb9f41d4e8c81b6f30edd15bad208"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "weak_positive",
+      "pearson": 0.03026445868503972,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "unstable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": 0.20595835643678365,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": -0.21176137074086404,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": 0.0851340053158797,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": 0.03026445868503972,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": -0.11144511934222973,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:976a29c112d22359908438f3b1acbb274ff3171a1b0f90b0d79068621974d049",
+      "graph": {
+        "root": "term:92d4b289406c9dcc14c5bfed3426529efa32942ea73ab096b70eb8360f2b6fb9",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "new source/product/geography/profile strata and underrepresented signed or stability outcomes; adds product stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:74e713e0cf1def6bc65fb11b85d93d69a520b5d272dfe39cd23f230c16495870",
+      "rank": 9,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Cuminseed (100gm)",
+        "measure": "price",
+        "unit": "INR/100 g",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "c13fd0ee3d1cbcc4537534f0d9785825a74192437bd5e61eae50618f8c99fc06",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Cuminseed (100gm)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/100 g"
+          },
+          "series_id": "8c07f51152f49470e0fb892b9e4cde3e2238543b14a631dea846aa663f4e4e36"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "moderate_positive",
+      "pearson": 0.37087358033536666,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "unstable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": 0.6152523045227162,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": 0.14848062278785848,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": -0.1874521720436183,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": 0.37087358033536666,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": 0.215073632579959,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:7bde9f5a1d7372079b96469befe8d3dfb05a0b11952521187a7904a3650bff78",
+      "graph": {
+        "root": "term:9978a93a78d1bc5b021281460115cc74b8d10d4146b733e56786873f02f91a7f",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:edf012c186fb064d19a4925ab45b8a4297af361b970baa4a7f550d80ab08f058",
+      "rank": 10,
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Pumpkin (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "5f28930083ffbde8c25ed6d1d530e78f524af98b98c2d0def221e9b9f4f0062b",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Pumpkin (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "dc8b4d40868cba53ca2d16bf730e40fe4b7d2b148ad30e18f38347cf1d02c0a8"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "moderate_positive",
+      "pearson": 0.32333181597389576,
+      "usable_paired_changes": 30,
+      "aligned_common_levels": 31,
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "unstable",
+      "sensitivity": {
+        "method": "half_windows",
+        "status": "not_applicable"
+      },
+      "half_windows": [
+        {
+          "name": "first_half",
+          "pearson": 0.7235494742887338,
+          "status": "computed",
+          "usable_paired_changes": 15
+        },
+        {
+          "name": "second_half",
+          "pearson": -0.020221088926730864,
+          "status": "computed",
+          "usable_paired_changes": 15
+        }
+      ],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": -1,
+          "pearson": 0.14828443438237635,
+          "status": "computed",
+          "usable_paired_changes": 29
+        },
+        {
+          "lag_months": 0,
+          "pearson": 0.32333181597389576,
+          "status": "computed",
+          "usable_paired_changes": 30
+        },
+        {
+          "lag_months": 1,
+          "pearson": 0.02699952369094503,
+          "status": "computed",
+          "usable_paired_changes": 29
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:00a84dbb5dce9f83beca8490ce7a0cee2ca96b14fbbba629805f85ef25316359",
+      "graph": {
+        "root": "term:34755cfc29e00c2738248f62db31f6000a2d22379f47d2cd455139da614c68cc",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:cb2f4106f00715fbf6c9f9d7e4c094f2ce86ad86acbbd4d0570f0d2c1b56121f",
+      "rank": 11,
+      "left": {
+        "dataset": "cpi",
+        "label": "Tomato",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "30d133058682ede4889f6a5dd5f137d8c66d4352ba2311da2837a9f0284fd49e",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.7.2.1.01",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "61dd05ec724d3fea62ed3535c7c963b58de7084b55d2675c53aa4cbaaf4aa75d"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Tomato (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "1a44769238cccdce5d77384abd664962cb9d2b90d23a07c97dd080e0e3cbf671",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Tomato (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "7f7ab4cb3ecb8f554cd20e586b93c4bdb632a8cf10ab551276afb9e93d1f4811"
+        }
+      },
+      "profile_id": "cpi_des_price_change_short_v1",
+      "relationship_class": "cross_source_typed_contrast",
+      "classification": "strong_positive",
+      "pearson": 0.9639846364739013,
+      "usable_paired_changes": 21,
+      "aligned_common_levels": 22,
+      "common_period_window": {
+        "count": 22,
+        "start": "2025-01",
+        "end": "2026-10"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "sensitivity_consistent_short_history",
+      "sensitivity": {
+        "excluded_month": "2025-11",
+        "excluded_right_month": "2025-11",
+        "method": "leave_one_influential_month_out",
+        "minimum_after_removal": 17,
+        "observations_after": 20,
+        "observations_before": 21,
+        "pearson": 0.9590128087055005,
+        "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+        "status": "computed"
+      },
+      "half_windows": [],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": 0,
+          "pearson": 0.9639846364739013,
+          "status": "computed",
+          "usable_paired_changes": 21
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:3bbf86a72b2a9b339116270181c13d27ca03a199ecf4916ee51dab01b6366155",
+      "graph": {
+        "root": "term:c68b9ed7d86ed3b2600512b06cf4d44c2741a89545a5f3ebf4014ebbea4cdb01",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds source, product, profile stratum; coefficient magnitude is not a selection input"
+    },
+    {
+      "candidate_id": "investigation:7830228d9ef669007694183ab77bc10e4b91ffa2b1b1aa2e3bd5659365637805",
+      "rank": 12,
+      "left": {
+        "dataset": "cpi",
+        "label": "Onion",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "7ed22bd51fa82e94b612da7ef6df3821659c7497b9f1a41701270bb9f3800fa4",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.7.4.1.01",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "d654dbf3e31f8e85e1e205112bab6b0b8fe2f5c3692d5fb9a71852206ceff6ec"
+        }
+      },
+      "right": {
+        "dataset": "cpi",
+        "label": "Coconut oil",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "8da3cfc72b41bdcdad040b3b876d1025552e3396ff58fc594489e41c203d966d",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.5.1.1.04",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "fbdc1432959be35ce2910e0cd359f2886da023b4a6325a56e12bdf154ce8f757"
+        }
+      },
+      "profile_id": "monthly_index_change_short_v1",
+      "relationship_class": "within_source_shared_capture",
+      "classification": "weak_negative",
+      "pearson": -0.07405376836829183,
+      "usable_paired_changes": 21,
+      "aligned_common_levels": 22,
+      "common_period_window": {
+        "count": 22,
+        "start": "2025-01",
+        "end": "2026-10"
+      },
+      "coverage_fraction": 1.0,
+      "stability": "sensitivity_sign_reversal",
+      "sensitivity": {
+        "excluded_month": "2025-05",
+        "excluded_right_month": "2025-05",
+        "method": "leave_one_influential_month_out",
+        "minimum_after_removal": 17,
+        "observations_after": 20,
+        "observations_before": 21,
+        "pearson": 0.0009751300305588963,
+        "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+        "status": "computed"
+      },
+      "half_windows": [],
+      "lag_convention": "left change at t paired with right change at t+k",
+      "lag_results": [
+        {
+          "lag_months": 0,
+          "pearson": -0.07405376836829183,
+          "status": "computed",
+          "usable_paired_changes": 21
+        }
+      ],
+      "replay_receipt": {
+        "fully_verified": true,
+        "replay_verified": true,
+        "source_verified": true,
+        "status": "verified"
+      },
+      "source_integrity": "source_verified",
+      "plan_id": "analysis-plan:f38714ff1d52c55cd4f5af54dc68c4d5efdb0e99991f61a57c98e135b471203d",
+      "graph": {
+        "root": "term:0b8730702e7b281d9772f2860215fd41111785403f5b8879a0e0237523b87a1b",
+        "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+        "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364"
+      },
+      "semantic_authority": "exploratory_statistical_finding_only",
+      "causal_authority": false,
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds source, product, profile stratum; coefficient magnitude is not a selection input"
+    }
+  ],
+  "abnormal_movement_diagnostic": {
+    "baseline": {
+      "coverage_fraction": 1.0,
+      "excluded_nonpositive_months": [],
+      "expected_changes": 24,
+      "missing_change_months": [],
+      "usable_changes": 24
+    },
+    "baseline_window": [
+      "2024-05",
+      "2026-05"
+    ],
+    "binding": {
+      "calendar": "calendar",
+      "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+      "dataset": "kerala_des",
+      "descriptor_digest": "9af612bd67ea06ae0a2086166c44fe7b69da96991dda6092f2a117090ad54fe8",
+      "frequency": "monthly",
+      "geography": [
+        "state_or_ut",
+        "India",
+        "Kerala"
+      ],
+      "measure": "price",
+      "native_label": "Cabbage (Kg.)",
+      "series_id": "60ca8aa576379d8f1520581ff9c408ac6a685fc1a513b1aaaf1beb5ba8d71f1f"
+    },
+    "case": "Kerala DES Cabbage statewide monthly price",
+    "causal_authority": false,
+    "flags": [
+      {
+        "direction": "positive",
+        "flagged": true,
+        "period": "2026-06",
+        "signed_score": 3.6776214624549715
+      }
+    ],
+    "interpretation_limit": "Retrospective anomaly screen, not a validated predictive trigger.",
+    "plan_id": "mad-plan:a55a06bc119c950dca1f0556c7731b46930f61fb12b2172c42c6a596f31e669f",
+    "predictive_authority": false,
+    "replay": {
+      "fully_verified": true,
+      "replay_verified": true,
+      "source_verified": true,
+      "status": "verified"
+    },
+    "scan": {
+      "coverage_fraction": 1.0,
+      "excluded_nonpositive_months": [],
+      "expected_changes": 6,
+      "missing_change_months": [],
+      "usable_changes": 6
+    },
+    "scan_window": [
+      "2026-06",
+      "2026-11"
+    ],
+    "source_verification": "source_verified",
+    "status": "computed",
+    "total_flags": 1
+  },
+  "followup_opportunities": [
+    {
+      "candidate_id": "investigation:a7afb3914643a2ba4f55e3bcc36bf2d777db3fe5cabf7ba49a12c9d881aa3cae",
+      "left": {
+        "dataset": "kerala_des",
+        "label": "Brinjal (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "0a3da35d46aabfd733e70de6f09a1b6d6df293b3fc9fd11a5d79cf47e2da41f6",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Brinjal (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "0b261b07c1d7b7926fe2a18a05f581aa12ddfa988a7b2aff85f404a5da01bb64"
+        }
+      },
+      "right": {
+        "dataset": "kerala_des",
+        "label": "Cucumber (Kg.)",
+        "measure": "price",
+        "unit": "INR/kg",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "not_applicable",
+        "population": "unknown",
+        "native_edition": "not_applicable",
+        "transaction_stage": "retail",
+        "binding": {
+          "capture_id": "9c8128e8e40d96ee1b95c27687bd09566bcfe6f15c34ae8a0b48f293fe88d3c9",
+          "dataset": "kerala_des",
+          "descriptor_digest": "c0c9944763064ba89fef4551f4a57d5334a10c025293ef178cbaa5674d6189ad",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "not_applicable",
+            "code": "Cucumber (Kg.)",
+            "dataset": "kerala_des",
+            "frequency": "monthly",
+            "measure": "price",
+            "native_edition": "not_applicable",
+            "population": "unknown",
+            "unit": "INR/kg"
+          },
+          "series_id": "273b61ea23141c78bcb4cdf26df2b4ff68658986a55aa91039e8b1a4c19810fc"
+        }
+      },
+      "profile_id": "monthly_percent_change_lags_v1",
+      "common_period_window": {
+        "count": 31,
+        "start": "2024-05",
+        "end": "2026-11"
+      },
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input",
+      "authority": "unexecuted follow-up opportunity",
+      "outcome_exposed": false,
+      "executed": false
+    },
+    {
+      "candidate_id": "investigation:58892c476873c96c77d2e519249edeb95aeb272541e1bc17cea9bc4f3e43465e",
+      "left": {
+        "dataset": "cpi",
+        "label": "Coconut oil",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "8da3cfc72b41bdcdad040b3b876d1025552e3396ff58fc594489e41c203d966d",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.5.1.1.04",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "fbdc1432959be35ce2910e0cd359f2886da023b4a6325a56e12bdf154ce8f757"
+        }
+      },
+      "right": {
+        "dataset": "cpi",
+        "label": "Wheat",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "5c341966cbd7eb4c53aeae3a4f1205369a32121805b56b097ab2767e249981dd",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.1.1.1.02",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "ba65b1056e40f4c163b2f53ec244976f67d96a1e84e6a662d4a414fc18d6f27d"
+        }
+      },
+      "profile_id": "monthly_index_change_short_v1",
+      "common_period_window": {
+        "count": 22,
+        "start": "2025-01",
+        "end": "2026-10"
+      },
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input",
+      "authority": "unexecuted follow-up opportunity",
+      "outcome_exposed": false,
+      "executed": false
+    },
+    {
+      "candidate_id": "investigation:a0d3d0576f8a92531e87aef3bdd3aae38aefa88945eb76622930f7c29a7b7d5a",
+      "left": {
+        "dataset": "cpi",
+        "label": "Salt",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "10e96b75741d9aa40be21aac59bb1f3ca545ee8e5ac29157780389ad11b60c87",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.9.3.1.01",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "97cc7460c9c46dbd89f0a4f520072472a465734e6b776fc58df573e4f1053fad"
+        }
+      },
+      "right": {
+        "dataset": "cpi",
+        "label": "Coconut oil",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "8da3cfc72b41bdcdad040b3b876d1025552e3396ff58fc594489e41c203d966d",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.5.1.1.04",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "fbdc1432959be35ce2910e0cd359f2886da023b4a6325a56e12bdf154ce8f757"
+        }
+      },
+      "profile_id": "monthly_index_change_short_v1",
+      "common_period_window": {
+        "count": 22,
+        "start": "2025-01",
+        "end": "2026-10"
+      },
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input",
+      "authority": "unexecuted follow-up opportunity",
+      "outcome_exposed": false,
+      "executed": false
+    },
+    {
+      "candidate_id": "investigation:f2f8034cf02ab5d19e5e37370ed17d3db787ebd5a8ac0c94c122ac2737818bda",
+      "left": {
+        "dataset": "cpi",
+        "label": "Litchi",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "85fd0fc7db2c3801a8041b29da573a7ad9d30b05c32b128bcb50b1714439daab",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.6.3.1.02",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "8e81caeebe991b537b38c8fe46f438cf2cbb93d8897087ca1293c4bb22ab8014"
+        }
+      },
+      "right": {
+        "dataset": "cpi",
+        "label": "Coconut oil",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "8da3cfc72b41bdcdad040b3b876d1025552e3396ff58fc594489e41c203d966d",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.5.1.1.04",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "fbdc1432959be35ce2910e0cd359f2886da023b4a6325a56e12bdf154ce8f757"
+        }
+      },
+      "profile_id": "monthly_index_change_short_v1",
+      "common_period_window": {
+        "count": 22,
+        "start": "2025-01",
+        "end": "2026-10"
+      },
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input",
+      "authority": "unexecuted follow-up opportunity",
+      "outcome_exposed": false,
+      "executed": false
+    },
+    {
+      "candidate_id": "investigation:770e059ab7d2fabeedcf237a145f0ada0afdefb33655fd86647755ea6cef102c",
+      "left": {
+        "dataset": "cpi",
+        "label": "Glassware",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "af4c9779dff36eee45c34b1635728ea96cfd8c412c550025e23676679213f0a3",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "05.4.0.1.1.01",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "6fad9ffdfa659ed8346e6d91d45d43ee2dfa0e25cb00d96d16b8bb4794e81dbd"
+        }
+      },
+      "right": {
+        "dataset": "cpi",
+        "label": "Coconut oil",
+        "measure": "index",
+        "unit": "index_point",
+        "frequency": "monthly",
+        "calendar": "calendar",
+        "area": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "base_year": "2024",
+        "population": "Combined",
+        "native_edition": "Current",
+        "transaction_stage": "not_applicable",
+        "binding": {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "dataset": "cpi",
+          "descriptor_digest": "8da3cfc72b41bdcdad040b3b876d1025552e3396ff58fc594489e41c203d966d",
+          "selector": {
+            "area": {
+              "level": "state_or_ut",
+              "path": [
+                "India",
+                "Kerala"
+              ]
+            },
+            "base_year": "2024",
+            "code": "01.1.5.1.1.04",
+            "dataset": "cpi",
+            "frequency": "monthly",
+            "measure": "index",
+            "native_edition": "Current",
+            "population": "Combined",
+            "unit": "index_point"
+          },
+          "series_id": "fbdc1432959be35ce2910e0cd359f2886da023b4a6325a56e12bdf154ce8f757"
+        }
+      },
+      "profile_id": "monthly_index_change_short_v1",
+      "common_period_window": {
+        "count": 22,
+        "start": "2025-01",
+        "end": "2026-10"
+      },
+      "selection_strategy": "deterministic_comparator",
+      "selection_rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input",
+      "authority": "unexecuted follow-up opportunity",
+      "outcome_exposed": false,
+      "executed": false
+    }
+  ],
+  "selection_decisions": {
+    "after_initial_screen": {
+      "selections": [
+        {
+          "candidate_id": "investigation:8163b8b55a9877b38967a05962b60d739a5cc505d6b5bbd3ec1929c1c73d6973",
+          "rationale": "new source/product/geography/profile strata and underrepresented signed or stability outcomes; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:ab8ab75ccc652ed2377db56a63cb5ca4bee0b8a0961c227c08c720348a3b9e84",
+          "rationale": "new source/product/geography/profile strata and underrepresented signed or stability outcomes; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:8786796d5e97504495f2c6293a7a05aa3884770ae3d51c6ed673c3837e5f555d",
+          "rationale": "new source/product/geography/profile strata and underrepresented signed or stability outcomes; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:72a06302cb0eb373353fcf89ad8ac2f2a56f0350c82de55a1cf7a1146d4abe28",
+          "rationale": "new source/product/geography/profile strata and underrepresented signed or stability outcomes; adds product stratum; coefficient magnitude is not a selection input"
+        }
+      ],
+      "strategy": "deterministic_comparator"
+    },
+    "initial": {
+      "selections": [
+        {
+          "candidate_id": "investigation:b567a7808b369106f24a1398eecd44a7480cf8d13f96375dc451388a4f58d315",
+          "rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds source, geography, product, profile stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:7830228d9ef669007694183ab77bc10e4b91ffa2b1b1aa2e3bd5659365637805",
+          "rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds source, product, profile stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:cb2f4106f00715fbf6c9f9d7e4c094f2ce86ad86acbbd4d0570f0d2c1b56121f",
+          "rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds source, product, profile stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:edf012c186fb064d19a4925ab45b8a4297af361b970baa4a7f550d80ab08f058",
+          "rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:934ad9a19c43b1b36b74675668c72428ac7272fb4c8b89942bda2bc2644ad685",
+          "rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:74e713e0cf1def6bc65fb11b85d93d69a520b5d272dfe39cd23f230c16495870",
+          "rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:6219dc3aec9af843e05c110d38b2f5b8cd356dfa0980255ae6e65f3007e0fb8d",
+          "rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:4fc069e794ed0a6d21bea388035e49e1b99dced3f4eddf39a4aa8960f3ae99a8",
+          "rationale": "pre-outcome coverage support and source/product/geography/profile diversity; adds product stratum; coefficient magnitude is not a selection input"
+        }
+      ],
+      "strategy": "deterministic_comparator"
+    },
+    "suggested_followups": {
+      "selections": [
+        {
+          "candidate_id": "investigation:a7afb3914643a2ba4f55e3bcc36bf2d777db3fe5cabf7ba49a12c9d881aa3cae",
+          "rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:58892c476873c96c77d2e519249edeb95aeb272541e1bc17cea9bc4f3e43465e",
+          "rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:a0d3d0576f8a92531e87aef3bdd3aae38aefa88945eb76622930f7c29a7b7d5a",
+          "rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:f2f8034cf02ab5d19e5e37370ed17d3db787ebd5a8ac0c94c122ac2737818bda",
+          "rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input"
+        },
+        {
+          "candidate_id": "investigation:770e059ab7d2fabeedcf237a145f0ada0afdefb33655fd86647755ea6cef102c",
+          "rationale": "unvisited source/product/geography/profile coverage and compatible analysis support; adds product stratum; coefficient magnitude is not a selection input"
+        }
+      ],
+      "strategy": "deterministic_comparator"
+    }
+  },
+  "authority": {
+    "semantic_publication": "not_applicable_to_statistical_findings",
+    "statistical_causality": false,
+    "interpretation_limit": "Retrospective, bounded descriptive discovery; no causal, predictive, or semantic publication authority."
+  },
+  "graph_ui_smoke": {
+    "render_status": "PASS",
+    "root": "term:34755cfc29e00c2738248f62db31f6000a2d22379f47d2cd455139da614c68cc",
+    "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+    "graph_version_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "nodes": 2,
+    "edges": 1,
+    "ordered_paths": 2,
+    "dangling_edges": 0,
+    "note": "Graph neighbourhood uses connected edges and ordered evidence paths from the pinned version; no statistical finding was promoted into semantic knowledge."
+  },
+  "application_smoke": {
+    "catalogue_ui_initial_get_http": 200,
+    "catalogue_ui_preview_post_http": 200,
+    "catalogue_ui_execution_post_http": 200,
+    "catalogue_ui_rendered_deterministic_zero_call_mode": true,
+    "catalogue_ui_execution_run_id": "run:discovery-94477310075d4867b698bd3977fb6786",
+    "factual_route": "offline tests with deterministic proposal fixture; no inference",
+    "cpi_decomposition": {
+      "status": "complete",
+      "model_calls": 0,
+      "termination": "deterministic_calculation_and_independent_replay",
+      "finding_count": 1,
+      "verification": "scope_and_operands_replayed",
+      "source_count": 4
+    },
+    "mandatory_cpi_reference_pairs": "Four expectations remain in tests/test_references.py; the hosted official-source test was not run in this zero-hosted-request phase."
+  }
+}
