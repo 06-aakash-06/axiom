@@ -28,6 +28,22 @@ _METADATA_AUTHORITIES = {
     "official_catalogue_metadata", "captured_official_source",
     "captured_source_term_metadata", "economic_catalogue_series",
 }
+_READER_REASON_CODES = (
+    "identity_only", "related_context", "scope_not_aligned",
+    "direct_join_blocked", "more_evidence_needed",
+    "no_published_path", "no_applicable_evidence", "question_out_of_scope",
+)
+_NEXT_ACTIONS_BY_USE = {
+    "metadata_identity_only": {"inspect_native_series", "compare_scope_metadata"},
+    "context_only": {
+        "retain_as_context", "inspect_native_series", "compare_scope_metadata",
+        "request_more_evidence",
+    },
+    "scope_review": {
+        "inspect_native_series", "compare_scope_metadata", "request_more_evidence",
+    },
+    "block_direct_join": {"exclude_direct_join", "compare_scope_metadata"},
+}
 
 
 def build_reader_packet(question, *, root, projection_id, graph_version_id,
@@ -271,17 +287,29 @@ def reader_response_schema(packet):
             "type": "object",
             "properties": {
                 "status": {"type": "string", "enum": ["answered"]},
-                "answer": {"type": "string", "minLength": 1, "maxLength": 600},
-                "path_handles": {"type": "array", "items": {"type": "string", "enum": list(path_handles)},
-                                 "minItems": 1, "maxItems": 3},
-                "evidence_handles": {"type": "array", "items": {
-                    "type": "string", "enum": list(evidence_handles),
-                }, "minItems": 1, "maxItems": 6},
-                "limitations": {"type": "array", "items": {
-                    "type": "string", "maxLength": 180,
-                }, "maxItems": 4},
+                "path_decisions": {"type": "array", "items": {
+                    "type": "object",
+                    "properties": {
+                        "path_handle": {"type": "string", "enum": list(path_handles)},
+                        "evidence_handles": {"type": "array", "items": {
+                            "type": "string", "enum": list(evidence_handles),
+                        }, "minItems": 1, "maxItems": 6},
+                        "permitted_use": {"type": "string", "enum": [
+                            "metadata_identity_only", "context_only", "scope_review",
+                            "block_direct_join",
+                        ]},
+                        "next_action": {"type": "string", "enum": sorted({
+                            action for actions in _NEXT_ACTIONS_BY_USE.values()
+                            for action in actions
+                        })},
+                        "reason_code": {"type": "string", "enum": list(_READER_REASON_CODES[:5])},
+                    },
+                    "required": ["path_handle", "evidence_handles", "permitted_use",
+                                 "next_action", "reason_code"],
+                    "additionalProperties": False,
+                }, "minItems": 1, "maxItems": 3},
             },
-            "required": ["status", "answer", "path_handles", "evidence_handles", "limitations"],
+            "required": ["status", "path_decisions"],
             "additionalProperties": False,
         }
     else:
@@ -290,19 +318,19 @@ def reader_response_schema(packet):
         "type": "object",
         "properties": {
             "status": {"type": "string", "enum": ["abstain"]},
-            "reason": {"type": "string", "minLength": 1, "maxLength": 360},
-            "missing_evidence": {"type": "array", "items": {
-                "type": "string", "maxLength": 180,
-            }, "maxItems": 4},
+            "reason_code": {"type": "string", "enum": list(_READER_REASON_CODES[5:])},
+            "missing_evidence_handles": {"type": "array", "items": {
+                "type": "string", "enum": list(evidence_handles),
+            }, "maxItems": 6},
         },
-        "required": ["status", "reason", "missing_evidence"],
+        "required": ["status", "reason_code", "missing_evidence_handles"],
         "additionalProperties": False,
     }
     return {"oneOf": ([answer, abstain] if answer else [abstain])}
 
 
 def validate_reader_response(response, packet, server_bindings):
-    """Validate model citations against the exact published, ordered server paths."""
+    """Validate typed path use and complete citations, then render facts from server records."""
     if isinstance(response, str):
         response = json.loads(response, object_pairs_hook=_unique_pairs)
     if not isinstance(response, dict):
@@ -316,62 +344,120 @@ def validate_reader_response(response, packet, server_bindings):
     if len(matching) != 1:
         raise ValueError("Reader response does not match the bounded answer/abstention contract.")
     if response["status"] == "abstain":
-        if (not isinstance(response["reason"], str) or not response["reason"].strip()
-                or not isinstance(response["missing_evidence"], list)
-                or len(response["missing_evidence"]) > 4
-                or any(not isinstance(item, str) or len(item) > 180
-                       for item in response["missing_evidence"])):
-            raise ValueError("Reader abstention requires an explanation.")
-        return {"status": "abstain", "reason": response["reason"],
-                "missing_evidence": response["missing_evidence"], "citations": ()}
+        missing = response["missing_evidence_handles"]
+        if (response["reason_code"] not in _READER_REASON_CODES[5:]
+                or not isinstance(missing, list) or len(missing) > 6
+                or any(not isinstance(item, str) for item in missing)
+                or len(set(missing)) != len(missing)
+                or not set(missing) <= set(server_bindings["evidence"])):
+            raise ValueError("Reader abstention must use a reason code and available evidence handles.")
+        return {
+            "status": "abstain", "reason_code": response["reason_code"],
+            "missing_evidence": tuple({"handle": handle, **server_bindings["evidence"][handle]}
+                                      for handle in missing),
+            "citations": (), "graph_version_id": server_bindings["graph_version_id"],
+            "projection_id": server_bindings["projection_id"],
+        }
 
-    if (not isinstance(response["answer"], str) or not response["answer"].strip()
-            or len(response["answer"]) > 600
-            or not isinstance(response["limitations"], list) or len(response["limitations"]) > 4
-            or any(not isinstance(item, str) or len(item) > 180
-                   for item in response["limitations"])):
-        raise ValueError("A reader answer cannot be empty.")
+    decisions = response["path_decisions"]
+    if not isinstance(decisions, list) or not 1 <= len(decisions) <= 3:
+        raise ValueError("A reader answer must select one to three typed path decisions.")
     path_map = server_bindings["paths"]
     evidence_map = server_bindings["evidence"]
-    cited_paths = tuple(dict.fromkeys(response["path_handles"]))
-    cited_evidence = tuple(dict.fromkeys(response["evidence_handles"]))
-    if not cited_paths or not set(cited_paths) <= set(path_map):
-        raise ValueError("Reader cited a path outside the retrieved graph packet.")
-    if not cited_evidence or not set(cited_evidence) <= set(evidence_map):
-        raise ValueError("Reader cited source evidence outside the retrieved graph packet.")
-    path_evidence = set()
-    for handle in cited_paths:
+    packet_paths = {item["handle"]: item for item in packet["ordered_paths"]}
+    packet_edges = {item["handle"]: item for item in packet["relationships"]}
+    packet_nodes = {item["handle"]: item for item in packet["nodes"]}
+    cited_paths = []
+    rendered_decisions = []
+    cited_evidence = []
+    for decision in decisions:
+        required_keys = {
+            "path_handle", "evidence_handles", "permitted_use", "next_action", "reason_code",
+        }
+        if not isinstance(decision, dict) or set(decision) != required_keys:
+            raise ValueError("Reader path decision has an invalid typed shape.")
+        handle = decision["path_handle"]
+        if not isinstance(handle, str) or handle not in path_map or handle in cited_paths:
+            raise ValueError("Reader cited a missing or duplicate graph path.")
         path_record = path_map[handle]
         if not _server_path_is_contiguous(path_record, server_bindings["edges"]):
             raise ValueError("Reader path no longer matches the server-owned graph path.")
-        path_evidence.update(
-            item for item, card in evidence_map.items()
+        path_card = packet_paths.get(handle)
+        if not path_card:
+            raise ValueError("Reader selected a path outside the serialized packet.")
+        selected_evidence = decision["evidence_handles"]
+        if (not isinstance(selected_evidence, list)
+                or any(not isinstance(item, str) for item in selected_evidence)
+                or len(set(selected_evidence)) != len(selected_evidence)
+                or not set(selected_evidence) <= set(evidence_map)):
+            raise ValueError("Reader cited source evidence outside the retrieved graph packet.")
+        required_evidence = {
+            evidence_handle for evidence_handle, card in evidence_map.items()
             if card["evidence_id"] in path_record["evidence_ids"]
-        )
-    if not set(cited_evidence) <= path_evidence:
-        raise ValueError("Reader evidence citations are not applicable to its cited paths.")
-    answer_text = response["answer"].casefold()
-    disclaims_causality = any(phrase in answer_text for phrase in (
-        "does not establish causation", "cannot infer causation", "not causal",
-        "does not show causality", "causality is not established",
-    ))
-    if any(word in answer_text for word in (
-        "caus", "correlat", "statistically significant", "inflation contribution",
-    )) and not disclaims_causality:
-        raise ValueError("Semantic graph evidence cannot support a statistical or causal conclusion.")
-    citations = tuple({
-        "path_handle": handle,
-        **path_map[handle],
-    } for handle in cited_paths)
-    evidence_citations = tuple({
-        "handle": handle, **evidence_map[handle],
-    } for handle in cited_evidence)
+        }
+        if set(selected_evidence) != required_evidence:
+            raise ValueError("Reader path citation is incomplete or includes inapplicable evidence.")
+        permitted_use = decision["permitted_use"]
+        next_action = decision["next_action"]
+        reason_code = decision["reason_code"]
+        if (not isinstance(permitted_use, str) or not isinstance(next_action, str)
+                or not isinstance(reason_code, str)
+                or permitted_use not in _NEXT_ACTIONS_BY_USE
+                or next_action not in _NEXT_ACTIONS_BY_USE[permitted_use]
+                or reason_code not in _READER_REASON_CODES[:5]):
+            raise ValueError("Reader selected an unsupported use, action or reason code.")
+        relations = [server_bindings["edges"][edge_id]["relation"]
+                     for edge_id in path_record["edge_ids"]]
+        if permitted_use == "metadata_identity_only" and any(
+                relation != "denotes" for relation in relations):
+            raise ValueError("Publisher identity use requires a path made only of denotes relations.")
+        if permitted_use == "block_direct_join" and "distinct_from" not in relations:
+            raise ValueError("Direct-join exclusion requires a published distinct_from relationship.")
+        if ((permitted_use == "metadata_identity_only" and reason_code != "identity_only")
+                or (permitted_use == "context_only" and reason_code != "related_context")
+                or (permitted_use == "block_direct_join" and reason_code != "direct_join_blocked")
+                or (permitted_use == "scope_review" and reason_code not in {
+                    "scope_not_aligned", "more_evidence_needed",
+                })):
+            raise ValueError("Reader reason code does not match its permitted use.")
+
+        edge_handles = path_card["edge_handles"]
+        relation_facts = []
+        for edge_handle in edge_handles:
+            edge = packet_edges[edge_handle]
+            relation_facts.append({
+                "subject": packet_nodes[edge["from"]]["label"],
+                "relation": edge["relation"],
+                "object": packet_nodes[edge["to"]]["label"],
+                "scope": edge["scope"],
+                "authority": edge["authority"],
+                "status": edge["status"],
+            })
+        cited_paths.append(handle)
+        cited_evidence.extend(selected_evidence)
+        rendered_decisions.append({
+            "path_handle": handle,
+            "facts": tuple(relation_facts),
+            "permitted_use": permitted_use,
+            "next_action": next_action,
+            "reason_code": reason_code,
+            "evidence_handles": tuple(selected_evidence),
+        })
+
+    citations = tuple({"path_handle": handle, **path_map[handle]} for handle in cited_paths)
+    evidence_citations = tuple({"handle": handle, **evidence_map[handle]}
+                               for handle in dict.fromkeys(cited_evidence))
     return {
         "status": "answered",
-        "answer": response["answer"].strip(),
+        "decisions": tuple(rendered_decisions),
         "citations": citations,
         "evidence": evidence_citations,
-        "limitations": tuple(response["limitations"]),
+        "authority_limits": {
+            "semantic_metadata_only": True,
+            "statistical_association_authorized": False,
+            "causal_authority": False,
+            "series_merge_authorized": False,
+        },
         "graph_version_id": server_bindings["graph_version_id"],
         "projection_id": server_bindings["projection_id"],
         "claim_ids": server_bindings["claim_ids"],
@@ -390,12 +476,15 @@ def read_with_graph(question, *, root, projection_id, graph_version_id, provider
     packet = result["packet"]
     prompt = (
         "Axiom Graph Reader. Answer the question only from the current published graph paths and "
-        "applicable source evidence below. The graph paths are ordered from the root; use their "
-        "handles as citations. Cite only evidence attached to a path you cite. If metadata supports "
-        "only a scoped semantic relationship, do not claim a measured association or cause. Do not "
-        "repeat a proposal as fact if its authority or status is not published. If the supplied "
-        "paths and evidence do not answer the question, abstain and state what is missing. "
-        "The graph version is represented by G0; the server resolves the exact version. Packet: "
+        "applicable source evidence below. Return no freeform answer prose. For each selected "
+        "path, cite every evidence handle listed on that complete path and choose a typed "
+        "permitted_use, next_action and reason_code. metadata_identity_only requires a path of "
+        "denotes relations. block_direct_join requires a published distinct_from relation. "
+        "context_only conveys no statistical association or cause. scope_review can request "
+        "native series inspection or scope metadata comparison but cannot merge series. Choose "
+        "only a published path and evidence attached to it. If support is insufficient, abstain "
+        "using a reason code. The graph version is represented by G0; the server resolves the "
+        "exact version and renders factual statements from its records. Packet: "
         + json.dumps(packet, ensure_ascii=False, separators=(",", ":"))
     )
     stage_provider = provider.for_stage("reader") if hasattr(provider, "for_stage") else provider

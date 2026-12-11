@@ -8,6 +8,7 @@ from dataclasses import asdict
 from hashlib import sha256
 import json
 import os
+from pathlib import Path
 from http.cookies import SimpleCookie
 from secrets import token_urlsafe
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
@@ -29,7 +30,10 @@ from src.axiom.semantic_store import (
 )
 from src.discovery.model import Ollama, local_discovery_provider
 
-VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/graph":"Economic graph","/registry":"Knowledge registry","/impact":"Impact analysis"}
+ROOT = Path(__file__).resolve().parents[2]
+PHASE10_STORE = ROOT / ".axiom" / "phase10" / "semantic.sqlite"
+PHASE10_RUNS = ROOT / ".axiom" / "phase10" / "runs"
+VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/graph":"Economic graph","/knowledge-review":"Knowledge review","/registry":"Knowledge registry","/impact":"Impact analysis"}
 
 
 
@@ -50,6 +54,63 @@ def _same_decomposition_identity(index_series, target_series):
         and target_series.measure == "yoy"
         and target_series.unit == "percent_yoy"
     )
+
+
+def knowledge_review_view():
+    """Read-only local summary of Phase 10 claims awaiting a real human decision."""
+    if not PHASE10_RUNS.is_dir() or not PHASE10_STORE.is_file():
+        return "", {"status": "not_prepared", "message": "No isolated Phase 10 review workspace is available."}
+    version = read_graph_version(path=PHASE10_STORE)
+    items = []
+    for result_path in sorted(PHASE10_RUNS.glob("*.json")):
+        try:
+            result = json.loads(result_path.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            items.append({"case_id": result_path.stem, "status": "unreadable_local_result"})
+            continue
+        compiler = result.get("compiler") or {}
+        claim = compiler.get("claim") or {}
+        claim_id = claim.get("claim_id")
+        review_commands = {}
+        if claim_id and version:
+            for decision, reason in (
+                ("publish", "Independently reviewed and approved the supported claim."),
+                ("reject", "Independently reviewed and rejected the claim."),
+                ("leave_unresolved", "Review is incomplete; preserve as unresolved."),
+            ):
+                review_commands[decision] = (
+                    ".venv313/bin/python -m src.axiom.semantic_cli "
+                    "--store .axiom/phase10/semantic.sqlite review " + claim_id
+                    + " --decision " + decision + " --reason '" + reason
+                    + "' --expected-graph-version " + version["id"]
+                )
+        items.append({
+            "case_id": result.get("case_id", result_path.stem),
+            "run_id": result.get("run_id"),
+            "status": result.get("status"),
+            "model_calls": result.get("model_calls"),
+            "tool_calls": result.get("tool_calls"),
+            "lexical_comparator_candidate_id": result.get("comparator_candidate_id"),
+            "selection": (result.get("decision") or {}).get("selection"),
+            "evidence_request": (result.get("decision") or {}).get("evidence_request"),
+            "verdict": (result.get("decision") or {}).get("verdict"),
+            "compiler_disposition": compiler.get("disposition"),
+            "claim": claim,
+            "evidence_integrity": compiler.get("evidence_integrity"),
+            "semantic_sufficiency": compiler.get("semantic_sufficiency"),
+            "current_isolated_graph_version": version.get("id") if version else None,
+            "human_review_required": bool(claim_id),
+            "published_automatically": False,
+            "review_commands": review_commands,
+        })
+    return "", {
+        "status": "ready" if items else "no_runs",
+        "isolated_store": ".axiom/phase10/semantic.sqlite",
+        "graph_version": version.get("id") if version else None,
+        "human_review_required": any(item["human_review_required"] for item in items),
+        "published_automatically": False,
+        "runs": items,
+    }
 
 
 def investigation_view(parameters, session):
@@ -310,6 +371,8 @@ class _MeteredFactualProvider:
 
 
 def view(path,parameters,registry,session=None):
+    if path=="/knowledge-review":
+        return knowledge_review_view()
     if path=="/discovery":
         return discovery_view(parameters, session)
     if path=="/discovery/graph":
@@ -412,6 +475,45 @@ def page(path,params,registry,session=None):
     form,result=view(path,params,registry,session)
     nav=" ".join(f'<a href="{url}">{title}</a>' for url,title in VIEWS.items())
     content=escape(json.dumps(result,ensure_ascii=False,indent=2,default=encode))
+    if path=="/knowledge-review":
+        sections=[]
+        sections.append('<p><strong>READ ONLY · ISOLATED PHASE 10 STORE</strong> · '
+                        'This page never approves or publishes a relationship. An operator must score the evidence and make a real CLI decision.</p>')
+        sections.append(f'<p>Current isolated graph version: {escape(str(result.get("graph_version") or "unavailable"))}</p>')
+        for item in result.get("runs", ()):
+            selection=item.get("selection") or {}
+            request=item.get("evidence_request") or {}
+            verdict=item.get("verdict") or {}
+            claim=item.get("claim") or {}
+            sections.append(f'<section><h2>{escape(str(item.get("case_id")))} · {escape(str(item.get("status")))}</h2>')
+            sections.append(f'<p>{item.get("model_calls",0)} model calls · {item.get("tool_calls",0)} evidence-tool calls · '
+                            f'compiler {escape(str(item.get("compiler_disposition") or "not reached"))}</p>')
+            sections.append('<h3>Explorer decisions</h3><ul>')
+            for label,value in (("Candidate choice",selection),("Evidence request",request),("Final verdict",verdict)):
+                if value:
+                    sections.append(f'<li><strong>{label}</strong><pre>{escape(json.dumps(value,ensure_ascii=False,indent=2))}</pre></li>')
+            sections.append('</ul>')
+            if claim:
+                sections.append('<h3>Compiled candidate · not published</h3>')
+                sections.append(f'<p>Claim ID: <code>{escape(str(claim.get("claim_id")))}</code> · '
+                                f'Current status: {escape(str(claim.get("status","draft")))}</p>')
+                sections.append(f'<p>Evidence integrity: {escape(str(item.get("evidence_integrity") or "unavailable"))}</p>')
+                sections.append(f'<p>Semantic sufficiency: {escape(str(item.get("semantic_sufficiency") or "awaiting independent review"))}</p>')
+                sections.append('<details><summary>Exact claim, obligations and evidence handles</summary><pre>'
+                                + escape(json.dumps(claim,ensure_ascii=False,indent=2))+'</pre></details>')
+                sections.append('<h3>Human decision commands</h3><p>Run only after independent scoring and source-evidence review.</p>')
+                for decision,command in (item.get("review_commands") or {}).items():
+                    sections.append(f'<p><strong>{escape(decision)}</strong><pre>{escape(command)}</pre></p>')
+            else:
+                sections.append('<p>No reviewable claim was compiled for this run.</p>')
+            sections.append('</section>')
+        if not result.get("runs"):
+            sections.append('<p>No Phase 10 run is recorded in the private local workspace.</p>')
+        sections.append('<details><summary>Machine-readable review state</summary><pre>'+content+'</pre></details>')
+        return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+                f'<title>Axiom · {VIEWS[path]}</title><style>body{{font:16px system-ui;max-width:70rem;margin:auto;padding:2rem;color:#182238;background:#fbfcff}}'
+                'nav{display:flex;gap:1rem;flex-wrap:wrap}a{color:#16488b}section{border-top:1px solid #ccd5e1;margin-top:2rem;padding-top:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0f9;padding:1rem}code{overflow-wrap:anywhere}</style>'
+                f'<nav aria-label="Views">{nav}</nav><main><h1>{VIEWS[path]}</h1>{form}{"".join(sections)}</main></html>')
     if path=="/graph":
         edges=result.get("edges",())
         paths=result.get("paths",())
@@ -578,6 +680,11 @@ def page(path,params,registry,session=None):
                     f'{cov.get("unvisited_eligible_pairs",0)} eligible pairs unvisited · '
                     f'{cov.get("full_pair_evaluations",0)}/{cov.get("full_pair_limit",12)} evaluations · '
                     f'{cov.get("lag_cells_used",0)}/{cov.get("lag_cell_limit",36)} lag cells</p>'
+                    f'<p>Native endpoint balance: '
+                    f'{cov.get("enumeration_endpoint_exposure",{}).get("unique_native_endpoints",0)} unique endpoints across attempts, '
+                    f'max {cov.get("enumeration_endpoint_exposure",{}).get("maximum_attempt_exposure",0)} attempts per endpoint; '
+                    f'{cov.get("selection_endpoint_exposure",{}).get("unique_native_endpoints",0)} unique endpoints across selected pairs, '
+                    f'max {cov.get("selection_endpoint_exposure",{}).get("maximum_pair_exposure",0)} selected pairs per endpoint.</p>'
                     '<p>Scope is fixed; findings are retrospective descriptive associations. Coefficients imply neither causation, semantic mapping, nor a validated trigger.</p>'
                 )
             panel.append('<table><thead><tr><th>Relationship and exact bindings</th><th>Profile, signed association and stability</th><th>Lag alignment and support</th><th>Replay and graph</th></tr></thead><tbody>')
@@ -612,6 +719,12 @@ def page(path,params,registry,session=None):
                           f'capture {native.get("left",{}).get("capture_id","")} · '
                           f'right {native.get("right",{}).get("series_id","")} · '
                           f'capture {native.get("right",{}).get("capture_id","")}')
+                endpoint_trace = row.get("selection_endpoint_exposure", {}).get("endpoints", ())
+                endpoint_text = "; ".join(
+                    f'{entry.get("dataset", "")}: {str(entry.get("series_id", ""))[:12]} '
+                    f'{entry.get("exposure_before", 0)}→{entry.get("exposure_after", 0)}'
+                    for entry in endpoint_trace
+                )
                 graph_link=""
                 if row.get("graph_root") and row.get("graph_version_id"):
                     graph_url=(f'/graph?root={quote(row["graph_root"],safe="")}'
@@ -622,7 +735,8 @@ def page(path,params,registry,session=None):
                              f'captured artifact {receipt.get("source_verified",False)} · '
                              f'source verified {receipt.get("source_verified",False)} · '
                              f'fully verified {receipt.get("fully_verified",False)}')
-                panel.append(f'<tr><td>{escape(label)}<br><small>{escape(identity)}</small></td>'
+                panel.append(f'<tr><td>{escape(label)}<br><small>{escape(identity)}</small><br>'
+                             f'<small>Selection endpoint exposure: {escape(endpoint_text or "not recorded")}</small></td>'
                              f'<td>{escape(row.get("profile_id",""))} · '
                              f'{escape(row.get("relationship_class",""))}<br>{escape(association)}</td>'
                              f'<td>{escape(lag_summary)}</td><td>{escape(replay_text)}<br>{graph_link}</td></tr>')
@@ -647,8 +761,15 @@ def page(path,params,registry,session=None):
                     pair=(f'{left.get("dataset","")}: {left.get("label","")} ↔ '
                           f'{right.get("dataset","")}: {right.get("label","")}')
                     history=f'{item.get("common_period_count",0)} common levels · {item.get("common_start")}–{item.get("common_end")}'
+                    endpoint_trace = item.get("selection_endpoint_exposure", {}).get("endpoints", ())
+                    endpoint_text = "; ".join(
+                        f'{entry.get("dataset", "")}: {str(entry.get("series_id", ""))[:12]} '
+                        f'{entry.get("exposure_before", 0)}→{entry.get("exposure_after", 0)}'
+                        for entry in endpoint_trace
+                    )
                     panel.append(f'<tr><td>{escape(pair)}</td><td>{escape(item.get("profile_id", ""))} · {escape(history)}</td>'
-                                 f'<td>{escape(item.get("selection_rationale", ""))}</td></tr>')
+                                 f'<td>{escape(item.get("selection_rationale", ""))}<br>'
+                                 f'<small>Endpoint exposure: {escape(endpoint_text or "not recorded")}</small></td></tr>')
                 panel.append('</tbody></table></section>')
             links=run.get("application_links",{})
             panel.append(f'<p><a href="/?q={quote(run.get("question", ""))}&amp;from_discovery={quote(run["run_id"])}">Run factual CPI retrieval</a> · '

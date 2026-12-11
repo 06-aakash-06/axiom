@@ -5,9 +5,10 @@ import hashlib
 import json
 import os
 import re
-from time import perf_counter
-from urllib.error import HTTPError
-from urllib.request import Request, urlopen
+import shutil
+import subprocess
+from threading import Lock
+from time import perf_counter, sleep
 
 from src.discovery.model import ModelCall
 
@@ -15,13 +16,16 @@ from src.discovery.model import ModelCall
 MODEL_ID = "openai/gpt-oss-120b"
 API_URL = "https://api.groq.com/openai/v1/chat/completions"
 CONTEXT_LIMIT_TOKENS = 131_072
-INPUT_UPPER_BOUND_TOKENS = 5_500
+# Leaves 2,048 tokens for the largest Phase 10 completion reservation under 8K free TPM.
+INPUT_UPPER_BOUND_TOKENS = 5_952
 FREE_TOKENS_PER_MINUTE = 8_000
 FRAMING_RESERVE_TOKENS = 256
 MIN_INFERENCE_INTERVAL_SECONDS = 60
 TEMPERATURE = 0
 SEED = 719
 REASONING_EFFORT = "medium"
+_INFERENCE_REQUEST_LOCK = Lock()
+_LAST_INFERENCE_FINISHED = None
 
 STAGE_COMPLETION_TOKENS = {
     "explorer": 768,
@@ -30,6 +34,9 @@ STAGE_COMPLETION_TOKENS = {
     "boundary_diagnostic": 512,
     "reconsideration_diagnostic": 768,
     "reader": 768,
+    "compiler_selection": 1_536,
+    "compiler_evidence": 1_536,
+    "compiler_verdict": 2_048,
 }
 
 _DROPPED_PROVIDER_CONSTRAINTS = frozenset({
@@ -48,13 +55,193 @@ class GroqProviderError(RuntimeError):
 
 
 class GroqHTTPError(GroqProviderError):
-    def __init__(self, status_code):
+    def __init__(self, status_code, diagnostics=None):
         self.status_code = status_code
+        self.diagnostics = diagnostics or {}
+        self.elapsed_s = self.diagnostics.get("elapsed_s")
         if status_code == 429:
             reason = "free-tier quota or rate limit reached"
         else:
             reason = f"HTTP {status_code}"
         super().__init__(f"GroqCloud request failed: {reason}.")
+
+
+def curl_exchange(url, api_key, *, method="GET", body=None, timeout=20):
+    """Make one curl request; keep credentials on stdin and never retry."""
+    executable = shutil.which("curl")
+    if not executable:
+        raise GroqProviderError("Native curl is unavailable in this process.")
+    if method not in {"GET", "POST"} or (method == "POST") != (body is not None):
+        raise ValueError("Groq curl exchange requires a GET or a body-bearing POST.")
+    if not isinstance(api_key, str) or not api_key or any(c in api_key for c in "\r\n"):
+        raise GroqProviderError("Groq API credential is unavailable or malformed.")
+    safe_key = api_key.replace("\\", "\\\\").replace('"', '\\"')
+    config = (
+        f'header = "Authorization: Bearer {safe_key}"\n'
+        'header = "Accept: application/json"\n'
+        + ('header = "Content-Type: application/json"\n' if method == "POST" else "")
+    )
+    marker = "AXIOM_GROQ_HTTP_STATUS:"
+    args = [
+        executable, "--silent", "--show-error", "--include", "--max-time", str(timeout),
+        "--write-out", f"\\n{marker}%{{http_code}}\\n", "--config", "-", "--url", url,
+    ]
+    if method == "POST":
+        args.extend(["--data-binary", body])
+    try:
+        completed = subprocess.run(
+            args, input=config.encode("utf-8"), capture_output=True,
+            timeout=timeout + 5, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        raise GroqProviderError("GroqCloud curl request timed out.") from None
+    except OSError:
+        raise GroqProviderError("GroqCloud curl process could not be started.") from None
+    if completed.returncode != 0:
+        raise GroqProviderError(f"GroqCloud curl transport failed (exit {completed.returncode}).")
+
+    raw = completed.stdout
+    marker_bytes = f"\n{marker}".encode("ascii")
+    marker_index = raw.rfind(marker_bytes)
+    if marker_index < 0:
+        raise GroqProviderError("GroqCloud curl response lacked an HTTP status receipt.")
+    status_start = marker_index + len(marker_bytes)
+    status_end = raw.find(b"\n", status_start)
+    if status_end < 0:
+        raise GroqProviderError("GroqCloud curl response had a malformed status receipt.")
+    try:
+        status = int(raw[status_start:status_end].strip())
+    except ValueError:
+        raise GroqProviderError("GroqCloud curl response had a malformed status receipt.") from None
+
+    response = raw[:marker_index]
+    offset = 0
+    while offset < len(response):
+        separator = response.find(b"\r\n\r\n", offset)
+        separator_width = 4
+        if separator < 0:
+            separator = response.find(b"\n\n", offset)
+            separator_width = 2
+        if separator < 0:
+            raise GroqProviderError("GroqCloud curl response lacked complete HTTP headers.")
+        header_block = response[offset:separator].splitlines()
+        status_line = header_block[0] if header_block else b""
+        match = re.match(rb"^HTTP/\S+\s+(\d{3})(?:\s|$)", status_line)
+        if not match:
+            raise GroqProviderError("GroqCloud curl response had malformed HTTP headers.")
+        block_status = int(match.group(1))
+        headers = {}
+        for line in header_block[1:]:
+            if b":" not in line:
+                continue
+            name, value = line.split(b":", 1)
+            headers[name.decode("ascii", errors="ignore").strip().casefold()] = (
+                value.decode("utf-8", errors="replace").strip()
+            )
+        body_start = separator + separator_width
+        next_block = response[body_start:]
+        next_is_header = re.match(rb"^HTTP/\S+\s+\d{3}(?:\s|$)", next_block) is not None
+        if next_is_header:
+            offset = body_start
+            continue
+        if block_status != status:
+            raise GroqProviderError("GroqCloud curl final status did not match its HTTP headers.")
+        return status, headers, next_block
+    raise GroqProviderError("GroqCloud curl response had no final HTTP response block.")
+
+
+_SAFE_RESPONSE_HEADERS = frozenset({
+    "content-type", "x-request-id", "x-groq-request-id", "request-id",
+    "retry-after", "server", "cf-ray",
+    "x-ratelimit-limit-requests", "x-ratelimit-remaining-requests",
+    "x-ratelimit-reset-requests", "x-ratelimit-limit-tokens",
+    "x-ratelimit-remaining-tokens", "x-ratelimit-reset-tokens",
+})
+_SAFE_RATE_LIMIT_HEADERS = frozenset(name for name in _SAFE_RESPONSE_HEADERS
+                                     if name.startswith("x-ratelimit-") or name == "retry-after")
+
+
+def _safe_header_subset(headers):
+    result = {}
+    for name in _SAFE_RESPONSE_HEADERS:
+        value = headers.get(name)
+        if value is None:
+            continue
+        cleaned = re.sub(r"[\x00-\x1f\x7f]+", " ", str(value)).strip()
+        if cleaned:
+            result[name] = cleaned[:200]
+    return result
+
+
+def _request_echoed(message, request_texts):
+    normalized_message = " ".join(message.casefold().split())
+    message_words = re.findall(r"[\w-]+", normalized_message)
+    message_words_set = set(message_words)
+    for request_text in request_texts:
+        if not isinstance(request_text, str) or not request_text:
+            continue
+        normalized_request = " ".join(request_text.casefold().split())
+        if normalized_request in normalized_message:
+            return True
+        words = re.findall(r"[\w-]+", normalized_request)
+        if len(words) >= 6 and any(
+                all(word in message_words_set for word in words[index:index + 6])
+                and " ".join(words[index:index + 6]) in normalized_message
+                for index in range(len(words) - 5)):
+            return True
+    return False
+
+
+def _safe_error_text(value, *, api_key, request_texts, max_length=320):
+    if not isinstance(value, str):
+        return None
+    cleaned = value
+    if api_key:
+        cleaned = cleaned.replace(api_key, "[credential redacted]")
+    cleaned = re.sub(r"(?i)\bBearer\s+[^\s,;]+", "Bearer [credential redacted]", cleaned)
+    cleaned = re.sub(r"\bgsk_[A-Za-z0-9_-]{8,}\b", "[credential redacted]", cleaned)
+    cleaned = re.sub(r"/(?:Users|home|private|tmp)/[^\s\"']+", "[path redacted]", cleaned)
+    cleaned = re.sub(r"[\x00-\x1f\x7f]+", " ", cleaned)
+    cleaned = " ".join(cleaned.split())
+    if _request_echoed(cleaned, request_texts):
+        return "[provider error message redacted because it echoed request content]"
+    return cleaned[:max_length]
+
+
+def _error_diagnostics(status, headers, raw_body, elapsed_s, *, api_key, request_texts):
+    safe_headers = _safe_header_subset(headers)
+    request_id = next((safe_headers[name] for name in
+                       ("x-groq-request-id", "x-request-id", "request-id", "cf-ray")
+                       if safe_headers.get(name)), None)
+    digest = hashlib.sha256(raw_body).hexdigest()
+    try:
+        payload = json.loads(raw_body)
+    except (TypeError, json.JSONDecodeError):
+        error = None
+        parse_status = "malformed_json"
+    else:
+        error = payload.get("error") if isinstance(payload, dict) else None
+        parse_status = "error_object" if isinstance(error, dict) else "json_without_error_object"
+    error = error if isinstance(error, dict) else {}
+    return {
+        "http_status": status,
+        "provider_error_type": _safe_error_text(error.get("type"), api_key=api_key,
+                                                 request_texts=request_texts, max_length=80),
+        "provider_error_code": _safe_error_text(error.get("code"), api_key=api_key,
+                                                 request_texts=request_texts, max_length=80),
+        "provider_error_param": _safe_error_text(error.get("param"), api_key=api_key,
+                                                  request_texts=request_texts, max_length=100),
+        "sanitized_error_message": _safe_error_text(error.get("message"), api_key=api_key,
+                                                     request_texts=request_texts),
+        "error_body_parse_status": parse_status,
+        "error_body_sha256": digest,
+        "request_id": request_id,
+        "content_type": safe_headers.get("content-type"),
+        "safe_rate_limit_headers": {name: value for name, value in safe_headers.items()
+                                    if name in _SAFE_RATE_LIMIT_HEADERS},
+        "safe_response_headers": safe_headers,
+        "elapsed_s": round(elapsed_s, 4),
+    }
 
 
 def _canonical_json(value):
@@ -95,6 +282,17 @@ def _provably_disjoint(branches):
             if not disjoint:
                 return False
     return True
+
+
+def _contains_null_type(node):
+    if isinstance(node, dict):
+        value_type = node.get("type")
+        if value_type == "null" or isinstance(value_type, list) and "null" in value_type:
+            return True
+        return any(_contains_null_type(value) for value in node.values())
+    if isinstance(node, list):
+        return any(_contains_null_type(value) for value in node)
+    return False
 
 
 def compile_groq_strict_schema(schema):
@@ -195,6 +393,23 @@ def compile_groq_strict_schema(schema):
     compiled = compile_node(schema, ())
     if compiled is None:
         raise ValueError("The root schema is unsatisfiable.")
+    envelope_reason = None
+    if compiled.get("type") != "object":
+        envelope_reason = "groq strict json schema requires an object at the root"
+    elif _contains_null_type(compiled):
+        envelope_reason = "keep null-only wire types below the root object"
+    if envelope_reason:
+        compiled = {
+            "type": "object",
+            "properties": {"result": compiled},
+            "required": ["result"],
+            "additionalProperties": False,
+        }
+        report["root_schema_enveloped"] = True
+        report["root_schema_envelope_reason"] = envelope_reason
+    else:
+        report["root_schema_enveloped"] = False
+        report["root_schema_envelope_reason"] = None
     return compiled, report
 
 
@@ -218,6 +433,22 @@ def _matches_schema(value, schema):
                            for kind in accepted_types)
         if not matches_type:
             return False
+    if isinstance(value, str):
+        if "minLength" in schema and len(value) < schema["minLength"]:
+            return False
+        if "maxLength" in schema and len(value) > schema["maxLength"]:
+            return False
+    if type(value) in (int, float):
+        if "minimum" in schema and value < schema["minimum"]:
+            return False
+        if "maximum" in schema and value > schema["maximum"]:
+            return False
+        if "exclusiveMinimum" in schema and value <= schema["exclusiveMinimum"]:
+            return False
+        if "exclusiveMaximum" in schema and value >= schema["exclusiveMaximum"]:
+            return False
+        if "multipleOf" in schema and value % schema["multipleOf"] != 0:
+            return False
     if isinstance(value, dict):
         properties = schema.get("properties", {})
         required = set(schema.get("required", ()))
@@ -232,8 +463,19 @@ def _matches_schema(value, schema):
                 continue
             if not _matches_schema(item, properties[name]):
                 return False
-    if isinstance(value, list) and "items" in schema:
-        if not all(_matches_schema(item, schema["items"]) for item in value):
+    if isinstance(value, list):
+        if "minItems" in schema and len(value) < schema["minItems"]:
+            return False
+        if "maxItems" in schema and len(value) > schema["maxItems"]:
+            return False
+        if schema.get("uniqueItems") is True:
+            try:
+                if len({json.dumps(item, sort_keys=True, separators=(",", ":"))
+                        for item in value}) != len(value):
+                    return False
+            except (TypeError, ValueError):
+                return False
+        if "items" in schema and not all(_matches_schema(item, schema["items"]) for item in value):
             return False
     return True
 
@@ -275,14 +517,39 @@ def _unique_pairs(pairs):
     return result
 
 
-def build_request_body(prompt, schema, *, stage):
-    """Build and budget the complete sanitized JSON body before any network operation."""
+def build_request_body(prompt, schema, *, stage, response_mode="strict_schema"):
+    """Build and budget a response before any network operation."""
     if stage not in STAGE_COMPLETION_TOKENS:
         raise ValueError(f"Unknown Groq output-budget stage {stage!r}.")
     if not isinstance(prompt, str) or not prompt:
         raise ValueError("A nonempty frozen prompt is required.")
-    compiled_schema, schema_report = compile_groq_strict_schema(schema)
+    if response_mode not in {"strict_schema", "json_object"}:
+        raise ValueError("Choose strict_schema or json_object response mode.")
+    if response_mode == "strict_schema":
+        compiled_schema, schema_report = compile_groq_strict_schema(schema)
+    else:
+        if not isinstance(schema, dict):
+            raise ValueError("The JSON Object Mode application schema must be an object.")
+        compiled_schema = None
+        schema_report = {"response_mode": response_mode,
+                         "application_validation_required": True}
     schema_name = re.sub(r"[^a-z0-9_]", "_", stage.casefold())[:64]
+    if response_mode == "json_object":
+        prompt += (
+            "\nReturn exactly one JSON object matching this application action schema. "
+            "JSON Object Mode checks JSON syntax only.\nApplication action schema: "
+            + _canonical_json(schema)
+        )
+        response_format = {"type": "json_object"}
+    else:
+        response_format = {
+            "type": "json_schema",
+            "json_schema": {
+                "name": schema_name,
+                "strict": True,
+                "schema": compiled_schema,
+            },
+        }
     body = {
         "model": MODEL_ID,
         "messages": [{"role": "user", "content": prompt}],
@@ -292,14 +559,7 @@ def build_request_body(prompt, schema, *, stage):
         "include_reasoning": False,
         "max_completion_tokens": STAGE_COMPLETION_TOKENS[stage],
         "stream": False,
-        "response_format": {
-            "type": "json_schema",
-            "json_schema": {
-                "name": schema_name,
-                "strict": True,
-                "schema": compiled_schema,
-            },
-        },
+        "response_format": response_format,
     }
     serialized = _canonical_json(body)
     body_bytes = len(serialized.encode("utf-8"))
@@ -328,48 +588,62 @@ def build_request_body(prompt, schema, *, stage):
 class GroqCloudProvider:
     """Synchronous, single-attempt GroqCloud provider compatible with ProposalProvider."""
 
-    def __init__(self, model=MODEL_ID, *, timeout=90, stage="explorer"):
+    def __init__(self, model=MODEL_ID, *, timeout=90, stage="explorer",
+                 response_mode="strict_schema", min_interval_seconds=0):
         if model != MODEL_ID:
             raise ValueError("This bounded evaluation pins exactly openai/gpt-oss-120b.")
         if not isinstance(timeout, (int, float)) or timeout <= 0:
             raise ValueError("Groq timeout must be positive.")
         if stage not in STAGE_COMPLETION_TOKENS:
             raise ValueError(f"Unknown Groq output-budget stage {stage!r}.")
+        if response_mode not in {"strict_schema", "json_object"}:
+            raise ValueError("Choose strict_schema or json_object response mode.")
+        if not isinstance(min_interval_seconds, (int, float)) or min_interval_seconds < 0:
+            raise ValueError("Minimum inference spacing must be nonnegative.")
         self.model = model
         self.timeout = timeout
         self.stage = stage
+        self.response_mode = response_mode
+        self.min_interval_seconds = float(min_interval_seconds)
 
     def for_stage(self, stage):
-        return GroqCloudProvider(self.model, timeout=self.timeout, stage=stage)
+        return GroqCloudProvider(self.model, timeout=self.timeout, stage=stage,
+                                 response_mode=self.response_mode,
+                                 min_interval_seconds=self.min_interval_seconds)
 
     def propose(self, prompt, schema):
         api_key = os.environ.get("GROQ_API_KEY")
         if not api_key:
             raise GroqProviderError("GROQ_API_KEY is unavailable to this process.")
-        body, budget, schema_report = build_request_body(prompt, schema, stage=self.stage)
-        serialized = _canonical_json(body).encode("utf-8")
-        request = Request(
-            API_URL,
-            data=serialized,
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-            },
-            method="POST",
+        body, budget, schema_report = build_request_body(
+            prompt, schema, stage=self.stage, response_mode=self.response_mode,
         )
-        start = perf_counter()
-        try:
-            with urlopen(request, timeout=self.timeout) as response:
-                raw_body = response.read()
-                response_headers = response.headers
-        except HTTPError as error:
-            # Deliberately do not read, log, or persist the provider's error body.
-            raise GroqHTTPError(error.code) from None
-        except Exception as error:
-            raise GroqProviderError(f"GroqCloud transport failed: {type(error).__name__}.") from None
-
-        elapsed = perf_counter() - start
+        serialized = _canonical_json(body).encode("utf-8")
+        global _LAST_INFERENCE_FINISHED
+        with _INFERENCE_REQUEST_LOCK:
+            if _LAST_INFERENCE_FINISHED is not None and self.min_interval_seconds:
+                wait_seconds = self.min_interval_seconds - (
+                    perf_counter() - _LAST_INFERENCE_FINISHED
+                )
+                if wait_seconds > 0:
+                    sleep(wait_seconds)
+            start = perf_counter()
+            try:
+                status, response_headers, raw_body = curl_exchange(
+                    API_URL, api_key, method="POST", body=serialized.decode("utf-8"),
+                    timeout=self.timeout,
+                )
+            finally:
+                _LAST_INFERENCE_FINISHED = perf_counter()
+            elapsed = _LAST_INFERENCE_FINISHED - start
+        if not 200 <= status < 300:
+            # Parse locally into an allowlisted summary; never retain the unrestricted body.
+            request_texts = [item.get("content", "") for item in body.get("messages", ())]
+            diagnostics = _error_diagnostics(
+                status, response_headers, raw_body, elapsed,
+                api_key=api_key, request_texts=request_texts,
+            )
+            raise GroqHTTPError(status, diagnostics)
         try:
             payload = json.loads(raw_body)
         except (TypeError, json.JSONDecodeError):
@@ -383,8 +657,13 @@ class GroqCloudProvider:
         response_text = raw_content if isinstance(raw_content, str) else ""
         try:
             parsed = json.loads(response_text, object_pairs_hook=_unique_pairs)
-            normalized = normalize_strict_response(parsed, schema)
-            response_text = _canonical_json(normalized)
+            if self.response_mode == "strict_schema" and schema_report.get("root_schema_enveloped"):
+                if not isinstance(parsed, dict) or set(parsed) != {"result"}:
+                    raise ValueError("Strict root envelope has an unexpected shape.")
+                parsed = parsed["result"]
+            if self.response_mode == "strict_schema":
+                normalized = normalize_strict_response(parsed, schema)
+                response_text = _canonical_json(normalized)
         except (TypeError, ValueError, json.JSONDecodeError):
             # Keep the exact model text for the unchanged semantic validator to reject.
             pass
@@ -392,14 +671,9 @@ class GroqCloudProvider:
         usage = payload.get("usage") or {}
         completion_details = usage.get("completion_tokens_details") or {}
         reasoning_tokens = completion_details.get("reasoning_tokens")
-        safe_headers = {
-            name: response_headers.get(name)
-            for name in (
-                "x-ratelimit-limit-requests", "x-ratelimit-remaining-requests",
-                "x-ratelimit-reset-requests", "x-ratelimit-limit-tokens",
-                "x-ratelimit-remaining-tokens", "x-ratelimit-reset-tokens",
-            ) if response_headers.get(name) is not None
-        }
+        safe_response_headers = _safe_header_subset(response_headers)
+        safe_headers = {name: value for name, value in safe_response_headers.items()
+                        if name in _SAFE_RATE_LIMIT_HEADERS}
         metadata = {
             "provider": "groqcloud",
             "request_sha256": hashlib.sha256(serialized).hexdigest(),
@@ -410,16 +684,21 @@ class GroqCloudProvider:
             "normalized_response_sha256": hashlib.sha256(
                 response_text.encode("utf-8")
             ).hexdigest(),
-            "request_id": payload.get("id"),
+            "request_id": next((safe_response_headers[name] for name in
+                                 ("x-groq-request-id", "x-request-id", "request-id", "cf-ray")
+                                 if safe_response_headers.get(name)), payload.get("id")),
+            "content_type": safe_response_headers.get("content-type"),
             "system_fingerprint": payload.get("system_fingerprint"),
             "service_tier": payload.get("service_tier"),
             "reasoning_effort": REASONING_EFFORT,
             "reasoning_tokens": reasoning_tokens,
             "refusal": bool(message.get("refusal")),
             "rate_limit_headers": safe_headers,
+            "safe_response_headers": safe_response_headers,
             "context_budget": budget,
             "strict_schema_compile": schema_report,
-            "http_status": 200,
+            "response_mode": self.response_mode,
+            "http_status": status,
         }
         model_identity = payload.get("model")
         return ModelCall(

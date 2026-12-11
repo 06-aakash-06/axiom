@@ -102,10 +102,11 @@ class GraphReaderPacketTests(unittest.TestCase):
         bindings = result["server_bindings"]
         valid = {
             "status": "answered",
-            "answer": "The published graph links the native tomato term to a scoped price concept.",
-            "path_handles": ["P0"],
-            "evidence_handles": ["E0", "E1"],
-            "limitations": ["The metadata mapping does not establish a statistical association."],
+            "path_decisions": [{
+                "path_handle": "P0", "evidence_handles": ["E0", "E1"],
+                "permitted_use": "metadata_identity_only",
+                "next_action": "inspect_native_series", "reason_code": "identity_only",
+            }],
         }
         accepted = validate_reader_response(valid, packet, bindings)
         self.assertEqual(accepted["status"], "answered")
@@ -113,12 +114,26 @@ class GraphReaderPacketTests(unittest.TestCase):
         self.assertEqual(accepted["citations"][0]["edge_directions"], ("forward",))
         self.assertEqual({item["evidence_id"] for item in accepted["evidence"]}, set(EVIDENCE))
 
-        wrong_path = dict(valid, path_handles=["P9"])
-        with self.assertRaisesRegex(ValueError, "path outside"):
+        wrong_path = {"status": "answered", "path_decisions": [dict(
+            valid["path_decisions"][0], path_handle="P9",
+        )]}
+        with self.assertRaisesRegex(ValueError, "missing or duplicate graph path"):
             validate_reader_response(wrong_path, packet, bindings)
-        wrong_evidence = dict(valid, evidence_handles=["E2"])
-        with self.assertRaisesRegex(ValueError, "evidence outside"):
+        wrong_evidence = {"status": "answered", "path_decisions": [dict(
+            valid["path_decisions"][0], evidence_handles=["E0"],
+        )]}
+        with self.assertRaisesRegex(ValueError, "incomplete"):
             validate_reader_response(wrong_evidence, packet, bindings)
+
+    def test_reader_requires_every_evidence_handle_for_each_selected_path(self):
+        result = self._build()
+        invalid = {"status": "answered", "path_decisions": [{
+            "path_handle": "P0", "evidence_handles": ["E0"],
+            "permitted_use": "metadata_identity_only",
+            "next_action": "inspect_native_series", "reason_code": "identity_only",
+        }]}
+        with self.assertRaisesRegex(ValueError, "incomplete"):
+            validate_reader_response(invalid, result["packet"], result["server_bindings"])
 
     def test_drafts_cannot_be_answered_as_authoritative_knowledge(self):
         result = self._build(status="draft", authority="unpublished_semantic_proposal")
@@ -127,9 +142,11 @@ class GraphReaderPacketTests(unittest.TestCase):
                          ["abstain"])
         with self.assertRaises(ValueError):
             validate_reader_response({
-                "status": "answered", "answer": "A draft relation is true.",
-                "path_handles": ["P0"], "evidence_handles": ["E0"],
-                "limitations": [],
+                "status": "answered", "path_decisions": [{
+                    "path_handle": "P0", "evidence_handles": ["E0"],
+                    "permitted_use": "context_only", "next_action": "retain_as_context",
+                    "reason_code": "related_context",
+                }],
             }, result["packet"], result["server_bindings"])
 
     def test_semantic_evidence_cannot_escalate_to_causality(self):
@@ -140,8 +157,37 @@ class GraphReaderPacketTests(unittest.TestCase):
             "path_handles": ["P0"], "evidence_handles": ["E0"],
             "limitations": [],
         }
-        with self.assertRaisesRegex(ValueError, "cannot support a statistical or causal"):
+        with self.assertRaisesRegex(ValueError, "bounded answer/abstention contract"):
             validate_reader_response(invalid, result["packet"], result["server_bindings"])
+
+    def test_reader_use_is_relation_limited_and_facts_are_server_rendered(self):
+        result = self._build()
+        invalid = {"status": "answered", "path_decisions": [{
+            "path_handle": "P0", "evidence_handles": ["E0", "E1"],
+            "permitted_use": "block_direct_join", "next_action": "exclude_direct_join",
+            "reason_code": "direct_join_blocked",
+        }]}
+        with self.assertRaisesRegex(ValueError, "requires a published distinct_from"):
+            validate_reader_response(invalid, result["packet"], result["server_bindings"])
+
+        accepted = validate_reader_response({"status": "answered", "path_decisions": [{
+            "path_handle": "P0", "evidence_handles": ["E0", "E1"],
+            "permitted_use": "metadata_identity_only",
+            "next_action": "inspect_native_series", "reason_code": "identity_only",
+        }]}, result["packet"], result["server_bindings"])
+        self.assertEqual(accepted["decisions"][0]["facts"][0]["subject"], "Tomato")
+        self.assertEqual(accepted["decisions"][0]["facts"][0]["object"], "Kerala tomato price")
+        self.assertFalse(accepted["authority_limits"]["statistical_association_authorized"])
+        self.assertNotIn("answer", accepted)
+
+    def test_reader_abstention_is_reason_coded(self):
+        result = self._build(include_edge=False)
+        accepted = validate_reader_response({
+            "status": "abstain", "reason_code": "no_published_path",
+            "missing_evidence_handles": [],
+        }, result["packet"], result["server_bindings"])
+        self.assertEqual(accepted["status"], "abstain")
+        self.assertEqual(accepted["reason_code"], "no_published_path")
 
     def test_historical_graph_versions_are_rejected_for_authoritative_reading(self):
         current = {"id": "graph:current", "projection_id": PROJECTION}

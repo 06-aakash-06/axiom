@@ -145,17 +145,22 @@ class ContinuationPipelinePreflightTests(unittest.TestCase):
         self.assertTrue(packet["ordered_paths"], packet_result["neighborhood"])
         valid_reader = {
             "status": "answered",
-            "answer": "The reviewed graph connects the two Ginger publisher terms as a contextual crop relation while preserving their different statistical measures.",
-            "path_handles": [packet["ordered_paths"][0]["handle"]],
-            "evidence_handles": [item["handle"] for item in packet["source_evidence"][:2]],
-            "limitations": ["This metadata relationship is not a statistical association or causal finding."],
+            "path_decisions": [{
+                "path_handle": packet["ordered_paths"][0]["handle"],
+                "evidence_handles": packet["ordered_paths"][0]["evidence_handles"],
+                "permitted_use": "context_only", "next_action": "inspect_native_series",
+                "reason_code": "related_context",
+            }],
         }
         accepted = validate_reader_response(valid_reader, packet, packet_result["server_bindings"])
         self.assertEqual(accepted["status"], "answered")
         self.assertEqual(accepted["citations"][0]["path_id"],
-                         packet_result["server_bindings"]["paths"][valid_reader["path_handles"][0]]["path_id"])
+                         packet_result["server_bindings"]["paths"]
+                         [valid_reader["path_decisions"][0]["path_handle"]]["path_id"])
         self.assertIn("answered", json.dumps(schema))
-        invalid_reader = dict(valid_reader, path_handles=["P999"])
+        invalid_reader = {"status": "answered", "path_decisions": [dict(
+            valid_reader["path_decisions"][0], path_handle="P999",
+        )]}
         with self.assertRaises(ValueError):
             validate_reader_response(invalid_reader, packet, packet_result["server_bindings"])
 
