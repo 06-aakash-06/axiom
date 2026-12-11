@@ -221,7 +221,7 @@ def _proposal_edges(graph, nodes, existing_edges, statuses, path):
 
 
 def _edge_card(edge, status, authority, snapshot_status, current_status, view, claim, graph_path):
-    evidence_ids = tuple(json.loads(claim["evidence_ids"])) if claim else ()
+    evidence_ids = tuple(_decoded_field(claim, "evidence_ids", ())) if claim else ()
     references = _claim_references(claim, graph_path) if claim else {}
     return {
         "id": edge.id,
@@ -276,13 +276,24 @@ def _claim_references(claim, graph_path):
         "claim_id": claim["id"],
         "run_id": claim["run_id"],
         "claim_version": claim["version"],
-        "evidence_ids": tuple(json.loads(claim["evidence_ids"])),
-        "obligations": tuple(json.loads(claim["obligations"])),
-        "alternatives": tuple(json.loads(claim["alternatives"])),
+        "evidence_ids": tuple(_decoded_field(claim, "evidence_ids", ())),
+        "obligations": tuple(_decoded_field(claim, "obligations", ())),
+        "alternatives": tuple(_decoded_field(claim, "alternatives", ())),
         "candidate_ids": candidate_ids,
         "hypothesis_ids": hypothesis_ids,
         "replay_references": tuple(replay_references),
     }
+
+
+def _decoded_field(record, key, default):
+    """Accept either the SQLite JSON text or the decoded record from NativeSemanticGraph."""
+    value = record.get(key, default)
+    if isinstance(value, str):
+        try:
+            return json.loads(value)
+        except json.JSONDecodeError:
+            return default
+    return value
 
 
 def _latest_claim_reason(claim_id, path):

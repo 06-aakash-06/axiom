@@ -1,6 +1,7 @@
 """Evidence-bound graph reading that composes with the shared semantic graph."""
 import json
 from dataclasses import asdict
+import re
 
 from src.axiom.data import QueryError
 from src.axiom.graph_neighborhood import graph_neighborhood
@@ -67,29 +68,47 @@ def build_reader_packet(question, *, root, projection_id, graph_version_id,
             raise QueryError("Graph reader rejected a noncontiguous path.")
         ordered_paths.append(path_record)
 
-    evidence_ids = []
-    for path_record in ordered_paths:
-        for evidence_id in path_record["evidence_ids"]:
-            if evidence_id not in evidence_ids:
-                evidence_ids.append(evidence_id)
-    evidence_records = evidence_rows(tuple(evidence_ids), path)
-    if len(evidence_records) != len(evidence_ids):
-        raise QueryError("One or more graph path evidence references are unavailable.")
-    evidence_records = tuple(
-        item for item in evidence_records if item["authority"] in _METADATA_AUTHORITIES
-    )
-    selected_evidence_ids = tuple(item["id"] for item in evidence_records[:evidence_budget])
+    evidence_ids = tuple(dict.fromkeys(
+        evidence_id for path_record in ordered_paths for evidence_id in path_record["evidence_ids"]
+    ))
+    evidence_records = evidence_rows(evidence_ids, path)
     evidence_by_id = {item["id"]: item for item in evidence_records}
+    if len(evidence_records) != len(evidence_ids) or set(evidence_by_id) != set(evidence_ids):
+        raise QueryError("One or more graph path evidence references are unavailable.")
 
-    # Keep complete paths only. A path that depends on a truncated evidence set is
-    # omitted and counted instead of returning disconnected or uncitable fragments.
-    evidence_handles = {item_id: f"E{index}" for index, item_id in enumerate(selected_evidence_ids)}
+    # Rank intact root paths by question overlap, then length. Add a path only when
+    # all of its authoritative evidence fits the shared evidence budget.
+    query_terms = {word for word in re.findall(r"[a-z0-9]+", question.casefold()) if len(word) > 2}
+
+    def path_priority(path_record):
+        labels = [nodes_by_id[node_id]["label"] for node_id in path_record["node_ids"]
+                  if node_id in nodes_by_id]
+        edge_text = [
+            str(allowed_edges[edge_id].get("relation", "")) + " "
+            + str(allowed_edges[edge_id].get("rationale", ""))
+            for edge_id in path_record["edge_ids"] if edge_id in allowed_edges
+        ]
+        text = " ".join((*labels, *edge_text)).casefold()
+        overlap = sum(term in text for term in query_terms)
+        return (-overlap, len(path_record["edge_ids"]), path_record["path_id"])
+
+    candidates = sorted((item for item in ordered_paths if item["edge_ids"]), key=path_priority)
     selected_paths = []
-    for path_record in ordered_paths[:MAX_READER_PATHS]:
+    selected_evidence_order = []
+    for path_record in candidates:
+        if len(selected_paths) >= MAX_READER_PATHS:
+            break
         ids = tuple(path_record["evidence_ids"])
-        if not ids or not set(ids) <= set(selected_evidence_ids):
+        if not ids or any(evidence_by_id[item]["authority"] not in _METADATA_AUTHORITIES
+                          for item in ids):
             continue
+        additions = [item for item in ids if item not in selected_evidence_order]
+        if len(selected_evidence_order) + len(additions) > evidence_budget:
+            continue
+        selected_evidence_order.extend(additions)
         selected_paths.append(path_record)
+    selected_evidence_ids = tuple(selected_evidence_order)
+    evidence_handles = {item_id: f"E{index}" for index, item_id in enumerate(selected_evidence_ids)}
     included_node_ids = {neighborhood["root_id"]}
     included_edge_ids = set()
     for item in selected_paths:
