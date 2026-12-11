@@ -1,0 +1,38 @@
+{
+  "status": "pass",
+  "measured_at_local_date": "2026-12-12",
+  "repository_branch": "codex/phase10-product-completion",
+  "clean_local_clone": true,
+  "setup_wall_seconds": 30.891,
+  "timer_includes": [
+    "virtual environment creation",
+    "locked dependency and pytest installation",
+    "input and source capture preflight",
+    "isolated metadata projection",
+    "post-projection preflight",
+    "four factual CPI UI cases",
+    "scoped CPI decomposition route and independent replay",
+    "catalogue-wide discovery and independent statistical replay"
+  ],
+  "data_restore_and_manifest_generation_included": false,
+  "restored_data_files_verified": 1103,
+  "pinned_capture_entries_verified": 12,
+  "python": "3.13.11",
+  "poppler": "25.06.0",
+  "locked_dependencies": "pass",
+  "semantic_projection_terms": 2161,
+  "discovery": {
+    "qualified_opportunities": 112,
+    "attempted_pairs": 24,
+    "evaluated_pairs": 12,
+    "independently_replayed_pairs": 12,
+    "maximum_endpoint_attempt_exposure": 3,
+    "maximum_selected_pair_exposure": 2,
+    "model_calls": 0,
+    "official_economic_data_requests": 0,
+    "semantic_publication": "none"
+  },
+  "package_artifacts": "served from local pip cache; setup may use configured package index",
+  "reviewer_store": ".axiom/phase10/reviewer/semantic.sqlite",
+  "authoritative_store_used": false
+}

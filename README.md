@@ -23,7 +23,7 @@ PYTHON_BIN=python3.13 scripts/phase10/reviewer_setup.sh
 
 The helper creates a virtual environment, installs pinned application dependencies plus pytest, checks both manifests before projection, and uses a separate reviewer store at `.axiom/phase10/reviewer/semantic.sqlite`. It exercises four factual UI cases and the scoped CPI decomposition route, runs the catalogue-wide survey and independently replays its results. It makes **zero model calls and zero official economic-data requests**; package installation may use the configured Python package index. It refuses to replace an existing reviewer store and does not touch `.axiom/semantic.sqlite`. See [reviewer setup and evidence](artifacts/phase10/REVIEWER_SETUP.md) for restore requirements and modes when the data bundle is unavailable.
 
-The recorded clean-checkout rehearsal time, if available, is reported in the Phase 10 handover with data-restore time separated. A setup time is not a reproducibility claim unless the required data bundle and checksums are present.
+The fresh local clone rehearsal completed in 30.9 seconds after restoring the authorized bundle and pinned samples. It used cached package artifacts; data restore and manifest creation were completed before timing. See the [measured reviewer result](artifacts/phase10/reviewer_setup_result.json). A public reviewer still needs the owner-restored data and capture files.
 
 ## Run the local application
 

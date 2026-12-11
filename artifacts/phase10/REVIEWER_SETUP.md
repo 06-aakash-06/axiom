@@ -15,7 +15,7 @@ PYTHON_BIN=python3.13 scripts/phase10/reviewer_setup.sh
 
 The data manifest must use repository-relative paths and cover only the `data/raw/` and `data/processed/` trees. The separate pinned capture manifest checks every path listed under `research/phase9a/samples/` and `research/phase6a/samples/`. The script verifies both manifests, the pinned CPI database, economic DB schema/integrity, dependencies and Poppler before building metadata projection in a fresh isolated store at `.axiom/phase10/reviewer/semantic.sqlite`. It then checks application startup, exercises four production factual-route cases and the scoped CPI decomposition route, runs the production catalogue CLI with model calls disabled, and independently replays every displayed statistical result. It refuses to overwrite an existing reviewer store and does not use `.axiom/semantic.sqlite`.
 
-The command records its own setup/replay duration. Data restoration and manifest generation happen before timing and must be reported separately. Do not claim the 15-minute setup target unless this full path completes under that threshold on a fresh checkout.
+The helper reports its own duration. The measured clean local clone completed in **30.891 seconds** on 12 December 2026, including dependency installation, both preflight passes, isolated projection, product routes, discovery and replay. Pip used cached package artifacts. Data restoration and manifest generation were done before timing and must be reported separately. See [the setup receipt](reviewer_setup_result.json). The measured path finished below the 15-minute setup target; an external reviewer still needs the owner-restored bundle and samples.
 
 ## Fixture-only software check
 
