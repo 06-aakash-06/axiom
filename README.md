@@ -13,7 +13,7 @@ Deterministic software owns exact source binding, arithmetic, candidate contract
 
 ## Reviewer setup
 
-Use Python 3.13.11. A full economic demonstration requires the authorized owner-restored source bundle and processed databases, plus the excluded Phase 9A sample captures checked by the pinned capture manifest. These data are intentionally excluded from Git. Restore them locally and create `.axiom/reviewer-data.sha256` with paths relative to the repository root for `data/raw/` and `data/processed/`. Do not download or redistribute a replacement bundle as part of setup.
+Use Python 3.13.11. A full economic demonstration requires the authorized owner-restored source bundle and processed databases, plus every excluded sample capture listed in the pinned capture manifest (Phase 9A and Phase 6A). These data are intentionally excluded from Git. Restore them locally and create `.axiom/reviewer-data.sha256` with paths relative to the repository root for `data/raw/` and `data/processed/`. Do not download or redistribute a replacement bundle as part of setup.
 
 From a clean checkout with the authorized bundle restored, a matching manifest present, and no existing `.axiom/semantic.sqlite`, run:
 

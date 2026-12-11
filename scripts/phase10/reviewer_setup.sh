@@ -23,7 +23,7 @@ fi
 if [[ ! -f "$DATA_MANIFEST" ]]; then
   echo "Restore the authorized data bundle and its owner-supplied manifest first." >&2
   echo "Expected $DATA_MANIFEST with SHA-256 entries for data/raw/ and data/processed/." >&2
-  echo "Also restore research/phase9a/samples/ against artifacts/phase9b/pinned-manifest.json." >&2
+  echo "Also restore all capture paths in artifacts/phase9b/pinned-manifest.json." >&2
   exit 2
 fi
 if [[ -e "$SEMANTIC_STORE" ]]; then
