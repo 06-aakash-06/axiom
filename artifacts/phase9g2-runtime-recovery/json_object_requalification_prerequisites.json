@@ -1,0 +1,50 @@
+{
+  "condition_id": "groq-gpt-oss-120b-json-object-medium-3072-v1",
+  "verified_at_utc": "2026-12-11T13:47:00+00:00",
+  "model_access": {
+    "endpoint": "https://api.groq.com/openai/v1/models",
+    "transport": "native curl",
+    "http_status": 200,
+    "model_id": "openai/gpt-oss-120b",
+    "model_available": true,
+    "credential_available_to_process": true,
+    "key_value_or_auth_header_exposed": false,
+    "external_key_mode_octal": "0600"
+  },
+  "account": {
+    "plan": "Free",
+    "free_plan_user_confirmed": true,
+    "no_paid_billing_or_credits_user_confirmed": true,
+    "global_zdr_user_confirmed": true,
+    "confirmation_source": "explicit user confirmations in this conversation",
+    "absolute_authorized_spend_usd": 0,
+    "absolute_authorized_spend_inr": 0
+  },
+  "free_limits": {
+    "account_console_recorded": {
+      "requests_per_minute": 30,
+      "requests_per_day": 1000,
+      "tokens_per_minute": 8000,
+      "tokens_per_day": 200000
+    },
+    "current_public_free_plan_model_limits": {
+      "model": "openai/gpt-oss-120b",
+      "requests_per_minute": 30,
+      "requests_per_day": 1000,
+      "tokens_per_minute": 8000,
+      "tokens_per_day": 200000
+    },
+    "inference_allowance_reserved": 2,
+    "integrated_allowance_conditional": 8
+  },
+  "privacy_terms": {
+    "global_zdr_setting": "enabled per explicit user confirmation",
+    "retention": "Groq states inference data can be retained up to 30 days for reliability and abuse monitoring absent ZDR; Global ZDR disables customer-data retention for those purposes. Usage metadata without customer inputs or outputs remains collected.",
+    "no_training": "Groq Trust Center states customer data is not used to train models for Groq own purposes.",
+    "batch_fine_tuning_and_lora": "not used; features requiring stored application state are excluded",
+    "data_controls_url": "https://console.groq.com/settings/data-controls",
+    "retention_policy_url": "https://console.groq.com/docs/your-data",
+    "no_training_terms_url": "https://trust.groq.com/faq"
+  },
+  "status": "passed_for_two_diagnostic_calls_only"
+}

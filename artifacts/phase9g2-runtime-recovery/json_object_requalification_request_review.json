@@ -1,0 +1,35 @@
+{
+  "condition_id": "groq-gpt-oss-120b-json-object-medium-3072-v1",
+  "freeze_sha256": "6a9d05073a9044d72641032bbc8d78671ad0c828961be7bd10a093b425740b05",
+  "reviewed_at_utc": "2026-12-11T13:47:48+00:00",
+  "serialized_requests_reviewed_before_inference": true,
+  "privacy_allowlist_review": "pass",
+  "offline_request_to_validator_fixtures": {
+    "previous_frozen_request_and_allowlist_fixtures": {
+      "request_freeze": "pass",
+      "authorized_outbound_fields": "pass",
+      "groq_documented_schema_subset_check": "pass",
+      "groq_server_side_schema_acceptance": "not_reached",
+      "offline_request_to_validator_fixtures": {
+        "boundary_valid": "pass",
+        "wrong_publisher_citation": "rejected",
+        "reconsideration_abstention_with_evidence": "pass",
+        "reconsideration_abstention_without_evidence": "rejected"
+      },
+      "network_calls": 0,
+      "hosted_inference_calls": 0
+    },
+    "json_object_prompt_and_exact_body_hashes": "pass",
+    "exact_original_schema_validation_without_normalization": "pass",
+    "original_semantic_validators": "pass",
+    "duplicate_and_nonstandard_json_rejection": "pass",
+    "required_field_rejection": "pass",
+    "wrong_publisher_evidence_rejection": "pass",
+    "uncited_abstention_rejection": "pass",
+    "network_calls": 0,
+    "hosted_inference_calls": 0
+  },
+  "request_body_contains_credentials_or_authorization_headers": false,
+  "only_two_semantic_inference_requests_authorized": true,
+  "reviewer": "Codex execution review under explicit user authorization"
+}

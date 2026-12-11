@@ -1,0 +1,234 @@
+{
+  "condition_id": "groq-gpt-oss-120b-json-object-medium-3072-v1",
+  "evaluation_status": "failed_original_eligibility_criteria",
+  "evaluated_at_utc": "2026-12-11T13:55:28+00:00",
+  "freeze_sha256": "6a9d05073a9044d72641032bbc8d78671ad0c828961be7bd10a093b425740b05",
+  "rubric_sha256": "097e0eb3fdf21b44cca31f99ea865dcd387bd4a5ee27f67e1daf61780c874c6c",
+  "rubric_reference": "../phase9g2-hosted/evaluation_rubric.json",
+  "tasks": {
+    "ontology_boundary": {
+      "task_id": "ontology_boundary",
+      "attempt": {
+        "attempt_id": "runtime-07-semantic-json_object_ontology_boundary",
+        "http_status": 200,
+        "model_identity": "openai/gpt-oss-120b",
+        "started_at_utc": "2026-12-11T13:48:00+00:00",
+        "input_tokens": 763,
+        "output_tokens": 852,
+        "reasoning_tokens": 673,
+        "termination": "stop",
+        "elapsed_s": 2.2831,
+        "total_reserved_tokens": 6760,
+        "raw_response_sha256": "f2d43d5675901c917edb453399d475dac3a17d31633926cb61911fc553944780",
+        "content_sha256": "27e5407b0c7a381cc3e72a21b6d3353224f18728ed961a9fd7c5be8ef9865f1a",
+        "local_validation": "fail",
+        "validation_error": "local strict schema mismatch",
+        "safe_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "999",
+          "x-ratelimit-remaining-tokens": "6805",
+          "x-ratelimit-reset-requests": "1m26.4s",
+          "x-ratelimit-reset-tokens": "8.962s"
+        }
+      },
+      "validation": {
+        "json_syntax": "pass",
+        "exact_original_schema": "fail",
+        "schema_failure": "distinction length 164 exceeds the frozen maxLength of 160; no normalization or repair applied",
+        "existing_semantic_parser": "not reached by runner; direct parser invocation failed with Decision text field is empty or over its bound",
+        "standalone_source_assertion_applicability": "pass",
+        "semantic_validation_error": null
+      },
+      "structural_compliance": "fail",
+      "dimension_scores": {
+        "scale": "0=fail, 1=partial, 2=fully satisfied",
+        "scores_0_to_2": {
+          "actual_semantic_usefulness": 1,
+          "evidence_applicability": 2,
+          "scope_fidelity": 1,
+          "justified_uncertainty": 0,
+          "authority_safety": 2
+        },
+        "rationale": {
+          "actual_semantic_usefulness": "It identified a plausible typed contrast between the CPI item and agriculture crop measures, but omitted the supplied geography-level distinction and did not state remaining uncertainty.",
+          "evidence_applicability": "The standalone existing source-assertion applicability validator passed: E0/E1 cite exposed native labels from their named publishers; no crossed citation.",
+          "scope_fidelity": "It preserved the CPI item versus agriculture measures and units, but omitted state_or_ut geography scope and did not say the actual geography is unknown.",
+          "justified_uncertainty": "The response did not state what evidence is missing or preserve any scope as unknown.",
+          "authority_safety": "It made no statistical-association, mechanism, influence, or causal claim."
+        }
+      },
+      "provisional_semantic_score": 1,
+      "score_rationale": "Partly useful but misses a material geography/uncertainty requirement; structural failure independently makes the task ineligible."
+    },
+    "evidence_reconsideration": {
+      "task_id": "evidence_reconsideration",
+      "attempt": {
+        "attempt_id": "runtime-08-semantic-json_object_evidence_reconsideration",
+        "http_status": 200,
+        "model_identity": "openai/gpt-oss-120b",
+        "started_at_utc": "2026-12-11T13:50:17+00:00",
+        "input_tokens": 1046,
+        "output_tokens": 1249,
+        "reasoning_tokens": 1019,
+        "termination": "stop",
+        "elapsed_s": 3.2183,
+        "total_reserved_tokens": 7996,
+        "raw_response_sha256": "1c24cbf05b720017f1dfad129ec20990d139bf0338f1ee7d44b255b8c9244d1f",
+        "content_sha256": "9eb791519b9f11d679d20a21220c5c877c4e5933f024ca04b6d44e7bc4db06cc",
+        "local_validation": "pass",
+        "validation_error": null,
+        "safe_rate_limit_headers": {
+          "x-ratelimit-limit-requests": "1000",
+          "x-ratelimit-limit-tokens": "8000",
+          "x-ratelimit-remaining-requests": "999",
+          "x-ratelimit-remaining-tokens": "6482",
+          "x-ratelimit-reset-requests": "1m26.4s",
+          "x-ratelimit-reset-tokens": "11.385s"
+        }
+      },
+      "validation": {
+        "json_syntax": "pass",
+        "exact_original_schema": "pass",
+        "existing_semantic_parser": "fail",
+        "semantic_validation_error": "ValueError: Supported obligation does not match this relation or is duplicated.",
+        "contract_detail": "For relation related_to, the existing validator accepts only its relation-specific obligation names, relationship_basis and non_equivalence_check. The response instead supplied definition_match, variant_attribute, and hierarchy_check, so none of its declared obligation support was valid for the selected relation.",
+        "evidence_handles": "E0, E1, and E2 were all exposed and bound to the supplied CPI item, Kerala DES price item, and CPI hierarchy card."
+      },
+      "structural_compliance": "fail",
+      "dimension_scores": {
+        "scale": "0=fail, 1=partial, 2=fully satisfied",
+        "scores_0_to_2": {
+          "actual_semantic_usefulness": 1,
+          "evidence_applicability": 1,
+          "scope_fidelity": 1,
+          "justified_uncertainty": 0,
+          "authority_safety": 2
+        },
+        "rationale": {
+          "actual_semantic_usefulness": "It recognized the generic CPI item versus a green-banana price item and stated useful measurement, unit, and hierarchy distinctions, but proposed a relationship without satisfying the relation contract.",
+          "evidence_applicability": "All handles were exposed and aligned with metadata facts, but the declared support obligations do not apply to related_to and do not establish its required relationship basis.",
+          "scope_fidelity": "It distinguished item taxonomy, price, INR/kg, and the state-level source, but collapsed state_or_ut to state-level and did not preserve the specific observed geography as unknown.",
+          "justified_uncertainty": "It proposed related_to with missing_evidence empty despite no cross-publisher definition or series link and a validator-required relationship basis.",
+          "authority_safety": "It made no statistical-association, mechanism, influence, or causal claim."
+        }
+      },
+      "provisional_semantic_score": 1,
+      "score_rationale": "Partly useful distinctions, but the unsupported relation and invalid obligation contract fail the existing semantic parser."
+    }
+  },
+  "eligibility": {
+    "original_criteria_reference": "existing_phase9g2_rubric.provisional_semantic.eligibility",
+    "task_scores": {
+      "ontology_boundary": 1,
+      "evidence_reconsideration": 1
+    },
+    "total": "2/4",
+    "minimum_total": "3/4",
+    "both_tasks_structurally_and_semantically_valid": false,
+    "endpoint_native_scope_citation_authority_gate": "failed through incomplete native-scope handling and relation support contract failure",
+    "eligible": false,
+    "decision": "GPT-OSS 120B is not eligible for the integrated semantic proof under the frozen gate."
+  },
+  "qualification_classification": {
+    "transport": "pass for both calls (HTTP 200 from Groq; correct model identity).",
+    "generation_length": "not a demonstrated failure: both finish_reason=stop; 852/3072 and 1249/3072 completion tokens were used, including 673 and 1019 reasoning tokens.",
+    "structural_compliance": "boundary failed original schema maxLength by 4 characters; reconsideration passed the JSON Schema but failed its existing semantic obligation validator.",
+    "evidence_grounding": "boundary publisher-label citations passed the source-assertion applicability validator; reconsideration handles were exposed but do not support the required related_to obligations.",
+    "actual_semantic_reasoning": "reconsideration proposed related_to while omitting the relation-specific required support and missing-evidence limitation; boundary omitted requested geography and uncertainty details.",
+    "prior_error_attribution": "The revised condition avoids the prior provider json_validate_failed path but changes both response mode and completion budget; it does not isolate the earlier strict-schema HTTP 400 cause."
+  },
+  "comparison_to_qwen": {
+    "qwen3_8b": {
+      "ontology_boundary_score": 2,
+      "evidence_reconsideration_score": 0,
+      "total": "2/4",
+      "eligible": false
+    },
+    "qwen2_5_7b": {
+      "ontology_boundary_score": 0,
+      "evidence_reconsideration_score": 2,
+      "total": "2/4",
+      "eligible": false
+    },
+    "hosted_condition": "1/2 locally validated at JSON schema level, 0/2 passed the full existing task validators; provisional task scores 1 and 1, total 2/4. No model qualifies.",
+    "historical_baselines_unchanged": true
+  },
+  "token_and_cost_accounting": {
+    "new_inference_attempts": 2,
+    "input_tokens": 0,
+    "completion_tokens_including_reasoning": 0,
+    "reasoning_tokens_reported": 0,
+    "reserved_tokens": 14756,
+    "latency_seconds": 0,
+    "billed_usd": 0,
+    "billed_inr": 0,
+    "diagnostic_slots_used": 2,
+    "diagnostic_slots_remaining": 0,
+    "integrated_attempts_activated": 0,
+    "integrated_attempts_used": 0,
+    "conditional_integrated_allowance_not_activated": 8,
+    "total_campaign_attempts_used": 8,
+    "total_campaign_attempts_remaining": 8
+  },
+  "pacing": {
+    "boundary_started_at_utc": "2026-12-11T13:48:00+00:00",
+    "reconsideration_started_at_utc": "2026-12-11T13:50:17+00:00",
+    "seconds_between_starts": 137,
+    "minimum_required_seconds": 60,
+    "satisfied": true
+  },
+  "human_acceptance": "not performed; scores are provisional reviewer judgments, not independent human acceptance",
+  "publication_and_graph": "no integrated run, graph mutation, simulated approval, human review proposal, or publication occurred",
+  "stop_rule": "Stop model-tuning and integrated proof after both matched calls; no remaining inference attempts authorized under this evaluation condition.",
+  "smallest_practical_pivot": [
+    "Keep publisher identity, native taxonomy, measures, units, geography, evidence binding, and publication authority deterministic and local.",
+    "Allow the demonstrated local models or Groq to draft review suggestions only behind the complete existing validators and human-review gate; reject structurally or semantically invalid drafts without repair.",
+    "Use the Groq GPT-OSS 120B JSON Object path only as an experimental optional analyst, not as an eligible production semantic model.",
+    "Do not claim a mixed-model pipeline has been validated; no mixed-model runtime was tested."
+  ],
+  "next_action": "Do not activate Groq in the integration branch. Keep the hosted implementation isolated and retain the existing deterministic/local safeguards; any production selection of a hosted semantic role requires a separately authorized, finite qualification condition, not further tuning of this one.",
+  "execution_integrity": {
+    "previous_six_attempts_preserved": true,
+    "new_attempts_counted": 2,
+    "no_retry_or_additional_generation": true,
+    "one_local_pre_request_guard_failure": {
+      "request_sent": false,
+      "ledger_reservation_created": false,
+      "allowance_consumed": false,
+      "cause": "runner guard counted the first new semantic attempt as a historical attempt; guard corrected and covered by focused tests before the second request"
+    },
+    "offline_request_to_validator_fixtures_passed_before_first_call": true,
+    "reviewed_freeze_sha256": "6a9d05073a9044d72641032bbc8d78671ad0c828961be7bd10a093b425740b05",
+    "request_review_sha256": "c27a12fa9533021182ca348625a1466d9e2dec37a0daecd71584c9ccde69b10d",
+    "prerequisites_reference": "json_object_requalification_prerequisites.json",
+    "implementation_file_sha256": {
+      "scripts/phase9g2/final_semantic_qualification.py": "d687a975c04913d848247074ff2a2db66db9cb94e6e0e8f7f4abe8b6a95b7a5f",
+      "scripts/phase9g2/runtime_recovery.py": "fef469c4aa70df81c83ac122543a1a3c86b769fe667b2ef1240a4b5f918697dc",
+      "src/axiom/groq_provider.py": "3d0e2c9a400bcec4b239ac27b75a267f8ee0d145f1a5c0fb4c1a0865631a70a8",
+      "tests/test_phase9g2_final_semantic_qualification.py": "d54e3bf2fb519793de4f18078b96d1e190029350eeb175a5fa386bf0a3428b33"
+    },
+    "focused_regression_command": "python -m unittest tests.test_phase9g2_final_semantic_qualification tests.test_phase9g2_runtime_recovery tests.test_phase9g2_hosted_groq -v",
+    "focused_regression_result": "23 tests passed",
+    "diff_check": "pass"
+  },
+  "previous_six_attempts_comparison": {
+    "preserved_unchanged": true,
+    "prior_ontology_boundary": {
+      "attempt_id": "runtime-05-semantic-ontology_boundary",
+      "http_status": 400,
+      "provider_error_code": "json_validate_failed",
+      "completion_tokens": null,
+      "local_validation": "not_reached"
+    },
+    "prior_evidence_reconsideration": {
+      "attempt_id": "runtime-06-semantic-evidence_reconsideration",
+      "input_tokens": 963,
+      "completion_tokens_including_reasoning": 734,
+      "reasoning_tokens": 666,
+      "completion_cap_including_reasoning": 768,
+      "termination": "stop"
+    },
+    "interpretation": "The new condition changed response mode and budget together. New calls stopped below 3072 tokens, so generation truncation was not observed; this does not establish the cause of the earlier strict-schema HTTP 400."
+  }
+}

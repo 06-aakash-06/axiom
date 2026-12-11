@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import time
 from time import perf_counter
 
@@ -398,21 +399,47 @@ def _latest_call_result(rows, phase, step_id):
                  and row.get("state") in {"completed", "failed", "rejected"}), None)
 
 
+def _duration_seconds(value):
+    if not isinstance(value, str):
+        return None
+    parts = list(re.finditer(r"(\d+(?:\.\d+)?)(ms|s|m|h)", value))
+    if not parts or "".join(item.group(0) for item in parts) != value.strip():
+        return None
+    scale = {"ms": 0.001, "s": 1, "m": 60, "h": 3600}
+    return sum(float(item.group(1)) * scale[item.group(2)] for item in parts)
+
+
 def _quota_allows_next(rows, phase, reserved_tokens):
-    completed = [row for row in rows if row.get("state") in {"completed", "failed"}]
+    completed = [row for row in rows
+                 if row.get("state") in {"completed", "failed", "rejected"}]
     if not completed:
         return True
-    headers = completed[-1].get("safe_rate_limit_headers", {})
-    for name, need in (("x-ratelimit-remaining-requests", 1),
-                       ("x-ratelimit-remaining-tokens", reserved_tokens)):
-        value = headers.get(name)
-        if value is None:
-            continue
+    latest = completed[-1]
+    headers = latest.get("safe_rate_limit_headers", {})
+    remaining_requests = headers.get("x-ratelimit-remaining-requests")
+    if remaining_requests is not None:
         try:
-            if int(value) < need:
+            if int(remaining_requests) < 1:
                 return False
         except ValueError:
-            continue
+            pass
+    remaining_tokens = headers.get("x-ratelimit-remaining-tokens")
+    if remaining_tokens is not None:
+        try:
+            if int(remaining_tokens) < reserved_tokens:
+                reset = _duration_seconds(headers.get("x-ratelimit-reset-tokens"))
+                started = latest.get("started_epoch")
+                elapsed = latest.get("elapsed_s")
+                if reset is None or started is None or elapsed is None:
+                    return False
+                age_after_response = time.time() - (float(started) + float(elapsed))
+                if age_after_response < reset:
+                    return False
+                limit = int(headers.get("x-ratelimit-limit-tokens", FREE_TOKENS_PER_MINUTE))
+                if limit < reserved_tokens:
+                    return False
+        except (TypeError, ValueError):
+            return False
     return True
 
 
@@ -481,19 +508,24 @@ def _response_fields(raw_body):
     return payload, choice, content, usage, details
 
 
-def _validate_response_content(content, schema):
+def _reject_json_constant(value):
+    raise ValueError(f"Non-standard JSON constant {value!r} is not permitted.")
+
+
+def _validate_response_content(content, schema, *, normalize=True):
     if schema is None:
         return {"status": "pass" if content.strip() else "fail", "parsed": None,
                 "error": None if content.strip() else "empty completion content"}
     try:
-        parsed = json.loads(content, object_pairs_hook=_unique_pairs)
-        normalized = normalize_strict_response(parsed, schema)
+        parsed = json.loads(content, object_pairs_hook=_unique_pairs,
+                            parse_constant=_reject_json_constant)
+        validated = normalize_strict_response(parsed, schema) if normalize else parsed
     except (TypeError, ValueError, json.JSONDecodeError) as error:
         return {"status": "fail", "parsed": None,
                 "error": f"{type(error).__name__}: {str(error)[:200]}"}
-    if not _matches_schema(normalized, schema):
+    if not _matches_schema(validated, schema):
         return {"status": "fail", "parsed": None, "error": "local strict schema mismatch"}
-    return {"status": "pass", "parsed": normalized, "error": None}
+    return {"status": "pass", "parsed": validated, "error": None}
 
 
 def _validate_wrapped_response_content(content, wrapper_schema, inner_schema,
@@ -534,7 +566,8 @@ def _public_result_row(reservation, result):
 
 def _run_frozen_body(*, phase, step_id, request_body, request_sha256,
                      expected_schema, max_tokens, input_upper_bound, prompt,
-                     response_inner_schema=None, response_expected_inner=None):
+                     response_inner_schema=None, response_expected_inner=None,
+                     normalize_response=True, result_path=None):
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         raise RuntimeError("GROQ_API_KEY is unavailable before inference.")
@@ -592,7 +625,9 @@ def _run_frozen_body(*, phase, step_id, request_body, request_sha256,
         payload, choice, content, usage, completion_details = _response_fields(raw_body)
         model_identity = payload.get("model")
         if response_inner_schema is None:
-            local = _validate_response_content(content, expected_schema)
+            local = _validate_response_content(
+                content, expected_schema, normalize=normalize_response,
+            )
         else:
             local = _validate_wrapped_response_content(
                 content, expected_schema, response_inner_schema, response_expected_inner,
@@ -689,7 +724,7 @@ def _run_frozen_body(*, phase, step_id, request_body, request_sha256,
         }
         _append_private(result)
     public = _public_result_row(reservation, result)
-    result_path = ENGINEERING_RESULTS if phase == "engineering" else SEMANTIC_RESULTS
+    result_path = result_path or (ENGINEERING_RESULTS if phase == "engineering" else SEMANTIC_RESULTS)
     data = json.loads(result_path.read_text(encoding="utf-8")) if result_path.is_file() else {
         "status": "in_progress", "attempts": [], "billed_usd": 0, "billed_inr": 0,
     }

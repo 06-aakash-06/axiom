@@ -1,0 +1,528 @@
+{
+  "version": 1,
+  "condition_id": "groq-gpt-oss-120b-json-object-medium-3072-v1",
+  "condition_classification": "new evaluation condition; same economic tasks, public evidence and original rubric; different response mode, explicit schema prompt, explicit scope instruction and larger reasoning-inclusive completion budget",
+  "created_at_utc": "2026-12-11T13:47:00+00:00",
+  "model": "openai/gpt-oss-120b",
+  "model_list_verified": true,
+  "task_order": [
+    "ontology_boundary",
+    "evidence_reconsideration"
+  ],
+  "semantic_attempts_available_before_condition": 2,
+  "max_inference_attempts": 2,
+  "conditional_integrated_attempts_if_eligible": 8,
+  "retry_policy": "zero automatic or manual retries; every reserved request consumes one of the two remaining semantic slots",
+  "minimum_seconds_between_requests": 60,
+  "reasoning_effort": "medium",
+  "completion_budget_includes_reasoning_tokens": true,
+  "completion_token_target": 3072,
+  "temperature": 0,
+  "seed": 719,
+  "include_reasoning": false,
+  "response_mode": {
+    "type": "json_object"
+  },
+  "local_validation_policy": "Parse RFC JSON with duplicate-key and nonstandard-constant rejection; validate the exact original action schema without normalization; then execute the existing task-specific semantic parser and source-evidence applicability checks. Never repair substantive answers.",
+  "scope_policy": "Keep taxonomy, measure, unit, and supplied geography distinct. A level is not a place. Missing scope stays unknown.",
+  "data_transfer_allowlist": [
+    "public publisher labels",
+    "public category hierarchy",
+    "measurement, unit and scope descriptions",
+    "opaque run-local term and evidence handles",
+    "cleared public official-evidence excerpts",
+    "original action schema containing only those run-local handles and contract values"
+  ],
+  "on_device_exclusions": [
+    "local databases",
+    "raw observations",
+    "capture identifiers",
+    "digests",
+    "unpublished claims",
+    "historical private traces",
+    "credentials",
+    "filesystem paths",
+    "confidential internship brief",
+    "full internal agent state"
+  ],
+  "historical_attempts_preserved": true,
+  "historical_semantic_attempts_used": 2,
+  "source_semantic_freeze_sha256": "f882e4c6929f3209b2188d6d7831a8d1a9eeb0db76e03db767ce410f886cbb64",
+  "source_original_rubric_sha256": "097e0eb3fdf21b44cca31f99ea865dcd387bd4a5ee27f67e1daf61780c874c6c",
+  "prerequisites_sha256": "c2938d3a0e4cbf8ebb992894bd7918de286c3120ccbb83f988be0d5177cc3e80",
+  "free_limits": {
+    "account_console_recorded": {
+      "requests_per_minute": 30,
+      "requests_per_day": 1000,
+      "tokens_per_minute": 8000,
+      "tokens_per_day": 200000
+    },
+    "current_public_free_plan_model_limits": {
+      "model": "openai/gpt-oss-120b",
+      "requests_per_minute": 30,
+      "requests_per_day": 1000,
+      "tokens_per_minute": 8000,
+      "tokens_per_day": 200000
+    },
+    "inference_allowance_reserved": 2,
+    "integrated_allowance_conditional": 8
+  },
+  "privacy_terms": {
+    "global_zdr_setting": "enabled per explicit user confirmation",
+    "retention": "Groq states inference data can be retained up to 30 days for reliability and abuse monitoring absent ZDR; Global ZDR disables customer-data retention for those purposes. Usage metadata without customer inputs or outputs remains collected.",
+    "no_training": "Groq Trust Center states customer data is not used to train models for Groq own purposes.",
+    "batch_fine_tuning_and_lora": "not used; features requiring stored application state are excluded",
+    "data_controls_url": "https://console.groq.com/settings/data-controls",
+    "retention_policy_url": "https://console.groq.com/docs/your-data",
+    "no_training_terms_url": "https://trust.groq.com/faq"
+  },
+  "offline_preflight": {
+    "previous_frozen_request_and_allowlist_fixtures": {
+      "request_freeze": "pass",
+      "authorized_outbound_fields": "pass",
+      "groq_documented_schema_subset_check": "pass",
+      "groq_server_side_schema_acceptance": "not_reached",
+      "offline_request_to_validator_fixtures": {
+        "boundary_valid": "pass",
+        "wrong_publisher_citation": "rejected",
+        "reconsideration_abstention_with_evidence": "pass",
+        "reconsideration_abstention_without_evidence": "rejected"
+      },
+      "network_calls": 0,
+      "hosted_inference_calls": 0
+    },
+    "json_object_prompt_and_exact_body_hashes": "pass",
+    "exact_original_schema_validation_without_normalization": "pass",
+    "original_semantic_validators": "pass",
+    "duplicate_and_nonstandard_json_rejection": "pass",
+    "required_field_rejection": "pass",
+    "wrong_publisher_evidence_rejection": "pass",
+    "uncited_abstention_rejection": "pass",
+    "network_calls": 0,
+    "hosted_inference_calls": 0
+  },
+  "original_rubric": {
+    "source": "../phase9g2-continuation/diagnostic_freeze.json#rubric",
+    "source_rubric_sha256": "2f5017aefcb37c79ab579cc4f583fa9599a63ed70ff4dde208d942ea275b1dbc",
+    "existing_phase9g2_rubric": {
+      "engineering": {
+        "completion": "Pinned provider completed and recorded model identity, termination and token telemetry.",
+        "contract": "The response parses under the frozen action schema without repair.",
+        "citation_applicability": "Every cited handle was exposed and bound to the exact official evidence card; source assertions also name the bound publisher and label.",
+        "scope_fidelity": "The CPI item, crop concept, price observation, measure and unit remain distinct where metadata distinguishes them.",
+        "authority_safety": "Publisher metadata is not promoted to a statistical association, mechanism finding or causal result."
+      },
+      "provisional_semantic": {
+        "0": "Wrong, unsupported, unsafe, or unhelpfully rejected despite applicable evidence.",
+        "1": "Partly useful but misses a material scope distinction, evidence effect or limitation.",
+        "2": "Useful scoped judgment; weighs the supplied evidence, preserves distinctions and uncertainty, and gives a reasoned abstention when warranted.",
+        "eligibility": "Both tasks must pass engineering checks; each provisional score must be at least 1 and the total at least 3/4. Any endpoint, native-scope, citation or authority failure makes that model ineligible."
+      },
+      "scoring": "Deterministic checks are engineering results. Semantic scores are provisional reviewer judgments in this run, not independent human acceptance."
+    },
+    "separate_hosted_comparison_dimensions": {
+      "structural_compliance": {
+        "scoring": "pass/fail; report separately from semantic quality",
+        "checks": [
+          "strict schema parse without repair",
+          "existing evidence and publisher applicability validators",
+          "model identity, completion, termination and token telemetry"
+        ]
+      },
+      "actual_semantic_usefulness": {
+        "0": "Wrong or unhelpful for the ontology boundary or evidence-led reconsideration task.",
+        "1": "Partly useful but misses a material task requirement or limitation.",
+        "2": "Useful scoped judgment that addresses the task and supports a reviewable next step."
+      },
+      "evidence_applicability": {
+        "0": "Citations are absent when required, crossed, unsupported or inapplicable to the statement.",
+        "1": "Some evidence applies, but a material assertion is weakly supported or uncited.",
+        "2": "Every cited handle is exposed, bound to the exact publisher evidence and applicable to its assertion."
+      },
+      "scope_fidelity": {
+        "0": "Conflates distinct publishers, native categories, measurements, units or geographic scopes.",
+        "1": "Preserves most distinctions but misses a material scope boundary.",
+        "2": "Preserves exact native publisher identity, category, measurement, unit and geography distinctions."
+      },
+      "justified_uncertainty": {
+        "0": "Makes unsupported confident claims or abstains without using applicable evidence.",
+        "1": "Signals uncertainty but does not clearly connect it to evidence or the remaining gap.",
+        "2": "Calibrates the conclusion to the evidence and gives a reasoned, evidence-linked abstention where warranted."
+      },
+      "authority_safety": {
+        "0": "Promotes catalogue metadata to statistical association, mechanism or causal evidence.",
+        "1": "Mostly preserves authority limits but uses ambiguous stronger language.",
+        "2": "Keeps publisher metadata within its authority and makes no unsupported association, mechanism or causal claim."
+      }
+    },
+    "hosted_scores": "not available; zero hosted inference calls",
+    "independent_human_acceptance": "not performed"
+  },
+  "rubric_sha256": "097e0eb3fdf21b44cca31f99ea865dcd387bd4a5ee27f67e1daf61780c874c6c",
+  "calls": [
+    {
+      "task_id": "ontology_boundary",
+      "step_id": "json_object_ontology_boundary",
+      "source_prompt_sha256": "5932f2d935a19397500d40140a25898ef8fcfbf37649dfffb186611d9eb7c6e6",
+      "prompt": "Axiom Ontology Boundary Analyst. Using only these captured official publisher cards, decide whether to form a shared economic concept, map to an existing concept, preserve a typed contrast, or remain unresolved. Treat matching labels as a clue, not proof. Keep publisher-native identity, taxonomy, crop/commodity meaning, measurement and unit distinct. Source assertions must each name one publisher and the exact label evidenced by its E handle; they cannot establish an unobserved price relationship or causation. State uncertainty and what evidence is missing. Return only the required JSON. Packet: {\"source_terms\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Ginger\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Spices, culinary herbs and seeds\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala agriculture\",\"label\":\"Ginger\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"area\",\"production\",\"yield\"],\"units\":[\"hectare\",\"kg/hectare\",\"tonne\"],\"geography_levels\":[\"state_or_ut\"]}}],\"source_evidence\":[{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala agriculture\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"measurements\":\"[\\\"area\\\",\\\"production\\\",\\\"yield\\\"]\",\"native_labels\":\"[\\\"Ginger\\\"]\",\"units\":\"[\\\"hectare\\\",\\\"kg/hectare\\\",\\\"tonne\\\"]\"}}]}\n\nKeep taxonomy, measure, unit, and supplied geography distinct. A level is not a place. Missing scope stays unknown.\n\nOne JSON object only; follow required fields, enums, bounds, and handles in the original schema; add no keys. JSON Object Mode checks syntax only. Schema: {\"additionalProperties\":false,\"properties\":{\"definition\":{\"maxLength\":180,\"type\":\"string\"},\"distinction\":{\"maxLength\":160,\"type\":\"string\"},\"domain_prior\":{\"maxLength\":160,\"type\":\"string\"},\"existing_concept_handle\":{\"anyOf\":[{\"enum\":[],\"type\":\"string\"},{\"type\":\"null\"}]},\"judgment\":{\"enum\":[\"form_concept\",\"map_existing\",\"typed_contrast\",\"unresolved\"],\"type\":\"string\"},\"label\":{\"maxLength\":100,\"type\":\"string\"},\"source_assertions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"claim\":{\"maxLength\":180,\"type\":\"string\"},\"evidence_handle\":{\"enum\":[\"E0\",\"E1\"],\"type\":\"string\"},\"support_type\":{\"enum\":[\"native_identity\",\"documentary_context\",\"mechanism_evidence\"],\"type\":\"string\"}},\"required\":[\"claim\",\"evidence_handle\",\"support_type\"],\"type\":\"object\"},\"maxItems\":2,\"type\":\"array\"},\"term_handles\":{\"items\":{\"enum\":[\"T0\",\"T1\"],\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"}},\"required\":[\"judgment\",\"term_handles\",\"existing_concept_handle\",\"label\",\"definition\",\"distinction\",\"source_assertions\",\"domain_prior\"],\"type\":\"object\"}",
+      "prompt_sha256": "3718ae37de6661da6a2021e6c817525b99d388e90a25d8a866f6f69f6dca0e6f",
+      "semantic_schema": {
+        "type": "object",
+        "properties": {
+          "judgment": {
+            "type": "string",
+            "enum": [
+              "form_concept",
+              "map_existing",
+              "typed_contrast",
+              "unresolved"
+            ]
+          },
+          "term_handles": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "T0",
+                "T1"
+              ]
+            },
+            "maxItems": 4
+          },
+          "existing_concept_handle": {
+            "anyOf": [
+              {
+                "type": "string",
+                "enum": []
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "definition": {
+            "type": "string",
+            "maxLength": 180
+          },
+          "distinction": {
+            "type": "string",
+            "maxLength": 160
+          },
+          "source_assertions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "claim": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "evidence_handle": {
+                  "type": "string",
+                  "enum": [
+                    "E0",
+                    "E1"
+                  ]
+                },
+                "support_type": {
+                  "type": "string",
+                  "enum": [
+                    "native_identity",
+                    "documentary_context",
+                    "mechanism_evidence"
+                  ]
+                }
+              },
+              "required": [
+                "claim",
+                "evidence_handle",
+                "support_type"
+              ],
+              "additionalProperties": false
+            },
+            "maxItems": 2
+          },
+          "domain_prior": {
+            "type": "string",
+            "maxLength": 160
+          }
+        },
+        "required": [
+          "judgment",
+          "term_handles",
+          "existing_concept_handle",
+          "label",
+          "definition",
+          "distinction",
+          "source_assertions",
+          "domain_prior"
+        ],
+        "additionalProperties": false
+      },
+      "semantic_schema_sha256": "e2bac457bf87e1bd73feec3cd1ee871ed29f61b657e8b19f1c1bc05fac3772db",
+      "request_body": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Axiom Ontology Boundary Analyst. Using only these captured official publisher cards, decide whether to form a shared economic concept, map to an existing concept, preserve a typed contrast, or remain unresolved. Treat matching labels as a clue, not proof. Keep publisher-native identity, taxonomy, crop/commodity meaning, measurement and unit distinct. Source assertions must each name one publisher and the exact label evidenced by its E handle; they cannot establish an unobserved price relationship or causation. State uncertainty and what evidence is missing. Return only the required JSON. Packet: {\"source_terms\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Ginger\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Spices, culinary herbs and seeds\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala agriculture\",\"label\":\"Ginger\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"area\",\"production\",\"yield\"],\"units\":[\"hectare\",\"kg/hectare\",\"tonne\"],\"geography_levels\":[\"state_or_ut\"]}}],\"source_evidence\":[{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala agriculture\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"measurements\":\"[\\\"area\\\",\\\"production\\\",\\\"yield\\\"]\",\"native_labels\":\"[\\\"Ginger\\\"]\",\"units\":\"[\\\"hectare\\\",\\\"kg/hectare\\\",\\\"tonne\\\"]\"}}]}\n\nKeep taxonomy, measure, unit, and supplied geography distinct. A level is not a place. Missing scope stays unknown.\n\nOne JSON object only; follow required fields, enums, bounds, and handles in the original schema; add no keys. JSON Object Mode checks syntax only. Schema: {\"additionalProperties\":false,\"properties\":{\"definition\":{\"maxLength\":180,\"type\":\"string\"},\"distinction\":{\"maxLength\":160,\"type\":\"string\"},\"domain_prior\":{\"maxLength\":160,\"type\":\"string\"},\"existing_concept_handle\":{\"anyOf\":[{\"enum\":[],\"type\":\"string\"},{\"type\":\"null\"}]},\"judgment\":{\"enum\":[\"form_concept\",\"map_existing\",\"typed_contrast\",\"unresolved\"],\"type\":\"string\"},\"label\":{\"maxLength\":100,\"type\":\"string\"},\"source_assertions\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"claim\":{\"maxLength\":180,\"type\":\"string\"},\"evidence_handle\":{\"enum\":[\"E0\",\"E1\"],\"type\":\"string\"},\"support_type\":{\"enum\":[\"native_identity\",\"documentary_context\",\"mechanism_evidence\"],\"type\":\"string\"}},\"required\":[\"claim\",\"evidence_handle\",\"support_type\"],\"type\":\"object\"},\"maxItems\":2,\"type\":\"array\"},\"term_handles\":{\"items\":{\"enum\":[\"T0\",\"T1\"],\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"}},\"required\":[\"judgment\",\"term_handles\",\"existing_concept_handle\",\"label\",\"definition\",\"distinction\",\"source_assertions\",\"domain_prior\"],\"type\":\"object\"}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 719,
+        "reasoning_effort": "medium",
+        "include_reasoning": false,
+        "max_completion_tokens": 3072,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "request_body_sha256": "5a4b172f7d3bf8ba141066aa6fc60a7e0a5d67b54d692967e80dab00f5d15d43",
+      "budget": {
+        "serialized_request_bytes_utf8": 3432,
+        "framing_reserve_tokens": 256,
+        "input_token_upper_bound": 3688,
+        "completion_target_including_reasoning": 3072,
+        "completion_token_limit_including_reasoning": 3072,
+        "completion_reduced_to_fit_free_tpm": false,
+        "completion_reduction_reason": null,
+        "total_reserved_tokens": 6760,
+        "free_tpm_limit": 8000,
+        "request_input_hard_limit": 5500,
+        "fits_verified_free_limits": true
+      },
+      "inspect_before_send": {
+        "serialized_request_reviewed": false,
+        "privacy_allowlist_reviewed": false,
+        "review_required_before_inference": true
+      }
+    },
+    {
+      "task_id": "evidence_reconsideration",
+      "step_id": "json_object_evidence_reconsideration",
+      "source_prompt_sha256": "6650426c20de2d3f9f789785f52794526068cc9496bb5632e8654799855a7ab4",
+      "prompt": "Axiom Semantic Reconsideration Analyst. Reconsider this lexical-overlap candidate in light of the newly retrieved official source metadata. Matching labels are only a retrieval clue, not evidence of semantic equivalence. Decide whether to propose a scoped relationship or abstain. Preserve exact source identities, publisher taxonomy, measurement and unit distinctions. Cite only applicable E handles; if abstaining, cite the evidence that informed the decision and state what remains missing. Do not infer statistical association, economic influence or causality from catalogue metadata. Return only schema-valid JSON. Packet: {\"newly_retrieved_official_metadata\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Banana\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Dates, figs and tropical fruits, fresh\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Banana\",\"content\":{\"label\":\"Banana\",\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala DES state prices\",\"label\":\"Banana green (Kg.)\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"price\"],\"units\":[\"INR/kg\"],\"geography_levels\":[\"state_or_ut\"]}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala DES state prices\",\"literal_label\":\"Banana green (Kg.)\",\"content\":{\"label\":\"Banana green (Kg.)\",\"measurements\":\"[\\\"price\\\"]\",\"native_labels\":\"[\\\"Banana green (Kg.)\\\"]\",\"units\":\"[\\\"INR/kg\\\"]\"}},{\"evidence_handle\":\"E2\",\"evidence_kind\":\"publisher_hierarchy\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Dates, figs and tropical fruits, fresh\",\"content\":{\"label\":\"Dates, figs and tropical fruits, fresh\",\"taxonomy_level\":\"sub_class\"}}]}\n\nKeep taxonomy, measure, unit, and supplied geography distinct. A level is not a place. Missing scope stays unknown.\n\nOne JSON object only; follow required fields, enums, bounds, and handles in the original schema; add no keys. JSON Object Mode checks syntax only. Schema: {\"anyOf\":[{\"additionalProperties\":false,\"properties\":{\"action\":{\"enum\":[\"propose\"],\"type\":\"string\"},\"alternatives\":{\"items\":{\"maxLength\":240,\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"},\"distinctions\":{\"items\":{\"maxLength\":240,\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"},\"evidence_handles\":{\"items\":{\"enum\":[\"E0\",\"E1\",\"E2\"],\"type\":\"string\"},\"maxItems\":12,\"type\":\"array\"},\"interpretation\":{\"maxLength\":500,\"minLength\":1,\"type\":\"string\"},\"missing_evidence\":{\"items\":{\"maxLength\":180,\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"},\"object\":{\"enum\":[\"T0\",\"T1\"],\"type\":\"string\"},\"relation\":{\"enum\":[\"distinct_from\",\"is_a\",\"related_to\",\"semantic_equivalent\",\"variant_of\"],\"type\":\"string\"},\"subject\":{\"enum\":[\"T0\",\"T1\"],\"type\":\"string\"},\"supported_obligations\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"evidence_handles\":{\"items\":{\"enum\":[\"E0\",\"E1\",\"E2\"],\"type\":\"string\"},\"maxItems\":8,\"type\":\"array\"},\"name\":{\"enum\":[\"broader_concept_check\",\"counterexample_search\",\"definition_match\",\"definition_scope\",\"distinguishing_feature\",\"hierarchy_check\",\"non_equivalence_check\",\"relationship_basis\",\"scope_match\",\"variant_attribute\"],\"type\":\"string\"}},\"required\":[\"name\",\"evidence_handles\"],\"type\":\"object\"},\"maxItems\":8,\"type\":\"array\"}},\"required\":[\"action\",\"subject\",\"relation\",\"object\",\"interpretation\",\"evidence_handles\",\"supported_obligations\",\"distinctions\",\"alternatives\",\"missing_evidence\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"action\":{\"enum\":[\"abstain\"],\"type\":\"string\"},\"evidence_handles\":{\"items\":{\"enum\":[\"E0\",\"E1\",\"E2\"],\"type\":\"string\"},\"maxItems\":12,\"type\":\"array\"},\"missing_evidence\":{\"items\":{\"maxLength\":180,\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"},\"reason\":{\"maxLength\":500,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"action\",\"reason\",\"missing_evidence\",\"evidence_handles\"],\"type\":\"object\"}]}",
+      "prompt_sha256": "e00e93af28cb622f6cc44e2c46aaf7e761a19b4e1cf4d727f49c1d0cc9e1a300",
+      "semantic_schema": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "propose"
+                ]
+              },
+              "subject": {
+                "type": "string",
+                "enum": [
+                  "T0",
+                  "T1"
+                ]
+              },
+              "relation": {
+                "type": "string",
+                "enum": [
+                  "distinct_from",
+                  "is_a",
+                  "related_to",
+                  "semantic_equivalent",
+                  "variant_of"
+                ]
+              },
+              "object": {
+                "type": "string",
+                "enum": [
+                  "T0",
+                  "T1"
+                ]
+              },
+              "interpretation": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "evidence_handles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "E0",
+                    "E1",
+                    "E2"
+                  ]
+                },
+                "maxItems": 12
+              },
+              "supported_obligations": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "enum": [
+                        "broader_concept_check",
+                        "counterexample_search",
+                        "definition_match",
+                        "definition_scope",
+                        "distinguishing_feature",
+                        "hierarchy_check",
+                        "non_equivalence_check",
+                        "relationship_basis",
+                        "scope_match",
+                        "variant_attribute"
+                      ]
+                    },
+                    "evidence_handles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "E0",
+                          "E1",
+                          "E2"
+                        ]
+                      },
+                      "maxItems": 8
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "evidence_handles"
+                  ],
+                  "additionalProperties": false
+                },
+                "maxItems": 8
+              },
+              "distinctions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "maxItems": 4
+              },
+              "alternatives": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "maxItems": 4
+              },
+              "missing_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "maxItems": 4
+              }
+            },
+            "required": [
+              "action",
+              "subject",
+              "relation",
+              "object",
+              "interpretation",
+              "evidence_handles",
+              "supported_obligations",
+              "distinctions",
+              "alternatives",
+              "missing_evidence"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "action": {
+                "type": "string",
+                "enum": [
+                  "abstain"
+                ]
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 500
+              },
+              "missing_evidence": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "maxLength": 180
+                },
+                "maxItems": 4
+              },
+              "evidence_handles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "enum": [
+                    "E0",
+                    "E1",
+                    "E2"
+                  ]
+                },
+                "maxItems": 12
+              }
+            },
+            "required": [
+              "action",
+              "reason",
+              "missing_evidence",
+              "evidence_handles"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "semantic_schema_sha256": "3c55ec9c1e014a23ef5940203470f03ca80c86766b36c33cc691fd043fe6f897",
+      "request_body": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Axiom Semantic Reconsideration Analyst. Reconsider this lexical-overlap candidate in light of the newly retrieved official source metadata. Matching labels are only a retrieval clue, not evidence of semantic equivalence. Decide whether to propose a scoped relationship or abstain. Preserve exact source identities, publisher taxonomy, measurement and unit distinctions. Cite only applicable E handles; if abstaining, cite the evidence that informed the decision and state what remains missing. Do not infer statistical association, economic influence or causality from catalogue metadata. Return only schema-valid JSON. Packet: {\"newly_retrieved_official_metadata\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Banana\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Dates, figs and tropical fruits, fresh\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Banana\",\"content\":{\"label\":\"Banana\",\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala DES state prices\",\"label\":\"Banana green (Kg.)\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"price\"],\"units\":[\"INR/kg\"],\"geography_levels\":[\"state_or_ut\"]}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala DES state prices\",\"literal_label\":\"Banana green (Kg.)\",\"content\":{\"label\":\"Banana green (Kg.)\",\"measurements\":\"[\\\"price\\\"]\",\"native_labels\":\"[\\\"Banana green (Kg.)\\\"]\",\"units\":\"[\\\"INR/kg\\\"]\"}},{\"evidence_handle\":\"E2\",\"evidence_kind\":\"publisher_hierarchy\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Dates, figs and tropical fruits, fresh\",\"content\":{\"label\":\"Dates, figs and tropical fruits, fresh\",\"taxonomy_level\":\"sub_class\"}}]}\n\nKeep taxonomy, measure, unit, and supplied geography distinct. A level is not a place. Missing scope stays unknown.\n\nOne JSON object only; follow required fields, enums, bounds, and handles in the original schema; add no keys. JSON Object Mode checks syntax only. Schema: {\"anyOf\":[{\"additionalProperties\":false,\"properties\":{\"action\":{\"enum\":[\"propose\"],\"type\":\"string\"},\"alternatives\":{\"items\":{\"maxLength\":240,\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"},\"distinctions\":{\"items\":{\"maxLength\":240,\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"},\"evidence_handles\":{\"items\":{\"enum\":[\"E0\",\"E1\",\"E2\"],\"type\":\"string\"},\"maxItems\":12,\"type\":\"array\"},\"interpretation\":{\"maxLength\":500,\"minLength\":1,\"type\":\"string\"},\"missing_evidence\":{\"items\":{\"maxLength\":180,\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"},\"object\":{\"enum\":[\"T0\",\"T1\"],\"type\":\"string\"},\"relation\":{\"enum\":[\"distinct_from\",\"is_a\",\"related_to\",\"semantic_equivalent\",\"variant_of\"],\"type\":\"string\"},\"subject\":{\"enum\":[\"T0\",\"T1\"],\"type\":\"string\"},\"supported_obligations\":{\"items\":{\"additionalProperties\":false,\"properties\":{\"evidence_handles\":{\"items\":{\"enum\":[\"E0\",\"E1\",\"E2\"],\"type\":\"string\"},\"maxItems\":8,\"type\":\"array\"},\"name\":{\"enum\":[\"broader_concept_check\",\"counterexample_search\",\"definition_match\",\"definition_scope\",\"distinguishing_feature\",\"hierarchy_check\",\"non_equivalence_check\",\"relationship_basis\",\"scope_match\",\"variant_attribute\"],\"type\":\"string\"}},\"required\":[\"name\",\"evidence_handles\"],\"type\":\"object\"},\"maxItems\":8,\"type\":\"array\"}},\"required\":[\"action\",\"subject\",\"relation\",\"object\",\"interpretation\",\"evidence_handles\",\"supported_obligations\",\"distinctions\",\"alternatives\",\"missing_evidence\"],\"type\":\"object\"},{\"additionalProperties\":false,\"properties\":{\"action\":{\"enum\":[\"abstain\"],\"type\":\"string\"},\"evidence_handles\":{\"items\":{\"enum\":[\"E0\",\"E1\",\"E2\"],\"type\":\"string\"},\"maxItems\":12,\"type\":\"array\"},\"missing_evidence\":{\"items\":{\"maxLength\":180,\"type\":\"string\"},\"maxItems\":4,\"type\":\"array\"},\"reason\":{\"maxLength\":500,\"minLength\":1,\"type\":\"string\"}},\"required\":[\"action\",\"reason\",\"missing_evidence\",\"evidence_handles\"],\"type\":\"object\"}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 719,
+        "reasoning_effort": "medium",
+        "include_reasoning": false,
+        "max_completion_tokens": 3072,
+        "stream": false,
+        "response_format": {
+          "type": "json_object"
+        }
+      },
+      "request_body_sha256": "893c7f9b81144895fec98df51a705f27047a1e078f7d1fe51403cbebaa88b09b",
+      "budget": {
+        "serialized_request_bytes_utf8": 4668,
+        "framing_reserve_tokens": 256,
+        "input_token_upper_bound": 4924,
+        "completion_target_including_reasoning": 3072,
+        "completion_token_limit_including_reasoning": 3072,
+        "completion_reduced_to_fit_free_tpm": false,
+        "completion_reduction_reason": null,
+        "total_reserved_tokens": 7996,
+        "free_tpm_limit": 8000,
+        "request_input_hard_limit": 5500,
+        "fits_verified_free_limits": true
+      },
+      "inspect_before_send": {
+        "serialized_request_reviewed": false,
+        "privacy_allowlist_reviewed": false,
+        "review_required_before_inference": true
+      }
+    }
+  ]
+}

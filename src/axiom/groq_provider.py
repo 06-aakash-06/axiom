@@ -426,6 +426,22 @@ def _matches_schema(value, schema):
                            for kind in accepted_types)
         if not matches_type:
             return False
+    if isinstance(value, str):
+        if "minLength" in schema and len(value) < schema["minLength"]:
+            return False
+        if "maxLength" in schema and len(value) > schema["maxLength"]:
+            return False
+    if type(value) in (int, float):
+        if "minimum" in schema and value < schema["minimum"]:
+            return False
+        if "maximum" in schema and value > schema["maximum"]:
+            return False
+        if "exclusiveMinimum" in schema and value <= schema["exclusiveMinimum"]:
+            return False
+        if "exclusiveMaximum" in schema and value >= schema["exclusiveMaximum"]:
+            return False
+        if "multipleOf" in schema and value % schema["multipleOf"] != 0:
+            return False
     if isinstance(value, dict):
         properties = schema.get("properties", {})
         required = set(schema.get("required", ()))
@@ -440,8 +456,19 @@ def _matches_schema(value, schema):
                 continue
             if not _matches_schema(item, properties[name]):
                 return False
-    if isinstance(value, list) and "items" in schema:
-        if not all(_matches_schema(item, schema["items"]) for item in value):
+    if isinstance(value, list):
+        if "minItems" in schema and len(value) < schema["minItems"]:
+            return False
+        if "maxItems" in schema and len(value) > schema["maxItems"]:
+            return False
+        if schema.get("uniqueItems") is True:
+            try:
+                if len({json.dumps(item, sort_keys=True, separators=(",", ":"))
+                        for item in value}) != len(value):
+                    return False
+            except (TypeError, ValueError):
+                return False
+        if "items" in schema and not all(_matches_schema(item, schema["items"]) for item in value):
             return False
     return True
 
