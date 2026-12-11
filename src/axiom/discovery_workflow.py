@@ -9,7 +9,7 @@ from urllib.parse import quote
 from uuid import uuid4
 
 from src.axiom.data import QueryError, catalogue as factual_catalogue
-from src.axiom.discovery_statistics import run_investigation
+from src.axiom.discovery_statistics import PROFILES, run_investigation
 from src.axiom.discovery_diagnostics import freeze_mad_plan, execute_mad_plan, replay_mad_plan
 from src.axiom.discovery_runtime import append_runtime_record, reserve_runtime_call
 from src.axiom.economic_catalogue import CachedMonthlyHistory, EconomicCatalogue
@@ -23,7 +23,11 @@ from src.axiom.semantic_graph import NativeSemanticGraph
 from src.axiom.semantic_contracts import digest
 from src.axiom.semantic_store import (
     STORE, append_event, finish_run, latest_projection,
-    reserve_discovery_execution, save_investigation_hypothesis,
+    projection_terms, reserve_discovery_execution, save_investigation_hypothesis,
+)
+from src.axiom.survey_selection import (
+    DeterministicSurveyComparator, FollowupSelectionDecision,
+    FollowupSelectionRequest, FollowupSelectionHook, SurveySelectionCandidate,
 )
 
 
@@ -67,12 +71,15 @@ _STOP = frozenset((
     "price", "prices", "index", "indices", "cpi", "wpi", "correlation", "relationship",
     "economic", "monthly", "movement", "move", "moves", "change", "changes", "trend", "trends",
     "current", "combined", "series", "data", "please", "compare", "versus", "between",
-    "market", "rural", "urban", "combined", "inflation",
+    "market", "rural", "urban", "combined", "inflation", "relationships",
+    "explore", "exploring", "survey", "identify", "interesting", "worth",
+    "investigating", "investigate", "opportunities", "opportunity", "economy",
+    "catalogue", "catalog", "across", "around", "available", "promising",
 ))
 
 
 def frontier_query(question, *, geography_names=()):
-    folded = question.casefold()
+    folded = re.sub(r"(?<=[a-z0-9])['’]s\b", "", question.casefold())
     names = set(geography_names) | {"All India", "India", "national", "pan India"}
     for name in sorted(names, key=lambda item: (-len(item), str(item).casefold())):
         folded = re.sub(r"(?<![a-z0-9])" + re.escape(str(name).casefold())
@@ -103,6 +110,23 @@ def scope_key(value):
             return ("national", "India")
         return ("state_or_ut", "India", cleaned)
     raise QueryError("Scope must be a native geography handle or a bounded geography name.")
+
+
+def _scope_from_question(question, geography_names):
+    folded = question.casefold()
+    keys = set()
+    for name in sorted(geography_names, key=lambda item: (-len(str(item)), str(item).casefold())):
+        name = str(name).strip()
+        if name and re.search(r"(?<![a-z0-9])" + re.escape(name.casefold()) + r"(?![a-z0-9])", folded):
+            try:
+                keys.add(scope_key(name))
+            except QueryError:
+                continue
+    if len(keys) == 1:
+        return next(iter(keys))
+    if re.search(r"(?:^|\W)(?:all india|pan india|national)(?:$|\W)", folded):
+        return ("national", "India")
+    return None
 
 
 def _area(binding):
@@ -308,7 +332,7 @@ class DiscoveryCoordinator:
     """Preview, execute and preserve one scoped natural-language investigation."""
 
     def __init__(self, *, path=STORE, catalogue=None, limits=None, provider=None,
-                 documents_factory=None, runtime_ledger=None):
+                 documents_factory=None, runtime_ledger=None, survey_selection_hook=None):
         self.path = path
         self.execution_kind = (
             "live_local_pinned_sources"
@@ -319,6 +343,7 @@ class DiscoveryCoordinator:
         self.limits = limits or WorkflowLimits()
         self.provider = provider
         self.documents_factory = documents_factory
+        self.survey_selection_hook = survey_selection_hook or DeterministicSurveyComparator()
         self.runtime_ledger = Path(runtime_ledger or (Path(".axiom") / "phase9e" / "runtime.jsonl"))
         self._calls = 0
         self._model_failed = False
@@ -331,15 +356,18 @@ class DiscoveryCoordinator:
         query = frontier_query(
             question, geography_names=factual_catalogue()["geographies"],
         )
-        if not query:
-            raise QueryError("The question needs at least one economic product or topic term.")
-        resolved_scope = scope_key(scope)
+        catalogue_wide = not query
+        resolved_scope = (scope_key(scope) if scope is not None else
+                          _scope_from_question(question, factual_catalogue()["geographies"])
+                          if catalogue_wide else None)
         run_id = "run:discovery-" + uuid4().hex
         survey = discover_survey(
             query, scope_geography=resolved_scope, projection_id=projection_id,
-            pages=self.limits.pages, max_pair_attempts=self.limits.descriptor_pairs,
+            pages=1 if catalogue_wide else self.limits.pages,
+            max_pair_attempts=self.limits.descriptor_pairs,
             path=self.path, catalogue=self.catalogue, expand_graph=True,
             run_id=run_id, question=question, mode=mode, finish=False,
+            catalogue_wide=catalogue_wide,
         )
         candidates = tuple(survey["candidates"])
         options = _scope_options(candidates)
@@ -360,6 +388,16 @@ class DiscoveryCoordinator:
             "frontier_terms": len(survey["terms"]),
             "unvisited_pair_opportunities": survey["unvisited_pair_opportunities"],
             "strata": survey["strata"],
+            "survey_kind": survey["survey_kind"],
+            "selection_strategy": survey["selection_strategy"],
+            "catalogue_term_count": survey["catalogue_term_count"],
+            "seed_frame_term_count": survey["seed_frame_term_count"],
+            "catalogue_candidate_frame_term_count": survey["candidate_frame_term_count"],
+            "catalogue_candidate_frame_counts_by_source": survey["frontier_pages"][0].get(
+                "catalogue_candidate_frame_counts_by_source", {}) if survey["frontier_pages"] else {},
+            "unvisited_catalogue_terms": survey["unvisited_catalogue_terms"],
+            "seed_count": survey["seed_count"],
+            "additional_graph_neighbours": survey["additional_graph_neighbours"],
         }, self.path)
         finish_run(run_id, "needs_clarification" if needs_clarification else "preview_ready",
                    f"metadata preview; candidates={len(menu)}; scopes={len(options)}", self.path)
@@ -367,6 +405,8 @@ class DiscoveryCoordinator:
             "run_id": run_id, "projection_id": survey["projection_id"],
             "status": status, "stage": status, "question": question,
             "execution_kind": "metadata_preview",
+            "survey_kind": survey["survey_kind"],
+            "selection_strategy": survey["selection_strategy"],
             "frontier_query": query, "mode": mode, "selected_scope": exact_scope,
             "available_scopes": options, "scope_confirmation_required": True,
             "clarification_required": needs_clarification, "candidates": menu,
@@ -380,6 +420,22 @@ class DiscoveryCoordinator:
                 "unvisited_pair_opportunities": survey["unvisited_pair_opportunities"],
                 "unvisited_frontier_terms": survey["unvisited_opportunities"],
                 "strata": survey["strata"],
+                "catalogue_term_count": survey["catalogue_term_count"],
+                "seed_frame_term_count": survey["seed_frame_term_count"],
+                "catalogue_candidate_frame_term_count": survey["candidate_frame_term_count"],
+                "catalogue_candidate_frame_counts_by_source": survey["frontier_pages"][0].get(
+                    "catalogue_candidate_frame_counts_by_source", {}) if survey["frontier_pages"] else {},
+                "unvisited_catalogue_terms": survey["unvisited_catalogue_terms"],
+                "seed_count": survey["seed_count"],
+                "unvisited_seed_frame_terms": max(0, survey["seed_frame_term_count"] - survey["seed_count"]),
+                "unvisited_graph_seed_frame_terms": max(
+                    0, survey["seed_frame_term_count"] - survey["seed_count"],
+                ),
+                "additional_graph_neighbours": survey["additional_graph_neighbours"],
+                "seed_frame_counts_by_source": (survey["frontier_pages"][0]["catalogue_frame"] or {}).get(
+                    "frame_counts_by_source", {}) if survey["frontier_pages"] else {},
+                "catalogue_counts_by_source": (survey["frontier_pages"][0]["catalogue_frame"] or {}).get(
+                    "catalogue_counts_by_source", {}) if survey["frontier_pages"] else {},
                 "graph_expansions": len(survey["graph_paths"]),
                 "graph_version_before": survey["graph_version_before"],
                 "graph_version_after": survey["graph_version_after"],
@@ -417,9 +473,15 @@ class DiscoveryCoordinator:
             "lag_cell_limit": self.limits.max_lag_cells,
             "descriptor_pair_limit": self.limits.descriptor_pairs,
             "model_call_limit": self.limits.max_model_calls,
+            "survey_kind": run.get("survey_kind"),
+            "selection_strategy": run.get("selection_strategy"),
         }, self.path)
         if not reserved:
             return self._existing_execution_state(preview_run_id)
+        if run.get("survey_kind") == "catalogue_wide":
+            return self._execute_catalogue_survey(
+                preview_run_id, run["projection_id"], run, candidates, resolved_scope,
+            )
         if not candidates:
             finish_run(preview_run_id, "blocked", "no descriptor candidates in confirmed scope", self.path)
             return {"run_id": preview_run_id, "status": "blocked",
@@ -441,6 +503,396 @@ class DiscoveryCoordinator:
             }, self.path)
             finish_run(preview_run_id, "failed", f"workflow failed: {type(error).__name__}", self.path)
             raise
+
+    def _survey_selection_candidate(self, candidate, summary=None):
+        left = _series_label(candidate.left, self.catalogue)
+        right = _series_label(candidate.right, self.catalogue)
+        return SurveySelectionCandidate(
+            candidate_id=candidate.id,
+            source_pair=tuple(sorted((candidate.left.dataset, candidate.right.dataset))),
+            geography_pair=tuple(sorted((
+                "/".join(map(str, _area(candidate.left))),
+                "/".join(map(str, _area(candidate.right))),
+            ))),
+            product_family=tuple(sorted((
+                " ".join(re.findall(r"[a-z0-9]+", left.get("label", "").casefold())),
+                " ".join(re.findall(r"[a-z0-9]+", right.get("label", "").casefold())),
+            ))),
+            profile_id=candidate.profile_id,
+            common_period_count=int(candidate.qualification.get("common_period_count", 0)),
+            eligible=candidate.status == "eligible",
+            stable_native_key=self._selection_native_key(candidate),
+            classification=summary.get("classification") if summary else None,
+            stability=summary.get("stability") if summary else None,
+            replay_verified=summary.get("verified") if summary else None,
+        )
+
+    @staticmethod
+    def _selection_native_key(candidate):
+        bindings = sorted((candidate.left, candidate.right), key=lambda binding: (
+            binding.dataset, binding.series_id, binding.capture_id,
+        ))
+        return tuple(str(value) for binding in bindings for value in (
+            binding.dataset, binding.series_id, binding.capture_id, binding.descriptor_digest,
+        ))
+
+    @staticmethod
+    def _validate_survey_selection(decision, request):
+        if not isinstance(decision, FollowupSelectionDecision):
+            raise QueryError("The survey selection hook returned an untyped decision.")
+        menu = {item.candidate_id: item for item in request.candidates}
+        chosen = [item.candidate_id for item in decision.selections]
+        if (not decision.strategy or len(decision.strategy) > 80
+                or len(chosen) != len(set(chosen)) or len(chosen) > request.selection_limit
+                or any(candidate_id not in menu or not menu[candidate_id].eligible
+                       for candidate_id in chosen)
+                or sum(menu[candidate_id].lag_cell_cost for candidate_id in chosen)
+                > request.lag_cells_remaining
+                or any(not item.rationale or len(item.rationale) > 500
+                       for item in decision.selections)):
+            raise QueryError("The survey selection hook exceeded its exposed candidate or analysis budget.")
+        return decision
+
+    def _catalogue_cabbage_diagnostic(self, run_id, projection_id, scope):
+        """Replay the frozen Kerala DES Cabbage development diagnostic."""
+        if tuple(scope or ()) != ("state_or_ut", "India", "Kerala"):
+            return {
+                "status": "not_applicable",
+                "reason": "The frozen Cabbage development case is scoped to Kerala.",
+                "predictive_authority": False,
+            }
+        try:
+            from src.axiom.discovery_diagnostics import (
+                execute_mad_plan, freeze_mad_plan, replay_mad_plan,
+            )
+            from src.axiom.semantic_projection import resolve_binding
+
+            def native_product_key(label):
+                value = re.sub(r"\s*\([^()]*\)\s*$", "", label.casefold()).strip()
+                return " ".join(re.findall(r"[a-z0-9]+", value))
+
+            matches = [term for term in projection_terms(projection_id, self.path)
+                       if term["dataset"] == "kerala_des"
+                       and native_product_key(term["label"]) == "cabbage"]
+            if len(matches) != 1:
+                raise QueryError("The captured Kerala DES Cabbage term is missing or ambiguous.")
+            graph = NativeSemanticGraph(projection_id, catalogue=self.catalogue, path=self.path)
+            bindings, _ = graph.bindings(
+                matches[0]["id"], limit=12,
+                area=Geography("state_or_ut", ("India", "Kerala")),
+                measure="price", frequency="monthly",
+            )
+            qualified = []
+            for binding in bindings:
+                series = resolve_binding(binding, self.catalogue)
+                if series.calendar == "calendar":
+                    qualified.append(binding)
+            if len(qualified) != 1:
+                raise QueryError("The captured statewide monthly Cabbage binding is missing or ambiguous.")
+            binding = qualified[0]
+            plan = freeze_mad_plan(
+                binding, baseline_start="2024-05", baseline_end="2026-05",
+                scan_start="2026-06", scan_end="2026-11", catalogue=self.catalogue,
+            )
+            outcome = execute_mad_plan(plan, catalogue=self.catalogue)
+            replay = replay_mad_plan(plan, outcome, catalogue=EconomicCatalogue())
+            verified = replay.get("fully_verified") is True
+            row = {
+                "status": outcome.get("status") if verified else "withheld_unverified",
+                "case": "Kerala DES Cabbage statewide monthly price",
+                "binding": {
+                    "dataset": binding.dataset, "series_id": binding.series_id,
+                    "capture_id": binding.capture_id,
+                    "descriptor_digest": binding.descriptor_digest,
+                    "native_label": matches[0]["label"],
+                    "geography": ("state_or_ut", "India", "Kerala"),
+                    "measure": "price", "frequency": "monthly", "calendar": "calendar",
+                },
+                "plan_id": plan["id"],
+                "baseline_window": [plan["baseline_start"], plan["baseline_end"]],
+                "scan_window": [plan["scan_start"], plan["scan_end"]],
+                "baseline": {key: outcome.get("baseline", {}).get(key) for key in (
+                    "expected_changes", "usable_changes", "coverage_fraction",
+                    "missing_change_months", "excluded_nonpositive_months",
+                )},
+                "scan": {key: outcome.get("scan", {}).get(key) for key in (
+                    "expected_changes", "usable_changes", "coverage_fraction",
+                    "missing_change_months", "excluded_nonpositive_months",
+                )},
+                "flags": ([{key: flag.get(key) for key in (
+                    "period", "signed_score", "direction", "flagged",
+                )} for flag in outcome.get("displayed_flags", ())] if verified else []),
+                "total_flags": outcome.get("total_flags", 0) if verified else None,
+                "source_verification": outcome.get("source_verification", {}).get("status"),
+                "replay": {key: replay.get(key) for key in (
+                    "status", "replay_verified", "source_verified", "fully_verified",
+                )},
+                "interpretation_limit": outcome.get(
+                    "interpretation_limit", "Retrospective anomaly screen, not a validated predictive trigger.",
+                ),
+                "predictive_authority": False,
+                "causal_authority": False,
+            }
+            append_event(run_id, "abnormal_movement_diagnostic", {
+                "plan": plan, "outcome": outcome, "replay": replay,
+                "summary": row, "authority": "replayed retrospective diagnostic; not predictive or causal",
+            }, self.path)
+            return row
+        except Exception as error:
+            row = {
+                "status": "blocked",
+                "reason": f"{type(error).__name__}: {str(error)[:200]}",
+                "predictive_authority": False, "causal_authority": False,
+                "replay": {"status": "not_run", "fully_verified": False},
+            }
+            append_event(run_id, "abnormal_movement_diagnostic_blocked", row, self.path)
+            return row
+
+    def _execute_catalogue_survey(self, run_id, projection_id, run, candidates, scope):
+        """Execute the bounded catalogue comparator without invoking a model provider."""
+        graph = NativeSemanticGraph(projection_id, catalogue=self.catalogue, path=self.path)
+        graph_version_id = graph.graph_version()
+        scoped = [item for item in candidates
+                  if _area(item.left) == scope and _area(item.right) == scope]
+        eligible = [item for item in scoped if item.status == "eligible"]
+        blocked = [item for item in scoped if item.status != "eligible"]
+        options = tuple(self._survey_selection_candidate(item) for item in eligible)
+        initial_limit = min(8, self.limits.initial_full_pairs, self.limits.max_full_pairs)
+        initial_request = FollowupSelectionRequest(
+            phase="initial", candidates=options, previously_selected=(),
+            selection_limit=initial_limit, lag_cells_remaining=self.limits.max_lag_cells,
+        )
+        initial_decision = self._validate_survey_selection(
+            self.survey_selection_hook.select(initial_request), initial_request,
+        )
+        append_event(run_id, "catalogue_seed_selection", {
+            "strategy": initial_decision.strategy,
+            "selection_owner": "model" if initial_decision.strategy == "model_owned" else "deterministic_comparator",
+            "phase": "pre_outcome_initial_screens",
+            "outcome_exposed": False,
+            "limit": initial_limit,
+            "selected": [asdict(item) for item in initial_decision.selections],
+            "candidate_menu_count": len(options),
+        }, self.path)
+
+        cache = CachedMonthlyHistory(self.catalogue)
+        selected_options = {item.candidate_id: item for item in options}
+        executed = {}
+        lag_cells = 0
+        for choice in initial_decision.selections:
+            option = selected_options[choice.candidate_id]
+            candidate = next(item for item in eligible if item.id == choice.candidate_id)
+            record = self._evaluate(run_id, candidate, cache)
+            record["selection_rationale"] = choice.rationale
+            executed[candidate.id] = record
+            lag_cells += option.lag_cell_cost
+
+        remaining = [item for item in eligible if item.id not in executed]
+        followup_options = tuple(self._survey_selection_candidate(item) for item in remaining)
+        prior_options = tuple(
+            self._survey_selection_candidate(record["candidate"], record.get("summary"))
+            for record in executed.values()
+        )
+        followup_request = FollowupSelectionRequest(
+            phase="after_initial_screen", candidates=followup_options,
+            previously_selected=prior_options,
+            selection_limit=max(0, self.limits.max_full_pairs - len(executed)),
+            lag_cells_remaining=max(0, self.limits.max_lag_cells - lag_cells),
+        )
+        followup_decision = self._validate_survey_selection(
+            self.survey_selection_hook.select(followup_request), followup_request,
+        )
+        append_event(run_id, "catalogue_followup_selection", {
+            "strategy": followup_decision.strategy,
+            "selection_owner": "model" if followup_decision.strategy == "model_owned" else "deterministic_comparator",
+            "phase": "after_initial_screen",
+            "outcome_exposed": True,
+            "evaluated_signs_and_stability_available": True,
+            "remaining_pair_budget": followup_request.selection_limit,
+            "remaining_lag_cells": followup_request.lag_cells_remaining,
+            "selected": [asdict(item) for item in followup_decision.selections],
+            "candidate_menu_count": len(followup_options),
+        }, self.path)
+        for choice in followup_decision.selections:
+            candidate = next(item for item in remaining if item.id == choice.candidate_id)
+            record = self._evaluate(run_id, candidate, cache)
+            record["selection_rationale"] = choice.rationale
+            executed[candidate.id] = record
+            lag_cells += len(PROFILES[candidate.profile_id].lags)
+
+        def stability_order(value):
+            return {
+                "stable": 4, "sensitivity_consistent_short_history": 3,
+                "not_stable_or_unstable": 2, "short_history_stability_unavailable": 1,
+                "unstable": 0, "sensitivity_magnitude_instability": 0,
+                "sensitivity_sign_reversal": -1,
+            }.get(value, -2)
+
+        ordered_records = sorted(executed.values(), key=lambda record: (
+            -int(record.get("replay", {}).get("fully_verified") is True),
+            -int(record.get("summary", {}).get("usable_paired_changes", 0)),
+            -int(round(float(record.get("summary", {}).get("coverage_fraction", 0)) * 10000)),
+            -stability_order(record.get("summary", {}).get("stability")),
+            self._selection_native_key(record["candidate"]),
+        ))
+        result_rows = []
+        for ordinal, record in enumerate(ordered_records, 1):
+            candidate = record["candidate"]
+            summary = dict(record.get("summary", {}))
+            replay = record.get("replay", {})
+            outcome = record.get("outcome", {})
+            verified = replay.get("fully_verified") is True
+            if not verified:
+                summary.update({"status": "withheld_unverified", "classification": None,
+                                "pearson": None, "sensitivity": None})
+            summary.pop("ranking_key", None)
+            summary.update({
+                "discovery_rank": ordinal,
+                "ranking_basis": "independent replay, paired support, coverage and sensitivity disposition; coefficient magnitude is not ranked",
+                "selection_strategy": "deterministic_comparator",
+                "selection_rationale": record.get("selection_rationale", ""),
+                "common_period_count": candidate.qualification.get("common_period_count", 0),
+                "common_start": candidate.qualification.get("common_start"),
+                "common_end": candidate.qualification.get("common_end"),
+                "lag_results": ([{key: item.get(key) for key in (
+                    "lag_months", "status", "usable_paired_changes", "pearson",
+                    "left_period_start", "left_period_end", "right_period_start", "right_period_end",
+                )} for item in outcome.get("lag_results", ())] if verified else []),
+                "half_windows": outcome.get("half_windows", ()) if verified else (),
+                "sensitivity": outcome.get("sensitivity") if verified else None,
+                "native_bindings": {
+                    "left": {"dataset": candidate.left.dataset, "series_id": candidate.left.series_id,
+                             "capture_id": candidate.left.capture_id,
+                             "descriptor_digest": candidate.left.descriptor_digest,
+                             "selector": candidate.left.selector},
+                    "right": {"dataset": candidate.right.dataset, "series_id": candidate.right.series_id,
+                              "capture_id": candidate.right.capture_id,
+                              "descriptor_digest": candidate.right.descriptor_digest,
+                              "selector": candidate.right.selector},
+                },
+                "graph_root": next(iter(candidate.selection_lineage.get("frontier_term_ids", ())), None),
+                "graph_projection_id": projection_id,
+                "graph_version_id": graph_version_id,
+                "replay_receipt": {key: replay.get(key) for key in (
+                    "status", "replay_verified", "source_verified", "fully_verified",
+                )},
+                "causal_authority": False,
+                "semantic_authority": "exploratory_statistical_finding_only",
+            })
+            result_rows.append(summary)
+
+        followup_menu = tuple(
+            self._survey_selection_candidate(item) for item in eligible if item.id not in executed
+        )
+        suggestion_request = FollowupSelectionRequest(
+            phase="suggested_followup", candidates=followup_menu,
+            previously_selected=tuple(
+                self._survey_selection_candidate(record["candidate"], record.get("summary"))
+                for record in executed.values()
+            ), selection_limit=min(5, len(followup_menu)),
+            lag_cells_remaining=self.limits.max_lag_cells,
+        )
+        suggestions = self._validate_survey_selection(
+            self.survey_selection_hook.select(suggestion_request), suggestion_request,
+        )
+        candidate_map = {item.id: item for item in eligible}
+        followup_rows = []
+        for item in suggestions.selections:
+            candidate = candidate_map[item.candidate_id]
+            left = _series_label(candidate.left, self.catalogue)
+            right = _series_label(candidate.right, self.catalogue)
+            followup_rows.append({
+                "candidate_id": candidate.id,
+                "left": left, "right": right,
+                "profile_id": candidate.profile_id,
+                "common_period_count": candidate.qualification.get("common_period_count", 0),
+                "common_start": candidate.qualification.get("common_start"),
+                "common_end": candidate.qualification.get("common_end"),
+                "selection_rationale": item.rationale,
+                "selection_strategy": suggestions.strategy,
+                "outcome_exposed": False,
+                "authority": "unexecuted follow-up opportunity",
+            })
+
+        anomaly = self._catalogue_cabbage_diagnostic(run_id, projection_id, scope)
+        preview = self._run_request(run_id)
+        catalogue_term_count = preview.get("catalogue_term_count", 0)
+        frame_term_count = preview.get("seed_frame_term_count", 0)
+        candidate_frame_term_count = preview.get("catalogue_candidate_frame_term_count", 0)
+        seeds = preview.get("seed_count", 0)
+        neighbours = preview.get("additional_graph_neighbours", 0)
+        frame_unvisited = max(0, frame_term_count - seeds)
+        unvisited_catalogue_terms = max(0, catalogue_term_count - frame_term_count)
+        coverage = {
+            "catalogue_term_count": catalogue_term_count,
+            "seed_frame_term_count": frame_term_count,
+            "unvisited_seed_frame_terms": frame_unvisited,
+            "unvisited_graph_seed_frame_terms": frame_unvisited,
+            "catalogue_candidate_frame_term_count": candidate_frame_term_count,
+            "catalogue_candidate_frame_counts_by_source": preview.get(
+                "catalogue_candidate_frame_counts_by_source", {},
+            ),
+            "unvisited_outside_seed_frame_terms": unvisited_catalogue_terms,
+            "seed_count": seeds,
+            "additional_graph_neighbours": neighbours,
+            "frontier_term_count": preview.get("frontier_terms", 0),
+            "descriptor_pair_attempts": len(scoped),
+            "descriptor_pair_opportunities": preview.get("descriptor_opportunities", 0),
+            "eligible_descriptor_pairs": len(eligible),
+            "blocked_descriptor_pairs": len(blocked),
+            "unvisited_enumerated_pair_opportunities": max(
+                0, preview.get("descriptor_opportunities", len(scoped)) - len(scoped),
+            ),
+            "full_pair_evaluations": len(executed),
+            "initial_screens": len(initial_decision.selections),
+            "followup_evaluations": len(followup_decision.selections),
+            "lag_cells_used": lag_cells,
+            "initial_screen_limit": initial_limit,
+            "full_pair_limit": self.limits.max_full_pairs,
+            "lag_cell_limit": self.limits.max_lag_cells,
+            "descriptor_pair_limit": self.limits.descriptor_pairs,
+            "unvisited_eligible_pairs": max(0, len(eligible) - len(executed)),
+            "outside_catalogue_frame_coverage": "unknown; pair enumeration was limited to the sampled catalogue candidate frame",
+            "history_cache_loads": cache.loads,
+            "strata": run.get("strata", ()),
+        }
+        all_verified = bool(result_rows) and all(
+            row.get("replay_receipt", {}).get("fully_verified") is True for row in result_rows
+        )
+        status = "complete" if all_verified else "partial"
+        final = {
+            "run_id": run_id, "status": status,
+            "stage": WorkflowStage.TERMINAL.value,
+            "execution_kind": self.execution_kind,
+            "survey_kind": "catalogue_wide",
+            "selection_strategy": "deterministic_comparator",
+            "model_owned_selection": False,
+            "model_selection_hook": "FollowupSelectionHook",
+            "model_calls": 0,
+            "question": run["question"], "scope": scope, "mode": run["mode"],
+            "projection_id": projection_id, "graph_version_id": graph_version_id,
+            "coverage": coverage, "results": result_rows,
+            "followup_opportunities": followup_rows,
+            "abnormal_movement_diagnostic": anomaly,
+            "selection_decisions": {
+                "initial": {"strategy": initial_decision.strategy,
+                            "selections": [asdict(item) for item in initial_decision.selections]},
+                "after_initial_screen": {"strategy": followup_decision.strategy,
+                                         "selections": [asdict(item) for item in followup_decision.selections]},
+                "suggested_followups": {"strategy": suggestions.strategy,
+                                        "selections": [asdict(item) for item in suggestions.selections]},
+            },
+            "semantic_publication": "not_applicable_to_statistical_findings",
+            "statistical_causality": False,
+            "interpretation_limit": "Retrospective, bounded descriptive discovery; no causal, predictive, or semantic publication authority.",
+        }
+        append_event(run_id, "catalogue_survey_terminal", final, self.path)
+        finish_run(run_id, status, (
+            f"catalogue_terms={catalogue_term_count}; seeds={seeds}; neighbours={neighbours}; "
+            f"pair_attempts={len(scoped)}; evaluations={len(executed)}; lag_cells={lag_cells}; "
+            f"model_calls=0; {status}"
+        ), self.path)
+        return final
 
     def _execute_run(self, run_id, projection_id, run, candidates, scope, provider):
         eligible = sorted((item for item in candidates if item.status == "eligible"),
@@ -1432,8 +1884,19 @@ class DiscoveryCoordinator:
         scope = json.loads(preview["payload"]) if preview else {}
         return {"projection_id": row["projection_id"], "mode": "focused" if row["mode"] == "focused" else "retrospective",
                 "question": request["question"], "frontier_query": request["frontier_query"],
+                "survey_kind": request.get("survey_kind", "topic_scoped"),
+                "selection_strategy": request.get("selection_strategy", "coordinator"),
                 "descriptor_opportunities": scope.get("descriptor_pair_opportunities", 0),
                 "frontier_terms": scope.get("frontier_terms", 0),
+                "catalogue_term_count": scope.get("catalogue_term_count", 0),
+                "seed_frame_term_count": scope.get("seed_frame_term_count", 0),
+                "catalogue_candidate_frame_term_count": scope.get("catalogue_candidate_frame_term_count", 0),
+                "catalogue_candidate_frame_counts_by_source": scope.get(
+                    "catalogue_candidate_frame_counts_by_source", {},
+                ),
+                "unvisited_catalogue_terms": scope.get("unvisited_catalogue_terms", 0),
+                "seed_count": scope.get("seed_count", 0),
+                "additional_graph_neighbours": scope.get("additional_graph_neighbours", 0),
                 "strata": scope.get("strata", ())}
 
     def _existing_execution_state(self, run_id):

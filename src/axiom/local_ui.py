@@ -203,7 +203,8 @@ def discovery_view(parameters, state):
             scope = json.loads(scope_value)
         except json.JSONDecodeError:
             scope = scope_value
-        model_name = os.environ.get("AXIOM_DISCOVERY_MODEL")
+        catalogue_wide = preview.get("survey_kind") == "catalogue_wide"
+        model_name = None if catalogue_wide else os.environ.get("AXIOM_DISCOVERY_MODEL")
         provider = local_discovery_provider(model_name) if model_name else None
         call_limit = int(os.environ.get("AXIOM_DISCOVERY_MAX_MODEL_CALLS", "6"))
         if not 0 <= call_limit <= 6:
@@ -211,10 +212,13 @@ def discovery_view(parameters, state):
         result = DiscoveryCoordinator(
             provider=provider, limits=WorkflowLimits(max_model_calls=call_limit),
         ).execute(run_id, scope=scope)
-        result["agent_mode"] = ("model_assisted_live" if result.get("model_calls", 0) > 0
-                                else "deterministic_fallback_after_model_failure"
-                                if result.get("model_failed") else "deterministic_fallback")
-        result["model_identity"] = model_name
+        result["agent_mode"] = (
+            "deterministic_comparator" if result.get("survey_kind") == "catalogue_wide" else
+            "model_assisted_live" if result.get("model_calls", 0) > 0 else
+            "deterministic_fallback_after_model_failure" if result.get("model_failed") else
+            "deterministic_fallback"
+        )
+        result["model_identity"] = model_name if result.get("survey_kind") != "catalogue_wide" else None
         state["result"] = result
     elif action == "reset":
         state.clear()
@@ -235,7 +239,8 @@ def discovery_view(parameters, state):
         '<form method="post"><input type="hidden" name="action" value="preview">'
         '<label for="question">Economic question</label>'
         f'<input id="question" name="question" maxlength="500" value="{escape(question)}" '
-        'placeholder="Compare tomato prices and CPI movement in Kerala">'
+        'placeholder="Explore Kerala&#39;s economy and identify interesting relationships worth investigating">'
+        '<p>Leave the product unspecified for a bounded catalogue-wide survey. Its current selector is deterministic and makes zero model calls.</p>'
         '<label for="scope">Optional exact geographic scope</label>'
         '<input id="scope" name="scope" maxlength="120" placeholder="Choose after preview if needed">'
         '<label for="mode">Investigation mode</label><select id="mode" name="mode">'
@@ -254,7 +259,10 @@ def discovery_view(parameters, state):
             )
             scope_input = f'<label for="confirmed-scope">Confirm exact scope</label><select id="confirmed-scope" name="scope" required>{choices}</select>'
         else:
-            scope_input = '<label for="confirmed-scope">Enter an exact scope to investigate</label><input id="confirmed-scope" name="scope" required maxlength="120">'
+            suggested_scope = escape(" / ".join(map(str, preview.get("selected_scope") or ())))
+            scope_input = (f'<label for="confirmed-scope">Confirm exact scope</label>'
+                           f'<input id="confirmed-scope" name="scope" value="{suggested_scope}" '
+                           'required maxlength="120">')
         form += (
             '<form method="post"><input type="hidden" name="action" value="execute">'
             f'<input type="hidden" name="preview_run_id" value="{escape(preview["run_id"])}">'
@@ -479,6 +487,19 @@ def page(path,params,registry,session=None):
                          f'{escape(preview.get("status",""))} · '
                          f'{cov.get("attempted_pairs",0)} descriptor pairs attempted · '
                          f'{cov.get("eligible_pairs",0)} eligible · {cov.get("blocked_pairs",0)} blocked</p>')
+            if preview.get("survey_kind") == "catalogue_wide":
+                panel.append(
+                    '<p><strong>CATALOGUE-WIDE · DETERMINISTIC SEED SELECTION · 0 MODEL CALLS</strong></p>'
+                    f'<p>{cov.get("catalogue_term_count",0)} native terms in the pinned projection · '
+                    f'{cov.get("catalogue_candidate_frame_term_count",0)} terms in the bounded descriptor candidate frame · '
+                    f'{cov.get("seed_count",0)} graph seeds selected · '
+                    f'{cov.get("additional_graph_neighbours",0)} accepted graph neighbours added · '
+                    f'{cov.get("unvisited_graph_seed_frame_terms",0)} candidate-frame terms not traversed from graph seeds · '
+                    f'{cov.get("descriptor_pair_opportunities",0)} profile-qualified pair opportunities · '
+                    f'{cov.get("unvisited_pair_opportunities",0)} pair opportunities unvisited by the 24-attempt cap · '
+                    f'{cov.get("unvisited_catalogue_terms",0)} catalogue terms outside the sampled frame '
+                    '(pair eligibility there is unknown)</p>'
+                )
             if preview.get("clarification_required"):
                 panel.append('<p>Several geographies match. Choose one scope before running.</p>')
             panel.append('<table><thead><tr><th>Native pair</th><th>Profile</th><th>Scope</th><th>History</th><th>Qualification</th></tr></thead><tbody>')
@@ -505,15 +526,34 @@ def page(path,params,registry,session=None):
                                if run.get("execution_reused") else origin)
             hypothesis = run.get("initial_hypothesis")
             mode_labels = {"model_assisted_live": "LIVE MODEL-ASSISTED",
+                           "deterministic_comparator": "DETERMINISTIC CATALOGUE COMPARATOR",
                            "deterministic_fallback": "DETERMINISTIC FALLBACK",
                            "deterministic_fallback_after_model_failure": "MODEL FAILED · DETERMINISTIC FALLBACK"}
             agent_label = mode_labels.get(run.get("agent_mode"), "RECORDED EXECUTION")
             if run.get("model_identity"):
                 agent_label += " · " + str(run["model_identity"])
-            semantic_label = ("exploratory hypothesis; not an authoritative fact" if hypothesis else
-                              "no validated model hypothesis; disposition unresolved")
+            semantic_label = (
+                "exploratory statistical findings only; no semantic claim proposed"
+                if run.get("survey_kind") == "catalogue_wide" else
+                "exploratory hypothesis; not an authoritative fact" if hypothesis else
+                "no validated model hypothesis; disposition unresolved"
+            )
+            disposition = run.get("final_disposition") or (
+                "exploratory statistical report; no semantic or causal authority"
+                if run.get("survey_kind") == "catalogue_wide" else ""
+            )
+            unvisited_descriptor_count = (
+                cov.get("unvisited_enumerated_pair_opportunities", 0)
+                if run.get("survey_kind") == "catalogue_wide" else
+                cov.get("unvisited_descriptor_pairs", 0)
+            )
+            unvisited_descriptor_label = (
+                "profile-qualified pair opportunities unvisited by the attempt cap"
+                if run.get("survey_kind") == "catalogue_wide" else
+                "descriptor opportunities unvisited"
+            )
             panel.append(f'<section><h2>Investigation result</h2><p>{escape(run.get("status",""))} · '
-                         f'{escape(str(run.get("final_disposition","")))}</p>'
+                         f'{escape(str(disposition))}</p>'
                          f'<p>{escape(execution_label)} · {escape(agent_label)} · {escape(semantic_label)} · '
                          f'{run.get("model_calls",0)} model calls</p>'
                          f'<p>Human-reviewed concepts and claims alone carry publication authority.</p>'
@@ -521,9 +561,26 @@ def page(path,params,registry,session=None):
                          f'<p>{cov.get("full_pair_evaluations",0)}/{cov.get("full_pair_limit",12)} pair evaluations · '
                          f'{cov.get("lag_cells_used",0)}/{cov.get("lag_cell_limit",36)} lag cells · '
                          f'{cov.get("unvisited_eligible_pairs",0)} eligible pairs left unvisited · '
-                         f'{cov.get("unvisited_descriptor_pairs",0)} descriptor opportunities unvisited · '
+                         f'{unvisited_descriptor_count} {unvisited_descriptor_label} · '
                          f'{cov.get("outside_frontier_coverage","unknown")} outside the frontier</p>')
-            panel.append('<table><thead><tr><th>Relationship</th><th>Profile and relation</th><th>Association, sensitivity and stability</th><th>Replay</th></tr></thead><tbody>')
+            if run.get("survey_kind") == "catalogue_wide":
+                panel.append(
+                    '<p><strong>CATALOGUE-WIDE DETERMINISTIC COMPARATOR · 0 MODEL CALLS · '
+                    'NO MODEL-OWNED SELECTION</strong></p>'
+                    f'<p>{cov.get("catalogue_term_count",0)} catalogue terms · '
+                    f'{cov.get("catalogue_candidate_frame_term_count",0)} descriptor-frame terms · '
+                    f'{cov.get("seed_count",0)} graph seeds · {cov.get("additional_graph_neighbours",0)} accepted graph neighbours · '
+                    f'{cov.get("descriptor_pair_opportunities",0)} profile-qualified opportunities · '
+                    f'{cov.get("descriptor_pair_attempts",0)} attempted pairs · '
+                    f'{cov.get("eligible_descriptor_pairs",0)} eligible · '
+                    f'{cov.get("blocked_descriptor_pairs",0)} blocked · '
+                    f'{cov.get("unvisited_enumerated_pair_opportunities",0)} opportunities unvisited by the attempt cap · '
+                    f'{cov.get("unvisited_eligible_pairs",0)} eligible pairs unvisited · '
+                    f'{cov.get("full_pair_evaluations",0)}/{cov.get("full_pair_limit",12)} evaluations · '
+                    f'{cov.get("lag_cells_used",0)}/{cov.get("lag_cell_limit",36)} lag cells</p>'
+                    '<p>Scope is fixed; findings are retrospective descriptive associations. Coefficients imply neither causation, semantic mapping, nor a validated trigger.</p>'
+                )
+            panel.append('<table><thead><tr><th>Relationship and exact bindings</th><th>Profile, signed association and stability</th><th>Lag alignment and support</th><th>Replay and graph</th></tr></thead><tbody>')
             for row in run.get("results", ()):
                 operands=row.get("operands",{})
                 left,right=operands.get("left",{}),operands.get("right",{})
@@ -537,12 +594,62 @@ def page(path,params,registry,session=None):
                                     f'({sensitivity.get("excluded_month", "date unavailable")})')
                 if row.get("stability"):
                     association += f'; {row["stability"]}'
+                if row.get("classification"):
+                    association += f'; {row["classification"]}'
+                lag_rows=[]
+                for lag in row.get("lag_results", ()):
+                    lag_value=lag.get("pearson")
+                    lag_text=(f'r={lag_value:+.4f}' if lag_value is not None
+                              else str(lag.get("status", "blocked")))
+                    lag_rows.append(f'left[t] ↔ right[t{int(lag.get("lag_months",0)):+d}]: '
+                                    f'{lag_text}, n={lag.get("usable_paired_changes",0)}')
+                lag_summary=("; ".join(lag_rows) if lag_rows else "No verified lag result")
+                if row.get("lag_results"):
+                    lag_summary += '; right-relative: +k pairs left change at t with right change at t+k'
                 receipt=row.get("replay_receipt",{})
-                panel.append(f'<tr><td>{escape(label)}</td><td>{escape(row.get("profile_id",""))} · '
-                             f'{escape(row.get("relationship_class",""))} · {escape(row.get("classification",""))}</td>'
-                             f'<td>{escape(association)}</td><td>{escape(str(receipt.get("status","not_run")))} · '
-                             f'captured artifact {escape(str(receipt.get("source_verified",False)))}</td></tr>')
+                native=row.get("native_bindings",{})
+                identity=(f'left {native.get("left",{}).get("series_id","")} · '
+                          f'capture {native.get("left",{}).get("capture_id","")} · '
+                          f'right {native.get("right",{}).get("series_id","")} · '
+                          f'capture {native.get("right",{}).get("capture_id","")}')
+                graph_link=""
+                if row.get("graph_root") and row.get("graph_version_id"):
+                    graph_url=(f'/graph?root={quote(row["graph_root"],safe="")}'
+                               f'&amp;projection={quote(row.get("graph_projection_id", ""),safe="")}'
+                               f'&amp;version={quote(row["graph_version_id"],safe="")}')
+                    graph_link=f'<a href="{graph_url}">Open versioned graph neighbourhood</a>'
+                replay_text=(f'{receipt.get("status","not_run")} · '
+                             f'captured artifact {receipt.get("source_verified",False)} · '
+                             f'source verified {receipt.get("source_verified",False)} · '
+                             f'fully verified {receipt.get("fully_verified",False)}')
+                panel.append(f'<tr><td>{escape(label)}<br><small>{escape(identity)}</small></td>'
+                             f'<td>{escape(row.get("profile_id",""))} · '
+                             f'{escape(row.get("relationship_class",""))}<br>{escape(association)}</td>'
+                             f'<td>{escape(lag_summary)}</td><td>{escape(replay_text)}<br>{graph_link}</td></tr>')
             panel.append('</tbody></table>')
+            if run.get("abnormal_movement_diagnostic"):
+                anomaly=run["abnormal_movement_diagnostic"]
+                panel.append('<section><h3>Robust abnormal-movement diagnostic</h3>'
+                             f'<p>{escape(str(anomaly.get("status")))} · '
+                             f'{escape(str(anomaly.get("case", anomaly.get("reason", ""))))} · '
+                             f'baseline {escape(str(anomaly.get("baseline_window", "")))} · '
+                             f'scan {escape(str(anomaly.get("scan_window", "")))}</p>'
+                             f'<p>Replay: {escape(str((anomaly.get("replay") or {}).get("status", "not_run")))} · '
+                             f'predictive authority {escape(str(anomaly.get("predictive_authority", False)))} · '
+                             f'causal authority {escape(str(anomaly.get("causal_authority", False)))}</p>'
+                             f'<pre>{escape(json.dumps(anomaly,ensure_ascii=False,indent=2))}</pre></section>')
+            if run.get("followup_opportunities"):
+                panel.append('<section><h3>Suggested follow-up investigations</h3>'
+                             '<p>Deterministic comparator suggestions; no model owns this selection.</p>'
+                             '<table><thead><tr><th>Native pair</th><th>Profile and history</th><th>Reason</th></tr></thead><tbody>')
+                for item in run["followup_opportunities"]:
+                    left,right=item.get("left",{}),item.get("right",{})
+                    pair=(f'{left.get("dataset","")}: {left.get("label","")} ↔ '
+                          f'{right.get("dataset","")}: {right.get("label","")}')
+                    history=f'{item.get("common_period_count",0)} common levels · {item.get("common_start")}–{item.get("common_end")}'
+                    panel.append(f'<tr><td>{escape(pair)}</td><td>{escape(item.get("profile_id", ""))} · {escape(history)}</td>'
+                                 f'<td>{escape(item.get("selection_rationale", ""))}</td></tr>')
+                panel.append('</tbody></table></section>')
             links=run.get("application_links",{})
             panel.append(f'<p><a href="/?q={quote(run.get("question", ""))}&amp;from_discovery={quote(run["run_id"])}">Run factual CPI retrieval</a> · '
                          f'<a href="/investigation?from_discovery={quote(run["run_id"])}">Open scoped CPI investigation and decomposition</a> · '

@@ -220,8 +220,32 @@ def _source_pair(left, right):
     return tuple(sorted((left.dataset, right.dataset)))
 
 
-def _round_robin_groups(groups, limit):
-    keys = sorted(groups)
+def _round_robin_groups(groups, limit, *, catalogue_wide=False):
+    if catalogue_wide:
+        by_source_pair = {}
+        for key in groups:
+            by_source_pair.setdefault(tuple(key[0]), []).append(key)
+
+        def group_priority(key):
+            profile_id = key[-1]
+            cross_source_profile = profile_id in {
+                CPI_DES_CROSS_SOURCE_PROFILE.id, CPI_WPI_CROSS_SOURCE_PROFILE.id,
+            }
+            return (0 if cross_source_profile else 1, key[1:])
+
+        for grouped_keys in by_source_pair.values():
+            grouped_keys.sort(key=group_priority)
+        source_pairs = sorted(by_source_pair, key=lambda pair: (pair[0] == pair[-1], pair))
+        # Catalogue surveys interleave source-pair families so one large
+        # within-source family cannot consume the descriptor-attempt cap.
+        keys = []
+        while any(by_source_pair[pair] for pair in source_pairs):
+            for pair in source_pairs:
+                if by_source_pair[pair]:
+                    keys.append(by_source_pair[pair].pop(0))
+    else:
+        # Preserve the established topic-scoped candidate order.
+        keys = sorted(groups)
     selected = []
     depth = 0
     while len(selected) < limit:
@@ -277,7 +301,7 @@ def _term_bindings(graph, term, *, geography_key=None, per_stratum=4):
 
 def _profiled_candidates(projection_id, run_id, terms, *, path, catalogue,
                          max_pair_attempts=24, scope_geography=None, binding_limit=4,
-                         graph_paths=None):
+                         graph_paths=None, catalogue_wide=False):
     graph = NativeSemanticGraph(projection_id, catalogue=catalogue, path=path)
     binding_rows = {}
     truncations = []
@@ -326,7 +350,9 @@ def _profiled_candidates(projection_id, run_id, terms, *, path, catalogue,
             row["left"].series_id if hasattr(row["left"], "series_id") else row["left"].id,
             row["right"].id,
         ))
-    attempts = _round_robin_groups(grouped, max_pair_attempts)
+    attempts = _round_robin_groups(
+        grouped, max_pair_attempts, catalogue_wide=catalogue_wide,
+    )
     output = []
     for ordinal, item in enumerate(attempts, start=1):
         profile = item["profile"]
@@ -428,32 +454,49 @@ def _expand_graph_terms(projection_id, terms, *, path, catalogue, limit=12):
 
 def discover_survey(query="", *, scope_geography=None, projection_id=None, pages=2,
                     max_pair_attempts=24, path=STORE, catalogue=None, expand_graph=True,
-                    run_id=None, question=None, mode="retrospective", finish=True):
+                    run_id=None, question=None, mode="retrospective", finish=True,
+                    catalogue_wide=False):
     """Build a bounded multi-profile candidate survey without reading numeric values."""
+    catalogue_wide = bool(catalogue_wide or not query.strip())
     if not 1 <= pages <= 2 or not 1 <= max_pair_attempts <= 24:
         raise ValueError("Survey permits one or two frontier pages and at most 24 pair attempts.")
+    if catalogue_wide and query.strip():
+        raise ValueError("A catalogue-wide survey cannot include a lexical product query.")
+    page_count = 1 if catalogue_wide else pages
     projection = latest_projection(path)
     projection_id = projection_id or (projection["id"] if projection else None)
     if not projection_id:
         raise QueryError("Build a pinned semantic projection before discovery.")
     catalogue = catalogue or EconomicCatalogue()
     run_id = run_id or "run:survey-" + uuid4().hex
-    budget = {"frontier_pages": pages, "graph_neighbours": 12,
+    budget = {"frontier_pages": page_count,
+              "catalogue_seeds": 12 if catalogue_wide else 24,
+              "graph_neighbours": 12,
               "descriptor_pair_attempts": max_pair_attempts,
               "full_pair_evaluations": 12, "lag_cells": 36,
+              "initial_screens": 8,
               "profile_ids": tuple(profile.id for profile in SURVEY_PROFILES)}
-    save_run(run_id, projection_id, mode, {"strategy": "bounded_stratified"}, budget, path)
+    save_run(run_id, projection_id, mode, {
+        "strategy": "bounded_stratified_catalogue" if catalogue_wide else "bounded_stratified",
+        "selection_strategy": "deterministic_comparator" if catalogue_wide else "coordinator",
+        "model_calls": 0,
+    }, budget, path)
     append_event(run_id, "discovery_request", {
         "question": (question or query)[:500], "frontier_query": query[:160],
         "scope_geography": scope_geography, "analytical_mode": mode,
+        "survey_kind": "catalogue_wide" if catalogue_wide else "topic_scoped",
+        "selection_strategy": "deterministic_comparator" if catalogue_wide else "coordinator",
         "outcome_exposed_at_request": False,
     }, path)
     graph = NativeSemanticGraph(projection_id, catalogue=catalogue, path=path)
     graph_before = graph.graph_version()
     frontier = []
     offset = 0
-    for _ in range(pages):
+    for _ in range(page_count):
         page = search_frontier(projection_id, query=query, limit=12, offset=offset,
+                               source_limit=2 if catalogue_wide else 4,
+                               product_limit=1 if catalogue_wide else None,
+                               include_catalogue_candidate_frame=catalogue_wide,
                                path=path, catalogue=catalogue)
         frontier.append(page)
         append_event(run_id, "frontier_page", {
@@ -462,27 +505,51 @@ def discover_survey(query="", *, scope_geography=None, projection_id=None, pages
             "term_ids": [term["term_handle"] for term in page["terms"]],
             "unvisited_opportunities": page["unvisited_opportunities"],
             "selection_policy": page["selection_policy"],
+            "catalogue_frame": page.get("catalogue_frame"),
+            "catalogue_frame_unvisited": page.get("catalogue_frame_unvisited"),
         }, path)
         if page["next_offset"] is None:
             break
         offset = page["next_offset"]
     terms = tuple(term for page in frontier for term in page["terms"])
+    candidate_frame_terms = tuple(
+        term for page in frontier for term in page.get("catalogue_candidate_frame_terms", ())
+    )
+    if catalogue_wide and candidate_frame_terms:
+        frame_source_counts = {}
+        for term in candidate_frame_terms:
+            frame_source_counts[term["dataset"]] = frame_source_counts.get(term["dataset"], 0) + 1
+        append_event(run_id, "catalogue_candidate_frame", {
+            "method": "bounded_projection_stratified_frame",
+            "term_count": len(candidate_frame_terms),
+            "source_counts": dict(sorted(frame_source_counts.items())),
+            "term_ids": [term["term_handle"] for term in candidate_frame_terms],
+            "numeric_values_read": False,
+            "semantic_equivalence_claimed": False,
+        }, path)
     graph_paths = {}
     if expand_graph and terms:
         terms, graph_paths = _expand_graph_terms(
             projection_id, terms, path=path, catalogue=catalogue,
         )
         append_event(run_id, "graph_frontier_expansion", {
-            "seed_count": min(2, sum(len(page["terms"]) for page in frontier)),
+            "seed_count": min(12, sum(len(page["terms"]) for page in frontier)),
             "neighbour_count": len(graph_paths), "graph_paths": graph_paths,
             "max_depth": 2, "neighbour_limit": 12,
+            "selection_strategy": "deterministic_comparator" if catalogue_wide else "coordinator",
         }, path)
+    candidate_terms = terms
+    if catalogue_wide and candidate_frame_terms:
+        distinct_terms = {term["term_handle"]: term for term in candidate_frame_terms}
+        for term in terms:
+            distinct_terms.setdefault(term["term_handle"], term)
+        candidate_terms = tuple(distinct_terms.values())
     try:
         candidates, candidate_opportunities, prescreen_exclusions, strata = _profiled_candidates(
-            projection_id, run_id, terms, path=path, catalogue=catalogue,
+            projection_id, run_id, candidate_terms, path=path, catalogue=catalogue,
             max_pair_attempts=max_pair_attempts, scope_geography=scope_geography,
-            graph_paths=graph_paths,
-        ) if terms else ((), 0, 0, ())
+            graph_paths=graph_paths, catalogue_wide=catalogue_wide,
+        ) if candidate_terms else ((), 0, 0, ())
     except Exception as error:
         append_event(run_id, "survey_failure", {
             "error_type": type(error).__name__, "detail": str(error)[:240],
@@ -495,7 +562,11 @@ def discover_survey(query="", *, scope_geography=None, projection_id=None, pages
         finish_run(run_id, status, f"terms={len(terms)}; attempts={len(candidates)}", path)
     return {
         "run_id": run_id, "projection_id": projection_id, "query": query,
+        "survey_kind": "catalogue_wide" if catalogue_wide else "topic_scoped",
+        "selection_strategy": "deterministic_comparator" if catalogue_wide else "coordinator",
         "frontier_pages": tuple(frontier), "terms": terms, "graph_paths": graph_paths,
+        "catalogue_candidate_frame_terms": candidate_frame_terms,
+        "candidate_frame_term_count": len(candidate_frame_terms),
         "candidates": candidates,
         "unvisited_opportunities": sum(page["unvisited_opportunities"] for page in frontier),
         "candidate_opportunities": candidate_opportunities,
@@ -504,4 +575,12 @@ def discover_survey(query="", *, scope_geography=None, projection_id=None, pages
         "unvisited_pair_opportunities": max(0, candidate_opportunities - len(candidates)),
         "graph_version_before": graph_before, "graph_version_after": graph_after,
         "semantic_graph_mutated": graph_before != graph_after,
+        "catalogue_term_count": max((page.get("catalogue_frame", {}).get("catalogue_term_count", 0)
+                                      for page in frontier), default=0),
+        "seed_frame_term_count": max((page.get("catalogue_frame", {}).get("frame_term_count", 0)
+                                       for page in frontier), default=0),
+        "unvisited_catalogue_terms": max((page.get("catalogue_frame", {}).get("unvisited_outside_frame", 0)
+                                          for page in frontier), default=0),
+        "seed_count": sum(len(page["terms"]) for page in frontier),
+        "additional_graph_neighbours": len(graph_paths),
     }

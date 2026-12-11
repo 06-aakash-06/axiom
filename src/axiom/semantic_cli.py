@@ -152,10 +152,10 @@ def _parser():
     discover.add_argument("--pages", type=int, default=2)
     discover.add_argument("--max-pairs", type=int, default=24)
 
-    discovery = commands.add_parser("discovery", help="preview or execute a natural-language economic survey")
+    discovery = commands.add_parser("discovery", help="preview or execute a topic-scoped or commodity-free economic survey")
     discovery_commands = discovery.add_subparsers(dest="discovery_action", required=True)
     preview = discovery_commands.add_parser("preview", help="resolve scope and enumerate metadata only")
-    preview.add_argument("question", help="natural-language economic question, up to 500 characters")
+    preview.add_argument("question", help="natural-language economic request, up to 500 characters; omit a product for catalogue-wide exploration")
     preview.add_argument("--scope", default=None,
                          help="exact geography, for example Kerala or All India")
     preview.add_argument("--mode", choices=("focused", "retrospective"), default="retrospective")
@@ -226,10 +226,13 @@ def main(argv=None):
             limits=WorkflowLimits(max_model_calls=args.max_model_calls),
         )
         result = coordinator.execute(args.preview_run_id, scope=args.scope)
-        result["agent_mode"] = ("model_assisted_live" if result.get("model_calls", 0) > 0
-                                else "deterministic_fallback_after_model_failure" if args.model
-                                else "deterministic_fallback")
-        result["model_identity"] = args.model
+        result["agent_mode"] = (
+            "deterministic_comparator" if result.get("survey_kind") == "catalogue_wide" else
+            "model_assisted_live" if result.get("model_calls", 0) > 0 else
+            "deterministic_fallback_after_model_failure" if args.model else
+            "deterministic_fallback"
+        )
+        result["model_identity"] = args.model if result.get("survey_kind") != "catalogue_wide" else None
         _print(result)
         return 0 if result.get("status") == "complete" else 2
     if args.command == "exploratory-graph":

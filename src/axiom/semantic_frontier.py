@@ -1,5 +1,6 @@
 """Deterministic, diverse semantic and statistical opportunity retrieval."""
 from collections import Counter, defaultdict
+from hashlib import sha256
 import json
 import re
 
@@ -17,6 +18,7 @@ MAX_SOURCE_CANDIDATES = 16
 DEFAULT_PAGE_SIZE = 12
 DEFAULT_SOURCE_LIMIT = 4
 MIN_COMMON_LEVELS = 25
+CATALOGUE_FRAME_LIMIT_PER_SOURCE = 12
 
 
 def _projection_captures(projection_id, path):
@@ -75,6 +77,118 @@ def _term_candidates(projection_id, query, *, dataset=None, path=STORE):
     return tuple(selected)
 
 
+def _decoded_attributes(term):
+    values = term.get("attributes", {})
+    if not isinstance(values, dict):
+        values = dict(values)
+    decoded = {}
+    for key, value in values.items():
+        try:
+            decoded[key] = json.loads(value) if isinstance(value, str) else value
+        except (TypeError, json.JSONDecodeError):
+            decoded[key] = value
+    return decoded
+
+
+def _label_stratum(label):
+    """A sampling key only; never a claim that two native labels are equivalent."""
+    value = re.sub(r"\s*\([^()]*\)\s*$", "", str(label).casefold()).strip()
+    return " ".join(re.findall(r"[a-z0-9]+", value))
+
+
+def _catalogue_seed_pool(projection_id, *, path=STORE,
+                         per_source_limit=CATALOGUE_FRAME_LIMIT_PER_SOURCE):
+    """Bound an unprompted catalogue survey before doing coverage comparisons."""
+    all_terms = projection_terms(projection_id, path)
+    grouped = defaultdict(list)
+    product_groups = defaultdict(list)
+    totals = Counter()
+    for term in all_terms:
+        dataset = term["dataset"]
+        totals[dataset] += 1
+        product_groups[_label_stratum(term["label"])].append(term)
+        attributes = _decoded_attributes(term)
+        measurements = attributes.get("measurements", ())
+        units = attributes.get("units", ())
+        geography_levels = attributes.get("geography_levels", ())
+        if isinstance(measurements, str):
+            measurements = (measurements,)
+        if isinstance(units, str):
+            units = (units,)
+        if isinstance(geography_levels, str):
+            geography_levels = (geography_levels,)
+        key = (
+            dataset,
+            str(attributes.get("taxonomy_level", "unspecified")),
+            tuple(sorted(map(str, measurements or ()))),
+            tuple(sorted(map(str, geography_levels or ()))),
+            _label_stratum(term["label"]),
+            tuple(sorted(map(str, units or ()))),
+        )
+        grouped[key].append(term)
+
+    selected = []
+    selected_counts = Counter()
+    sources = tuple(DATASET_ORDER) + tuple(sorted(set(totals) - set(DATASET_ORDER)))
+    selected_ids = set()
+    # First retain cross-publisher product-label neighbourhoods as sampling clues.
+    # They do not assert shared concept identity and never replace exact native IDs.
+    cross_source_groups = [
+        (family, rows) for family, rows in product_groups.items()
+        if len({item["dataset"] for item in rows}) > 1
+    ]
+    cross_source_groups.sort(key=lambda item: sha256(
+        (projection_id + "\x1fproduct\x1f" + item[0]).encode("utf-8")
+    ).hexdigest())
+    for family, rows in cross_source_groups:
+        for source in sources:
+            candidates = sorted((item for item in rows if item["dataset"] == source),
+                                key=lambda term: (term.get("code", ""), term["id"]))
+            if candidates and selected_counts[source] < per_source_limit:
+                selected.append(candidates[0])
+                selected_ids.add(candidates[0]["id"])
+                selected_counts[source] += 1
+    for source in sources:
+        keys = [key for key in grouped if key[0] == source]
+        keys.sort(key=lambda key: sha256(
+            (projection_id + "\x1f" + json.dumps(key[1:], ensure_ascii=False,
+                                                  separators=(",", ":"))).encode("utf-8")
+        ).hexdigest())
+        rows_by_key = {
+            key: sorted(grouped[key], key=lambda term: (
+                str(term.get("code", "")).casefold(),
+                str(term.get("label", "")).casefold(), term["id"],
+            )) for key in keys
+        }
+        while selected_counts[source] < per_source_limit:
+            added = False
+            for key in keys:
+                rows = rows_by_key[key]
+                available = [term for term in rows if term["id"] not in selected_ids]
+                if available:
+                    selected.append(available[0])
+                    selected_ids.add(available[0]["id"])
+                    selected_counts[source] += 1
+                    added = True
+                    if selected_counts[source] == per_source_limit:
+                        break
+            if not added:
+                break
+    frame_counts = Counter(term["dataset"] for term in selected)
+    return tuple({**term, "rank": 0} for term in selected), {
+        "method": "projection_seeded_round_robin_v1",
+        "dimensions": ("source", "native_product_label_stratum", "taxonomy_level",
+                       "measurement", "unit", "geography_levels"),
+        "semantic_equivalence_claimed": False,
+        "per_source_frame_limit": per_source_limit,
+        "catalogue_term_count": len(all_terms),
+        "frame_term_count": len(selected),
+        "unvisited_outside_frame": max(0, len(all_terms) - len(selected)),
+        "catalogue_counts_by_source": dict(sorted(totals.items())),
+        "frame_counts_by_source": dict(sorted(frame_counts.items())),
+    }
+
+
 def _monthly_coverage(catalogue, series, capture_id):
     if series.frequency != "monthly" or series.calendar != "calendar":
         return ()
@@ -125,6 +239,13 @@ def _common_contiguous_levels(left_periods, right_periods):
 
 
 def _opportunity_scores(terms, captures, catalogue):
+    label_sources = defaultdict(set)
+    for term in terms:
+        label_sources[_label_stratum(term["label"])].add(term["dataset"])
+    native_label_cross_source_candidates = {
+        term["id"]: len(label_sources[_label_stratum(term["label"])] - {term["dataset"]})
+        for term in terms
+    }
     bindings = {}
     for term in terms:
         capture = captures.get(term["dataset"])
@@ -140,6 +261,9 @@ def _opportunity_scores(terms, captures, catalogue):
 
     partner_counts = Counter()
     longest_overlap = Counter()
+    cross_source_partners = defaultdict(set)
+    exact_label_cross_source_partners = defaultdict(set)
+    compatible_strata = defaultdict(set)
     pair_reasons = defaultdict(list)
     for key, rows in members.items():
         rows.sort(key=lambda row: (row[0], row[1].id))
@@ -152,6 +276,16 @@ def _opportunity_scores(terms, captures, catalogue):
                     continue
                 pair_key = tuple(sorted((left_term, right_term)))
                 pair_reasons[pair_key].append(len(common))
+                compatible_strata[left_term].add(key)
+                compatible_strata[right_term].add(key)
+                left_native = next(term for term in terms if term["id"] == left_term)
+                right_native = next(term for term in terms if term["id"] == right_term)
+                if left_native["dataset"] != right_native["dataset"]:
+                    cross_source_partners[left_term].add(right_term)
+                    cross_source_partners[right_term].add(left_term)
+                    if _label_stratum(left_native["label"]) == _label_stratum(right_native["label"]):
+                        exact_label_cross_source_partners[left_term].add(right_term)
+                        exact_label_cross_source_partners[right_term].add(left_term)
     for (left_term, right_term), overlaps in pair_reasons.items():
         partner_counts[left_term] += 1
         partner_counts[right_term] += 1
@@ -162,7 +296,11 @@ def _opportunity_scores(terms, captures, catalogue):
         term["id"]: {
             "compatible_term_pairs": partner_counts[term["id"]],
             "longest_common_months": longest_overlap[term["id"]],
-            "basis": "native descriptors and calendar coverage only",
+            "cross_source_term_pairs": len(cross_source_partners[term["id"]]),
+            "exact_native_label_cross_source_pairs": len(exact_label_cross_source_partners[term["id"]]),
+            "exact_native_label_cross_source_candidates": native_label_cross_source_candidates[term["id"]],
+            "geography_measurement_profile_strata": len(compatible_strata[term["id"]]),
+            "basis": "native descriptors and observed calendar keys only",
         }
         for term in terms
     }
@@ -213,18 +351,35 @@ def _card(term, opportunity):
             "lexical_rank": term.get("rank", 0),
         },
         "coverage_opportunity": opportunity[term["id"]],
+        "sampling_strata": {
+            "source": term["dataset"],
+            "native_product_label_key": _label_stratum(term["label"]),
+            "native_label_key_is_not_a_semantic_mapping": True,
+            "taxonomy_level": decoded("taxonomy_level"),
+            "measurements": decoded("measurements"),
+            "units": decoded("units"),
+            "geography_levels": decoded("geography_levels"),
+        },
     }
 
 
 def _diverse_order(terms, opportunities, *, page_size=DEFAULT_PAGE_SIZE,
-                   source_limit=DEFAULT_SOURCE_LIMIT):
+                   source_limit=DEFAULT_SOURCE_LIMIT, product_limit=None,
+                   prioritize_cross_source=False):
     def key(term):
         score = opportunities[term["id"]]
         return (
             -term.get("exact_phrase_match", False),
             -term.get("exact_query_matches", 0),
             -term.get("rank", 0),
+            (-opportunities[term["id"]].get("exact_native_label_cross_source_candidates", 0)
+             if prioritize_cross_source else 0),
+            (-opportunities[term["id"]].get("exact_native_label_cross_source_pairs", 0)
+             if prioritize_cross_source else 0),
+            (-opportunities[term["id"]].get("cross_source_term_pairs", 0)
+             if prioritize_cross_source else 0),
             -score["compatible_term_pairs"],
+            -score.get("geography_measurement_profile_strata", 0),
             -score["longest_common_months"],
             DATASET_ORDER.index(term["dataset"]) if term["dataset"] in DATASET_ORDER else 99,
             term["label"].casefold(),
@@ -237,14 +392,19 @@ def _diverse_order(terms, opportunities, *, page_size=DEFAULT_PAGE_SIZE,
     while remaining:
         page = []
         source_counts = Counter()
+        product_counts = Counter()
         for _ in range(page_size):
             index = next((index for index, term in enumerate(remaining)
-                          if source_counts[term["dataset"]] < source_limit), None)
+                          if source_counts[term["dataset"]] < source_limit
+                          and (product_limit is None or product_counts[
+                              (term["dataset"], _label_stratum(term["label"]))
+                          ] < product_limit)), None)
             if index is None:
                 break
             term = remaining.pop(index)
             page.append(term)
             source_counts[term["dataset"]] += 1
+            product_counts[(term["dataset"], _label_stratum(term["label"]))] += 1
         if not page:
             break
         pages.append(tuple(page))
@@ -252,7 +412,8 @@ def _diverse_order(terms, opportunities, *, page_size=DEFAULT_PAGE_SIZE,
 
 
 def search_frontier(projection_id, *, query="", dataset=None, limit=12, offset=0,
-                    source_limit=4, path=STORE, catalogue=None):
+                    source_limit=4, product_limit=None, path=STORE, catalogue=None,
+                    include_catalogue_candidate_frame=False):
     """Return a ranked diverse page plus a stable row-count continuation offset.
 
     Candidate coverage uses descriptors and observed calendar keys, never numeric values.
@@ -261,14 +422,21 @@ def search_frontier(projection_id, *, query="", dataset=None, limit=12, offset=0
     if (not isinstance(query, str) or len(query) > 120 or
             type(limit) is not int or not 1 <= limit <= 12 or
             type(offset) is not int or offset < 0 or
-            type(source_limit) is not int or not 1 <= source_limit <= limit):
+            type(source_limit) is not int or not 1 <= source_limit <= limit or
+            type(include_catalogue_candidate_frame) is not bool or
+            (include_catalogue_candidate_frame and query.strip())):
         raise ValueError("Invalid semantic frontier page.")
-    terms = _term_candidates(projection_id, query, dataset=dataset, path=path)
+    catalogue_frame = None
+    if query.strip():
+        terms = _term_candidates(projection_id, query, dataset=dataset, path=path)
+    else:
+        terms, catalogue_frame = _catalogue_seed_pool(projection_id, path=path)
     captures = _projection_captures(projection_id, path)
     catalogue = catalogue or EconomicCatalogue()
     opportunities = _opportunity_scores(terms, captures, catalogue)
     ordered_pages = _diverse_order(terms, opportunities, page_size=limit,
-                                   source_limit=source_limit)
+                                   source_limit=source_limit, product_limit=product_limit,
+                                   prioritize_cross_source=not bool(query.strip()))
     page_offsets = [0]
     for ordered_page in ordered_pages:
         page_offsets.append(page_offsets[-1] + len(ordered_page))
@@ -284,16 +452,29 @@ def search_frontier(projection_id, *, query="", dataset=None, limit=12, offset=0
         "offset": offset,
         "limit": limit,
         "terms": tuple(_card(term, opportunities) for term in selected),
+        "catalogue_candidate_frame_terms": (
+            tuple(_card(term, opportunities) for term in terms)
+            if include_catalogue_candidate_frame else ()
+        ),
+        "catalogue_candidate_frame_counts_by_source": (
+            (catalogue_frame or {}).get("frame_counts_by_source", {})
+            if include_catalogue_candidate_frame else {}
+        ),
         "returned": len(selected),
         "next_offset": next_offset,
         "candidate_count": len(terms),
+        "catalogue_frame": catalogue_frame,
+        "catalogue_frame_unvisited": (max(0, len(terms) - consumed)
+                                      if catalogue_frame else None),
         "source_counts": dict(sorted(Counter(term["dataset"] for term in selected).items())),
         "unvisited_opportunities": max(0, len(terms) - consumed),
         "selection_policy": {
             "version": "frontier-v1",
             "candidate_cap_per_source": MAX_SOURCE_CANDIDATES,
+            "catalogue_frame": catalogue_frame,
             "exact_query_token_required": bool(query.strip()),
             "source_limit_per_page": source_limit,
+            "product_limit_per_source_per_page": product_limit,
             "opportunity_floor_months": MIN_COMMON_LEVELS,
             "ranking_inputs": ("exact_phrase_match", "exact_query_token_matches", "lexical_rank",
                                "compatible_term_pairs", "same_geography", "frequency", "calendar",
