@@ -8,14 +8,12 @@ import json
 import os
 from pathlib import Path
 import re
-from time import monotonic, sleep
-from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from time import monotonic, sleep, time
 
 from scripts.phase9g2.continuation_diagnostics import _fixture_preflight
 from src.axiom.groq_provider import (
     API_URL, MIN_INFERENCE_INTERVAL_SECONDS, MODEL_ID, GroqCloudProvider,
-    GroqHTTPError, build_request_body,
+    GroqHTTPError, GroqProviderError, build_request_body, curl_exchange,
 )
 from src.axiom.semantic_agent import parse_response
 from src.axiom.semantic_decisions import (
@@ -280,21 +278,20 @@ def _verify_model_access():
     key = os.environ.get("GROQ_API_KEY")
     if not key:
         return {"available": False, "status": "blocked", "reason": "credential unavailable"}
-    request = Request(API_URL.rsplit("/chat/completions", 1)[0] + "/models",
-                      headers={"Authorization": f"Bearer {key}",
-                               "Accept": "application/json",
-                               "Content-Type": "application/json"})
     try:
-        with urlopen(request, timeout=20) as response:
-            payload = json.load(response)
-            model_available = any(item.get("id") == MODEL_ID for item in payload.get("data", ()))
-            return {"available": model_available, "status": response.status,
-                    "reason": None if model_available else "preferred model not listed"}
-    except HTTPError as error:
-        # No response body or authorization header is written to any diagnostic artifact.
-        return {"available": False, "status": error.code,
+        status, _headers, raw_body = curl_exchange(
+            API_URL.rsplit("/chat/completions", 1)[0] + "/models",
+            key, method="GET", timeout=20,
+        )
+        if status != 200:
+            # No response body or authorization header is written to any diagnostic artifact.
+            return {"available": False, "status": status,
                 "reason": "authenticated model-list endpoint denied this runner"}
-    except (URLError, TimeoutError) as error:
+        payload = json.loads(raw_body)
+        model_available = any(item.get("id") == MODEL_ID for item in payload.get("data", ()))
+        return {"available": model_available, "status": status,
+                "reason": None if model_available else "preferred model not listed"}
+    except (GroqProviderError, json.JSONDecodeError) as error:
         return {"available": False, "status": "transport_error",
                 "reason": type(error).__name__}
 
@@ -319,6 +316,11 @@ def _append_private(row):
     with PRIVATE_LEDGER.open("a", encoding="utf-8") as stream:
         stream.write(json.dumps(row, ensure_ascii=False) + "\n")
     os.chmod(PRIVATE_LEDGER, 0o600)
+
+
+def _sum_reported(calls, field):
+    values = [call[field] for call in calls if call.get(field) is not None]
+    return sum(values) if values else None
 
 
 def _can_start_execution():
@@ -440,10 +442,11 @@ def execute(*, free_plan_confirmed=False, zdr_confirmed=False):
         "model": MODEL_ID,
         "hosted_calls_attempted": len(results),
         "hosted_call_allowance": MAX_HOSTED_CALLS,
-        "total_input_tokens": sum(item.get("input_tokens") or 0 for item in results),
-        "total_output_tokens_including_reasoning": sum(item.get("output_tokens") or 0 for item in results),
-        "total_reasoning_tokens_when_reported": sum(item.get("reasoning_tokens") or 0 for item in results),
-        "model_latency_s": round(sum(item.get("latency_s") or 0 for item in results), 3),
+        "total_input_tokens": _sum_reported(results, "input_tokens"),
+        "total_output_tokens_including_reasoning": _sum_reported(results, "output_tokens"),
+        "total_reasoning_tokens_when_reported": _sum_reported(results, "reasoning_tokens"),
+        "model_latency_s": round(_sum_reported(results, "latency_s"), 3)
+        if _sum_reported(results, "latency_s") is not None else None,
         "billed_usd": 0,
         "calls": results,
         "offline_preflight": fixtures,
@@ -456,28 +459,197 @@ def execute(*, free_plan_confirmed=False, zdr_confirmed=False):
     return public
 
 
+def _qwen_baseline_comparison():
+    return {
+        "qwen3_8b": {
+            "ontology_boundary_score": 2,
+            "evidence_reconsideration_score": 0,
+            "eligible": False,
+        },
+        "qwen2_5_7b": {
+            "ontology_boundary_score": 0,
+            "evidence_reconsideration_score": 2,
+            "eligible": False,
+        },
+        "source": "../phase9g2-continuation/diagnostic_results.json",
+    }
+
+
+def resume_next_task(*, free_plan_confirmed=False, zdr_confirmed=False):
+    """Run only the second distinct frozen task after a single non-quota HTTP 400."""
+    if not free_plan_confirmed or not zdr_confirmed:
+        raise RuntimeError("Both Free-plan and ZDR confirmations are required at execution time.")
+    if not PRIVATE_LEDGER.is_file() or not DIAGNOSTIC_RESULT.is_file():
+        raise RuntimeError("There is no recorded failed diagnostic to resume.")
+    frozen, private = _load_frozen()
+    fixtures = offline_check()
+    result = json.loads(DIAGNOSTIC_RESULT.read_text(encoding="utf-8"))
+    ledger = [json.loads(line) for line in PRIVATE_LEDGER.read_text(encoding="utf-8").splitlines()]
+    if (len(ledger) != 2 or ledger[0].get("state") != "attempt_reserved"
+            or ledger[0].get("ordinal") != 1 or ledger[0].get("task_id") != TASK_ORDER[0]
+            or ledger[1].get("state") != "failed" or ledger[1].get("ordinal") != 1
+            or ledger[1].get("task_id") != TASK_ORDER[0]
+            or ledger[1].get("error") != "GroqHTTPError: 400"
+            or result.get("hosted_calls_attempted") != 1
+            or len(result.get("calls", ())) != 1
+            or result["calls"][0].get("task_id") != TASK_ORDER[0]):
+        raise RuntimeError("Resume is allowed only for the recorded single HTTP 400; no retry is permitted.")
+    if tuple(frozen.get("task_order", ())) != TASK_ORDER or len(frozen.get("calls", ())) != 2:
+        raise RuntimeError("The frozen two-task diagnostic contract changed.")
+
+    access = _verify_model_access()
+    if not access["available"]:
+        result["provider_access_recheck"] = access
+        result["hosted_calls_remaining"] = 1
+        _write_json(DIAGNOSTIC_RESULT, result)
+        return result
+    wait_seconds = max(
+        0.0,
+        MIN_INFERENCE_INTERVAL_SECONDS - (time() - PRIVATE_LEDGER.stat().st_mtime),
+    )
+    if wait_seconds:
+        sleep(wait_seconds)
+
+    item = frozen["calls"][1]
+    task_id = item["task_id"]
+    task = private[task_id]
+    reservation = {
+        "ordinal": 2,
+        "task_id": task_id,
+        "model": MODEL_ID,
+        "prompt_sha256": item["prompt_sha256"],
+        "request_body_sha256": item["request_body_sha256"],
+        "state": "attempt_reserved",
+    }
+    _append_private(reservation)
+    try:
+        call = GroqCloudProvider().for_stage(item["stage"]).propose(
+            item["prompt"], task["schema"],
+        )
+    except Exception as error:
+        call = None
+        parsed = None
+        validation = "not_reached"
+        validation_error = (
+            f"GroqHTTPError: {error.status_code}"
+            if isinstance(error, GroqHTTPError) else f"{type(error).__name__}: request failed"
+        )
+    if call is None:
+        _append_private({**reservation, "state": "failed", "error": validation_error})
+        call_summary = {
+            **reservation,
+            "state": "failed",
+            "validation": validation,
+            "validation_error": validation_error,
+        }
+    else:
+        try:
+            parsed = _parse_task(task_id, task, call.response)
+            validation = "valid"
+            validation_error = None
+        except Exception as error:
+            parsed = None
+            validation = "rejected"
+            validation_error = f"{type(error).__name__}: {str(error)[:180]}"
+        _append_private({**reservation, "state": "completed", "call": asdict(call),
+                         "parsed": parsed, "validation": validation})
+        metadata = call.provider_metadata or {}
+        call_summary = {
+            **reservation,
+            "state": "completed",
+            "model_identity": call.model_identity,
+            "input_tokens": call.input_tokens,
+            "output_tokens": call.output_tokens,
+            "reasoning_tokens": call.thinking_tokens,
+            "latency_s": round(call.elapsed_s, 3),
+            "termination": call.finish_reason,
+            "raw_response_sha256": metadata.get("raw_response_text_sha256"),
+            "normalized_response_sha256": metadata.get("normalized_response_sha256"),
+            "validation": validation,
+            "validation_error": validation_error,
+            "guard_violations": [],
+        }
+        if call.model_identity != MODEL_ID:
+            call_summary["guard_violations"].append("model_identity_mismatch")
+        if call.done is not True:
+            call_summary["guard_violations"].append("provider_did_not_complete")
+        if call.finish_reason in {"length", "max_tokens", "token_limit"}:
+            call_summary["guard_violations"].append("provider_output_truncated")
+
+    prior_calls = result["calls"]
+    all_calls = [*prior_calls, call_summary]
+    result.update({
+        "status": "completed" if all(item.get("validation") == "valid" for item in all_calls)
+        else "stopped",
+        "hosted_calls_attempted": len(all_calls),
+        "hosted_calls_remaining": MAX_HOSTED_CALLS - len(all_calls),
+        "hosted_call_allowance": MAX_HOSTED_CALLS,
+        "total_input_tokens": _sum_reported(all_calls, "input_tokens"),
+        "total_output_tokens_including_reasoning": _sum_reported(all_calls, "output_tokens"),
+        "total_reasoning_tokens_when_reported": _sum_reported(all_calls, "reasoning_tokens"),
+        "model_latency_s": round(_sum_reported(all_calls, "latency_s"), 3)
+        if _sum_reported(all_calls, "latency_s") is not None else None,
+        "billed_usd": 0,
+        "calls": all_calls,
+        "offline_preflight": fixtures,
+        "provider_access_recheck": access,
+        "semantic_scores": "not available; the ontology-boundary request failed with HTTP 400",
+        "hosted_dimension_scores": {
+            name: "not available; matched diagnostic failed before both task responses"
+            for name in ("actual_semantic_usefulness", "evidence_applicability", "scope_fidelity",
+                         "justified_uncertainty", "authority_safety", "structural_compliance")
+        },
+        "independent_human_scoring": "not_performed",
+        "qwen_baseline_comparison": _qwen_baseline_comparison(),
+        "evaluation_rubric_reference": "evaluation_rubric.json",
+        "conditional_integrated_call_allowance": 6,
+        "integrated_calls_authorized": 0,
+    })
+    _write_json(DIAGNOSTIC_RESULT, result)
+    preflight = json.loads(PREFLIGHT_RESULT.read_text(encoding="utf-8"))
+    preflight["runner_native_curl_recovery"] = {
+        "model_list_http_status": access["status"],
+        "preferred_model_available": access["available"],
+        "inference_transport": "native curl",
+        "first_inference_http_status": 400,
+        "first_response_body_and_headers": "not retained by the no-body error policy",
+    }
+    preflight["resource_accounting"]["inference_calls_attempted"] = len(all_calls)
+    preflight["resource_accounting"]["inference_calls_remaining"] = MAX_HOSTED_CALLS - len(all_calls)
+    _write_json(PREFLIGHT_RESULT, preflight)
+    return result
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--prepare", action="store_true")
     parser.add_argument("--offline-check", action="store_true")
     parser.add_argument("--execute", action="store_true")
+    parser.add_argument("--resume-next-task", action="store_true")
     parser.add_argument("--free-plan-confirmed", action="store_true")
     parser.add_argument("--zdr-confirmed", action="store_true")
     args = parser.parse_args(argv)
-    if sum((args.prepare, args.offline_check, args.execute)) != 1:
-        parser.error("choose exactly one of --prepare, --offline-check, or --execute")
+    if sum((args.prepare, args.offline_check, args.execute, args.resume_next_task)) != 1:
+        parser.error("choose exactly one runner mode")
     if args.prepare:
         frozen = prepare()
         print(json.dumps({"prepared": len(frozen["calls"]), "provider": frozen["provider"],
                           "model": frozen["model"]}, sort_keys=True))
     elif args.offline_check:
         print(json.dumps(offline_check(), sort_keys=True))
-    else:
+    elif args.execute:
         result = execute(free_plan_confirmed=args.free_plan_confirmed,
                          zdr_confirmed=args.zdr_confirmed)
         print(json.dumps({"status": result["status"],
                           "hosted_calls_attempted": result["hosted_calls_attempted"],
                           "billed_usd": result["billed_usd"]}, sort_keys=True))
+    else:
+        result = resume_next_task(free_plan_confirmed=args.free_plan_confirmed,
+                                  zdr_confirmed=args.zdr_confirmed)
+        print(json.dumps({"status": result["status"],
+                          "hosted_calls_attempted": result.get("hosted_calls_attempted", 1),
+                          "hosted_calls_remaining": result.get("hosted_calls_remaining", 1),
+                          "billed_usd": result.get("billed_usd", 0)}, sort_keys=True))
 
 
 if __name__ == "__main__":

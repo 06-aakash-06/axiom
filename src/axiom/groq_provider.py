@@ -5,9 +5,9 @@ import hashlib
 import json
 import os
 import re
+import shutil
+import subprocess
 from time import perf_counter
-from urllib.error import HTTPError
-from urllib.request import Request, urlopen
 
 from src.discovery.model import ModelCall
 
@@ -55,6 +55,74 @@ class GroqHTTPError(GroqProviderError):
         else:
             reason = f"HTTP {status_code}"
         super().__init__(f"GroqCloud request failed: {reason}.")
+
+
+def curl_exchange(url, api_key, *, method="GET", body=None, timeout=20):
+    """Make one curl request; keep credentials on stdin and never retry."""
+    executable = shutil.which("curl")
+    if not executable:
+        raise GroqProviderError("Native curl is unavailable in this process.")
+    if method not in {"GET", "POST"} or (method == "POST") != (body is not None):
+        raise ValueError("Groq curl exchange requires a GET or a body-bearing POST.")
+    if not isinstance(api_key, str) or not api_key or any(c in api_key for c in "\r\n"):
+        raise GroqProviderError("Groq API credential is unavailable or malformed.")
+    safe_key = api_key.replace("\\", "\\\\").replace('"', '\\"')
+    config = (
+        f'header = "Authorization: Bearer {safe_key}"\n'
+        'header = "Accept: application/json"\n'
+        + ('header = "Content-Type: application/json"\n' if method == "POST" else "")
+    )
+    marker = "AXIOM_GROQ_HTTP_STATUS:"
+    args = [
+        executable, "--silent", "--show-error", "--include", "--max-time", str(timeout),
+        "--write-out", f"\\n{marker}%{{http_code}}\\n", "--config", "-", "--url", url,
+    ]
+    if method == "POST":
+        args.extend(["--data-binary", body])
+    try:
+        completed = subprocess.run(
+            args, input=config.encode("utf-8"), capture_output=True,
+            timeout=timeout + 5, check=False,
+        )
+    except subprocess.TimeoutExpired:
+        raise GroqProviderError("GroqCloud curl request timed out.") from None
+    except OSError:
+        raise GroqProviderError("GroqCloud curl process could not be started.") from None
+    if completed.returncode != 0:
+        raise GroqProviderError(f"GroqCloud curl transport failed (exit {completed.returncode}).")
+
+    raw = completed.stdout
+    marker_bytes = f"\n{marker}".encode("ascii")
+    marker_index = raw.rfind(marker_bytes)
+    if marker_index < 0:
+        raise GroqProviderError("GroqCloud curl response lacked an HTTP status receipt.")
+    status_start = marker_index + len(marker_bytes)
+    status_end = raw.find(b"\n", status_start)
+    if status_end < 0:
+        raise GroqProviderError("GroqCloud curl response had a malformed status receipt.")
+    try:
+        status = int(raw[status_start:status_end].strip())
+    except ValueError:
+        raise GroqProviderError("GroqCloud curl response had a malformed status receipt.") from None
+
+    response = raw[:marker_index]
+    separator = response.find(b"\r\n\r\n")
+    separator_width = 4
+    if separator < 0:
+        separator = response.find(b"\n\n")
+        separator_width = 2
+    if separator < 0:
+        raise GroqProviderError("GroqCloud curl response lacked HTTP headers.")
+    header_block = response[:separator].splitlines()
+    headers = {}
+    for line in header_block[1:]:
+        if b":" not in line:
+            continue
+        name, value = line.split(b":", 1)
+        headers[name.decode("ascii", errors="ignore").strip().casefold()] = (
+            value.decode("utf-8", errors="replace").strip()
+        )
+    return status, headers, response[separator + separator_width:]
 
 
 def _canonical_json(value):
@@ -348,28 +416,15 @@ class GroqCloudProvider:
             raise GroqProviderError("GROQ_API_KEY is unavailable to this process.")
         body, budget, schema_report = build_request_body(prompt, schema, stage=self.stage)
         serialized = _canonical_json(body).encode("utf-8")
-        request = Request(
-            API_URL,
-            data=serialized,
-            headers={
-                "Authorization": f"Bearer {api_key}",
-                "Content-Type": "application/json",
-                "Accept": "application/json",
-            },
-            method="POST",
-        )
         start = perf_counter()
-        try:
-            with urlopen(request, timeout=self.timeout) as response:
-                raw_body = response.read()
-                response_headers = response.headers
-        except HTTPError as error:
-            # Deliberately do not read, log, or persist the provider's error body.
-            raise GroqHTTPError(error.code) from None
-        except Exception as error:
-            raise GroqProviderError(f"GroqCloud transport failed: {type(error).__name__}.") from None
-
+        status, response_headers, raw_body = curl_exchange(
+            API_URL, api_key, method="POST", body=serialized.decode("utf-8"),
+            timeout=self.timeout,
+        )
         elapsed = perf_counter() - start
+        if not 200 <= status < 300:
+            # Deliberately do not read, log, or persist the provider's error body.
+            raise GroqHTTPError(status)
         try:
             payload = json.loads(raw_body)
         except (TypeError, json.JSONDecodeError):
@@ -419,7 +474,7 @@ class GroqCloudProvider:
             "rate_limit_headers": safe_headers,
             "context_budget": budget,
             "strict_schema_compile": schema_report,
-            "http_status": 200,
+            "http_status": status,
         }
         model_identity = payload.get("model")
         return ModelCall(

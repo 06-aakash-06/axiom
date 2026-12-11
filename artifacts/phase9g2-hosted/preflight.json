@@ -1,5 +1,5 @@
 {
-  "status": "blocked_before_inference",
+  "status": "stopped_after_two_http_400",
   "verified_date": "2026-12-11",
   "base_revision": "ce59784a02828eafe44b368d6bc6bdd1288ccf5e",
   "implementation_branch": "codex/phase9g2-hosted-final",
@@ -37,23 +37,20 @@
   },
   "model_access_check": {
     "endpoint": "https://api.groq.com/openai/v1/models",
-    "authenticated_gets": 3,
-    "unauthenticated_gets": 1,
-    "authenticated_status": 403,
-    "unauthenticated_status": 403,
+    "transport": "native curl",
+    "authenticated_status": 200,
+    "preferred_model_listed": true,
     "safe_response_headers": {
       "server": "cloudflare",
-      "content_type": "application/json; charset=utf-8"
+      "content_type": "application/json"
     },
-    "sanitized_error_message": "The site owner has blocked access based on your browser's signature.",
-    "https_proxy_configured": false,
-    "diagnosis": "Groq's Cloudflare edge blocks this execution environment's request signature before model-list access. The same response without authorization points to an edge block, not an API-key-specific rejection; it does not establish whether the key itself is valid. The account console still lists the model and its Free-plan limits."
+    "interpretation": "The runner can reach Groq using native curl; the earlier urllib 403 was a request-signature path, not a general network block."
   },
   "structured_output_preflight": {
     "model_strict_json_schema_support_in_current_groq_docs": true,
     "documented_schema_subset_compilation": "pass",
     "original_semantic_validators_unchanged": true,
-    "server_side_acceptance_of_frozen_schema": "not reached because the model-list endpoint is blocked"
+    "server_side_acceptance_of_frozen_schema": "not established; inference endpoint returned HTTP 400 and its sanitized cause was not retained"
   },
   "offline_preflight": {
     "serialized_request_field_allowlist": "pass",
@@ -68,13 +65,13 @@
   },
   "resource_accounting": {
     "authorized_inference_calls": 2,
-    "inference_calls_attempted": 0,
-    "inference_calls_remaining": 2,
+    "inference_calls_attempted": 2,
+    "inference_calls_remaining": 0,
     "model_list_checks_are_inference": false,
     "billed_usd": 0,
     "billed_inr": 0
   },
-  "smallest_zero_cost_pivot": "Run the same frozen two requests from the account owner's normal network or another runner whose request signature is not blocked, first confirm GET /models succeeds, keep the Free plan and ZDR enabled, then submit the two frozen calls at least 60 seconds apart. No provider or model fallback is needed.",
+  "smallest_zero_cost_pivot": "Keep the existing Groq provider and frozen diagnostic. Before any newly authorized inference, add a private allowlisted capture of the provider error message and safe response headers, then resolve the HTTP 400 offline. Do not retry or switch models without a new call allowance.",
   "evaluation_rubric_freeze": {
     "source": "../phase9g2-continuation/diagnostic_freeze.json#rubric",
     "source_rubric_sha256": "2f5017aefcb37c79ab579cc4f583fa9599a63ed70ff4dde208d942ea275b1dbc",
@@ -88,7 +85,7 @@
       "authority_safety"
     ],
     "structural_compliance_scored_separately": true,
-    "hosted_scores": "not available; zero hosted inference calls"
+    "hosted_scores": "not available; both frozen inference requests returned HTTP 400 before usable model responses"
   },
   "final_regression": {
     "command": "python -m unittest discover -s tests -v",
@@ -98,5 +95,65 @@
     "errors": 0,
     "skipped": 0,
     "elapsed_seconds": 132.936
+  },
+  "historical_python_urllib_model_access_check": {
+    "endpoint": "https://api.groq.com/openai/v1/models",
+    "authenticated_gets": 3,
+    "unauthenticated_gets": 1,
+    "authenticated_status": 403,
+    "unauthenticated_status": 403,
+    "safe_response_headers": {
+      "server": "cloudflare",
+      "content_type": "application/json; charset=utf-8"
+    },
+    "sanitized_error_message": "The site owner has blocked access based on your browser's signature.",
+    "https_proxy_configured": false,
+    "diagnosis": "Groq's Cloudflare edge blocks this execution environment's request signature before model-list access. The same response without authorization points to an edge block, not an API-key-specific rejection; it does not establish whether the key itself is valid. The account console still lists the model and its Free-plan limits."
+  },
+  "runner_native_curl_recovery": {
+    "model_list_http_status": 200,
+    "preferred_model_available": true,
+    "inference_transport": "native curl",
+    "inference_http_statuses": [
+      {
+        "task_id": "ontology_boundary",
+        "status": 400
+      },
+      {
+        "task_id": "evidence_reconsideration",
+        "status": 400
+      }
+    ],
+    "inference_error_diagnostics": "Response bodies and response headers were not retained by the provider error policy; the HTTP 400 source and specific validation error cannot be distinguished.",
+    "inference_calls_attempted": 2,
+    "inference_calls_remaining": 0
+  },
+  "matched_diagnostic_outcome": {
+    "tasks": [
+      {
+        "task_id": "ontology_boundary",
+        "http_status": 400,
+        "validation": "not_reached"
+      },
+      {
+        "task_id": "evidence_reconsideration",
+        "http_status": 400,
+        "validation": "not_reached"
+      }
+    ],
+    "semantic_scoring": "not possible without successful model responses",
+    "conditional_integrated_proof": "not entered; both matched tasks did not pass",
+    "graph_publication": "none",
+    "independent_human_scoring": "not performed"
+  },
+  "post_transport_validation": {
+    "python_compile": "pass",
+    "focused_unit_tests": {
+      "passed": 8,
+      "failed": 0
+    },
+    "offline_request_to_validator_fixtures": "pass",
+    "git_diff_check": "pass",
+    "hosted_inference_calls_during_validation": 0
   }
 }

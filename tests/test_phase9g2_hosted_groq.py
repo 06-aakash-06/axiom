@@ -1,11 +1,10 @@
 import json
 import os
 from pathlib import Path
+import subprocess
 import tempfile
 import unittest
-from email.message import Message
-from unittest.mock import patch
-from urllib.error import HTTPError
+from unittest.mock import Mock, patch
 
 from src.axiom.groq_provider import (
     API_URL,
@@ -19,20 +18,13 @@ from src.axiom.groq_provider import (
 import scripts.phase9g2.hosted_diagnostics as hosted_diagnostics
 
 
-class FakeResponse:
-    def __init__(self, payload):
-        self._raw = json.dumps(payload).encode("utf-8")
-        self.headers = Message()
-        self.headers["x-ratelimit-remaining-requests"] = "999"
-
-    def __enter__(self):
-        return self
-
-    def __exit__(self, *_args):
-        return False
-
-    def read(self):
-        return self._raw
+def fake_curl_response(status, payload):
+    body = json.dumps(payload).encode("utf-8")
+    raw = (
+        f"HTTP/2 {status}\r\ncontent-type: application/json\r\n"
+        "x-ratelimit-remaining-requests: 999\r\n\r\n"
+    ).encode("ascii") + body + f"\nAXIOM_GROQ_HTTP_STATUS:{status}\n".encode("ascii")
+    return subprocess.CompletedProcess([], 0, raw, b"")
 
 
 class GroqSchemaCompatibilityTests(unittest.TestCase):
@@ -126,15 +118,18 @@ class GroqProviderContractTests(unittest.TestCase):
                       "completion_tokens_details": {"reasoning_tokens": 4}},
         }
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-only-key"}), \
-             patch("src.axiom.groq_provider.urlopen", return_value=FakeResponse(payload)) as send:
+             patch("src.axiom.groq_provider.subprocess.run",
+                   return_value=fake_curl_response(200, payload)) as send:
             call = GroqCloudProvider(stage="boundary_diagnostic").propose(
                 "Use only supplied metadata.", self.schema,
             )
         self.assertEqual(send.call_count, 1)
-        request = send.call_args.args[0]
-        body = json.loads(request.data)
+        args = send.call_args.args[0]
+        body = json.loads(args[args.index("--data-binary") + 1])
         self.assertEqual(body["model"], MODEL_ID)
-        self.assertNotIn("test-only-key", request.data.decode("utf-8"))
+        self.assertNotIn("test-only-key", args[args.index("--data-binary") + 1])
+        self.assertIn(b"Authorization: Bearer test-only-key", send.call_args.kwargs["input"])
+        self.assertNotIn("--retry", args)
         self.assertEqual(call.response, '{"decision":"support"}')
         self.assertEqual(call.input_tokens, 12)
         self.assertEqual(call.output_tokens, 9)
@@ -147,10 +142,10 @@ class GroqProviderContractTests(unittest.TestCase):
         self.assertNotIn("Authorization", call.provider_metadata)
 
     def test_quota_error_is_not_retried_and_body_is_not_exposed(self):
-        headers = Message()
-        error = HTTPError(API_URL, 429, "too many requests", headers, None)
+        error_body = {"error": {"message": "quota response body must not be exposed"}}
         with patch.dict(os.environ, {"GROQ_API_KEY": "test-only-key"}), \
-             patch("src.axiom.groq_provider.urlopen", side_effect=error) as send:
+             patch("src.axiom.groq_provider.subprocess.run",
+                   return_value=fake_curl_response(429, error_body)) as send:
             with self.assertRaises(GroqHTTPError) as raised:
                 GroqCloudProvider(stage="boundary_diagnostic").propose(
                     "Use only supplied metadata.", self.schema,
@@ -183,6 +178,57 @@ class HostedExecutionStateTests(unittest.TestCase):
                 }), encoding="utf-8")
                 ledger.write_text('{"state":"attempt_reserved"}\n', encoding="utf-8")
                 self.assertFalse(hosted_diagnostics._can_start_execution())
+
+    def test_resume_records_second_failure_and_updates_preflight(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            private_dir = root / ".axiom"
+            ledger = private_dir / "diagnostic_calls.jsonl"
+            result_path = root / "diagnostic_results.json"
+            preflight_path = root / "preflight.json"
+            ledger.parent.mkdir()
+            ledger.write_text("\n".join((
+                json.dumps({"ordinal": 1, "task_id": "ontology_boundary",
+                            "state": "attempt_reserved"}),
+                json.dumps({"ordinal": 1, "task_id": "ontology_boundary",
+                            "state": "failed", "error": "GroqHTTPError: 400"}),
+            )) + "\n", encoding="utf-8")
+            old = 0
+            os.utime(ledger, (old, old))
+            result_path.write_text(json.dumps({
+                "status": "stopped",
+                "hosted_calls_attempted": 1,
+                "calls": [{"ordinal": 1, "task_id": "ontology_boundary",
+                           "state": "failed", "validation": "not_reached"}],
+            }), encoding="utf-8")
+            preflight_path.write_text(json.dumps({"resource_accounting": {}}), encoding="utf-8")
+            frozen = {"task_order": ("ontology_boundary", "evidence_reconsideration"),
+                      "calls": [{}, {"task_id": "evidence_reconsideration",
+                                   "stage": "reconsideration_diagnostic",
+                                   "prompt_sha256": "prompt", "request_body_sha256": "body"}]}
+            private = {"evidence_reconsideration": {"schema": {}, "handles": {}}}
+            provider = Mock()
+            provider.for_stage.return_value = provider
+            provider.propose.side_effect = GroqHTTPError(400)
+            with patch.multiple(
+                hosted_diagnostics,
+                PRIVATE_DIR=private_dir,
+                PRIVATE_LEDGER=ledger,
+                DIAGNOSTIC_RESULT=result_path,
+                PREFLIGHT_RESULT=preflight_path,
+            ), patch.object(hosted_diagnostics, "_load_frozen", return_value=(frozen, private)), \
+                    patch.object(hosted_diagnostics, "offline_check", return_value={"fixtures": "pass"}), \
+                    patch.object(hosted_diagnostics, "_verify_model_access",
+                                 return_value={"available": True, "status": 200}), \
+                    patch.object(hosted_diagnostics, "GroqCloudProvider", return_value=provider):
+                result = hosted_diagnostics.resume_next_task(
+                    free_plan_confirmed=True, zdr_confirmed=True,
+                )
+            self.assertEqual(result["hosted_calls_attempted"], 2)
+            self.assertEqual(result["hosted_calls_remaining"], 0)
+            preflight = json.loads(preflight_path.read_text(encoding="utf-8"))
+            self.assertEqual(preflight["resource_accounting"]["inference_calls_attempted"], 2)
+            self.assertEqual(preflight["resource_accounting"]["inference_calls_remaining"], 0)
 
 
 if __name__ == "__main__":
