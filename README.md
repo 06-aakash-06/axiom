@@ -2,11 +2,15 @@
 
 Axiom combines a captured economic-data catalogue, semantic knowledge tools, verified factual retrieval and bounded statistical investigation. The factual and CPI decomposition routes remain separate from exploratory statistical associations. Association results do not establish semantic equivalence, causation or predictive triggers.
 
-## Current implementation
+## Current integrated implementation
 
-The current discovery work is documented in the [Phase 9G.3 handover](artifacts/phase9g3/HANDOVER.md). It adds a commodity-free, metadata-bounded Kerala survey to the shared CLI and local UI. The current survey selector is a deterministic comparator and makes zero model calls. Semantic runtime selection remains unresolved; this phase does not add model-generated semantic knowledge or publication authority.
+The `codex/phase9g-integration` branch combines the shared Axiom application, commodity-free discovery, connected graph/reader contracts and the reusable hosted Groq adapter. See the [Phase 9G integration handover](artifacts/phase9g-integration/HANDOVER.md) and [Phase 9G.3 survey evidence](artifacts/phase9g3/HANDOVER.md).
 
-The implementation preserves the earlier evidence packages, including the [Phase 9E application and replay record](artifacts/phase9e/IMPLEMENTATION.md), the [Phase 9G.1 approved design](research/phase9g1/EXECUTION_BLUEPRINT.md), and the [Phase 9G.2 graph and reader continuation](artifacts/phase9g2/). The four CPI reference pairs remain listed in [tests/test_references.py](tests/test_references.py).
+The same `DiscoveryCoordinator` serves the CLI and local UI. Topic-scoped runs can return replayed numerical findings with a `partial` disposition when no validated semantic hypothesis is available. Commodity-free catalogue runs use a bounded deterministic comparator, currently make zero model calls, and do not create semantic claims. Neither statistical profile is a causal or predictive authorization.
+
+The Groq adapter and the original two frozen requests are retained under [`artifacts/phase9g2-hosted/`](artifacts/phase9g2-hosted/). The recorded access preflight was blocked at Cloudflare before model-list access; no hosted inference request was submitted, no score exists, and no call was used. The adapter is not the default application provider. The original local Qwen diagnostic and graph-reader limits are recorded in the [Phase 9G.2 handover](artifacts/phase9g2/HANDOVER.md). Keep the frozen inputs unchanged; resume only through the preserved access and execution gates after the model-list endpoint is reachable.
+
+Earlier evidence remains under `artifacts/`, including the [Phase 9E application and replay record](artifacts/phase9e/IMPLEMENTATION.md) and [Phase 9G.1 design](research/phase9g1/EXECUTION_BLUEPRINT.md). The four mandatory CPI reference expectations remain in [tests/test_references.py](tests/test_references.py).
 
 ## Environment and data
 
@@ -47,7 +51,18 @@ Start the loopback UI with:
 
 Open `http://127.0.0.1:8765/discovery`. The catalogue survey displays its sampled denominators, signed and lagged associations, replay receipts, Cabbage anomaly diagnostic, unexecuted follow-ups and version-pinned graph links.
 
-The four source-reference checks in `tests/test_references.py` contact the official CPI source and read the archived release PDF. They are not part of the offline regression command; re-run them only when the authorized sources are available and external validation is intended. For the offline software suite, use:
+For a product-focused comparison, preview a topic-scoped request:
+
+```sh
+.venv/bin/python -m src.axiom.semantic_cli discovery preview \
+  "Investigate monthly tomato price relationships in Kerala." --scope Kerala
+```
+
+Execute the returned run with `--max-model-calls 0` to exercise only deterministic statistics and replay. In that mode the result can be `partial` with `no_validated_model_hypothesis`; this describes the missing model hypothesis, not the replayed numerical findings. A regular factual question or graph-reader `read` command may call the configured local Ollama model. The Phase 9G factual UI check used a proposal fixture and made no model calls.
+
+The shared graph neighborhood is available through `axiom-semantic neighborhood` and the UI `/graph` route. The `axiom-semantic read` command has a separate graph-reader role, requires a local model, and is covered here by offline path/citation fixtures; no live semantic-reader answer is established.
+
+The four source-reference checks in `tests/test_references.py` contact the official CPI source and read the archived release PDF. They are not part of the offline regression command; they were not run in the Phase 9G integration. Preserve their expected pairs and run them separately when official-source verification is intended. For the offline software suite, use:
 
 ```sh
 .venv/bin/python -m pytest -q --ignore=tests/test_references.py
