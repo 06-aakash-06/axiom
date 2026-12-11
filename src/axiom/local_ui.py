@@ -26,11 +26,12 @@ from src.axiom.exploratory_graph import build_exploratory_graph
 from src.axiom.graph_neighborhood import graph_neighborhood
 from src.axiom.discovery_runtime import append_runtime_record, reserve_runtime_call
 from src.axiom.semantic_store import (
-    STORE as SEMANTIC_STORE, graph_version as read_graph_version, reader,
+    STORE as DEFAULT_SEMANTIC_STORE, graph_version as read_graph_version, reader,
 )
 from src.discovery.model import Ollama, local_discovery_provider
 
 ROOT = Path(__file__).resolve().parents[2]
+SEMANTIC_STORE = Path(os.environ.get("AXIOM_SEMANTIC_STORE", str(DEFAULT_SEMANTIC_STORE)))
 PHASE10_STORE = ROOT / ".axiom" / "phase10" / "semantic.sqlite"
 PHASE10_RUNS = ROOT / ".axiom" / "phase10" / "runs"
 VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/graph":"Economic graph","/knowledge-review":"Knowledge review","/registry":"Knowledge registry","/impact":"Impact analysis"}
@@ -196,6 +197,7 @@ def investigation_view(parameters, session):
                             "termination": result.get("termination"),
                             "verified_findings": sum(item.get("verification") == "scope_and_operands_replayed"
                                                       for item in finding_items)},
+                path=SEMANTIC_STORE,
             )
         return form, {key: result[key] for key in (
             "status", "request", "completeness", "findings", "hypotheses", "sources", "termination")
@@ -253,7 +255,9 @@ def discovery_view(parameters, state):
         scope = parameters.get("scope", [""])[0].strip() or None
         mode = parameters.get("mode", ["retrospective"])[0]
         state["result"] = None
-        state["preview"] = DiscoveryCoordinator().preview(question, scope=scope, mode=mode)
+        state["preview"] = DiscoveryCoordinator(path=SEMANTIC_STORE).preview(
+            question, scope=scope, mode=mode,
+        )
     elif action == "execute":
         preview = state.get("preview")
         run_id = parameters.get("preview_run_id", [""])[0]
@@ -271,7 +275,8 @@ def discovery_view(parameters, state):
         if not 0 <= call_limit <= 6:
             raise ValueError("AXIOM_DISCOVERY_MAX_MODEL_CALLS must be between zero and six.")
         result = DiscoveryCoordinator(
-            provider=provider, limits=WorkflowLimits(max_model_calls=call_limit),
+            path=SEMANTIC_STORE, provider=provider,
+            limits=WorkflowLimits(max_model_calls=call_limit),
         ).execute(run_id, scope=scope)
         result["agent_mode"] = (
             "deterministic_comparator" if result.get("survey_kind") == "catalogue_wide" else
@@ -376,7 +381,9 @@ def view(path,parameters,registry,session=None):
     if path=="/discovery":
         return discovery_view(parameters, session)
     if path=="/discovery/graph":
-        return "", build_exploratory_graph(run_id=parameters.get("run_id", [None])[0])
+        return "", build_exploratory_graph(
+            run_id=parameters.get("run_id", [None])[0], path=SEMANTIC_STORE,
+        )
     if path=="/graph":
         requested_version = parameters.get("version", [""])[0]
         version = (read_graph_version(requested_version, SEMANTIC_STORE)
@@ -453,6 +460,7 @@ def view(path,parameters,registry,session=None):
                     verified=verified,
                     provenance={"run_id":result.get("run_id"),"claim_count":len(claims),
                                 "termination":result.get("termination")},
+                    path=SEMANTIC_STORE,
                 )
             return form,result
         return form,{"example":"What was onion inflation in Tamil Nadu in October 2026?"}

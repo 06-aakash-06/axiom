@@ -30,7 +30,8 @@ The fresh local clone rehearsal completed in 30.9 seconds after restoring the au
 After installing dependencies and restoring the required data:
 
 ```sh
-.venv-reviewer/bin/python -m src.axiom.local_ui --port 8765
+AXIOM_SEMANTIC_STORE=.axiom/phase10/reviewer/semantic.sqlite \
+  .venv-reviewer/bin/python -m src.axiom.local_ui --port 8765
 ```
 
 Open `http://127.0.0.1:8765/`. Main routes:

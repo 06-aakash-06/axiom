@@ -17,6 +17,15 @@ The data manifest must use repository-relative paths and cover only the `data/ra
 
 The helper reports its own duration. The measured clean local clone completed in **30.891 seconds** on 12 December 2026, including dependency installation, both preflight passes, isolated projection, product routes, discovery and replay. Pip used cached package artifacts. Data restoration and manifest generation were done before timing and must be reported separately. See [the setup receipt](reviewer_setup_result.json). The measured path finished below the 15-minute setup target; an external reviewer still needs the owner-restored bundle and samples.
 
+To run the UI against the disposable reviewer projection, set its store explicitly:
+
+```sh
+AXIOM_SEMANTIC_STORE=.axiom/phase10/reviewer/semantic.sqlite \
+  .venv-reviewer/bin/python -m src.axiom.local_ui --port 8765
+```
+
+This keeps graph and discovery reads/writes within the reviewer store. The knowledge-review route reads the separate local Phase 10 campaign receipts and remains read-only; a clean reviewer checkout may have no campaign run to display.
+
 ## Fixture-only software check
 
 When the owner cannot provide the authorized bundle, a reviewer can still inspect local contracts and run the offline tests without presenting them as an economic demonstration:
