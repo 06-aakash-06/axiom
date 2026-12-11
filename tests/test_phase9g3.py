@@ -1,13 +1,16 @@
 """Focused contracts for bounded catalogue-wide discovery."""
 import json
 import unittest
+from types import SimpleNamespace
 from unittest.mock import patch
 
 from src.axiom.data import QueryError
 from src.axiom.discovery_statistics import PROFILES
 from src.axiom.discovery_workflow import (
     DiscoveryCoordinator, _scope_from_question, frontier_query,
+    _selection_endpoint_trace,
 )
+from src.axiom.local_ui import page
 from src.axiom.semantic_discovery import _round_robin_groups, discover_survey
 from src.axiom.semantic_frontier import _catalogue_seed_pool, _diverse_order
 from src.axiom.survey_selection import (
@@ -33,7 +36,8 @@ def _term(term_id, dataset, label, code):
 
 
 def _selection_candidate(candidate_id, *, source_pair, classification=None,
-                         stability=None, support=30, profile_id=None):
+                         stability=None, support=30, profile_id=None,
+                         native_endpoint_keys=()):
     profile_id = profile_id or next(
         item.id for item in PROFILES.values() if len(item.lags) > 0
     )
@@ -42,6 +46,7 @@ def _selection_candidate(candidate_id, *, source_pair, classification=None,
         geography_pair=("state_or_ut/India/Kerala",),
         product_family=(candidate_id, "other"), profile_id=profile_id,
         common_period_count=support, eligible=True,
+        native_endpoint_keys=native_endpoint_keys,
         classification=classification, stability=stability,
         replay_verified=True,
     )
@@ -154,6 +159,143 @@ class CatalogueDiscoveryContractTests(unittest.TestCase):
         )
         decision = DeterministicSurveyComparator().select(request)
         self.assertEqual(decision.selections[0].candidate_id, "new-outcomes")
+
+    def test_selector_balances_exact_native_endpoint_exposure(self):
+        profile_id = next(item.id for item in PROFILES.values() if len(item.lags) > 0)
+        previously_selected = _selection_candidate(
+            "prior", source_pair=("kerala_des", "kerala_des"), profile_id=profile_id,
+            native_endpoint_keys=(("kerala_des", "brinjal"), ("kerala_des", "potato")),
+        )
+        candidates = (
+            _selection_candidate(
+                "a-repeat", source_pair=("kerala_des", "kerala_des"), profile_id=profile_id,
+                native_endpoint_keys=(("kerala_des", "brinjal"), ("kerala_des", "tomato")),
+            ),
+            _selection_candidate(
+                "z-fresh", source_pair=("kerala_des", "kerala_des"), profile_id=profile_id,
+                native_endpoint_keys=(("kerala_des", "onion"), ("kerala_des", "carrot")),
+            ),
+        )
+        request = FollowupSelectionRequest(
+            phase="after_initial_screen", candidates=candidates,
+            previously_selected=(previously_selected,), selection_limit=1,
+            lag_cells_remaining=candidates[0].lag_cell_cost,
+        )
+        decision = DeterministicSurveyComparator().select(request)
+        self.assertEqual(decision.selections[0].candidate_id, "z-fresh")
+        self.assertIn("balances exact native endpoint exposure", decision.selections[0].rationale)
+
+    def test_selection_trace_reports_endpoint_loads_before_and_after_each_choice(self):
+        profile_id = next(item.id for item in PROFILES.values() if len(item.lags) > 0)
+        prior = _selection_candidate(
+            "prior", source_pair=("cpi", "cpi"), profile_id=profile_id,
+            native_endpoint_keys=(("cpi", "series-a"), ("cpi", "series-b")),
+        )
+        chosen = _selection_candidate(
+            "chosen", source_pair=("cpi", "cpi"), profile_id=profile_id,
+            native_endpoint_keys=(("cpi", "series-a"), ("cpi", "series-c")),
+        )
+        request = FollowupSelectionRequest(
+            phase="after_initial_screen", candidates=(chosen,),
+            previously_selected=(prior,), selection_limit=1,
+            lag_cells_remaining=chosen.lag_cell_cost,
+        )
+        decision = FollowupSelectionDecision(
+            "deterministic_comparator", (FollowupSelection("chosen", "bounded"),),
+        )
+        trace = _selection_endpoint_trace(request, decision)
+        self.assertEqual(trace[0]["endpoints"][0]["exposure_before"], 1)
+        self.assertEqual(trace[0]["endpoints"][0]["exposure_after"], 2)
+        self.assertEqual(trace[0]["endpoints"][1]["exposure_before"], 0)
+
+    def test_catalogue_enumeration_balances_native_endpoints_within_source_family(self):
+        def row(left_id, right_id, left_label, right_label):
+            left = SimpleNamespace(dataset="kerala_des", id=left_id, label=left_label)
+            right = SimpleNamespace(dataset="kerala_des", id=right_id, label=right_label)
+            return {
+                "left": left, "right": right,
+                "left_binding": SimpleNamespace(capture_id="capture"),
+                "right_binding": SimpleNamespace(capture_id="capture"),
+                "retrieval_rank": 0,
+            }
+
+        groups = {
+            (("kerala_des", "kerala_des"), ("geo",), ("a",), "profile"): [
+                row("brinjal", "green-gram", "Brinjal", "Green gram"),
+                row("brinjal", "potato", "Brinjal", "Potato"),
+                row("brinjal", "tomato", "Brinjal", "Tomato"),
+            ],
+            (("kerala_des", "kerala_des"), ("geo",), ("b",), "profile"): [
+                row("carrot", "onion", "Carrot", "Onion"),
+            ],
+            (("kerala_des", "kerala_des"), ("geo",), ("c",), "profile"): [
+                row("ginger", "cabbage", "Ginger", "Cabbage"),
+            ],
+        }
+        selected = _round_robin_groups(groups, 3, catalogue_wide=True)
+        counts = {}
+        for item in selected:
+            for endpoint in item["endpoint_exposure"]["native_endpoints"]:
+                key = (endpoint["dataset"], endpoint["series_id"])
+                counts[key] = counts.get(key, 0) + 1
+        self.assertEqual(len(selected), 3)
+        self.assertEqual(counts[("kerala_des", "brinjal")], 1)
+        self.assertEqual(max(counts.values()), 1)
+
+    def test_catalogue_result_view_shows_endpoint_exposure_and_authority_limits(self):
+        state = {"result": {
+            "run_id": "run:survey", "question": QUESTION,
+            "survey_kind": "catalogue_wide", "status": "complete",
+            "scope": ("state_or_ut", "India", "Kerala"),
+            "agent_mode": "deterministic_comparator", "model_calls": 0,
+            "coverage": {
+                "full_pair_evaluations": 1, "full_pair_limit": 12,
+                "lag_cells_used": 2, "lag_cell_limit": 36,
+                "unvisited_eligible_pairs": 3,
+                "unvisited_enumerated_pair_opportunities": 7,
+                "outside_frontier_coverage": "unknown",
+                "catalogue_term_count": 2161,
+                "catalogue_candidate_frame_term_count": 62,
+                "seed_count": 12, "additional_graph_neighbours": 0,
+                "descriptor_pair_opportunities": 112,
+                "descriptor_pair_attempts": 24,
+                "eligible_descriptor_pairs": 24, "blocked_descriptor_pairs": 0,
+                "enumeration_endpoint_exposure": {
+                    "unique_native_endpoints": 22, "maximum_attempt_exposure": 3,
+                },
+                "selection_endpoint_exposure": {
+                    "unique_native_endpoints": 2, "maximum_pair_exposure": 1,
+                },
+            },
+            "results": [{
+                "native_bindings": {
+                    "left": {"dataset": "kerala_des", "series_id": "endpoint-a",
+                             "capture_id": "capture-a"},
+                    "right": {"dataset": "kerala_des", "series_id": "endpoint-b",
+                              "capture_id": "capture-b"},
+                },
+                "operands": {"left": {"dataset": "kerala_des", "label": "Brinjal"},
+                             "right": {"dataset": "kerala_des", "label": "Potato"}},
+                "profile_id": "monthly_percent_change_lags_v1",
+                "relationship_class": "within_source_shared_capture",
+                "classification": "moderate_positive", "pearson": 0.21,
+                "usable_paired_changes": 30, "stability": "stable",
+                "selection_endpoint_exposure": {"endpoints": [{
+                    "dataset": "kerala_des", "series_id": "endpoint-a",
+                    "exposure_before": 0, "exposure_after": 1,
+                }]},
+                "lag_results": [],
+                "replay_receipt": {"status": "verified", "source_verified": True,
+                                    "fully_verified": True},
+            }],
+        }}
+        with patch("src.axiom.local_ui.reader") as store_reader:
+            store_reader.return_value.__enter__.return_value.execute.return_value = []
+            html = page("/discovery", {}, SimpleNamespace(namespace="test"), state)
+        self.assertIn("Native endpoint balance: 22 unique endpoints", html)
+        self.assertIn("max 3 attempts per endpoint", html)
+        self.assertIn("Selection endpoint exposure: kerala_des: endpoint-a 0→1", html)
+        self.assertIn("no semantic or causal authority", html)
 
     def test_tie_break_is_stable_across_run_scoped_candidate_ids(self):
         comparator = DeterministicSurveyComparator()

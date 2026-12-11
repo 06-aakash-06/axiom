@@ -4,6 +4,7 @@ The interface can accept a future model-owned selector. The current production
 selector is deterministic and never calls a model.
 """
 from dataclasses import dataclass
+from collections import Counter
 from typing import Literal, Protocol
 
 from src.axiom.discovery_statistics import PROFILES
@@ -19,6 +20,7 @@ class SurveySelectionCandidate:
     common_period_count: int
     eligible: bool
     stable_native_key: tuple[str, ...] = ()
+    native_endpoint_keys: tuple[tuple[str, str], ...] = ()
     classification: str | None = None
     stability: str | None = None
     replay_verified: bool | None = None
@@ -58,7 +60,7 @@ class FollowupSelectionHook(Protocol):
 
 
 class DeterministicSurveyComparator:
-    """Choose by coverage and stratum diversity, never by correlation magnitude."""
+    """Choose by coverage and endpoint balance, never by correlation magnitude."""
 
     strategy = "deterministic_comparator"
 
@@ -83,12 +85,24 @@ class DeterministicSurveyComparator:
                 "profile": (item.profile_id,),
             }
 
+        def endpoint_exposure(items):
+            return Counter(
+                endpoint for item in items for endpoint in item.native_endpoint_keys
+            )
+
         while candidates and len(selected) < target_count:
             chosen = None
             chosen_key = None
             chosen_novel = ()
             for item in candidates.values():
                 current = dimensions(item)
+                endpoint_counts = endpoint_exposure(represented)
+                endpoint_loads = tuple(
+                    endpoint_counts[endpoint] for endpoint in item.native_endpoint_keys
+                )
+                unseen_endpoints = sum(load == 0 for load in endpoint_loads)
+                peak_endpoint_load = max(endpoint_loads, default=0)
+                total_endpoint_load = sum(endpoint_loads)
                 novel = tuple(
                     name for name, value in current.items()
                     if value and not any(dimensions(previous)[name] == value
@@ -102,7 +116,8 @@ class DeterministicSurveyComparator:
                 outcome_novelty += int(bool(item.stability and item.stability not in prior_stability))
                 # Coverage leads; stratum novelty breaks ties before analytical outcome labels.
                 key = (
-                    len(novel), outcome_novelty,
+                    len(novel), unseen_endpoints, -peak_endpoint_load,
+                    -total_endpoint_load, outcome_novelty,
                     item.common_period_count,
                     int(item.replay_verified is True),
                     -item.lag_cell_cost,
@@ -121,6 +136,8 @@ class DeterministicSurveyComparator:
             rationale = basis
             if chosen_novel:
                 rationale += "; adds " + ", ".join(chosen_novel) + " stratum"
+            if chosen.native_endpoint_keys:
+                rationale += "; balances exact native endpoint exposure"
             rationale += "; coefficient magnitude is not a selection input"
             selected.append(FollowupSelection(chosen.candidate_id, rationale))
             represented += (chosen,)

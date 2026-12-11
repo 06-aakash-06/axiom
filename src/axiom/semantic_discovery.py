@@ -1,5 +1,6 @@
 """End-to-end deterministic entry points for claim-independent economic discovery."""
 from datetime import datetime, timezone
+from collections import Counter
 from itertools import combinations
 import json
 import re
@@ -220,8 +221,24 @@ def _source_pair(left, right):
     return tuple(sorted((left.dataset, right.dataset)))
 
 
-def _round_robin_groups(groups, limit, *, catalogue_wide=False):
+def _native_endpoint_key(series):
+    """Identify one exact publisher-native series within the pinned projection."""
+    return str(series.dataset), str(series.id)
+
+
+def _candidate_endpoint_keys(row):
+    if "left" not in row or "right" not in row:
+        return ()
+    return tuple(sorted({
+        _native_endpoint_key(row["left"]), _native_endpoint_key(row["right"]),
+    }))
+
+
+def _round_robin_groups(groups, limit, *, catalogue_wide=False,
+                        enumeration_policy="endpoint_balanced_v1"):
     if catalogue_wide:
+        if enumeration_policy not in {"endpoint_balanced_v1", "legacy_source_round_robin_v1"}:
+            raise ValueError("Unknown catalogue enumeration policy.")
         by_source_pair = {}
         for key in groups:
             by_source_pair.setdefault(tuple(key[0]), []).append(key)
@@ -236,13 +253,89 @@ def _round_robin_groups(groups, limit, *, catalogue_wide=False):
         for grouped_keys in by_source_pair.values():
             grouped_keys.sort(key=group_priority)
         source_pairs = sorted(by_source_pair, key=lambda pair: (pair[0] == pair[-1], pair))
-        # Catalogue surveys interleave source-pair families so one large
-        # within-source family cannot consume the descriptor-attempt cap.
-        keys = []
-        while any(by_source_pair[pair] for pair in source_pairs):
+        if enumeration_policy == "legacy_source_round_robin_v1":
+            # Frozen Phase 9G.3 behavior retained for the bounded offline comparison.
+            keys = []
+            while any(by_source_pair[pair] for pair in source_pairs):
+                for pair in source_pairs:
+                    if by_source_pair[pair]:
+                        keys.append(by_source_pair[pair].pop(0))
+            selected = []
+            depth = 0
+            while len(selected) < limit:
+                added = False
+                for key in keys:
+                    rows = groups[key]
+                    if depth < min(4, len(rows)):
+                        selected.append(rows[depth])
+                        added = True
+                        if len(selected) == limit:
+                            return selected
+                if not added:
+                    return selected
+                depth += 1
+            return selected
+        # Keep source-pair interleaving, then choose the least-exposed exact
+        # native endpoints within each family. This avoids allowing a popular
+        # product such as Brinjal to dominate the bounded qualification frame.
+        rows_by_pair = {}
+        for pair in source_pairs:
+            rows = []
+            for group_order, key in enumerate(by_source_pair[pair]):
+                rows.extend({**row, "group_order": group_order} for row in groups[key])
+            rows_by_pair[pair] = rows
+        selected = []
+        exposure = {}
+        while len(selected) < limit and any(rows_by_pair.values()):
+            added = False
             for pair in source_pairs:
-                if by_source_pair[pair]:
-                    keys.append(by_source_pair[pair].pop(0))
+                rows = rows_by_pair[pair]
+                if not rows:
+                    continue
+                def endpoint_priority(row):
+                    endpoints = _candidate_endpoint_keys(row)
+                    loads = tuple(exposure.get(endpoint, 0) for endpoint in endpoints)
+                    if endpoints:
+                        native_key = tuple(sorted((
+                            str(binding.dataset), str(binding.id),
+                            str(native_binding.capture_id),
+                        ) for binding, native_binding in (
+                            (row["left"], row["left_binding"]),
+                            (row["right"], row["right_binding"]),
+                        )))
+                    else:
+                        native_key = (str(row.get("pair", "")),)
+                    return (
+                        max(loads, default=0), sum(loads),
+                        -sum(load == 0 for load in loads),
+                        row.get("group_order", 0),
+                        row.get("retrieval_rank", 0),
+                        getattr(row.get("left"), "label", "").casefold(),
+                        getattr(row.get("right"), "label", "").casefold(), native_key,
+                    )
+                best_index = min(range(len(rows)), key=lambda index: endpoint_priority(rows[index]))
+                row = rows.pop(best_index)
+                endpoints = _candidate_endpoint_keys(row)
+                before = {f"{dataset}:{series_id}": exposure.get((dataset, series_id), 0)
+                          for dataset, series_id in endpoints}
+                for endpoint in endpoints:
+                    exposure[endpoint] = exposure.get(endpoint, 0) + 1
+                row["endpoint_exposure"] = {
+                    "native_endpoints": [
+                        {"dataset": dataset, "series_id": series_id}
+                        for dataset, series_id in endpoints
+                    ],
+                    "before": before,
+                    "after": {f"{dataset}:{series_id}": exposure[(dataset, series_id)]
+                              for dataset, series_id in endpoints},
+                }
+                selected.append(row)
+                added = True
+                if len(selected) == limit:
+                    return selected
+            if not added:
+                break
+        return selected
     else:
         # Preserve the established topic-scoped candidate order.
         keys = sorted(groups)
@@ -301,7 +394,8 @@ def _term_bindings(graph, term, *, geography_key=None, per_stratum=4):
 
 def _profiled_candidates(projection_id, run_id, terms, *, path, catalogue,
                          max_pair_attempts=24, scope_geography=None, binding_limit=4,
-                         graph_paths=None, catalogue_wide=False):
+                         graph_paths=None, catalogue_wide=False,
+                         enumeration_policy="endpoint_balanced_v1"):
     graph = NativeSemanticGraph(projection_id, catalogue=catalogue, path=path)
     binding_rows = {}
     truncations = []
@@ -352,6 +446,7 @@ def _profiled_candidates(projection_id, run_id, terms, *, path, catalogue,
         ))
     attempts = _round_robin_groups(
         grouped, max_pair_attempts, catalogue_wide=catalogue_wide,
+        enumeration_policy=enumeration_policy,
     )
     output = []
     for ordinal, item in enumerate(attempts, start=1):
@@ -378,6 +473,7 @@ def _profiled_candidates(projection_id, run_id, terms, *, path, catalogue,
             "pair_attempt_limit": max_pair_attempts,
             "binding_limit_per_term": binding_limit,
             "stratum_key": item["stratum_key"],
+            "endpoint_exposure": item.get("endpoint_exposure"),
             "graph_paths": {
                 term_id: (graph_paths or {}).get(term_id)
                 for term_id in item["term_ids"] if term_id in (graph_paths or {})
@@ -413,6 +509,23 @@ def _profiled_candidates(projection_id, run_id, terms, *, path, catalogue,
         "unvisited_opportunities": max(0, profile_pair_count - len(output)),
         "binding_enumeration_truncations": truncations,
         "strata": strata,
+        "endpoint_exposure": {
+            "unique_native_endpoints": len({
+                endpoint for item in attempts for endpoint in _candidate_endpoint_keys(item)
+            }),
+            "maximum_attempt_exposure": max((
+                count for count in Counter(
+                    endpoint for item in attempts for endpoint in _candidate_endpoint_keys(item)
+                ).values()
+            ), default=0),
+            "by_native_endpoint": [
+                {"dataset": endpoint[0], "series_id": endpoint[1], "attempts": count}
+                for endpoint, count in sorted(Counter(
+                    endpoint for item in attempts for endpoint in _candidate_endpoint_keys(item)
+                ).items())
+            ],
+            "selection_traces": [item.get("endpoint_exposure") for item in attempts],
+        },
         "numeric_values_read": False,
     }, path)
     return tuple(output), profile_pair_count, prescreen_excluded, tuple(strata)
@@ -455,13 +568,16 @@ def _expand_graph_terms(projection_id, terms, *, path, catalogue, limit=12):
 def discover_survey(query="", *, scope_geography=None, projection_id=None, pages=2,
                     max_pair_attempts=24, path=STORE, catalogue=None, expand_graph=True,
                     run_id=None, question=None, mode="retrospective", finish=True,
-                    catalogue_wide=False):
+                    catalogue_wide=False,
+                    enumeration_policy="endpoint_balanced_v1"):
     """Build a bounded multi-profile candidate survey without reading numeric values."""
     catalogue_wide = bool(catalogue_wide or not query.strip())
     if not 1 <= pages <= 2 or not 1 <= max_pair_attempts <= 24:
         raise ValueError("Survey permits one or two frontier pages and at most 24 pair attempts.")
     if catalogue_wide and query.strip():
         raise ValueError("A catalogue-wide survey cannot include a lexical product query.")
+    if enumeration_policy not in {"endpoint_balanced_v1", "legacy_source_round_robin_v1"}:
+        raise ValueError("Unknown catalogue enumeration policy.")
     page_count = 1 if catalogue_wide else pages
     projection = latest_projection(path)
     projection_id = projection_id or (projection["id"] if projection else None)
@@ -486,6 +602,7 @@ def discover_survey(query="", *, scope_geography=None, projection_id=None, pages
         "scope_geography": scope_geography, "analytical_mode": mode,
         "survey_kind": "catalogue_wide" if catalogue_wide else "topic_scoped",
         "selection_strategy": "deterministic_comparator" if catalogue_wide else "coordinator",
+        "enumeration_policy": enumeration_policy if catalogue_wide else "topic_scoped_existing_order",
         "outcome_exposed_at_request": False,
     }, path)
     graph = NativeSemanticGraph(projection_id, catalogue=catalogue, path=path)
@@ -549,6 +666,7 @@ def discover_survey(query="", *, scope_geography=None, projection_id=None, pages
             projection_id, run_id, candidate_terms, path=path, catalogue=catalogue,
             max_pair_attempts=max_pair_attempts, scope_geography=scope_geography,
             graph_paths=graph_paths, catalogue_wide=catalogue_wide,
+            enumeration_policy=enumeration_policy,
         ) if candidate_terms else ((), 0, 0, ())
     except Exception as error:
         append_event(run_id, "survey_failure", {
@@ -564,6 +682,7 @@ def discover_survey(query="", *, scope_geography=None, projection_id=None, pages
         "run_id": run_id, "projection_id": projection_id, "query": query,
         "survey_kind": "catalogue_wide" if catalogue_wide else "topic_scoped",
         "selection_strategy": "deterministic_comparator" if catalogue_wide else "coordinator",
+        "enumeration_policy": enumeration_policy if catalogue_wide else "topic_scoped_existing_order",
         "frontier_pages": tuple(frontier), "terms": terms, "graph_paths": graph_paths,
         "catalogue_candidate_frame_terms": candidate_frame_terms,
         "candidate_frame_term_count": len(candidate_frame_terms),

@@ -1,5 +1,6 @@
 """Reusable, bounded coordinator for natural-language economic discovery."""
 from dataclasses import asdict, dataclass
+from collections import Counter
 from enum import StrEnum
 from hashlib import sha256
 import json
@@ -328,11 +329,36 @@ def _summary_for_model(rows):
     )} for row in rows]
 
 
+def _selection_endpoint_trace(request, decision):
+    """Return exact native-series load before and after each bounded choice."""
+    candidates = {item.candidate_id: item for item in request.candidates}
+    counts = Counter(
+        endpoint for item in request.previously_selected
+        for endpoint in item.native_endpoint_keys
+    )
+    trace = []
+    for choice in decision.selections:
+        item = candidates[choice.candidate_id]
+        endpoints = tuple(sorted(set(item.native_endpoint_keys)))
+        rows = []
+        for dataset, series_id in endpoints:
+            key = (dataset, series_id)
+            before = counts[key]
+            counts[key] += 1
+            rows.append({
+                "dataset": dataset, "series_id": series_id,
+                "exposure_before": before, "exposure_after": counts[key],
+            })
+        trace.append({"candidate_id": choice.candidate_id, "endpoints": rows})
+    return tuple(trace)
+
+
 class DiscoveryCoordinator:
     """Preview, execute and preserve one scoped natural-language investigation."""
 
     def __init__(self, *, path=STORE, catalogue=None, limits=None, provider=None,
-                 documents_factory=None, runtime_ledger=None, survey_selection_hook=None):
+                 documents_factory=None, runtime_ledger=None, survey_selection_hook=None,
+                 catalogue_enumeration_policy="endpoint_balanced_v1"):
         self.path = path
         self.execution_kind = (
             "live_local_pinned_sources"
@@ -344,6 +370,11 @@ class DiscoveryCoordinator:
         self.provider = provider
         self.documents_factory = documents_factory
         self.survey_selection_hook = survey_selection_hook or DeterministicSurveyComparator()
+        if catalogue_enumeration_policy not in {
+            "endpoint_balanced_v1", "legacy_source_round_robin_v1",
+        }:
+            raise QueryError("Unknown catalogue enumeration policy.")
+        self.catalogue_enumeration_policy = catalogue_enumeration_policy
         self.runtime_ledger = Path(runtime_ledger or (Path(".axiom") / "phase9e" / "runtime.jsonl"))
         self._calls = 0
         self._model_failed = False
@@ -368,6 +399,7 @@ class DiscoveryCoordinator:
             path=self.path, catalogue=self.catalogue, expand_graph=True,
             run_id=run_id, question=question, mode=mode, finish=False,
             catalogue_wide=catalogue_wide,
+            enumeration_policy=self.catalogue_enumeration_policy,
         )
         candidates = tuple(survey["candidates"])
         options = _scope_options(candidates)
@@ -385,11 +417,13 @@ class DiscoveryCoordinator:
             "candidate_menu_count": len(menu), "question": question,
             "frontier_query": query, "outcome_values_read": False,
             "descriptor_pair_opportunities": survey["candidate_opportunities"],
+            "prescreen_exclusions": survey["prescreen_exclusions"],
             "frontier_terms": len(survey["terms"]),
             "unvisited_pair_opportunities": survey["unvisited_pair_opportunities"],
             "strata": survey["strata"],
             "survey_kind": survey["survey_kind"],
             "selection_strategy": survey["selection_strategy"],
+            "enumeration_policy": survey["enumeration_policy"],
             "catalogue_term_count": survey["catalogue_term_count"],
             "seed_frame_term_count": survey["seed_frame_term_count"],
             "catalogue_candidate_frame_term_count": survey["candidate_frame_term_count"],
@@ -407,6 +441,7 @@ class DiscoveryCoordinator:
             "execution_kind": "metadata_preview",
             "survey_kind": survey["survey_kind"],
             "selection_strategy": survey["selection_strategy"],
+            "enumeration_policy": survey["enumeration_policy"],
             "frontier_query": query, "mode": mode, "selected_scope": exact_scope,
             "available_scopes": options, "scope_confirmation_required": True,
             "clarification_required": needs_clarification, "candidates": menu,
@@ -522,6 +557,10 @@ class DiscoveryCoordinator:
             common_period_count=int(candidate.qualification.get("common_period_count", 0)),
             eligible=candidate.status == "eligible",
             stable_native_key=self._selection_native_key(candidate),
+            native_endpoint_keys=tuple(sorted({
+                (candidate.left.dataset, candidate.left.series_id),
+                (candidate.right.dataset, candidate.right.series_id),
+            })),
             classification=summary.get("classification") if summary else None,
             stability=summary.get("stability") if summary else None,
             replay_verified=summary.get("verified") if summary else None,
@@ -665,6 +704,10 @@ class DiscoveryCoordinator:
         initial_decision = self._validate_survey_selection(
             self.survey_selection_hook.select(initial_request), initial_request,
         )
+        initial_endpoint_trace = _selection_endpoint_trace(initial_request, initial_decision)
+        initial_endpoint_trace_by_id = {
+            row["candidate_id"]: row for row in initial_endpoint_trace
+        }
         append_event(run_id, "catalogue_seed_selection", {
             "strategy": initial_decision.strategy,
             "selection_owner": "model" if initial_decision.strategy == "model_owned" else "deterministic_comparator",
@@ -672,6 +715,7 @@ class DiscoveryCoordinator:
             "outcome_exposed": False,
             "limit": initial_limit,
             "selected": [asdict(item) for item in initial_decision.selections],
+            "endpoint_exposure": initial_endpoint_trace,
             "candidate_menu_count": len(options),
         }, self.path)
 
@@ -684,6 +728,7 @@ class DiscoveryCoordinator:
             candidate = next(item for item in eligible if item.id == choice.candidate_id)
             record = self._evaluate(run_id, candidate, cache)
             record["selection_rationale"] = choice.rationale
+            record["selection_endpoint_exposure"] = initial_endpoint_trace_by_id[choice.candidate_id]
             executed[candidate.id] = record
             lag_cells += option.lag_cell_cost
 
@@ -702,6 +747,10 @@ class DiscoveryCoordinator:
         followup_decision = self._validate_survey_selection(
             self.survey_selection_hook.select(followup_request), followup_request,
         )
+        followup_endpoint_trace = _selection_endpoint_trace(followup_request, followup_decision)
+        followup_endpoint_trace_by_id = {
+            row["candidate_id"]: row for row in followup_endpoint_trace
+        }
         append_event(run_id, "catalogue_followup_selection", {
             "strategy": followup_decision.strategy,
             "selection_owner": "model" if followup_decision.strategy == "model_owned" else "deterministic_comparator",
@@ -711,12 +760,14 @@ class DiscoveryCoordinator:
             "remaining_pair_budget": followup_request.selection_limit,
             "remaining_lag_cells": followup_request.lag_cells_remaining,
             "selected": [asdict(item) for item in followup_decision.selections],
+            "endpoint_exposure": followup_endpoint_trace,
             "candidate_menu_count": len(followup_options),
         }, self.path)
         for choice in followup_decision.selections:
             candidate = next(item for item in remaining if item.id == choice.candidate_id)
             record = self._evaluate(run_id, candidate, cache)
             record["selection_rationale"] = choice.rationale
+            record["selection_endpoint_exposure"] = followup_endpoint_trace_by_id[choice.candidate_id]
             executed[candidate.id] = record
             lag_cells += len(PROFILES[candidate.profile_id].lags)
 
@@ -751,6 +802,7 @@ class DiscoveryCoordinator:
                 "ranking_basis": "independent replay, paired support, coverage and sensitivity disposition; coefficient magnitude is not ranked",
                 "selection_strategy": "deterministic_comparator",
                 "selection_rationale": record.get("selection_rationale", ""),
+                "selection_endpoint_exposure": record.get("selection_endpoint_exposure", {}),
                 "common_period_count": candidate.qualification.get("common_period_count", 0),
                 "common_start": candidate.qualification.get("common_start"),
                 "common_end": candidate.qualification.get("common_end"),
@@ -795,6 +847,10 @@ class DiscoveryCoordinator:
         suggestions = self._validate_survey_selection(
             self.survey_selection_hook.select(suggestion_request), suggestion_request,
         )
+        suggestion_endpoint_trace = _selection_endpoint_trace(suggestion_request, suggestions)
+        suggestion_endpoint_trace_by_id = {
+            row["candidate_id"]: row for row in suggestion_endpoint_trace
+        }
         candidate_map = {item.id: item for item in eligible}
         followup_rows = []
         for item in suggestions.selections:
@@ -809,6 +865,7 @@ class DiscoveryCoordinator:
                 "common_start": candidate.qualification.get("common_start"),
                 "common_end": candidate.qualification.get("common_end"),
                 "selection_rationale": item.rationale,
+                "selection_endpoint_exposure": suggestion_endpoint_trace_by_id[item.candidate_id],
                 "selection_strategy": suggestions.strategy,
                 "outcome_exposed": False,
                 "authority": "unexecuted follow-up opportunity",
@@ -823,6 +880,15 @@ class DiscoveryCoordinator:
         neighbours = preview.get("additional_graph_neighbours", 0)
         frame_unvisited = max(0, frame_term_count - seeds)
         unvisited_catalogue_terms = max(0, catalogue_term_count - frame_term_count)
+        enumerated_endpoint_counts = Counter(
+            (binding.dataset, binding.series_id)
+            for candidate in scoped for binding in (candidate.left, candidate.right)
+        )
+        selected_endpoint_counts = Counter(
+            (binding.dataset, binding.series_id)
+            for record in executed.values()
+            for binding in (record["candidate"].left, record["candidate"].right)
+        )
         coverage = {
             "catalogue_term_count": catalogue_term_count,
             "seed_frame_term_count": frame_term_count,
@@ -837,13 +903,30 @@ class DiscoveryCoordinator:
             "additional_graph_neighbours": neighbours,
             "frontier_term_count": preview.get("frontier_terms", 0),
             "descriptor_pair_attempts": len(scoped),
+            "enumeration_endpoint_exposure": {
+                "unique_native_endpoints": len(enumerated_endpoint_counts),
+                "maximum_attempt_exposure": max(enumerated_endpoint_counts.values(), default=0),
+                "by_native_endpoint": [
+                    {"dataset": dataset, "series_id": series_id, "attempts": count}
+                    for (dataset, series_id), count in sorted(enumerated_endpoint_counts.items())
+                ],
+            },
             "descriptor_pair_opportunities": preview.get("descriptor_opportunities", 0),
+            "prescreen_exclusions": preview.get("prescreen_exclusions", 0),
             "eligible_descriptor_pairs": len(eligible),
             "blocked_descriptor_pairs": len(blocked),
             "unvisited_enumerated_pair_opportunities": max(
                 0, preview.get("descriptor_opportunities", len(scoped)) - len(scoped),
             ),
             "full_pair_evaluations": len(executed),
+            "selection_endpoint_exposure": {
+                "unique_native_endpoints": len(selected_endpoint_counts),
+                "maximum_pair_exposure": max(selected_endpoint_counts.values(), default=0),
+                "by_native_endpoint": [
+                    {"dataset": dataset, "series_id": series_id, "pairs": count}
+                    for (dataset, series_id), count in sorted(selected_endpoint_counts.items())
+                ],
+            },
             "initial_screens": len(initial_decision.selections),
             "followup_evaluations": len(followup_decision.selections),
             "lag_cells_used": lag_cells,
@@ -876,11 +959,14 @@ class DiscoveryCoordinator:
             "abnormal_movement_diagnostic": anomaly,
             "selection_decisions": {
                 "initial": {"strategy": initial_decision.strategy,
-                            "selections": [asdict(item) for item in initial_decision.selections]},
+                            "selections": [asdict(item) for item in initial_decision.selections],
+                            "endpoint_exposure": initial_endpoint_trace},
                 "after_initial_screen": {"strategy": followup_decision.strategy,
-                                         "selections": [asdict(item) for item in followup_decision.selections]},
+                                         "selections": [asdict(item) for item in followup_decision.selections],
+                                         "endpoint_exposure": followup_endpoint_trace},
                 "suggested_followups": {"strategy": suggestions.strategy,
-                                        "selections": [asdict(item) for item in suggestions.selections]},
+                                        "selections": [asdict(item) for item in suggestions.selections],
+                                        "endpoint_exposure": suggestion_endpoint_trace},
             },
             "semantic_publication": "not_applicable_to_statistical_findings",
             "statistical_causality": False,
@@ -1886,7 +1972,11 @@ class DiscoveryCoordinator:
                 "question": request["question"], "frontier_query": request["frontier_query"],
                 "survey_kind": request.get("survey_kind", "topic_scoped"),
                 "selection_strategy": request.get("selection_strategy", "coordinator"),
+                "enumeration_policy": request.get(
+                    "enumeration_policy", "topic_scoped_existing_order",
+                ),
                 "descriptor_opportunities": scope.get("descriptor_pair_opportunities", 0),
+                "prescreen_exclusions": scope.get("prescreen_exclusions", 0),
                 "frontier_terms": scope.get("frontier_terms", 0),
                 "catalogue_term_count": scope.get("catalogue_term_count", 0),
                 "seed_frame_term_count": scope.get("seed_frame_term_count", 0),
