@@ -1,0 +1,114 @@
+{
+  "caps": {
+    "descriptor_attempts": 24,
+    "evaluated_pairs": 12,
+    "initial_screens": 8,
+    "lag_cells": 36,
+    "model_calls": 0
+  },
+  "freeze_sha256": "74998b7ba47fa2345ce6dc03c581b44a70c5c9cad962d372ec8428032f6e92b2",
+  "inference_calls": 0,
+  "interpretation": "Retrospective descriptive selector comparison on one predeclared captured frame. This is not an unseen-frame generalization result, model-agency evaluation, semantic relationship test, causal test, or catalogue-wide coverage estimate.",
+  "predeclared_improvement_gate": {
+    "criteria": {
+      "all_displayed_results_replay_verified": true,
+      "coefficient_magnitude_is_not_an_objective": true,
+      "maximum_selected_endpoint_exposure_reduced_by_at_least": 1,
+      "source_pair_families_not_reduced": true,
+      "unique_selected_endpoints_increase_by_at_least": 2
+    },
+    "passed": true
+  },
+  "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+  "question": "Explore Kerala's economy and identify interesting relationships worth investigating.",
+  "same_sampled_frame_and_opportunity_universe": true,
+  "schema_version": 1,
+  "scope": [
+    "state_or_ut",
+    "India",
+    "Kerala"
+  ],
+  "source_database_sha256_before_and_after": "cd35b07af4ab00d00a4f5c8ddf586eb3c9e790193fb5b778b2e5c4cf1b051200",
+  "status": "completed_matched_offline_comparison",
+  "variant_menus_may_differ_after_policy_limited_enumeration": true,
+  "variants": {
+    "endpoint_balanced": {
+      "frozen_menu_sha256": "3e601fd6e9193986dad06c4b7e464e73e4a464184c56d15e8ea9ef9328b5994a",
+      "metrics": {
+        "attempted_pairs": 24,
+        "blocked_attempts": 0,
+        "classification_counts": {
+          "moderate_negative": 3,
+          "moderate_positive": 3,
+          "strong_positive": 2,
+          "weak_positive": 4
+        },
+        "cross_source_evaluations": 1,
+        "displayed_results": 12,
+        "eligible_attempts": 24,
+        "evaluated_pairs": 12,
+        "evaluated_source_pair_families": {
+          "cpi × cpi": 5,
+          "cpi × kerala_des": 1,
+          "kerala_des × kerala_des": 6
+        },
+        "incompatible_combinations": 164,
+        "lag_cells_used": 24,
+        "max_attempts_per_endpoint": 3,
+        "max_evaluated_pairs_per_endpoint": 2,
+        "replay_verified": 12,
+        "semantic_graph_version_unchanged": true,
+        "stability_counts": {
+          "not_stable_or_unstable": 3,
+          "sensitivity_consistent_short_history": 3,
+          "sensitivity_magnitude_instability": 3,
+          "unstable": 3
+        },
+        "status": "complete",
+        "unattempted_opportunities": 88,
+        "unique_attempted_endpoints": 22,
+        "unique_evaluated_endpoints": 22
+      }
+    },
+    "legacy": {
+      "frozen_menu_sha256": "33a736888bfce31ba201f9905f016eaf40aebc741b43c4d8757063552ed20ac6",
+      "metrics": {
+        "attempted_pairs": 24,
+        "blocked_attempts": 0,
+        "classification_counts": {
+          "moderate_negative": 1,
+          "moderate_positive": 5,
+          "strong_positive": 3,
+          "weak_negative": 1,
+          "weak_positive": 2
+        },
+        "cross_source_evaluations": 1,
+        "displayed_results": 12,
+        "eligible_attempts": 24,
+        "evaluated_pairs": 12,
+        "evaluated_source_pair_families": {
+          "cpi × cpi": 1,
+          "cpi × kerala_des": 1,
+          "kerala_des × kerala_des": 10
+        },
+        "incompatible_combinations": 164,
+        "lag_cells_used": 32,
+        "max_attempts_per_endpoint": 11,
+        "max_evaluated_pairs_per_endpoint": 10,
+        "replay_verified": 12,
+        "semantic_graph_version_unchanged": true,
+        "stability_counts": {
+          "not_stable_or_unstable": 3,
+          "sensitivity_consistent_short_history": 1,
+          "sensitivity_sign_reversal": 1,
+          "stable": 4,
+          "unstable": 3
+        },
+        "status": "complete",
+        "unattempted_opportunities": 88,
+        "unique_attempted_endpoints": 22,
+        "unique_evaluated_endpoints": 14
+      }
+    }
+  }
+}

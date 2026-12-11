@@ -1,0 +1,78 @@
+{
+  "recorded_at_utc": "2026-12-11T18:27:41+00:00",
+  "started_at_utc": "2026-12-11T18:27:40+00:00",
+  "finished_at_utc": "2026-12-11T18:27:41+00:00",
+  "elapsed_seconds": 0.525,
+  "validation": "PASS",
+  "tests_run": 4,
+  "live_source": "MoSPI eSankhyiki CPI API",
+  "archived_release": {
+    "publisher": "MoSPI",
+    "release_date": "2026-11-12",
+    "file": "October 2026 CPI release PDF",
+    "october_vintage": "provisional",
+    "september_vintage": "final",
+    "october_pdf_sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+    "september_pdf_sha256": "a6087e10a1bdb64ebdc9dc32f80605d2905d147602d41cce5879871b5ccefa37"
+  },
+  "response_cache_location": "temporary directory, removed after test",
+  "repository_data_modified": false,
+  "checks": [
+    {
+      "period": "2026-10",
+      "geography": "All India",
+      "category": "CPI (General)",
+      "live_api": {
+        "index": "110.05",
+        "yoy_inflation_percent": "6.09"
+      },
+      "archived_release": {
+        "index": "110.05",
+        "yoy_inflation_percent": "6.09"
+      },
+      "matches_assignment_reference": true
+    },
+    {
+      "period": "2026-09",
+      "geography": "All India",
+      "category": "CPI (General)",
+      "live_api": {
+        "index": "109.49",
+        "yoy_inflation_percent": "5.54"
+      },
+      "archived_release": {
+        "index": "109.49",
+        "yoy_inflation_percent": "5.54"
+      },
+      "matches_assignment_reference": true
+    },
+    {
+      "period": "2026-10",
+      "geography": "All India",
+      "category": "Food and beverages",
+      "live_api": {
+        "index": "112.78",
+        "yoy_inflation_percent": "8.51"
+      },
+      "archived_release": {
+        "index": "112.78",
+        "yoy_inflation_percent": "8.51"
+      },
+      "matches_assignment_reference": true
+    },
+    {
+      "period": "2026-10",
+      "geography": "Tamil Nadu",
+      "category": "CPI (General)",
+      "live_api": {
+        "index": "111.01",
+        "yoy_inflation_percent": "7.29"
+      },
+      "archived_release": {
+        "index": "111.01",
+        "yoy_inflation_percent": "7.29"
+      },
+      "matches_assignment_reference": true
+    }
+  ]
+}

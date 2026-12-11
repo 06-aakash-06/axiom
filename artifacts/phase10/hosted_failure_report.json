@@ -1,0 +1,43 @@
+{
+  "recorded_at_utc": "2026-12-11T18:34:03+00:00",
+  "campaign": "phase10-primary",
+  "authorized_attempt_cap": 8,
+  "case_results": {
+    "open": {
+      "status": "failed_closed",
+      "attempts": 1,
+      "failed_stage": "compiler_selection",
+      "failure_class": "application action schema validation",
+      "decision_produced": false,
+      "evidence_tools_called": 0,
+      "claim_compiled": false,
+      "human_review_required": false,
+      "attempt_retried": false
+    },
+    "boundary": {
+      "status": "not_started_after_failed_gate",
+      "attempts": 0
+    }
+  },
+  "resource_accounting": {
+    "submitted_inference_attempts": 1,
+    "successful_application_decisions": 0,
+    "http_response_received": true,
+    "input_tokens": "unknown: validation exception path did not persist usage telemetry",
+    "output_tokens": "unknown: validation exception path did not persist usage telemetry",
+    "elapsed_seconds": "unknown",
+    "authorized_expenditure_inr": 0,
+    "automatic_retries": 0,
+    "reader_attempts_used": 0,
+    "heldout_allowance_activated": false
+  },
+  "preservation": {
+    "raw_model_response_retained": false,
+    "private_prompts_or_model_reasoning_published": false,
+    "automatic_publication": false,
+    "authoritative_graph_modified": false,
+    "remaining_primary_inference_stopped_by_gate": true,
+    "historical_attempt_records_rewritten": false
+  },
+  "known_accounting_defect": "The initial failure receipt overwrote the reserved role with the stage name and omitted provider usage when application validation failed. The append-only record is preserved; current readers recover its allocation role from the reservation and report the missing usage explicitly."
+}
