@@ -292,7 +292,7 @@ def discovery_view(parameters, state):
     preview = state.get("preview")
     result = state.get("result")
     if result and result.get("run_id"):
-        with reader() as db:
+        with reader(SEMANTIC_STORE) as db:
             result["existing_route_receipts"] = [
                 json.loads(row["payload"]) for row in db.execute(
                     "SELECT payload FROM run_event WHERE run_id=? AND kind='existing_route_receipt' ORDER BY sequence",

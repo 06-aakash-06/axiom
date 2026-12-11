@@ -1,5 +1,6 @@
 """Focused contracts for bounded catalogue-wide discovery."""
 import json
+from pathlib import Path
 import unittest
 from types import SimpleNamespace
 from unittest.mock import patch
@@ -21,6 +22,25 @@ from src.axiom.survey_selection import (
 
 
 QUESTION = "Explore Kerala's economy and identify interesting relationships worth investigating."
+
+
+class ReviewerStoreUIContractTests(unittest.TestCase):
+    def test_discovery_ui_reads_route_receipts_from_selected_reviewer_store(self):
+        state = {"result": {
+            "run_id": "run:reviewer-ui", "question": QUESTION, "mode": "retrospective",
+            "status": "complete", "execution_kind": "live_local_pinned_sources",
+            "survey_kind": "catalogue_wide", "model_calls": 0,
+            "coverage": {}, "results": [], "followup_opportunities": [],
+            "selection_strategy": "deterministic_comparator",
+            "enumeration_policy": "endpoint_balanced_v1",
+        }}
+        reviewer_store = Path("/tmp/axiom-reviewer-ui-test.sqlite")
+        with patch("src.axiom.local_ui.SEMANTIC_STORE", reviewer_store), \
+             patch("src.axiom.local_ui.reader") as store_reader:
+            store_reader.return_value.__enter__.return_value.execute.return_value = []
+            html = page("/discovery", {}, SimpleNamespace(namespace="reviewer"), state)
+        store_reader.assert_called_once_with(reviewer_store)
+        self.assertIn("Discovery laboratory", html)
 
 
 def _term(term_id, dataset, label, code):
