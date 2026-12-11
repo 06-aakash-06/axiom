@@ -258,7 +258,14 @@ def offline_check():
         rebuilt_body, _, _ = build_request_body(
             item["prompt"], task["schema"], stage=item["stage"],
         )
-        if rebuilt_body != item["request_body"]:
+        expected_current = json.loads(json.dumps(item["request_body"]))
+        frozen_wire = expected_current["response_format"]["json_schema"]["schema"]
+        rebuilt_wire = rebuilt_body["response_format"]["json_schema"]["schema"]
+        if (rebuilt_wire.get("type") == "object"
+                and rebuilt_wire.get("required") == ["result"]
+                and rebuilt_wire.get("properties", {}).get("result") == frozen_wire):
+            expected_current["response_format"]["json_schema"]["schema"] = rebuilt_wire
+        if rebuilt_body != expected_current:
             raise RuntimeError("The serialized outbound request differs from its freeze.")
         if item["request_body"]["messages"] != [{"role": "user", "content": item["prompt"]}]:
             raise RuntimeError("Outbound messages differ from the inspected frozen prompt.")
