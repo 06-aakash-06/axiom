@@ -1,0 +1,378 @@
+{
+  "provider": "GroqCloud",
+  "model": "openai/gpt-oss-120b",
+  "strict_structured_outputs": true,
+  "automatic_retries": false,
+  "total_inference_allowance": 2,
+  "task_order": [
+    "ontology_boundary",
+    "evidence_reconsideration"
+  ],
+  "calls": [
+    {
+      "task_id": "ontology_boundary",
+      "stage": "boundary_diagnostic",
+      "prompt": "Axiom Ontology Boundary Analyst. Using only these captured official publisher cards, decide whether to form a shared economic concept, map to an existing concept, preserve a typed contrast, or remain unresolved. Treat matching labels as a clue, not proof. Keep publisher-native identity, taxonomy, crop/commodity meaning, measurement and unit distinct. Source assertions must each name one publisher and the exact label evidenced by its E handle; they cannot establish an unobserved price relationship or causation. State uncertainty and what evidence is missing. Return only the required JSON. Packet: {\"source_terms\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Ginger\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Spices, culinary herbs and seeds\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala agriculture\",\"label\":\"Ginger\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"area\",\"production\",\"yield\"],\"units\":[\"hectare\",\"kg/hectare\",\"tonne\"],\"geography_levels\":[\"state_or_ut\"]}}],\"source_evidence\":[{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala agriculture\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"measurements\":\"[\\\"area\\\",\\\"production\\\",\\\"yield\\\"]\",\"native_labels\":\"[\\\"Ginger\\\"]\",\"units\":\"[\\\"hectare\\\",\\\"kg/hectare\\\",\\\"tonne\\\"]\"}}]}",
+      "prompt_sha256": "5932f2d935a19397500d40140a25898ef8fcfbf37649dfffb186611d9eb7c6e6",
+      "semantic_schema_sha256": "e2bac457bf87e1bd73feec3cd1ee871ed29f61b657e8b19f1c1bc05fac3772db",
+      "request_body": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Axiom Ontology Boundary Analyst. Using only these captured official publisher cards, decide whether to form a shared economic concept, map to an existing concept, preserve a typed contrast, or remain unresolved. Treat matching labels as a clue, not proof. Keep publisher-native identity, taxonomy, crop/commodity meaning, measurement and unit distinct. Source assertions must each name one publisher and the exact label evidenced by its E handle; they cannot establish an unobserved price relationship or causation. State uncertainty and what evidence is missing. Return only the required JSON. Packet: {\"source_terms\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Ginger\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Spices, culinary herbs and seeds\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala agriculture\",\"label\":\"Ginger\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"area\",\"production\",\"yield\"],\"units\":[\"hectare\",\"kg/hectare\",\"tonne\"],\"geography_levels\":[\"state_or_ut\"]}}],\"source_evidence\":[{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala agriculture\",\"literal_label\":\"Ginger\",\"content\":{\"label\":\"Ginger\",\"measurements\":\"[\\\"area\\\",\\\"production\\\",\\\"yield\\\"]\",\"native_labels\":\"[\\\"Ginger\\\"]\",\"units\":\"[\\\"hectare\\\",\\\"kg/hectare\\\",\\\"tonne\\\"]\"}}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 719,
+        "reasoning_effort": "medium",
+        "include_reasoning": false,
+        "max_completion_tokens": 512,
+        "stream": false,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "boundary_diagnostic",
+            "strict": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "judgment": {
+                  "type": "string",
+                  "enum": [
+                    "form_concept",
+                    "map_existing",
+                    "typed_contrast",
+                    "unresolved"
+                  ]
+                },
+                "term_handles": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "T0",
+                      "T1"
+                    ]
+                  }
+                },
+                "existing_concept_handle": {
+                  "type": "null"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "definition": {
+                  "type": "string"
+                },
+                "distinction": {
+                  "type": "string"
+                },
+                "source_assertions": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "claim": {
+                        "type": "string"
+                      },
+                      "evidence_handle": {
+                        "type": "string",
+                        "enum": [
+                          "E0",
+                          "E1"
+                        ]
+                      },
+                      "support_type": {
+                        "type": "string",
+                        "enum": [
+                          "native_identity",
+                          "documentary_context",
+                          "mechanism_evidence"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "claim",
+                      "evidence_handle",
+                      "support_type"
+                    ],
+                    "additionalProperties": false
+                  }
+                },
+                "domain_prior": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "judgment",
+                "term_handles",
+                "existing_concept_handle",
+                "label",
+                "definition",
+                "distinction",
+                "source_assertions",
+                "domain_prior"
+              ],
+              "additionalProperties": false
+            }
+          }
+        }
+      },
+      "request_body_sha256": "bd59610fd9ff0f3a25c4ee1b2138f1d7c10060b8d2ab9fec00b51aef6c5cba13",
+      "budget": {
+        "serialized_body_utf8_bytes": 2908,
+        "framing_reserve_tokens": 256,
+        "input_token_upper_bound": 3164,
+        "input_hard_limit_tokens": 5500,
+        "completion_token_limit_including_reasoning": 512,
+        "reasoning_effort": "medium",
+        "free_tokens_per_minute_limit": 8000,
+        "model_context_limit_tokens": 131072,
+        "total_reserved_tokens": 3676
+      },
+      "strict_schema_compile": {
+        "omitted_constraints": {
+          "maxItems": 2,
+          "maxLength": 5
+        },
+        "optional_fields_as_null": 0,
+        "disjoint_oneof_as_anyof": 0
+      }
+    },
+    {
+      "task_id": "evidence_reconsideration",
+      "stage": "reconsideration_diagnostic",
+      "prompt": "Axiom Semantic Reconsideration Analyst. Reconsider this lexical-overlap candidate in light of the newly retrieved official source metadata. Matching labels are only a retrieval clue, not evidence of semantic equivalence. Decide whether to propose a scoped relationship or abstain. Preserve exact source identities, publisher taxonomy, measurement and unit distinctions. Cite only applicable E handles; if abstaining, cite the evidence that informed the decision and state what remains missing. Do not infer statistical association, economic influence or causality from catalogue metadata. Return only schema-valid JSON. Packet: {\"newly_retrieved_official_metadata\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Banana\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Dates, figs and tropical fruits, fresh\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Banana\",\"content\":{\"label\":\"Banana\",\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala DES state prices\",\"label\":\"Banana green (Kg.)\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"price\"],\"units\":[\"INR/kg\"],\"geography_levels\":[\"state_or_ut\"]}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala DES state prices\",\"literal_label\":\"Banana green (Kg.)\",\"content\":{\"label\":\"Banana green (Kg.)\",\"measurements\":\"[\\\"price\\\"]\",\"native_labels\":\"[\\\"Banana green (Kg.)\\\"]\",\"units\":\"[\\\"INR/kg\\\"]\"}},{\"evidence_handle\":\"E2\",\"evidence_kind\":\"publisher_hierarchy\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Dates, figs and tropical fruits, fresh\",\"content\":{\"label\":\"Dates, figs and tropical fruits, fresh\",\"taxonomy_level\":\"sub_class\"}}]}",
+      "prompt_sha256": "6650426c20de2d3f9f789785f52794526068cc9496bb5632e8654799855a7ab4",
+      "semantic_schema_sha256": "3c55ec9c1e014a23ef5940203470f03ca80c86766b36c33cc691fd043fe6f897",
+      "request_body": {
+        "model": "openai/gpt-oss-120b",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Axiom Semantic Reconsideration Analyst. Reconsider this lexical-overlap candidate in light of the newly retrieved official source metadata. Matching labels are only a retrieval clue, not evidence of semantic equivalence. Decide whether to propose a scoped relationship or abstain. Preserve exact source identities, publisher taxonomy, measurement and unit distinctions. Cite only applicable E handles; if abstaining, cite the evidence that informed the decision and state what remains missing. Do not infer statistical association, economic influence or causality from catalogue metadata. Return only schema-valid JSON. Packet: {\"newly_retrieved_official_metadata\":[{\"term_handle\":\"T0\",\"publisher\":\"MoSPI CPI\",\"label\":\"Banana\",\"evidence_handle\":\"E0\",\"publisher_parent\":\"Dates, figs and tropical fruits, fresh\",\"scope\":{\"taxonomy_level\":\"item\"}},{\"evidence_handle\":\"E0\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Banana\",\"content\":{\"label\":\"Banana\",\"taxonomy_level\":\"item\"}},{\"term_handle\":\"T1\",\"publisher\":\"Kerala DES state prices\",\"label\":\"Banana green (Kg.)\",\"evidence_handle\":\"E1\",\"scope\":{\"measurements\":[\"price\"],\"units\":[\"INR/kg\"],\"geography_levels\":[\"state_or_ut\"]}},{\"evidence_handle\":\"E1\",\"evidence_kind\":\"native_identity\",\"authority\":\"official_catalogue_metadata\",\"source\":\"Kerala DES state prices\",\"literal_label\":\"Banana green (Kg.)\",\"content\":{\"label\":\"Banana green (Kg.)\",\"measurements\":\"[\\\"price\\\"]\",\"native_labels\":\"[\\\"Banana green (Kg.)\\\"]\",\"units\":\"[\\\"INR/kg\\\"]\"}},{\"evidence_handle\":\"E2\",\"evidence_kind\":\"publisher_hierarchy\",\"authority\":\"official_catalogue_metadata\",\"source\":\"MoSPI CPI\",\"literal_label\":\"Dates, figs and tropical fruits, fresh\",\"content\":{\"label\":\"Dates, figs and tropical fruits, fresh\",\"taxonomy_level\":\"sub_class\"}}]}"
+          }
+        ],
+        "temperature": 0,
+        "seed": 719,
+        "reasoning_effort": "medium",
+        "include_reasoning": false,
+        "max_completion_tokens": 768,
+        "stream": false,
+        "response_format": {
+          "type": "json_schema",
+          "json_schema": {
+            "name": "reconsideration_diagnostic",
+            "strict": true,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "propose"
+                      ]
+                    },
+                    "subject": {
+                      "type": "string",
+                      "enum": [
+                        "T0",
+                        "T1"
+                      ]
+                    },
+                    "relation": {
+                      "type": "string",
+                      "enum": [
+                        "distinct_from",
+                        "is_a",
+                        "related_to",
+                        "semantic_equivalent",
+                        "variant_of"
+                      ]
+                    },
+                    "object": {
+                      "type": "string",
+                      "enum": [
+                        "T0",
+                        "T1"
+                      ]
+                    },
+                    "interpretation": {
+                      "type": "string"
+                    },
+                    "evidence_handles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "E0",
+                          "E1",
+                          "E2"
+                        ]
+                      }
+                    },
+                    "supported_obligations": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "name": {
+                            "type": "string",
+                            "enum": [
+                              "broader_concept_check",
+                              "counterexample_search",
+                              "definition_match",
+                              "definition_scope",
+                              "distinguishing_feature",
+                              "hierarchy_check",
+                              "non_equivalence_check",
+                              "relationship_basis",
+                              "scope_match",
+                              "variant_attribute"
+                            ]
+                          },
+                          "evidence_handles": {
+                            "type": "array",
+                            "items": {
+                              "type": "string",
+                              "enum": [
+                                "E0",
+                                "E1",
+                                "E2"
+                              ]
+                            }
+                          }
+                        },
+                        "required": [
+                          "name",
+                          "evidence_handles"
+                        ],
+                        "additionalProperties": false
+                      }
+                    },
+                    "distinctions": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "alternatives": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "missing_evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "subject",
+                    "relation",
+                    "object",
+                    "interpretation",
+                    "evidence_handles",
+                    "supported_obligations",
+                    "distinctions",
+                    "alternatives",
+                    "missing_evidence"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "action": {
+                      "type": "string",
+                      "enum": [
+                        "abstain"
+                      ]
+                    },
+                    "reason": {
+                      "type": "string"
+                    },
+                    "missing_evidence": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "evidence_handles": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "enum": [
+                          "E0",
+                          "E1",
+                          "E2"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "action",
+                    "reason",
+                    "missing_evidence",
+                    "evidence_handles"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          }
+        }
+      },
+      "request_body_sha256": "3aaf2c4c4679f9dda34858f11627d913117a85a86432836a2514e3c6d17464b9",
+      "budget": {
+        "serialized_body_utf8_bytes": 3921,
+        "framing_reserve_tokens": 256,
+        "input_token_upper_bound": 4177,
+        "input_hard_limit_tokens": 5500,
+        "completion_token_limit_including_reasoning": 768,
+        "reasoning_effort": "medium",
+        "free_tokens_per_minute_limit": 8000,
+        "model_context_limit_tokens": 131072,
+        "total_reserved_tokens": 4945
+      },
+      "strict_schema_compile": {
+        "omitted_constraints": {
+          "minLength": 2,
+          "maxLength": 6,
+          "maxItems": 8
+        },
+        "optional_fields_as_null": 0,
+        "disjoint_oneof_as_anyof": 0
+      }
+    }
+  ],
+  "transfer_policy": {
+    "allowlisted": [
+      "public publisher labels and hierarchy",
+      "measurement, unit and scope metadata",
+      "opaque run-local T/E handles",
+      "cleared official evidence excerpts"
+    ],
+    "excluded": [
+      "local database rows",
+      "raw observations",
+      "capture identifiers and digests",
+      "private draft relationship",
+      "historical private traces",
+      "credentials and paths"
+    ]
+  },
+  "prompt_change": "The evidence-reconsideration request preserves the frozen pair, schema and public evidence but omits the private draft relation; only the public lexical retrieval cue remains.",
+  "rate_limit_pacing": {
+    "minimum_seconds_between_requests": 60,
+    "reason": "The two worst-case input plus completion reservations exceed free TPM if sent in one minute."
+  },
+  "evaluation_rubric_reference": "evaluation_rubric.json",
+  "evaluation_rubric_sha256": "097e0eb3fdf21b44cca31f99ea865dcd387bd4a5ee27f67e1daf61780c874c6c"
+}

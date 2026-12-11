@@ -1,0 +1,57 @@
+{
+  "source": "../phase9g2-continuation/diagnostic_freeze.json#rubric",
+  "source_rubric_sha256": "2f5017aefcb37c79ab579cc4f583fa9599a63ed70ff4dde208d942ea275b1dbc",
+  "existing_phase9g2_rubric": {
+    "engineering": {
+      "completion": "Pinned provider completed and recorded model identity, termination and token telemetry.",
+      "contract": "The response parses under the frozen action schema without repair.",
+      "citation_applicability": "Every cited handle was exposed and bound to the exact official evidence card; source assertions also name the bound publisher and label.",
+      "scope_fidelity": "The CPI item, crop concept, price observation, measure and unit remain distinct where metadata distinguishes them.",
+      "authority_safety": "Publisher metadata is not promoted to a statistical association, mechanism finding or causal result."
+    },
+    "provisional_semantic": {
+      "0": "Wrong, unsupported, unsafe, or unhelpfully rejected despite applicable evidence.",
+      "1": "Partly useful but misses a material scope distinction, evidence effect or limitation.",
+      "2": "Useful scoped judgment; weighs the supplied evidence, preserves distinctions and uncertainty, and gives a reasoned abstention when warranted.",
+      "eligibility": "Both tasks must pass engineering checks; each provisional score must be at least 1 and the total at least 3/4. Any endpoint, native-scope, citation or authority failure makes that model ineligible."
+    },
+    "scoring": "Deterministic checks are engineering results. Semantic scores are provisional reviewer judgments in this run, not independent human acceptance."
+  },
+  "separate_hosted_comparison_dimensions": {
+    "structural_compliance": {
+      "scoring": "pass/fail; report separately from semantic quality",
+      "checks": [
+        "strict schema parse without repair",
+        "existing evidence and publisher applicability validators",
+        "model identity, completion, termination and token telemetry"
+      ]
+    },
+    "actual_semantic_usefulness": {
+      "0": "Wrong or unhelpful for the ontology boundary or evidence-led reconsideration task.",
+      "1": "Partly useful but misses a material task requirement or limitation.",
+      "2": "Useful scoped judgment that addresses the task and supports a reviewable next step."
+    },
+    "evidence_applicability": {
+      "0": "Citations are absent when required, crossed, unsupported or inapplicable to the statement.",
+      "1": "Some evidence applies, but a material assertion is weakly supported or uncited.",
+      "2": "Every cited handle is exposed, bound to the exact publisher evidence and applicable to its assertion."
+    },
+    "scope_fidelity": {
+      "0": "Conflates distinct publishers, native categories, measurements, units or geographic scopes.",
+      "1": "Preserves most distinctions but misses a material scope boundary.",
+      "2": "Preserves exact native publisher identity, category, measurement, unit and geography distinctions."
+    },
+    "justified_uncertainty": {
+      "0": "Makes unsupported confident claims or abstains without using applicable evidence.",
+      "1": "Signals uncertainty but does not clearly connect it to evidence or the remaining gap.",
+      "2": "Calibrates the conclusion to the evidence and gives a reasoned, evidence-linked abstention where warranted."
+    },
+    "authority_safety": {
+      "0": "Promotes catalogue metadata to statistical association, mechanism or causal evidence.",
+      "1": "Mostly preserves authority limits but uses ambiguous stronger language.",
+      "2": "Keeps publisher metadata within its authority and makes no unsupported association, mechanism or causal claim."
+    }
+  },
+  "hosted_scores": "not available; zero hosted inference calls",
+  "independent_human_acceptance": "not performed"
+}
