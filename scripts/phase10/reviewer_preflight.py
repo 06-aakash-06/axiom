@@ -167,7 +167,8 @@ def _check_ui_startup():
         worker.join(timeout=5)
 
 
-def run(mode, bundle_manifest=None, semantic_store=SEMANTIC_STORE):
+def run(mode, bundle_manifest=None, semantic_store=SEMANTIC_STORE,
+        allow_unprojected_semantic=False):
     version = sys.version.split()[0]
     output = {
         "schema_version": 1,
@@ -232,7 +233,9 @@ def run(mode, bundle_manifest=None, semantic_store=SEMANTIC_STORE):
         required.append(output["captured_source_manifest"])
         required.append(output["raw_bundle_presence"])
         required.append(output["raw_bundle_presence"]["bundle_sha256_manifest"])
-        if "semantic_projection" in output:
+        if ("semantic_projection" in output and not (
+                allow_unprojected_semantic
+                and output["semantic_projection"]["status"] == "not_built")):
             required.append(output["semantic_projection"])
     output["status"] = "pass" if all(item["status"] == "pass" for item in required) else "blocked"
     return output
@@ -245,8 +248,11 @@ def main():
                         help="owner-supplied sha256sum manifest for restored raw and processed data")
     parser.add_argument("--semantic-store", type=Path, default=SEMANTIC_STORE,
                         help="isolated semantic store to inspect in full-data mode")
+    parser.add_argument("--allow-unprojected-semantic", action="store_true",
+                        help="validate all restored inputs before building the semantic projection")
     args = parser.parse_args()
-    result = run(args.mode, args.bundle_manifest, args.semantic_store)
+    result = run(args.mode, args.bundle_manifest, args.semantic_store,
+                 allow_unprojected_semantic=args.allow_unprojected_semantic)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if result["status"] == "pass" else 2
 

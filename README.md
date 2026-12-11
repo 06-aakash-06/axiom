@@ -13,7 +13,7 @@ Deterministic software owns exact source binding, arithmetic, candidate contract
 
 ## Reviewer setup
 
-Use Python 3.13.11. A full economic demonstration requires the authorized owner-restored source bundle and processed databases; these data are intentionally excluded from Git. Restore them locally and create `.axiom/reviewer-data.sha256` with paths relative to the repository root. Do not download or redistribute a replacement bundle as part of setup.
+Use Python 3.13.11. A full economic demonstration requires the authorized owner-restored source bundle and processed databases, plus the excluded Phase 9A sample captures checked by the pinned capture manifest. These data are intentionally excluded from Git. Restore them locally and create `.axiom/reviewer-data.sha256` with paths relative to the repository root for `data/raw/` and `data/processed/`. Do not download or redistribute a replacement bundle as part of setup.
 
 From a clean checkout with the authorized bundle restored, a matching manifest present, and no existing `.axiom/semantic.sqlite`, run:
 
@@ -21,7 +21,7 @@ From a clean checkout with the authorized bundle restored, a matching manifest p
 PYTHON_BIN=python3.13 scripts/phase10/reviewer_setup.sh
 ```
 
-The helper creates a virtual environment, installs pinned application dependencies plus pytest, projects metadata into an isolated local semantic store, checks the bundle and captured-source manifests, exercises four actual factual UI cases and the scoped CPI decomposition route, runs the catalogue-wide survey and independently replays its results. It makes **zero model calls and zero official economic-data requests**; package installation may use the configured Python package index. It refuses to replace an existing semantic store. See [reviewer setup and evidence](artifacts/phase10/REVIEWER_SETUP.md) for restore requirements and modes when the data bundle is unavailable.
+The helper creates a virtual environment, installs pinned application dependencies plus pytest, checks both manifests before projection, and uses a separate reviewer store at `.axiom/phase10/reviewer/semantic.sqlite`. It exercises four factual UI cases and the scoped CPI decomposition route, runs the catalogue-wide survey and independently replays its results. It makes **zero model calls and zero official economic-data requests**; package installation may use the configured Python package index. It refuses to replace an existing reviewer store and does not touch `.axiom/semantic.sqlite`. See [reviewer setup and evidence](artifacts/phase10/REVIEWER_SETUP.md) for restore requirements and modes when the data bundle is unavailable.
 
 The recorded clean-checkout rehearsal time, if available, is reported in the Phase 10 handover with data-restore time separated. A setup time is not a reproducibility claim unless the required data bundle and checksums are present.
 
