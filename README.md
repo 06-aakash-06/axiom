@@ -21,7 +21,7 @@ From a clean checkout with the authorized bundle restored, a matching manifest p
 PYTHON_BIN=python3.13 scripts/phase10/reviewer_setup.sh
 ```
 
-The helper creates a virtual environment, installs pinned application dependencies plus pytest, projects metadata into an isolated local semantic store, checks the bundle and captured-source manifests, exercises four actual factual UI cases and the scoped CPI decomposition route, runs the catalogue-wide survey and independently replays its results. It makes **zero model calls and zero external-data requests**. It refuses to replace an existing semantic store. See [reviewer setup and evidence](artifacts/phase10/REVIEWER_SETUP.md) for restore requirements and modes when the data bundle is unavailable.
+The helper creates a virtual environment, installs pinned application dependencies plus pytest, projects metadata into an isolated local semantic store, checks the bundle and captured-source manifests, exercises four actual factual UI cases and the scoped CPI decomposition route, runs the catalogue-wide survey and independently replays its results. It makes **zero model calls and zero official economic-data requests**; package installation may use the configured Python package index. It refuses to replace an existing semantic store. See [reviewer setup and evidence](artifacts/phase10/REVIEWER_SETUP.md) for restore requirements and modes when the data bundle is unavailable.
 
 The recorded clean-checkout rehearsal time, if available, is reported in the Phase 10 handover with data-restore time separated. A setup time is not a reproducibility claim unless the required data bundle and checksums are present.
 

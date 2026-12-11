@@ -32,4 +32,4 @@ Fixture mode validates the interpreter, locked packages, PDF tool, and UI startu
 
 ## No-network and authority guarantees
 
-`reviewer_setup.sh`, `reviewer_preflight.py`, `product_route_smoke.py`, and `reviewer_demo.py` make zero model calls and zero external-data requests. The demo uses the captured data and a disposable semantic store. Statistics remain exploratory; the product does not automatically publish a semantic claim. The hosted semantic campaign failure is described in [the handover](HANDOVER.md), including the unknown token/time accounting and zero-retry stop.
+`reviewer_setup.sh`, `reviewer_preflight.py`, `product_route_smoke.py`, and `reviewer_demo.py` make zero model calls and zero official economic-data requests. Package installation may use the configured Python package index. The demo uses the captured data and a disposable semantic store. Statistics remain exploratory; the product does not automatically publish a semantic claim. The hosted semantic campaign failure is described in [the handover](HANDOVER.md), including the unknown token/time accounting and zero-retry stop.
