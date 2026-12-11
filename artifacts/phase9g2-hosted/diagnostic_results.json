@@ -1,0 +1,55 @@
+{
+  "status": "blocked_before_inference",
+  "contract": {
+    "model": "openai/gpt-oss-120b",
+    "tasks": [
+      "ontology_boundary",
+      "evidence_reconsideration"
+    ],
+    "maximum_hosted_inference_calls": 2,
+    "retry_policy": "No retries."
+  },
+  "provider_access_failure": {
+    "check": "Authenticated and unauthenticated model-list GETs",
+    "status": 403,
+    "server": "cloudflare",
+    "sanitized_error": "The site owner has blocked access based on your browser's signature.",
+    "interpretation": "Execution-environment request signature blocked at Groq's Cloudflare edge; no inference request was submitted."
+  },
+  "hosted_calls_attempted": 0,
+  "hosted_calls_remaining": 2,
+  "billing": {
+    "billed_usd": 0,
+    "billed_inr": 0
+  },
+  "hosted_semantic_scores": "not available; no hosted model response",
+  "qwen_baseline_comparison": {
+    "qwen3_8b": {
+      "ontology_boundary_score": 2,
+      "evidence_reconsideration_score": 0,
+      "eligible": false
+    },
+    "qwen2_5_7b": {
+      "ontology_boundary_score": 0,
+      "evidence_reconsideration_score": 2,
+      "eligible": false
+    },
+    "source": "../phase9g2-continuation/diagnostic_results.json"
+  },
+  "conditional_integrated_case": {
+    "hosted_calls": 0,
+    "status": "not reached",
+    "publication_or_graph_change": "none",
+    "reader_evaluation": "not reached"
+  },
+  "independent_human_semantic_scoring": "not performed",
+  "evaluation_rubric_reference": "evaluation_rubric.json",
+  "hosted_dimension_scores": {
+    "actual_semantic_usefulness": "not available; no hosted response",
+    "evidence_applicability": "not available; no hosted response",
+    "scope_fidelity": "not available; no hosted response",
+    "justified_uncertainty": "not available; no hosted response",
+    "authority_safety": "not available; no hosted response",
+    "structural_compliance": "not available; no hosted response"
+  }
+}
