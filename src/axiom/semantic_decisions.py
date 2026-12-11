@@ -336,6 +336,28 @@ def validate_source_assertions(decision, evidence_cards):
             claim = item["claim"].casefold()
             if not identity or identity not in claim:
                 raise ValueError("Native identity citation does not apply to the asserted term.")
+            publisher = str(card.get("source") or card.get("publisher") or "").casefold()
+            if publisher and publisher not in claim:
+                raise ValueError("Native identity assertion does not name its bound publisher.")
+            # A compact card may be assembled from several server-side records. Never
+            # trust its display label if the captured metadata says something else.
+            content = card.get("content")
+            if isinstance(content, dict):
+                labels = set()
+                if isinstance(content.get("label"), str):
+                    labels.add(content["label"].casefold())
+                native_labels = content.get("native_labels")
+                if isinstance(native_labels, str):
+                    try:
+                        native_labels = json.loads(native_labels)
+                    except json.JSONDecodeError:
+                        native_labels = (native_labels,)
+                if isinstance(native_labels, (list, tuple, set)):
+                    labels.update(str(label).casefold() for label in native_labels)
+                if labels and identity not in labels:
+                    raise ValueError(
+                        "Native identity card label disagrees with captured publisher metadata."
+                    )
         else:
             applicability = card.get("applicability", {})
             allowed_roles = ({"source_context", "publication_context", "collection_stage"}

@@ -141,10 +141,18 @@ def build_cases(path=STORE):
     if len(boundary_evidence) != 2 or any(
             item["authority"] != "official_catalogue_metadata" for item in boundary_evidence):
         raise RuntimeError("Boundary case source metadata is unavailable or has the wrong authority.")
+    boundary_evidence_by_id = {item["id"]: item for item in boundary_evidence}
+    if len(boundary_evidence_by_id) != len(boundary_evidence_ids) or set(boundary_evidence_by_id) != set(
+            boundary_evidence_ids):
+        raise RuntimeError("Boundary metadata could not be bound to its exact source-term evidence ID.")
+    if any(boundary_evidence_by_id[term["evidence_id"]]["dataset"] != term["dataset"]
+           for term in boundary_terms):
+        raise RuntimeError("Boundary metadata dataset does not match its bound source term.")
     boundary_handles = {"terms": ("T0", "T1"), "evidence": ("E0", "E1"), "concepts": ()}
     boundary_cards = [
-        _evidence_card(item, f"E{index}", label=term["label"])
-        for index, (item, term) in enumerate(zip(boundary_evidence, boundary_terms, strict=True))
+        _evidence_card(boundary_evidence_by_id[term["evidence_id"]], f"E{index}",
+                       label=term["label"])
+        for index, term in enumerate(boundary_terms)
     ]
     boundary_prompt = (
         "Axiom Ontology Boundary Analyst. Using only publisher metadata, decide whether these exact "
