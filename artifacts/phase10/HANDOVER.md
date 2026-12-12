@@ -5,6 +5,8 @@
 **Spend:** ₹0
 **Scope:** isolated implementation, hosted attempt accounting, captured-data verification, reviewer rehearsal, and product readiness.
 
+> **Latest release-gate status (12 December 2026):** the corrected strict-schema selection request received a Groq HTTP 400 `json_validate_failed` response before producing an application decision. No evidence, claim, human decision or reader followed; the runner stopped after one attempt. See the [release-gate handover](RELEASE_GATE_HANDOVER.md) for the exact diagnosis, final regression and remaining submission blockers. The older result below is preserved as historical evidence.
+
 ## Decision and delivered implementation
 
 Phase 10 implements the selected hybrid semantic compiler on the existing graph. A bounded Explorer can select a native-source comparison and request specific evidence. Deterministic code binds native terms, checks relation-specific obligations and evidence applicability, constructs review candidates, and preserves version and provenance. Human review remains the publication authority. A typed independent reader path checks which evidence supports the answer. A separate read-only review surface exposes isolated Phase 10 evidence without changing the authoritative graph.
