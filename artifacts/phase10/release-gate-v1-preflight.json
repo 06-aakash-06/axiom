@@ -1,0 +1,107 @@
+{
+  "phase": "phase10",
+  "preflight_version": "phase10-release-gate-v1-sampled-binding-facets-stage-budgets",
+  "prepared_at_utc": "2026-12-12T04:16:52+00:00",
+  "isolated_store": "private .axiom/phase10 snapshot; authoritative store unchanged",
+  "captured_source_projection": {
+    "term_count": 2161,
+    "edge_count": 1801,
+    "projection_identity_disclosed": false
+  },
+  "cases": {
+    "open": {
+      "question": "I want to investigate how Kerala household food prices and local market quotes relate. Which records are worth examining, and what apparent connection could lead an analyst to compare the wrong things?",
+      "eligible_cross_source_pairs": 12,
+      "qualified_menu_size": 12,
+      "source_family_counts": {
+        "cpi × kerala_agriculture": 2,
+        "cpi × kerala_des": 2,
+        "cpi × kerala_market": 2,
+        "kerala_agriculture × kerala_des": 2,
+        "kerala_agriculture × kerala_market": 2,
+        "kerala_des × kerala_market": 2
+      },
+      "lexical_comparator_candidate": "C11",
+      "candidate_freeze_sha256": "eeb5396ddbb40cfae6aa98ac230244701fe83c31bf2c0d66d85b8aa1906c1338",
+      "request_budget_preflight": {
+        "serialized_body_utf8_bytes": 6497,
+        "total_reserved_tokens": 7962,
+        "input_token_upper_bound": 6753,
+        "requests_checked": 85,
+        "by_stage": {
+          "compiler_selection": {
+            "serialized_body_utf8_bytes": 6497,
+            "input_token_upper_bound": 6753,
+            "total_reserved_tokens": 7905,
+            "completion_token_limit_including_reasoning": 896
+          },
+          "compiler_evidence": {
+            "serialized_body_utf8_bytes": 4385,
+            "input_token_upper_bound": 4641,
+            "total_reserved_tokens": 5921,
+            "completion_token_limit_including_reasoning": 1024
+          },
+          "compiler_verdict": {
+            "serialized_body_utf8_bytes": 5402,
+            "input_token_upper_bound": 5658,
+            "total_reserved_tokens": 7962,
+            "completion_token_limit_including_reasoning": 2048
+          }
+        }
+      }
+    },
+    "boundary": {
+      "question": "Can a monthly Kerala paddy market quote be compared directly with the available paddy crop statistics? Choose the records that make the decision worth examining.",
+      "eligible_cross_source_pairs": 8,
+      "qualified_menu_size": 8,
+      "source_family_counts": {
+        "kerala_agriculture × kerala_market": 8
+      },
+      "lexical_comparator_candidate": "C0",
+      "candidate_freeze_sha256": "013f48e62756fb45693297df8a9bbd6efc3c904d14939409e910e960e2c6a156",
+      "request_budget_preflight": {
+        "serialized_body_utf8_bytes": 5101,
+        "total_reserved_tokens": 7661,
+        "input_token_upper_bound": 5357,
+        "requests_checked": 57,
+        "by_stage": {
+          "compiler_selection": {
+            "serialized_body_utf8_bytes": 3468,
+            "input_token_upper_bound": 3724,
+            "total_reserved_tokens": 4876,
+            "completion_token_limit_including_reasoning": 896
+          },
+          "compiler_evidence": {
+            "serialized_body_utf8_bytes": 3979,
+            "input_token_upper_bound": 4235,
+            "total_reserved_tokens": 5515,
+            "completion_token_limit_including_reasoning": 1024
+          },
+          "compiler_verdict": {
+            "serialized_body_utf8_bytes": 5101,
+            "input_token_upper_bound": 5357,
+            "total_reserved_tokens": 7661,
+            "completion_token_limit_including_reasoning": 2048
+          }
+        }
+      }
+    }
+  },
+  "gates": {
+    "hosted_inference_performed": false,
+    "raw_observations_sent": false,
+    "credentials_or_capture_identifiers_in_freezes": false,
+    "candidate_frame_frozen_before_model_outcomes": true,
+    "primary_attempt_limit": 8,
+    "per_explorer_case_limit": 3,
+    "allocation_roles": {
+      "open_explorer": 3,
+      "boundary_explorer": 3,
+      "reader_before": 1,
+      "reader_after": 1
+    },
+    "stop_at_human_reviewable_candidate": true,
+    "human_publication_required": true,
+    "post_publication_reader_external_transfer": "requires user authorization"
+  }
+}
