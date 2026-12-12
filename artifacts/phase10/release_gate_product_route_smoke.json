@@ -1,0 +1,88 @@
+{
+  "status": "pass",
+  "entry_point": "actual local UI GET / factual route",
+  "intent_provider": "offline human-authored factual intent fixture",
+  "retrieval": "production SQLite factual route",
+  "route_checks": [
+    {
+      "question": "What was All India headline inflation in October 2026?",
+      "value": "6.09",
+      "unit": "percent_yoy",
+      "measure": "yoy",
+      "independent_binding_verification": true,
+      "release_vintage": "snapshot_retrieved_at"
+    },
+    {
+      "question": "What about final September 2026?",
+      "value": "5.54",
+      "unit": "percent_yoy",
+      "measure": "yoy",
+      "independent_binding_verification": true,
+      "release_vintage": "as_issued"
+    },
+    {
+      "question": "What was All India Food and beverages inflation in October 2026?",
+      "value": "8.51",
+      "unit": "percent_yoy",
+      "measure": "yoy",
+      "independent_binding_verification": true,
+      "release_vintage": "snapshot_retrieved_at"
+    },
+    {
+      "question": "What was Tamil Nadu headline inflation in October 2026?",
+      "value": "7.29",
+      "unit": "percent_yoy",
+      "measure": "yoy",
+      "independent_binding_verification": true,
+      "release_vintage": "snapshot_retrieved_at"
+    },
+    {
+      "question": "What was the CPI index for All India, General, October 2026?",
+      "value": "110.05",
+      "unit": "index_point",
+      "measure": "index",
+      "independent_binding_verification": true,
+      "release_vintage": "snapshot_retrieved_at"
+    },
+    {
+      "question": "What was the CPI index for All India, General, September 2026 (final release)?",
+      "value": "109.49",
+      "unit": "index_point",
+      "measure": "index",
+      "independent_binding_verification": true,
+      "release_vintage": "as_issued"
+    },
+    {
+      "question": "What was the CPI index for All India, Food and beverages, October 2026?",
+      "value": "112.78",
+      "unit": "index_point",
+      "measure": "index",
+      "independent_binding_verification": true,
+      "release_vintage": "snapshot_retrieved_at"
+    },
+    {
+      "question": "What was the CPI index for Tamil Nadu, General, October 2026?",
+      "value": "111.01",
+      "unit": "index_point",
+      "measure": "index",
+      "independent_binding_verification": true,
+      "release_vintage": "snapshot_retrieved_at"
+    }
+  ],
+  "decomposition_route": {
+    "status": "pass",
+    "entry_point": "actual local UI POST /investigation preview and confirm",
+    "scope": "CPI Tomato \u00b7 Kerala \u00b7 Rural \u00b7 2026-09 \u2192 2026-10",
+    "result_status": "complete",
+    "calculation_replayed": true,
+    "independent_result_replayed": true,
+    "scope_and_operands_replayed": true,
+    "model_calls": 0,
+    "authority": "verified CPI decomposition; arithmetic, not causation"
+  },
+  "historical_october_vintage": "provisional",
+  "historical_september_vintage": "final",
+  "official_live_request": false,
+  "model_calls": 0,
+  "data_writes": 0
+}

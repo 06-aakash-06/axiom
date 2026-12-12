@@ -15,8 +15,10 @@ from src.axiom.semantic_store import STORE, latest_projection, reader
 ROOT = Path(__file__).resolve().parents[2]
 PRIVATE_ROOT = ROOT / ".axiom" / "phase10"
 PHASE10_STORE = PRIVATE_ROOT / "semantic.sqlite"
-FREEZE_ROOT = PRIVATE_ROOT / "freezes-v2"
-PUBLIC_EVIDENCE = ROOT / "artifacts" / "phase10" / "preflight-v2.json"
+RELEASE_ROOT = PRIVATE_ROOT / "release-gate-v1"
+RELEASE_STORE = RELEASE_ROOT / "semantic.sqlite"
+FREEZE_ROOT = RELEASE_ROOT / "freezes"
+PUBLIC_EVIDENCE = ROOT / "artifacts" / "phase10" / "release-gate-v1-preflight.json"
 
 
 def _private_directory(path):
@@ -78,7 +80,7 @@ def _assert_model_safe_freeze(value):
     visit(value)
 
 
-def prepare_cases(cases=("open", "boundary"), *, store=PHASE10_STORE,
+def prepare_cases(cases=("open", "boundary"), *, store=RELEASE_STORE,
                   freeze_root=FREEZE_ROOT, public_evidence=PUBLIC_EVIDENCE):
     store = Path(store).resolve()
     if not store.is_file():
@@ -89,6 +91,9 @@ def prepare_cases(cases=("open", "boundary"), *, store=PHASE10_STORE,
     projection = latest_projection(store)
     if not projection:
         raise RuntimeError("The isolated store has no captured publisher projection.")
+    # Imported after prepare helpers are defined to avoid a module initialization cycle.
+    from scripts.phase10.run_campaign import validate_request_budgets
+
     with reader(store) as db:
         term_count = db.execute(
             "SELECT count(*) FROM source_term WHERE projection_id=?", (projection["id"],)
@@ -104,6 +109,9 @@ def prepare_cases(cases=("open", "boundary"), *, store=PHASE10_STORE,
         if case_id not in {"open", "boundary"}:
             raise ValueError("Fresh case IDs are open and boundary only.")
         case = build_candidate_frame(case_id, projection_id=projection["id"], path=store)
+        request_budget = validate_request_budgets(case, store=store)
+        if request_budget["total_reserved_tokens"] > 8_000:
+            raise RuntimeError("Frozen request budget exceeds the authorized free-tier TPM limit.")
         freeze = Path(freeze_root) / f"{case_id}.json"
         model_facing = {
             "question": case["question"],
@@ -129,11 +137,12 @@ def prepare_cases(cases=("open", "boundary"), *, store=PHASE10_STORE,
             "lexical_comparator_candidate": case["lexical_comparator_candidate"],
             "private_freeze_sha256": freeze_sha,
             "private_freeze_path": str(freeze.relative_to(ROOT)),
+            "request_budget_preflight": request_budget,
         }
 
     public = {
         "phase": "phase10",
-        "preflight_version": "phase10-candidate-frame-v2",
+        "preflight_version": "phase10-release-gate-v1-sampled-binding-facets-stage-budgets",
         "prepared_at_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "isolated_store": "private .axiom/phase10 snapshot; authoritative store unchanged",
         "captured_source_projection": {
@@ -142,8 +151,15 @@ def prepare_cases(cases=("open", "boundary"), *, store=PHASE10_STORE,
             "projection_identity_disclosed": False,
         },
         "cases": {
-            key: {name: value for name, value in row.items()
-                  if name not in {"private_freeze_sha256", "private_freeze_path"}}
+            key: {
+                "question": row["question"],
+                "eligible_cross_source_pairs": row["eligible_cross_source_pairs"],
+                "qualified_menu_size": row["qualified_menu_size"],
+                "source_family_counts": row["source_family_counts"],
+                "lexical_comparator_candidate": row["lexical_comparator_candidate"],
+                "candidate_freeze_sha256": row["private_freeze_sha256"],
+                "request_budget_preflight": row["request_budget_preflight"],
+            }
             for key, row in cases_summary.items()
         },
         "gates": {
@@ -153,6 +169,11 @@ def prepare_cases(cases=("open", "boundary"), *, store=PHASE10_STORE,
             "candidate_frame_frozen_before_model_outcomes": True,
             "primary_attempt_limit": 8,
             "per_explorer_case_limit": 3,
+            "allocation_roles": {
+                "open_explorer": 3, "boundary_explorer": 3,
+                "reader_before": 1, "reader_after": 1,
+            },
+            "stop_at_human_reviewable_candidate": True,
             "human_publication_required": True,
             "post_publication_reader_external_transfer": "requires user authorization",
         },
@@ -168,18 +189,22 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     subparsers = parser.add_subparsers(dest="command", required=True)
     snapshot_parser = subparsers.add_parser("snapshot", help="Back up the source store into a private Phase 10 database.")
-    snapshot_parser.add_argument("--source", type=Path, default=STORE)
-    snapshot_parser.add_argument("--destination", type=Path, default=PHASE10_STORE)
+    snapshot_parser.add_argument("--source", type=Path, default=PHASE10_STORE)
+    snapshot_parser.add_argument("--destination", type=Path, default=RELEASE_STORE)
     prepare_parser = subparsers.add_parser("prepare", help="Freeze both fresh offline cases.")
     prepare_parser.add_argument("--case", choices=("open", "boundary"), action="append")
-    prepare_parser.add_argument("--store", type=Path, default=PHASE10_STORE)
+    prepare_parser.add_argument("--store", type=Path, default=RELEASE_STORE)
+    prepare_parser.add_argument("--freeze-root", type=Path, default=FREEZE_ROOT)
+    prepare_parser.add_argument("--public-evidence", type=Path, default=PUBLIC_EVIDENCE)
     args = parser.parse_args()
     if args.command == "snapshot":
         result = create_snapshot(args.source, args.destination)
         print(json.dumps({"snapshot_created": True,
                           "path": str(result.relative_to(ROOT))}, indent=2))
     else:
-        result = prepare_cases(tuple(args.case or ("open", "boundary")), store=args.store)
+        result = prepare_cases(tuple(args.case or ("open", "boundary")), store=args.store,
+                              freeze_root=args.freeze_root,
+                              public_evidence=args.public_evidence)
         print(json.dumps({
             "preflight_evidence": str(result["public_evidence"].relative_to(ROOT)),
             "cases": {key: {name: row[name] for name in (

@@ -16,9 +16,11 @@ from src.discovery.model import ModelCall
 MODEL_ID = "openai/gpt-oss-120b"
 API_URL = "https://api.groq.com/openai/v1/chat/completions"
 CONTEXT_LIMIT_TOKENS = 131_072
-# Leaves 2,048 tokens for the largest Phase 10 completion reservation under 8K free TPM.
-INPUT_UPPER_BOUND_TOKENS = 5_952
 FREE_TOKENS_PER_MINUTE = 8_000
+TPM_SAFETY_RESERVE_TOKENS = 256
+# Selection/evidence have smaller completion reservations than the semantic verdict.
+# This is the largest allowed input bound; build_request_body tightens it by stage.
+INPUT_UPPER_BOUND_TOKENS = 6_848
 FRAMING_RESERVE_TOKENS = 256
 MIN_INFERENCE_INTERVAL_SECONDS = 60
 TEMPERATURE = 0
@@ -34,8 +36,8 @@ STAGE_COMPLETION_TOKENS = {
     "boundary_diagnostic": 512,
     "reconsideration_diagnostic": 768,
     "reader": 768,
-    "compiler_selection": 1_536,
-    "compiler_evidence": 1_536,
+    "compiler_selection": 896,
+    "compiler_evidence": 1_024,
     "compiler_verdict": 2_048,
 }
 
@@ -53,17 +55,23 @@ _SUPPORTED_SCHEMA_KEYS = frozenset({
 class GroqProviderError(RuntimeError):
     """A bounded Groq request failed without exposing credentials or response bodies."""
 
+    def __init__(self, message, diagnostics=None):
+        self.diagnostics = diagnostics or {}
+        self.status_code = self.diagnostics.get("http_status")
+        self.elapsed_s = self.diagnostics.get("elapsed_s")
+        super().__init__(message)
+
 
 class GroqHTTPError(GroqProviderError):
     def __init__(self, status_code, diagnostics=None):
-        self.status_code = status_code
-        self.diagnostics = diagnostics or {}
-        self.elapsed_s = self.diagnostics.get("elapsed_s")
+        diagnostics = dict(diagnostics or {})
+        diagnostics.setdefault("http_status", status_code)
+        diagnostics.setdefault("http_outcome", "received_non_2xx")
         if status_code == 429:
             reason = "free-tier quota or rate limit reached"
         else:
             reason = f"HTTP {status_code}"
-        super().__init__(f"GroqCloud request failed: {reason}.")
+        super().__init__(f"GroqCloud request failed: {reason}.", diagnostics)
 
 
 def curl_exchange(url, api_key, *, method="GET", body=None, timeout=20):
@@ -225,6 +233,7 @@ def _error_diagnostics(status, headers, raw_body, elapsed_s, *, api_key, request
     error = error if isinstance(error, dict) else {}
     return {
         "http_status": status,
+        "http_outcome": "received_non_2xx",
         "provider_error_type": _safe_error_text(error.get("type"), api_key=api_key,
                                                  request_texts=request_texts, max_length=80),
         "provider_error_code": _safe_error_text(error.get("code"), api_key=api_key,
@@ -241,6 +250,42 @@ def _error_diagnostics(status, headers, raw_body, elapsed_s, *, api_key, request
                                     if name in _SAFE_RATE_LIMIT_HEADERS},
         "safe_response_headers": safe_headers,
         "elapsed_s": round(elapsed_s, 4),
+    }
+
+
+def _successful_http_diagnostics(status, headers, raw_body, elapsed_s, payload=None):
+    """Keep only outcome, usage and shape metadata when a 2xx envelope is unusable."""
+    payload = payload if isinstance(payload, dict) else {}
+    choices = payload.get("choices")
+    choice = choices[0] if isinstance(choices, list) and choices else {}
+    choice = choice if isinstance(choice, dict) else {}
+    usage = payload.get("usage") if isinstance(payload.get("usage"), dict) else {}
+    completion = usage.get("completion_tokens_details")
+    completion = completion if isinstance(completion, dict) else {}
+    keys = sorted(str(key) for key in payload)[:32]
+    headers = _safe_header_subset(headers)
+    return {
+        "http_status": status,
+        "http_outcome": "received_2xx",
+        "model_identity": payload.get("model") if isinstance(payload.get("model"), str) else None,
+        "finish_reason": choice.get("finish_reason") if isinstance(choice.get("finish_reason"), str) else None,
+        "input_tokens": usage.get("prompt_tokens") if type(usage.get("prompt_tokens")) is int else None,
+        "output_tokens": usage.get("completion_tokens") if type(usage.get("completion_tokens")) is int else None,
+        "reasoning_tokens": completion.get("reasoning_tokens")
+        if type(completion.get("reasoning_tokens")) is int else None,
+        "elapsed_s": round(elapsed_s, 4),
+        "response_body_sha256": hashlib.sha256(raw_body).hexdigest(),
+        "response_body_bytes": len(raw_body),
+        "response_shape": {
+            "top_level_type": type(payload).__name__ if payload else "non_object_or_empty",
+            "top_level_keys": keys,
+            "choice_count": len(choices) if isinstance(choices, list) else None,
+            "first_choice_type": type(choices[0]).__name__ if isinstance(choices, list) and choices else None,
+        },
+        "safe_response_headers": headers,
+        "request_id": next((headers[name] for name in
+                             ("x-groq-request-id", "x-request-id", "request-id", "cf-ray")
+                             if headers.get(name)), None),
     }
 
 
@@ -565,9 +610,14 @@ def build_request_body(prompt, schema, *, stage, response_mode="strict_schema"):
     body_bytes = len(serialized.encode("utf-8"))
     input_upper = body_bytes + FRAMING_RESERVE_TOKENS
     completion = body["max_completion_tokens"]
-    if input_upper > INPUT_UPPER_BOUND_TOKENS:
+    stage_input_limit = min(
+        INPUT_UPPER_BOUND_TOKENS,
+        FREE_TOKENS_PER_MINUTE - completion - TPM_SAFETY_RESERVE_TOKENS,
+        CONTEXT_LIMIT_TOKENS - completion,
+    )
+    if input_upper > stage_input_limit:
         raise ValueError("Serialized request exceeds the frozen input upper-bound budget.")
-    if input_upper + completion > FREE_TOKENS_PER_MINUTE:
+    if input_upper + completion + TPM_SAFETY_RESERVE_TOKENS > FREE_TOKENS_PER_MINUTE:
         raise ValueError("Input and reasoning-inclusive completion reservation exceeds free TPM.")
     if input_upper + completion > CONTEXT_LIMIT_TOKENS:
         raise ValueError("Input and completion reservation exceeds the model context window.")
@@ -575,12 +625,13 @@ def build_request_body(prompt, schema, *, stage, response_mode="strict_schema"):
         "serialized_body_utf8_bytes": body_bytes,
         "framing_reserve_tokens": FRAMING_RESERVE_TOKENS,
         "input_token_upper_bound": input_upper,
-        "input_hard_limit_tokens": INPUT_UPPER_BOUND_TOKENS,
+        "input_hard_limit_tokens": stage_input_limit,
+        "tpm_safety_reserve_tokens": TPM_SAFETY_RESERVE_TOKENS,
         "completion_token_limit_including_reasoning": completion,
         "reasoning_effort": REASONING_EFFORT,
         "free_tokens_per_minute_limit": FREE_TOKENS_PER_MINUTE,
         "model_context_limit_tokens": CONTEXT_LIMIT_TOKENS,
-        "total_reserved_tokens": input_upper + completion,
+        "total_reserved_tokens": input_upper + completion + TPM_SAFETY_RESERVE_TOKENS,
     }
     return body, budget, schema_report
 
@@ -633,6 +684,15 @@ class GroqCloudProvider:
                     API_URL, api_key, method="POST", body=serialized.decode("utf-8"),
                     timeout=self.timeout,
                 )
+            except GroqProviderError as error:
+                diagnostics = dict(getattr(error, "diagnostics", {}) or {})
+                diagnostics.update({
+                    "http_status": None,
+                    "http_outcome": "no_http_response",
+                    "model_identity": self.model,
+                    "elapsed_s": round(perf_counter() - start, 4),
+                })
+                raise GroqProviderError(str(error), diagnostics) from None
             finally:
                 _LAST_INFERENCE_FINISHED = perf_counter()
             elapsed = _LAST_INFERENCE_FINISHED - start
@@ -647,12 +707,36 @@ class GroqCloudProvider:
         try:
             payload = json.loads(raw_body)
         except (TypeError, json.JSONDecodeError):
-            raise GroqProviderError("GroqCloud returned a non-JSON completion response.") from None
+            diagnostics = _successful_http_diagnostics(status, response_headers, raw_body, elapsed)
+            diagnostics["response_shape"]["json_parse"] = "failed"
+            raise GroqProviderError("GroqCloud returned a non-JSON completion response.", diagnostics) from None
+        if not isinstance(payload, dict):
+            diagnostics = _successful_http_diagnostics(
+                status, response_headers, raw_body, elapsed,
+            )
+            diagnostics["response_shape"]["top_level_type"] = type(payload).__name__
+            raise GroqProviderError("GroqCloud returned a non-object completion envelope.", diagnostics)
         choices = payload.get("choices")
         if not isinstance(choices, list) or len(choices) != 1:
-            raise GroqProviderError("GroqCloud returned an unexpected choice count.")
+            diagnostics = _successful_http_diagnostics(
+                status, response_headers, raw_body, elapsed, payload,
+            )
+            diagnostics["response_shape"]["required_choice_count"] = 1
+            raise GroqProviderError("GroqCloud returned an unexpected choice count.", diagnostics)
         choice = choices[0]
+        if not isinstance(choice, dict):
+            diagnostics = _successful_http_diagnostics(
+                status, response_headers, raw_body, elapsed, payload,
+            )
+            diagnostics["response_shape"]["first_choice_type"] = type(choice).__name__
+            raise GroqProviderError("GroqCloud returned a malformed completion choice.", diagnostics)
         message = choice.get("message") or {}
+        if not isinstance(message, dict):
+            diagnostics = _successful_http_diagnostics(
+                status, response_headers, raw_body, elapsed, payload,
+            )
+            diagnostics["response_shape"]["message_type"] = type(message).__name__
+            raise GroqProviderError("GroqCloud returned a malformed completion message.", diagnostics)
         raw_content = message.get("content")
         response_text = raw_content if isinstance(raw_content, str) else ""
         try:
@@ -699,6 +783,7 @@ class GroqCloudProvider:
             "strict_schema_compile": schema_report,
             "response_mode": self.response_mode,
             "http_status": status,
+            "http_outcome": "received_2xx",
         }
         model_identity = payload.get("model")
         return ModelCall(

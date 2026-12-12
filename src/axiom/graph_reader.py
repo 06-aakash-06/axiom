@@ -2,6 +2,7 @@
 import json
 from dataclasses import asdict
 import re
+import uuid
 
 from src.axiom.data import QueryError
 from src.axiom.graph_neighborhood import graph_neighborhood
@@ -291,9 +292,6 @@ def reader_response_schema(packet):
                     "type": "object",
                     "properties": {
                         "path_handle": {"type": "string", "enum": list(path_handles)},
-                        "evidence_handles": {"type": "array", "items": {
-                            "type": "string", "enum": list(evidence_handles),
-                        }, "minItems": 1, "maxItems": 6},
                         "permitted_use": {"type": "string", "enum": [
                             "metadata_identity_only", "context_only", "scope_review",
                             "block_direct_join",
@@ -302,10 +300,8 @@ def reader_response_schema(packet):
                             action for actions in _NEXT_ACTIONS_BY_USE.values()
                             for action in actions
                         })},
-                        "reason_code": {"type": "string", "enum": list(_READER_REASON_CODES[:5])},
                     },
-                    "required": ["path_handle", "evidence_handles", "permitted_use",
-                                 "next_action", "reason_code"],
+                    "required": ["path_handle", "permitted_use", "next_action"],
                     "additionalProperties": False,
                 }, "minItems": 1, "maxItems": 3},
             },
@@ -334,7 +330,7 @@ def validate_reader_response(response, packet, server_bindings):
     if isinstance(response, str):
         response = json.loads(response, object_pairs_hook=_unique_pairs)
     if not isinstance(response, dict):
-        raise ValueError("Reader output must be one JSON object.")
+        raise ValueError("validation_path=$; constraint=response_must_be_object")
     schema = reader_response_schema(packet)
     matching = [
         branch for branch in schema["oneOf"]
@@ -342,15 +338,22 @@ def validate_reader_response(response, packet, server_bindings):
         and response.get("status") in branch["properties"]["status"]["enum"]
     ]
     if len(matching) != 1:
-        raise ValueError("Reader response does not match the bounded answer/abstention contract.")
+        raise ValueError(
+            "validation_path=$; constraint=one_bounded_answer_or_abstention_shape; "
+            "detail=reader response does not match the bounded answer/abstention contract"
+        )
     if response["status"] == "abstain":
         missing = response["missing_evidence_handles"]
-        if (response["reason_code"] not in _READER_REASON_CODES[5:]
-                or not isinstance(missing, list) or len(missing) > 6
+        if response["reason_code"] not in _READER_REASON_CODES[5:]:
+            raise ValueError("validation_path=$.reason_code; constraint=reader_abstention_reason")
+        if (not isinstance(missing, list) or len(missing) > 6
                 or any(not isinstance(item, str) for item in missing)
                 or len(set(missing)) != len(missing)
                 or not set(missing) <= set(server_bindings["evidence"])):
-            raise ValueError("Reader abstention must use a reason code and available evidence handles.")
+            raise ValueError(
+                "validation_path=$.missing_evidence_handles; "
+                "constraint=unique_available_evidence_handles_max_6"
+            )
         return {
             "status": "abstain", "reason_code": response["reason_code"],
             "missing_evidence": tuple({"handle": handle, **server_bindings["evidence"][handle]}
@@ -361,7 +364,7 @@ def validate_reader_response(response, packet, server_bindings):
 
     decisions = response["path_decisions"]
     if not isinstance(decisions, list) or not 1 <= len(decisions) <= 3:
-        raise ValueError("A reader answer must select one to three typed path decisions.")
+        raise ValueError("validation_path=$.path_decisions; constraint=item_count_1_to_3")
     path_map = server_bindings["paths"]
     evidence_map = server_bindings["evidence"]
     packet_paths = {item["handle"]: item for item in packet["ordered_paths"]}
@@ -370,56 +373,71 @@ def validate_reader_response(response, packet, server_bindings):
     cited_paths = []
     rendered_decisions = []
     cited_evidence = []
-    for decision in decisions:
-        required_keys = {
-            "path_handle", "evidence_handles", "permitted_use", "next_action", "reason_code",
-        }
+    for index, decision in enumerate(decisions):
+        decision_path = f"$.path_decisions[{index}]"
+        required_keys = {"path_handle", "permitted_use", "next_action"}
         if not isinstance(decision, dict) or set(decision) != required_keys:
-            raise ValueError("Reader path decision has an invalid typed shape.")
+            raise ValueError(
+                f"validation_path={decision_path}; constraint=exact_reader_decision_fields; "
+                "detail=reader path decision has an invalid typed shape"
+            )
         handle = decision["path_handle"]
         if not isinstance(handle, str) or handle not in path_map or handle in cited_paths:
-            raise ValueError("Reader cited a missing or duplicate graph path.")
+            raise ValueError(
+                f"validation_path={decision_path}.path_handle; "
+                "constraint=unique_server_bound_path; detail=missing or duplicate graph path"
+            )
         path_record = path_map[handle]
         if not _server_path_is_contiguous(path_record, server_bindings["edges"]):
-            raise ValueError("Reader path no longer matches the server-owned graph path.")
+            raise ValueError(
+                f"validation_path={decision_path}.path_handle; constraint=server_path_contiguous"
+            )
         path_card = packet_paths.get(handle)
         if not path_card:
-            raise ValueError("Reader selected a path outside the serialized packet.")
-        selected_evidence = decision["evidence_handles"]
-        if (not isinstance(selected_evidence, list)
-                or any(not isinstance(item, str) for item in selected_evidence)
-                or len(set(selected_evidence)) != len(selected_evidence)
-                or not set(selected_evidence) <= set(evidence_map)):
-            raise ValueError("Reader cited source evidence outside the retrieved graph packet.")
+            raise ValueError(
+                f"validation_path={decision_path}.path_handle; constraint=path_in_packet"
+            )
         required_evidence = {
             evidence_handle for evidence_handle, card in evidence_map.items()
             if card["evidence_id"] in path_record["evidence_ids"]
         }
-        if set(selected_evidence) != required_evidence:
-            raise ValueError("Reader path citation is incomplete or includes inapplicable evidence.")
+        if not required_evidence:
+            raise ValueError(
+                f"validation_path={decision_path}.path_handle; "
+                "constraint=selected_path_has_applicable_source_evidence"
+            )
+        selected_evidence = sorted(required_evidence)
         permitted_use = decision["permitted_use"]
         next_action = decision["next_action"]
-        reason_code = decision["reason_code"]
         if (not isinstance(permitted_use, str) or not isinstance(next_action, str)
-                or not isinstance(reason_code, str)
                 or permitted_use not in _NEXT_ACTIONS_BY_USE
-                or next_action not in _NEXT_ACTIONS_BY_USE[permitted_use]
-                or reason_code not in _READER_REASON_CODES[:5]):
-            raise ValueError("Reader selected an unsupported use, action or reason code.")
+                or next_action not in _NEXT_ACTIONS_BY_USE[permitted_use]):
+            raise ValueError(
+                f"validation_path={decision_path}; constraint=permitted_use_next_action_pair"
+            )
         relations = [server_bindings["edges"][edge_id]["relation"]
                      for edge_id in path_record["edge_ids"]]
         if permitted_use == "metadata_identity_only" and any(
                 relation != "denotes" for relation in relations):
-            raise ValueError("Publisher identity use requires a path made only of denotes relations.")
+            raise ValueError(
+                f"validation_path={decision_path}.permitted_use; "
+                "constraint=identity_use_requires_denotes_only"
+            )
         if permitted_use == "block_direct_join" and "distinct_from" not in relations:
-            raise ValueError("Direct-join exclusion requires a published distinct_from relationship.")
-        if ((permitted_use == "metadata_identity_only" and reason_code != "identity_only")
-                or (permitted_use == "context_only" and reason_code != "related_context")
-                or (permitted_use == "block_direct_join" and reason_code != "direct_join_blocked")
-                or (permitted_use == "scope_review" and reason_code not in {
-                    "scope_not_aligned", "more_evidence_needed",
-                })):
-            raise ValueError("Reader reason code does not match its permitted use.")
+            raise ValueError(
+                f"validation_path={decision_path}.permitted_use; "
+                "constraint=direct_join_block_requires_published_distinct_from; "
+                "detail=direct-join exclusion requires a published distinct_from relationship"
+            )
+        reason_code = {
+            "metadata_identity_only": "identity_only",
+            "context_only": "related_context",
+            "block_direct_join": "direct_join_blocked",
+            "scope_review": (
+                "scope_not_aligned" if next_action in {"inspect_native_series", "compare_scope_metadata"}
+                else "more_evidence_needed"
+            ),
+        }[permitted_use]
 
         edge_handles = path_card["edge_handles"]
         relation_facts = []
@@ -466,7 +484,7 @@ def validate_reader_response(response, packet, server_bindings):
 
 def read_with_graph(question, *, root, projection_id, graph_version_id, provider,
                     evidence_budget=MAX_READER_EVIDENCE, depth=3, node_limit=40,
-                    path=STORE, catalogue=None):
+                    path=STORE, catalogue=None, allocation_role=None, attempt_root=None):
     """Traverse current published knowledge, call a distinct reader role, and verify citations."""
     result = build_reader_packet(
         question, root=root, projection_id=projection_id, graph_version_id=graph_version_id,
@@ -476,9 +494,10 @@ def read_with_graph(question, *, root, projection_id, graph_version_id, provider
     packet = result["packet"]
     prompt = (
         "Axiom Graph Reader. Answer the question only from the current published graph paths and "
-        "applicable source evidence below. Return no freeform answer prose. For each selected "
-        "path, cite every evidence handle listed on that complete path and choose a typed "
-        "permitted_use, next_action and reason_code. metadata_identity_only requires a path of "
+        "applicable source evidence below. Return no freeform answer prose. Select a path handle "
+        "and choose one compatible typed permitted_use and next_action. The server binds every "
+        "source citation on the complete selected path; do not select or omit citations. "
+        "metadata_identity_only requires a path of "
         "denotes relations. block_direct_join requires a published distinct_from relation. "
         "context_only conveys no statistical association or cause. scope_review can request "
         "native series inspection or scope metadata comparison but cannot merge series. Choose "
@@ -489,11 +508,85 @@ def read_with_graph(question, *, root, projection_id, graph_version_id, provider
     )
     stage_provider = provider.for_stage("reader") if hasattr(provider, "for_stage") else provider
     schema = reader_response_schema(packet)
-    call = stage_provider.propose(prompt, schema)
-    guard_violations = tuple((call.provider_metadata or {}).get("phase9g2_guard_violations", ()))
-    if guard_violations:
-        raise ValueError("Reader provider failed its context/telemetry guard: " + ", ".join(guard_violations))
-    response = validate_reader_response(call.response, packet, result["server_bindings"])
+    attempt_id = None
+    request_digest = None
+    call = None
+    if allocation_role is not None:
+        if allocation_role not in {"reader_before", "reader_after"} or attempt_root is None:
+            raise ValueError("Bounded reader allocation requires reader_before/reader_after and a private ledger root.")
+        from scripts.phase10.attempt_ledger import reserve_attempt, finish_attempt
+        from src.axiom.groq_provider import _canonical_json, build_request_body
+        run_id = f"reader:{allocation_role}:{uuid.uuid4().hex}"
+        attempt_id = reserve_attempt(
+            role=allocation_role, stage="reader", run_id=run_id, path=attempt_root,
+        )
+    else:
+        finish_attempt = None
+    try:
+        if allocation_role is not None:
+            from src.axiom.groq_provider import _canonical_json, build_request_body
+            request_body, _, _ = build_request_body(
+                prompt, schema, stage="reader",
+                response_mode=getattr(stage_provider, "response_mode", "strict_schema"),
+            )
+            request_digest = _digest(_canonical_json(request_body))
+        call = stage_provider.propose(prompt, schema)
+        if allocation_role is not None and call.model_identity != stage_provider.model:
+            raise ValueError(
+                "validation_path=$.model_identity; constraint=expected_pinned_model"
+            )
+        guard_violations = tuple((call.provider_metadata or {}).get("phase9g2_guard_violations", ()))
+        if guard_violations:
+            raise ValueError("validation_path=$.provider_guard; constraint=no_guard_violations")
+        if allocation_role is not None:
+            from src.axiom.semantic_compiler import validate_json_decision
+            validate_json_decision(call.response, schema)
+        response = validate_reader_response(call.response, packet, result["server_bindings"])
+        if allocation_role is not None:
+            from src.axiom.semantic_compiler import _response_shape, _save_private_response
+            finish_attempt(
+                attempt_id, status="completed", path=attempt_root,
+                request_sha256=request_digest,
+                http_status=(call.provider_metadata or {}).get("http_status"),
+                http_outcome=(call.provider_metadata or {}).get("http_outcome"),
+                model_identity=call.model_identity, finish_reason=call.finish_reason,
+                input_tokens=call.input_tokens, output_tokens=call.output_tokens,
+                reasoning_tokens=call.thinking_tokens, elapsed_s=call.elapsed_s,
+                raw_response_sha256=_digest(call.response), validation="passed",
+                safe_response_shape=_response_shape(call.response),
+                private_response_path=_save_private_response(attempt_root, attempt_id, call.response),
+                provider_metadata=call.provider_metadata,
+            )
+    except Exception as error:
+        if allocation_role is not None:
+            from src.axiom.semantic_compiler import _response_shape, _save_private_response
+            diagnostics = getattr(error, "diagnostics", {}) or {}
+            match = re.search(r"validation_path=([^;]+); constraint=([^;]+)", str(error))
+            finish_attempt(
+                attempt_id, status="failed", path=attempt_root,
+                request_sha256=request_digest,
+                http_status=getattr(error, "status_code", diagnostics.get("http_status")),
+                http_outcome=(call.provider_metadata or {}).get("http_outcome") if call is not None
+                else diagnostics.get("http_outcome", "not_submitted_or_unavailable"),
+                model_identity=(diagnostics.get("model_identity")
+                                or getattr(stage_provider, "model", None)),
+                finish_reason=(getattr(call, "finish_reason", None)
+                               if call is not None else diagnostics.get("finish_reason")),
+                input_tokens=getattr(call, "input_tokens", None),
+                output_tokens=getattr(call, "output_tokens", None),
+                reasoning_tokens=getattr(call, "thinking_tokens", None),
+                elapsed_s=getattr(call, "elapsed_s", diagnostics.get("elapsed_s")),
+                raw_response_sha256=_digest(call.response) if call is not None else None,
+                validation="failed", error_type=type(error).__name__,
+                validation_error_path=match.group(1) if match else "$.reader_semantics",
+                violated_constraint=match.group(2) if match else str(error)[:180],
+                safe_response_shape=(_response_shape(call.response) if call is not None
+                                     else diagnostics.get("response_shape")),
+                private_response_path=(_save_private_response(attempt_root, attempt_id, call.response)
+                                       if call is not None else None),
+                provider_diagnostics=diagnostics,
+            )
+        raise
     return {
         **response,
         "model_call": asdict(call),

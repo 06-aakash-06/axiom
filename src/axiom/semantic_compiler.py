@@ -7,7 +7,9 @@ from datetime import datetime, timezone
 from itertools import combinations
 import json
 import math
+import os
 import re
+import stat
 from pathlib import Path
 import uuid
 
@@ -193,6 +195,7 @@ def _attributes_for_model(attributes):
         key: value for key, value in attributes.items()
         if key in {
             "taxonomy_level", "geography_levels", "measurements", "units", "native_labels",
+            "frequency", "temporal_grain", "known_uncertainty",
         }
     }
 
@@ -207,7 +210,27 @@ def _publisher_label(dataset):
     }.get(dataset, "Official economic source")
 
 
-def _term_card(term, tools, path):
+def _binding_facets(binding):
+    """Expose one compact descriptor sample without any native identity fields."""
+    selector = binding.selector
+    area = selector.get("area") or {}
+    facets = {
+        "measure": selector.get("measure"),
+        "unit": selector.get("unit"),
+        "geography": {
+            "level": area.get("level"),
+            "path": list(area.get("path") or ()),
+        } if area else None,
+        "time_grain": selector.get("frequency"),
+        "population": selector.get("population"),
+        "native_edition": selector.get("native_edition"),
+        "base_year": selector.get("base_year"),
+    }
+    return {key: value for key, value in facets.items()
+            if value not in (None, "", [], {})}
+
+
+def _term_card(term, tools, path, bindings):
     source_evidence = []
     parent_chain = []
     current = term
@@ -235,6 +258,12 @@ def _term_card(term, tools, path):
         "publisher": _publisher_label(term["dataset"]),
         "literal_label": term["label"],
         "native_attributes": _attributes_for_model(_decoded_attributes(term)),
+        # This is one exact bound series descriptor, not an exhaustive catalogue summary.
+        # Its source identity remains local and is exposed only after evidence acquisition.
+        "sampled_native_binding_facets": _binding_facets(bindings[0]),
+        "known_uncertainty": _decoded_attributes(term).get(
+            "known_uncertainty", "not_recorded_in_source_metadata",
+        ),
         "parent_chain": tuple(parent_chain),
         "source_evidence": tuple(source_evidence),
     }
@@ -265,6 +294,13 @@ def build_candidate_frame(case_id, *, projection_id=None, path=STORE):
     )
     term_map = {item["id"]: item for item in terms}
     candidates = []
+    card_cache = {}
+
+    def card(term, bindings):
+        if term["id"] not in card_cache:
+            card_cache[term["id"]] = _term_card(term, card_tools, path, bindings)
+        return card_cache[term["id"]]
+
     for pair in pairs:
         left, right = term_map[pair["left_id"]], term_map[pair["right_id"]]
         left_bindings, _ = graph.bindings(left["id"], limit=1)
@@ -273,8 +309,8 @@ def build_candidate_frame(case_id, *, projection_id=None, path=STORE):
             continue
         candidates.append({
             **pair,
-            "left": _term_card(left, card_tools, path),
-            "right": _term_card(right, card_tools, path),
+            "left": card(left, left_bindings),
+            "right": card(right, right_bindings),
             "binding_available": True,
         })
     if not candidates:
@@ -302,33 +338,28 @@ def selection_schema(candidate_ids):
     return {
         "type": "object",
         "properties": {
-            "action": {"type": "string", "enum": ["select", "abstain"]},
-            "candidate_id": {"type": "string", "enum": [*candidate_ids, "none"]},
-            "reason": {"type": "string", "minLength": 1, "maxLength": 240},
-            "analyst_objective": {"type": "string", "minLength": 1, "maxLength": 180},
+            "candidate_id": {"type": "string", "enum": [*candidate_ids, "abstain"]},
         },
-        "required": ["action", "candidate_id", "reason", "analyst_objective"],
+        "required": ["candidate_id"],
         "additionalProperties": False,
     }
 
 
 def evidence_request_schema(term_handles):
+    # One stage-specific choice avoids contradictory action/facet/handle fields.
+    # The local compiler maps each exact enum value to one fixed retrieval operation.
+    requests = ["inspect_native_series", "inspect_publisher_hierarchy", "ready", "abstain"]
+    requests.extend(
+        f"counterexample_{side}_{facet}"
+        for side in ("left", "right")
+        for facet in ("meaning", "grade", "geography", "measure", "unit", "dataset", "parent")
+    )
     return {
         "type": "object",
         "properties": {
-            "action": {"type": "string", "enum": ["inspect", "ready", "abstain"]},
-            "facet": {"type": "string", "enum": [
-                "native_series", "publisher_hierarchy", "scope_counterexample", "none",
-            ]},
-            "term_handle": {"type": "string", "enum": list(term_handles)},
-            "counterexample_facet": {"type": "string", "enum": [
-                "meaning", "grade", "geography", "measure", "unit", "dataset", "parent", "none",
-            ]},
-            "reason": {"type": "string", "minLength": 1, "maxLength": 240},
+            "request": {"type": "string", "enum": requests},
         },
-        "required": [
-            "action", "facet", "term_handle", "counterexample_facet", "reason",
-        ],
+        "required": ["request"],
         "additionalProperties": False,
     }
 
@@ -343,18 +374,19 @@ def verdict_schema(evidence_handles):
             "decision": {"type": "string", "enum": [
                 "distinct_from", "related_to", "abstain",
             ]},
-            "interpretation": {"type": "string", "minLength": 1, "maxLength": 360},
+            "selection_rationale": {"type": "string", "minLength": 1},
+            "interpretation": {"type": "string", "minLength": 1},
             "basis_evidence_handles": {**evidence},
             "contrast_evidence_handles": {**evidence},
-            "uncertainty": {"type": "string", "minLength": 1, "maxLength": 240},
-            "alternative_explanation": {"type": "string", "minLength": 1, "maxLength": 220},
+            "uncertainty": {"type": "string", "minLength": 1},
+            "alternative_explanation": {"type": "string", "minLength": 1},
             "downstream_action": {"type": "string", "enum": [
                 "exclude_as_direct_comparison", "compare_only_after_scope_check",
                 "use_as_qualified_context", "request_more_evidence", "none",
             ]},
         },
         "required": [
-            "decision", "interpretation", "basis_evidence_handles",
+            "decision", "selection_rationale", "interpretation", "basis_evidence_handles",
             "contrast_evidence_handles", "uncertainty", "alternative_explanation",
             "downstream_action",
         ],
@@ -363,13 +395,76 @@ def verdict_schema(evidence_handles):
 
 
 def validate_json_decision(response, schema):
-    from src.axiom.groq_provider import _matches_schema
-    if not isinstance(response, str) or len(response) > 12_000:
-        raise ValueError("Model output is absent or exceeds the bounded response size.")
-    value = json.loads(response, object_pairs_hook=_unique_pairs)
-    if not _matches_schema(value, schema):
-        raise ValueError("Model output violates the original application action schema.")
+    if not isinstance(response, str):
+        raise ValueError("validation_path=$; constraint=response_must_be_text")
+    if len(response.encode("utf-8")) > 32_000:
+        raise ValueError("validation_path=$; constraint=response_bytes<=32000")
+    try:
+        value = json.loads(response, object_pairs_hook=_unique_pairs)
+    except (json.JSONDecodeError, ValueError) as error:
+        raise ValueError(
+            f"validation_path=$; constraint=valid_json_object; detail={type(error).__name__}"
+        ) from None
+    path, constraint = _schema_violation(value, schema)
+    if path is not None:
+        raise ValueError(f"validation_path={path}; constraint={constraint}")
     return value
+
+
+def _schema_violation(value, schema, path="$"):
+    """Return the first precise, value-free path and contract violation."""
+    if "oneOf" in schema:
+        matches = sum(_schema_violation(value, branch, path)[0] is None
+                      for branch in schema["oneOf"])
+        return (None, None) if matches == 1 else (path, "exactly_one_schema_branch")
+    if "anyOf" in schema:
+        return (None, None) if any(_schema_violation(value, branch, path)[0] is None
+                                   for branch in schema["anyOf"]) else (path, "allowed_union_branch")
+    if "enum" in schema and value not in schema["enum"]:
+        return path, "value_in_displayed_enum"
+    expected = schema.get("type")
+    accepted = expected if isinstance(expected, list) else [expected]
+    if expected is not None:
+        checks = {"object": lambda item: isinstance(item, dict),
+                  "array": lambda item: isinstance(item, list),
+                  "string": lambda item: isinstance(item, str),
+                  "integer": lambda item: type(item) is int,
+                  "number": lambda item: type(item) in (int, float),
+                  "boolean": lambda item: type(item) is bool,
+                  "null": lambda item: item is None}
+        if not any(kind in checks and checks[kind](value) for kind in accepted):
+            return path, f"type_is_{'|'.join(accepted)}"
+    if isinstance(value, dict):
+        properties, required = schema.get("properties", {}), set(schema.get("required", ()))
+        missing = sorted(required - set(value))
+        if missing:
+            return f"{path}.{missing[0]}", "required_field_present"
+        extras = sorted(set(value) - set(properties))
+        if extras and schema.get("additionalProperties") is False:
+            return f"{path}.{extras[0]}", "no_undeclared_fields"
+        for name, item in value.items():
+            if name in properties:
+                failure = _schema_violation(item, properties[name], f"{path}.{name}")
+                if failure[0] is not None:
+                    return failure
+    if isinstance(value, list):
+        if len(value) < schema.get("minItems", 0):
+            return path, f"item_count>={schema['minItems']}"
+        if len(value) > schema.get("maxItems", float("inf")):
+            return path, f"item_count<={schema['maxItems']}"
+        if schema.get("uniqueItems") and len({json.dumps(x, sort_keys=True) for x in value}) != len(value):
+            return path, "unique_items"
+        if "items" in schema:
+            for index, item in enumerate(value):
+                failure = _schema_violation(item, schema["items"], f"{path}[{index}]")
+                if failure[0] is not None:
+                    return failure
+    if isinstance(value, str):
+        if len(value) < schema.get("minLength", 0):
+            return path, f"character_count>={schema['minLength']}"
+        if len(value) > schema.get("maxLength", float("inf")):
+            return path, f"character_count<={schema['maxLength']}"
+    return None, None
 
 
 def compact_native_series_result(tools, result):
@@ -430,9 +525,18 @@ def _two_endpoints_claim_in_evidence(evidence_ids, endpoint_evidence, endpoint_i
 def compile_claim(tools, decision, endpoint_ids, evidence_owners, *, path):
     relation = decision["decision"]
     if relation == "abstain":
+        if decision["downstream_action"] not in {"none", "request_more_evidence"}:
+            raise ValueError("validation_path=$.downstream_action; constraint=abstention_action_is_none_or_more_evidence")
         return {"disposition": "abstained", "reason": decision["uncertainty"]}
     if relation not in {"distinct_from", "related_to"}:
-        raise ValueError("The compiler supports only distinct_from and related_to.")
+        raise ValueError("validation_path=$.decision; constraint=supported_compiler_relation")
+    if relation == "distinct_from" and decision["downstream_action"] == "request_more_evidence":
+        raise ValueError("validation_path=$.downstream_action; constraint=abstain_if_more_evidence_is_required")
+    if relation == "related_to" and decision["downstream_action"] == "exclude_as_direct_comparison":
+        raise ValueError("validation_path=$.downstream_action; constraint=related_relation_requires_qualified_use")
+    for field in ("basis_evidence_handles", "contrast_evidence_handles"):
+        if len(decision[field]) != len(set(decision[field])):
+            raise ValueError(f"validation_path=$.{field}; constraint=unique_evidence_handles")
     basis_ids = tuple(dict.fromkeys(
         tools._resolve_evidence_handle(item) for item in decision["basis_evidence_handles"]
     ))
@@ -441,20 +545,37 @@ def compile_claim(tools, decision, endpoint_ids, evidence_owners, *, path):
     ))
     if not contrast_ids or not _two_endpoints_claim_in_evidence(
             contrast_ids, evidence_owners, endpoint_ids):
-        raise ValueError("A distinction needs applicable exposed evidence from both selected endpoints.")
+        raise ValueError(
+            "validation_path=$.contrast_evidence_handles; "
+            "constraint=applicable_evidence_from_both_selected_endpoints"
+        )
     if relation == "related_to" and (
             not basis_ids or not _two_endpoints_claim_in_evidence(
                 basis_ids, evidence_owners, endpoint_ids)):
-        raise ValueError("A related_to basis needs applicable exposed source evidence at both endpoints.")
+        raise ValueError(
+            "validation_path=$.basis_evidence_handles; "
+            "constraint=affirmative_basis_from_both_selected_endpoints"
+        )
     all_evidence_ids = tuple(dict.fromkeys((*basis_ids, *contrast_ids)))
     evidence = evidence_rows(all_evidence_ids, path)
     if len(evidence) != len(all_evidence_ids):
-        raise ValueError("One or more compiler citations no longer resolve.")
+        known = {item["id"] for item in evidence}
+        missing_basis = set(basis_ids) - known
+        field = "basis_evidence_handles" if missing_basis else "contrast_evidence_handles"
+        raise ValueError(
+            f"validation_path=$.{field}; constraint=citation_resolves_in_local_store"
+        )
     expected_captures = _read_projection_captures(path, tools.projection_id)
-    if any(item["authority"] not in ALLOWED_EVIDENCE_AUTHORITIES
-           or expected_captures.get(item["dataset"]) != item["capture_id"]
-           for item in evidence):
-        raise ValueError("Compiler evidence is outside the pinned publisher capture or authority.")
+    invalid_evidence = next((item for item in evidence if (
+        item["authority"] not in ALLOWED_EVIDENCE_AUTHORITIES
+        or expected_captures.get(item["dataset"]) != item["capture_id"]
+    )), None)
+    if invalid_evidence:
+        field = ("basis_evidence_handles" if invalid_evidence["id"] in basis_ids
+                 else "contrast_evidence_handles")
+        raise ValueError(
+            f"validation_path=$.{field}; constraint=approved_authority_and_pinned_capture"
+        )
 
     if relation == "distinct_from":
         obligation_evidence = {
@@ -478,13 +599,16 @@ def compile_claim(tools, decision, endpoint_ids, evidence_owners, *, path):
         for name in REQUIRED_OBLIGATIONS[relation]
     ]
     rationale = (
-        decision["interpretation"].strip()
+        "Why selected: " + decision["selection_rationale"].strip()
+        + "\n" + decision["interpretation"].strip()
         + "\nUncertainty: " + (decision["uncertainty"].strip() or "Not supplied.")
         + "\nAlternative: " + decision["alternative_explanation"].strip()
         + "\nDownstream action: " + decision["downstream_action"]
     )
     if len(rationale) > 1200:
-        raise ValueError("Compiled rationale exceeds the existing graph contract.")
+        raise ValueError(
+            "validation_path=$; constraint=compiled_rationale_character_count<=1200"
+        )
     claim = tools.propose(
         subject_id=endpoint_ids[0], relation=relation, object_id=endpoint_ids[1],
         rationale=rationale, obligations=obligations, alternatives=[
@@ -496,7 +620,10 @@ def compile_claim(tools, decision, endpoint_ids, evidence_owners, *, path):
         catalogue=tools.graph.catalogue,
     )
     if not integrity_valid:
-        raise ValueError("Compiled claim failed semantic-store evidence integrity: " + explanation)
+        raise ValueError(
+            "validation_path=$.evidence_handles; constraint=semantic_store_integrity; "
+            + explanation
+        )
     return {
         "disposition": "reviewable_candidate",
         "claim": claim,
@@ -551,11 +678,19 @@ class SemanticCompilerRun:
         self.call_count += 1
         prompt_digest = _sha(prompt)
         call = None
+        stage_provider = None
+        request_digest = None
         try:
             stage_provider = self.provider.for_stage(role)
+            from src.axiom.groq_provider import _canonical_json, build_request_body
+            request_body, _, _ = build_request_body(
+                prompt, schema, stage=role,
+                response_mode=getattr(stage_provider, "response_mode", "strict_schema"),
+            )
+            request_digest = _sha(_canonical_json(request_body))
             call = stage_provider.propose(prompt, schema)
             if call.model_identity != stage_provider.model:
-                raise ValueError("Provider returned an unexpected model identity.")
+                raise ValueError("validation_path=$.model_identity; constraint=expected_pinned_model")
             decision = validate_json_decision(call.response, schema)
             receipt = asdict(call)
             history = {
@@ -569,15 +704,46 @@ class SemanticCompilerRun:
                            provider_metadata=call.provider_metadata,
                            input_tokens=call.input_tokens, output_tokens=call.output_tokens,
                            elapsed_s=call.elapsed_s, raw_response_sha256=_sha(call.response),
-                           validation="passed", path=self.path.parent)
+                           validation="passed", request_sha256=request_digest,
+                           http_status=(call.provider_metadata or {}).get("http_status"),
+                           http_outcome=(call.provider_metadata or {}).get("http_outcome"),
+                           model_identity=call.model_identity, finish_reason=call.finish_reason,
+                           reasoning_tokens=call.thinking_tokens,
+                           safe_response_shape=_response_shape(call.response),
+                           private_response_path=_save_private_response(
+                               self.path.parent, attempt_id, call.response,
+                           ), path=self.path.parent)
             self.history.append(history)
             return decision
         except Exception as error:
-            safe_error = f"{type(error).__name__}: {str(error)[:180]}"
+            error_text = str(error)
+            safe_error = f"{type(error).__name__}: {error_text[:240]}"
+            diagnostics = getattr(error, "diagnostics", {}) or {}
+            validation_path, violated_constraint = _validation_diagnostic(error_text)
             event = {
                 "role": role, "prompt_sha256": prompt_digest, "error": safe_error,
             }
-            terminal = {"error_type": type(error).__name__, "validation": "failed"}
+            terminal = {
+                "error_type": type(error).__name__, "validation": "failed",
+                "request_sha256": request_digest,
+                "http_status": getattr(error, "status_code", diagnostics.get("http_status")),
+                "http_outcome": diagnostics.get("http_outcome", "not_submitted_or_unavailable"),
+                "model_identity": diagnostics.get("model_identity")
+                or getattr(stage_provider, "model", None),
+                "elapsed_s": diagnostics.get("elapsed_s"),
+                "input_tokens": diagnostics.get("input_tokens"),
+                "output_tokens": diagnostics.get("output_tokens"),
+                "reasoning_tokens": diagnostics.get("reasoning_tokens"),
+                "finish_reason": diagnostics.get("finish_reason"),
+                "validation_error_path": validation_path or f"$.{role}",
+                "violated_constraint": violated_constraint or error_text[:220],
+                "safe_response_shape": diagnostics.get("response_shape") or {
+                    "response_type": "http_error_body",
+                    "body_parse_status": diagnostics.get("error_body_parse_status"),
+                    "body_sha256": diagnostics.get("error_body_sha256"),
+                },
+                "provider_diagnostics": diagnostics,
+            }
             if call is not None:
                 receipt = {
                     "model_identity": call.model_identity,
@@ -597,6 +763,17 @@ class SemanticCompilerRun:
                     "input_tokens", "output_tokens", "elapsed_s", "billed_usd",
                     "provider_metadata", "raw_response_sha256",
                 )})
+                terminal.update({
+                    "http_status": (call.provider_metadata or {}).get("http_status"),
+                    "http_outcome": (call.provider_metadata or {}).get("http_outcome"),
+                    "model_identity": call.model_identity,
+                    "finish_reason": call.finish_reason,
+                    "reasoning_tokens": call.thinking_tokens,
+                    "safe_response_shape": _response_shape(call.response),
+                    "private_response_path": _save_private_response(
+                        self.path.parent, attempt_id, call.response,
+                    ),
+                })
             append_event(self.run_id, "model_call", event, self.path)
             finish_attempt(attempt_id, status="failed", path=self.path.parent, **terminal)
             self.failure_stage = role
@@ -608,35 +785,61 @@ class SemanticCompilerRun:
                      if item["candidate_id"] == candidate_id), None)
 
     def _selection_prompt(self):
-        publisher_codes = {
-            "MoSPI Consumer Price Index": "CPI",
-            "MoSPI Wholesale Price Index": "WPI",
-            "Kerala DES market prices": "K-MKT",
-            "Kerala DES state prices": "K-DES",
-            "Kerala agriculture statistics": "K-AGRI",
+        publishers = {
+            "MoSPI Consumer Price Index": "P1",
+            "MoSPI Wholesale Price Index": "P2",
+            "Kerala DES market prices": "P3",
+            "Kerala DES state prices": "P4",
+            "Kerala agriculture statistics": "P5",
         }
+
+        def endpoint(card):
+            attributes = card["native_attributes"]
+            sample = card.get("sampled_native_binding_facets", {})
+            geography = sample.get("geography") or {}
+            return [
+                publishers.get(card["publisher"], "P0"), card["literal_label"],
+                [item["label"] for item in card["parent_chain"]],
+                attributes.get("taxonomy_level", "?"),
+                ("not recorded" if card["known_uncertainty"]
+                 == "not_recorded_in_source_metadata" else card["known_uncertainty"]),
+                [sample.get("measure"), sample.get("unit"),
+                 ([geography.get("level"), *geography.get("path", ())]
+                  if geography else None), sample.get("time_grain"),
+                 sample.get("population"), sample.get("native_edition"),
+                 sample.get("base_year")],
+            ]
+
+        endpoint_indices = {}
+        endpoints = []
+        pairs = []
+        for item in self.case["candidate_menu"]:
+            indices = []
+            for card in (item["left"], item["right"]):
+                # Use packet-local positional references, never source or compiler handles.
+                key = card["term_handle"]
+                if key not in endpoint_indices:
+                    endpoint_indices[key] = len(endpoints)
+                    endpoints.append(endpoint(card))
+                indices.append(endpoint_indices[key])
+            pairs.append([item["candidate_id"], *indices])
         packet = {
             "question": self.case["question"],
-            "publisher_legend": {
-                code: name for name, code in publisher_codes.items()
-            },
-            "candidate_pairs": [[
-                item["candidate_id"],
-                publisher_codes[item["left"]["publisher"]],
-                item["left"]["literal_label"],
-                publisher_codes[item["right"]["publisher"]],
-                item["right"]["literal_label"],
-            ] for item in self.case["candidate_menu"]],
+            "publishers": {code: name for name, code in publishers.items()},
+            "facets": ["publisher code", "exact native label", "parent labels", "taxonomy",
+                       "known uncertainty", "sampled bound-series facets"],
+            "endpoints": endpoints,
+            "pairs": pairs,
         }
         return (
-            "Axiom Semantic Explorer. Select one useful cross-publisher relationship investigation "
-            "for the analyst's question, or abstain if none is useful. Each menu row is candidate ID, "
-            "publisher code, exact label, publisher code, exact label. Candidate pairs were gathered "
-            "by lexical and coverage filters. A shared label is only a lead; choose a pair whose "
-            "publisher scopes may change the analyst's next action. Full scope and measure evidence "
-            "will be acquired after selection. Choose from this menu, not new terms. State a bounded objective. "
-            "Do not decide equivalence, cause, statistical association, or publication authority. "
-            "Return one JSON object only. Packet: "
+            "Axiom Explorer: choose the useful cross-publisher investigation for this analyst, or "
+            "abstain. Endpoint rows follow facets in order; pairs are [candidate ID,left endpoint index,"
+            "right endpoint index]. Publisher codes map to exact names. The final endpoint facet is one "
+            "sampled bound-series descriptor [measure,unit,geography level/path,time grain,population,"
+            "edition,base year]; null means unrecorded. It is one binding, not an exhaustive list. "
+            "Shared labels are leads only. Do not decide equivalence, association, cause or authority. "
+            "Select a displayed candidate only if investigation could change the analyst's next action. "
+            "Return only {candidate_id: displayed ID or abstain}. Packet: "
             + json.dumps(packet, ensure_ascii=False, separators=(",", ":"))
         )
 
@@ -644,14 +847,13 @@ class SemanticCompilerRun:
         selected = self._card_by_handle(self.case, selection["candidate_id"])
         return (
             "Axiom Semantic Explorer. Inspect this selected source pair for the analyst's question "
-            "before proposing a relation. "
-            "Choose one evidence facet that could distinguish the alternatives, or declare ready only "
-            "if the supplied publisher evidence is already enough to decide. Available facets are "
-            "native series descriptors, publisher hierarchy and a scoped counterexample. Choose a "
-            "counterexample facet only for that request, otherwise set it to none. Use facet none for "
-            "ready or abstain. Choose one displayed term handle for a scoped counterexample. "
-            "You may abstain when no available evidence "
-            "can resolve the question. Use the supplied source cards only. Pair: "
+            "before proposing a relation. Choose exactly one displayed request token: "
+            "inspect_native_series (exact descriptors for both endpoints), "
+            "inspect_publisher_hierarchy (both endpoints), ready (initial evidence suffices), "
+            "abstain, or counterexample_left/right_MEANING|GRADE|GEOGRAPHY|MEASURE|UNIT|DATASET|PARENT. "
+            "The counterexample token names the exact endpoint and facet. Choose only evidence that "
+            "could resolve an analyst-relevant distinction. The compiler performs exactly that "
+            "request and binds the evidence. Pair: "
             + json.dumps({"question": self.case["question"], "candidate": {
                 key: selected[key] for key in ("candidate_id", "left", "right")
             }}, ensure_ascii=False, separators=(",", ":"))
@@ -674,6 +876,7 @@ class SemanticCompilerRun:
                 "publisher": card["publisher"],
                 "literal_label": card["literal_label"],
                 "scope_and_measure": scope,
+                "known_uncertainty": card.get("known_uncertainty", "not_recorded_in_source_metadata"),
                 "parent_hierarchy": parents,
                 "source_evidence_handles": [
                     item["evidence_handle"] for item in card["source_evidence"]
@@ -687,36 +890,64 @@ class SemanticCompilerRun:
             "Choose related_to only with affirmative domain evidence and an explicit non-equivalence "
             "check. Never use lexical overlap alone, statistical findings, or causal language as "
             "semantic support. Cite only evidence handles below. Preserve what remains unknown. "
-            "If the basis is not adequate, abstain. Obligations are derived by the local compiler. "
-            "Give a useful next action. Return one JSON object only. Packet: "
+            "If the basis is not adequate, abstain. Explain why the selected pair merits this "
+            "investigation, preserve uncertainty and an alternative explanation, and choose a useful "
+            "downstream action. Obligations are derived by the local compiler. Return one JSON object only. Packet: "
             + json.dumps({
                 "question": self.case["question"],
                 "candidate_handle": selected["candidate_id"],
                 "selected_pair": [endpoint_summary(selected["left"]),
                                   endpoint_summary(selected["right"])],
-                "evidence_request": {key: request[key] for key in (
-                    "action", "facet", "term_handle", "counterexample_facet",
-                ) if key in request},
+                "evidence_request": request["request"],
                 "acquired_evidence": acquired,
                 "available_evidence_handles": list(evidence_handles),
             }, ensure_ascii=False, separators=(",", ":"))
         )
 
     def _acquire_requested_evidence(self, request, selected):
+        token = request["request"]
+        if token == "abstain":
+            return {"status": "abstain"}
+        endpoint_handles = tuple(
+            endpoint["term_handle"] for endpoint in (selected["left"], selected["right"])
+        )
+        if token == "ready":
+            return {"status": "ready"}
+        elif token == "inspect_native_series":
+            request = {"action": "inspect", "facet": "native_series",
+                       "term_handle": endpoint_handles[0], "counterexample_facet": "none",
+                       "reason": ""}
+        elif token == "inspect_publisher_hierarchy":
+            request = {"action": "inspect", "facet": "publisher_hierarchy",
+                       "term_handle": endpoint_handles[0], "counterexample_facet": "none",
+                       "reason": ""}
+        elif token.startswith("counterexample_"):
+            parts = token.split("_")
+            if len(parts) != 3 or parts[1] not in {"left", "right"}:
+                raise ValueError("validation_path=$.request; constraint=supported_counterexample_token")
+            request = {"action": "inspect", "facet": "scope_counterexample",
+                       "term_handle": endpoint_handles[0 if parts[1] == "left" else 1],
+                       "counterexample_facet": parts[2], "reason": ""}
+        else:
+            raise ValueError("validation_path=$.request; constraint=implemented_retrieval_operation")
         if (request["action"] in {"ready", "abstain"}
                 and (request["facet"] != "none" or request["counterexample_facet"] != "none")):
             raise ValueError("Ready or abstain actions must select the no-tool facet.")
         if request["action"] == "abstain":
-            return {"status": request["action"], "reason": request["reason"]}
+            return {"status": request["action"]}
         endpoint_handles = tuple(
             endpoint["term_handle"] for endpoint in (selected["left"], selected["right"])
         )
         handle = request["term_handle"]
         if handle not in endpoint_handles:
-            raise ValueError("The Explorer requested a handle outside the selected pair.")
+            raise ValueError(
+                "validation_path=$.request; constraint=exactly_one_selected_endpoint"
+            )
         if (request["facet"] == "scope_counterexample") == (
                 request["counterexample_facet"] == "none"):
-            raise ValueError("Counterexample requests need one facet; other requests must use none.")
+            raise ValueError(
+                "validation_path=$.request; constraint=facet_consistent_with_request_token"
+            )
 
         def retain_evidence(endpoint_handle, value):
             endpoint_id = self.tools.resolve_term_handle(endpoint_handle)
@@ -738,13 +969,13 @@ class SemanticCompilerRun:
             for endpoint_handle in endpoint_handles:
                 item = self.tools.execute("inspect_term", {"term_handle": endpoint_handle})
                 if "error" in item:
-                    raise ValueError("Publisher evidence inspection failed: " + item["error"])
+                    raise ValueError(
+                        "validation_path=$.request; constraint=publisher_hierarchy_evidence_available"
+                    )
                 retain_evidence(endpoint_handle, item)
                 inspected[endpoint_handle] = compact_inspection_result(self.tools, item)
             return inspected
 
-        if request["action"] == "ready":
-            return {"status": "ready", "verified_endpoints": inspect_both()}
         if request["facet"] == "native_series":
             # A relationship comparison needs one exact descriptor per endpoint.
             # The model chooses the native-series facet; the compiler retrieves both
@@ -755,7 +986,9 @@ class SemanticCompilerRun:
                     "term_handle": endpoint["term_handle"], "limit": 4, "offset": 0,
                 })
                 if "error" in result or not result.get("series"):
-                    raise ValueError("A selected endpoint has no resolvable native series descriptor.")
+                    raise ValueError(
+                        "validation_path=$.request; constraint=exact_native_series_available_at_both_endpoints"
+                    )
                 endpoint_id = self.tools.resolve_term_handle(endpoint["term_handle"])
                 for descriptor in result["series"]:
                     self.endpoint_evidence[endpoint_id].add(descriptor["evidence_id"])
@@ -771,18 +1004,20 @@ class SemanticCompilerRun:
                 "term_handle": handle, "facet": request["counterexample_facet"], "limit": 1,
             })
             if "error" in result:
-                raise ValueError("Scoped counterexample retrieval failed: " + result["error"])
+                raise ValueError(
+                    "validation_path=$.request; constraint=applicable_counterexample_search_completed"
+                )
             retain_evidence(handle, result)
             return {"verified_endpoints": inspected,
                     "counterexample": compact_counterexample_result(self.tools, result)}
-        raise ValueError("Unsupported evidence facet.")
+        raise ValueError("validation_path=$.request; constraint=implemented_retrieval_operation")
 
     def run(self):
         budget = {
             "max_model_attempts": self.max_calls,
             "max_tool_calls": self.tools.max_tool_calls,
             "workflow": "semantic_compiler_three_stage",
-            "response_mode": "json_object",
+            "response_mode": getattr(self.provider, "response_mode", "strict_schema"),
             "obligation_policy_version": "relation-specific-compiler-v1",
         }
         save_run(
@@ -812,7 +1047,7 @@ class SemanticCompilerRun:
             append_event(self.run_id, "decision", {
                 "stage": "selection", "decision": selection,
             }, self.path)
-            if selection["action"] == "abstain":
+            if selection["candidate_id"] == "abstain":
                 result["status"] = "complete_abstention"
                 result["decision"] = {"selection": selection}
                 return result
@@ -834,7 +1069,7 @@ class SemanticCompilerRun:
             append_event(self.run_id, "evidence_acquisition", {
                 "request": request, "result": acquired,
             }, self.path)
-            if request["action"] == "abstain":
+            if request["request"] == "abstain":
                 result["status"] = "complete_abstention"
                 result["decision"] = {"selection": selection, "evidence_request": request}
                 return result
@@ -891,13 +1126,93 @@ def _sha(value):
     return hashlib.sha256(value).hexdigest()
 
 
+def _response_shape(response):
+    """Value-free response diagnostics suitable for the private attempt ledger."""
+    if not isinstance(response, str):
+        return {"response_type": type(response).__name__}
+    try:
+        value = json.loads(response, object_pairs_hook=_unique_pairs)
+    except Exception as error:
+        return {"response_type": "text", "utf8_bytes": len(response.encode("utf-8")),
+                "json_parse": type(error).__name__}
+    shape = {"response_type": type(value).__name__, "utf8_bytes": len(response.encode("utf-8"))}
+    if isinstance(value, dict):
+        shape["keys"] = sorted(value)[:32]
+        shape["field_types"] = {key: type(item).__name__ for key, item in list(value.items())[:32]}
+        shape["string_lengths"] = {key: len(item) for key, item in value.items()
+                                   if isinstance(item, str)}
+        shape["array_item_counts"] = {key: len(item) for key, item in value.items()
+                                       if isinstance(item, list)}
+    return shape
+
+
+def _validation_diagnostic(message):
+    match = re.search(r"validation_path=([^;]+); constraint=([^;]+)", message)
+    return (match.group(1), match.group(2)) if match else (None, None)
+
+
+def _save_private_response(root, attempt_id, response):
+    """Save only the final message content; provider hidden reasoning is never included."""
+    directory = Path(root) / "private_responses"
+    directory.mkdir(parents=True, exist_ok=True, mode=0o700)
+    try:
+        directory.chmod(0o700)
+    except OSError:
+        pass
+    path = directory / (attempt_id.replace(":", "_") + ".txt")
+    descriptor = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, stat.S_IRUSR | stat.S_IWUSR)
+    try:
+        os.write(descriptor, response.encode("utf-8"))
+        os.fsync(descriptor)
+    finally:
+        os.close(descriptor)
+    return str(path.relative_to(Path(root)))
+
+
 def case_freeze_payload(case):
+    from src.axiom.groq_provider import (
+        FREE_TOKENS_PER_MINUTE, MODEL_ID, REASONING_EFFORT,
+        STAGE_COMPLETION_TOKENS, TPM_SAFETY_RESERVE_TOKENS,
+    )
     data = {
-        "freeze_version": "phase10-semantic-compiler-v2",
+        "freeze_version": "phase10-semantic-compiler-v4-sampled-binding-facets",
         "case_id": case["case_id"],
         "question": case["question"],
         "candidate_frame_size": case["candidate_frame_size"],
         "candidate_policy": case["candidate_policy"],
+        "lexical_comparator_candidate": case["lexical_comparator_candidate"],
+        "matched_comparator": {
+            "method": "highest frozen tf-idf label overlap under the same candidate frame",
+            "candidate_id": case["lexical_comparator_candidate"],
+            "model_outcomes_used_in_selection": False,
+        },
+        "model_contract": {
+            "model_id": MODEL_ID,
+            "response_mode": "strict_schema",
+            "reasoning_effort": REASONING_EFFORT,
+            "completion_token_limits_including_reasoning": {
+                key: STAGE_COMPLETION_TOKENS[key] for key in (
+                    "compiler_selection", "compiler_evidence", "compiler_verdict",
+                )
+            },
+            "selection_fields": ["candidate_id"],
+            "evidence_request_fields": ["request"],
+            "verdict_fields": [
+                "decision", "selection_rationale", "interpretation", "basis_evidence_handles",
+                "contrast_evidence_handles", "uncertainty", "alternative_explanation",
+                "downstream_action",
+            ],
+            "reader_path_decision_fields": ["path_handle", "permitted_use", "next_action"],
+            "citation_binding": "server-owned complete evidence for each selected path",
+        },
+        "reader_comparison": {
+            "template": "An analyst is considering a direct comparison of the two selected native records. What source-relationship restriction or next action is supported by the current published graph?",
+            "root": "left selected source term",
+            "comparison_changes_only": "current graph version before/after the human publication decision",
+            "before_after_model_and_question_identical": True,
+            "after_must_cite_new_claim_and_change_action": True,
+            "reader_attempts": {"reader_before": 1, "reader_after": 1},
+        },
         "candidate_menu": [{
             "candidate_id": item["candidate_id"],
             "common_terms": item["common_terms"],
@@ -909,7 +1224,13 @@ def case_freeze_payload(case):
             "model_attempts_per_case": 3,
             "evidence_tool_calls_per_case": MAX_TOOL_CALLS,
             "evidence_batches_after_selection": 1,
-            "response_mode": "JSON Object Mode with local original-schema validation",
+            "response_mode": "Groq strict json_schema with unchanged local semantic validation",
+            "model_calls_per_case": 3,
+            "allocation_roles": [f"{case['case_id']}_explorer"],
+            "fresh_campaign_root": ".axiom/phase10/release-gate-v1",
+            "request_input_estimator": "serialized request UTF-8 bytes plus configured framing reserve",
+            "free_tpm_limit": FREE_TOKENS_PER_MINUTE,
+            "tpm_safety_reserve": TPM_SAFETY_RESERVE_TOKENS,
         },
         "acceptance": {
             "independent_semantic_score_minimum": 8,
@@ -918,6 +1239,8 @@ def case_freeze_payload(case):
             },
             "critical_errors_allowed": 0,
             "publication": "human decision required; proposal remains non-authoritative",
+            "reviewer_must_score_before_publication": True,
+            "stop_before_publication": True,
         },
     }
     return data

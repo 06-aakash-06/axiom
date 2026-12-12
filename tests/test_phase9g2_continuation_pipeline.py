@@ -147,9 +147,7 @@ class ContinuationPipelinePreflightTests(unittest.TestCase):
             "status": "answered",
             "path_decisions": [{
                 "path_handle": packet["ordered_paths"][0]["handle"],
-                "evidence_handles": packet["ordered_paths"][0]["evidence_handles"],
                 "permitted_use": "context_only", "next_action": "inspect_native_series",
-                "reason_code": "related_context",
             }],
         }
         accepted = validate_reader_response(valid_reader, packet, packet_result["server_bindings"])

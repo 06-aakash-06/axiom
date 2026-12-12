@@ -103,9 +103,9 @@ class GraphReaderPacketTests(unittest.TestCase):
         valid = {
             "status": "answered",
             "path_decisions": [{
-                "path_handle": "P0", "evidence_handles": ["E0", "E1"],
+                "path_handle": "P0",
                 "permitted_use": "metadata_identity_only",
-                "next_action": "inspect_native_series", "reason_code": "identity_only",
+                "next_action": "inspect_native_series",
             }],
         }
         accepted = validate_reader_response(valid, packet, bindings)
@@ -119,21 +119,20 @@ class GraphReaderPacketTests(unittest.TestCase):
         )]}
         with self.assertRaisesRegex(ValueError, "missing or duplicate graph path"):
             validate_reader_response(wrong_path, packet, bindings)
-        wrong_evidence = {"status": "answered", "path_decisions": [dict(
+        extra_evidence_choice = {"status": "answered", "path_decisions": [dict(
             valid["path_decisions"][0], evidence_handles=["E0"],
         )]}
-        with self.assertRaisesRegex(ValueError, "incomplete"):
-            validate_reader_response(wrong_evidence, packet, bindings)
+        with self.assertRaisesRegex(ValueError, "invalid typed shape"):
+            validate_reader_response(extra_evidence_choice, packet, bindings)
 
-    def test_reader_requires_every_evidence_handle_for_each_selected_path(self):
+    def test_reader_server_binds_every_evidence_handle_for_selected_path(self):
         result = self._build()
-        invalid = {"status": "answered", "path_decisions": [{
-            "path_handle": "P0", "evidence_handles": ["E0"],
+        accepted = validate_reader_response({"status": "answered", "path_decisions": [{
+            "path_handle": "P0",
             "permitted_use": "metadata_identity_only",
-            "next_action": "inspect_native_series", "reason_code": "identity_only",
-        }]}
-        with self.assertRaisesRegex(ValueError, "incomplete"):
-            validate_reader_response(invalid, result["packet"], result["server_bindings"])
+            "next_action": "inspect_native_series",
+        }]}, result["packet"], result["server_bindings"])
+        self.assertEqual({item["evidence_id"] for item in accepted["evidence"]}, set(EVIDENCE))
 
     def test_drafts_cannot_be_answered_as_authoritative_knowledge(self):
         result = self._build(status="draft", authority="unpublished_semantic_proposal")
@@ -143,9 +142,8 @@ class GraphReaderPacketTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             validate_reader_response({
                 "status": "answered", "path_decisions": [{
-                    "path_handle": "P0", "evidence_handles": ["E0"],
+                    "path_handle": "P0",
                     "permitted_use": "context_only", "next_action": "retain_as_context",
-                    "reason_code": "related_context",
                 }],
             }, result["packet"], result["server_bindings"])
 
@@ -163,17 +161,16 @@ class GraphReaderPacketTests(unittest.TestCase):
     def test_reader_use_is_relation_limited_and_facts_are_server_rendered(self):
         result = self._build()
         invalid = {"status": "answered", "path_decisions": [{
-            "path_handle": "P0", "evidence_handles": ["E0", "E1"],
+            "path_handle": "P0",
             "permitted_use": "block_direct_join", "next_action": "exclude_direct_join",
-            "reason_code": "direct_join_blocked",
         }]}
         with self.assertRaisesRegex(ValueError, "requires a published distinct_from"):
             validate_reader_response(invalid, result["packet"], result["server_bindings"])
 
         accepted = validate_reader_response({"status": "answered", "path_decisions": [{
-            "path_handle": "P0", "evidence_handles": ["E0", "E1"],
+            "path_handle": "P0",
             "permitted_use": "metadata_identity_only",
-            "next_action": "inspect_native_series", "reason_code": "identity_only",
+            "next_action": "inspect_native_series",
         }]}, result["packet"], result["server_bindings"])
         self.assertEqual(accepted["decisions"][0]["facts"][0]["subject"], "Tomato")
         self.assertEqual(accepted["decisions"][0]["facts"][0]["object"], "Kerala tomato price")

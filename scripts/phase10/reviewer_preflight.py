@@ -4,6 +4,7 @@ import hashlib
 import importlib.metadata
 import json
 from pathlib import Path
+import re
 import sqlite3
 import subprocess
 import sys
@@ -80,21 +81,49 @@ def _check_capture_manifest():
     }
 
 
-def _check_bundle_manifest(path):
-    if not Path(path).is_file():
+def _required_bundle_paths():
+    required = set()
+    for root in (ROOT / "data" / "raw", ROOT / "data" / "processed"):
+        if not root.is_dir():
+            return None
+        for item in root.rglob("*"):
+            if item.is_symlink():
+                raise ValueError("Restored bundle contains a symbolic link.")
+            if item.is_file():
+                required.add(item.relative_to(ROOT).as_posix())
+    return required
+
+
+def _check_bundle_manifest(path, expected_manifest_sha256=None):
+    path = Path(path)
+    if path.is_symlink() or not path.is_file():
         return {"status": "missing", "path": str(Path(path))}
+    if not isinstance(expected_manifest_sha256, str) or not re.fullmatch(
+            r"[0-9a-fA-F]{64}", expected_manifest_sha256):
+        return {"status": "blocked", "reason": "trusted manifest SHA-256 was not supplied"}
+    manifest_sha256 = _sha256(path)
+    if manifest_sha256.casefold() != expected_manifest_sha256.casefold():
+        return {"status": "blocked", "reason": "manifest digest does not match trusted owner digest",
+                "manifest_sha256": manifest_sha256}
     base = ROOT.resolve()
     checked = []
+    seen = set()
     for raw_line in Path(path).read_text(encoding="utf-8").splitlines():
         line = raw_line.strip()
         if not line or line.startswith("#"):
             continue
         pieces = line.split(None, 1)
-        if len(pieces) != 2 or len(pieces[0]) != 64:
+        if len(pieces) != 2 or not re.fullmatch(r"[0-9a-fA-F]{64}", pieces[0]):
             checked.append({"path": "", "status": "invalid_manifest_line"})
             continue
         expected, relative_text = pieces
-        relative = Path(relative_text.lstrip("*"))
+        relative_text = relative_text.lstrip("* ")
+        relative = Path(relative_text)
+        normalized = relative.as_posix()
+        if normalized in seen:
+            checked.append({"path": normalized, "status": "duplicate_manifest_path"})
+            continue
+        seen.add(normalized)
         target = ROOT / relative
         try:
             resolved = target.resolve(strict=True)
@@ -106,20 +135,29 @@ def _check_bundle_manifest(path):
             checked.append({"path": relative_text, "status": "invalid_manifest_path"})
             continue
         actual = _sha256(resolved)
-        checked.append({"path": str(relative), "status": "pass" if actual == expected else "hash_mismatch"})
+        checked.append({"path": normalized,
+                        "status": "pass" if actual.casefold() == expected.casefold() else "hash_mismatch"})
     groups = {
         "data/raw": sum(row["status"] == "pass" and row["path"].startswith("data/raw/") for row in checked),
         "data/processed": sum(row["status"] == "pass" and row["path"].startswith("data/processed/") for row in checked),
     }
     failures = sum(row["status"] != "pass" for row in checked)
-    complete = bool(checked) and not failures and all(groups.values())
+    expected_paths = _required_bundle_paths()
+    manifest_paths = {row["path"] for row in checked if row["path"]}
+    exact_coverage = (bool(expected_paths) and manifest_paths == expected_paths
+                      and len(manifest_paths) == len(checked))
+    complete = bool(checked) and not failures and all(groups.values()) and exact_coverage
     return {
         "status": "pass" if complete else "fail",
         "path": Path(path).name,
         "entries": len(checked), "failed": failures,
         "entries_by_required_area": groups,
-        "manifest_sha256": _sha256(path),
+        "required_file_count": len(expected_paths or ()),
+        "exact_required_file_coverage": exact_coverage,
+        "manifest_sha256": manifest_sha256,
         "failed_paths": [row["path"] for row in checked if row["status"] != "pass"][:10],
+        "missing_paths": sorted((expected_paths or set()) - manifest_paths)[:10],
+        "unlisted_paths": sorted(manifest_paths - (expected_paths or set()))[:10],
     }
 
 
@@ -168,6 +206,7 @@ def _check_ui_startup():
 
 
 def run(mode, bundle_manifest=None, semantic_store=SEMANTIC_STORE,
+        bundle_manifest_sha256=None,
         allow_unprojected_semantic=False):
     version = sys.version.split()[0]
     output = {
@@ -220,7 +259,7 @@ def run(mode, bundle_manifest=None, semantic_store=SEMANTIC_STORE,
             "status": "pass" if (raw / "release_archive.json").is_file()
             and (raw / "publications").is_dir() else "missing",
             "bundle_sha256_manifest": (
-                _check_bundle_manifest(bundle_manifest) if bundle_manifest else
+                _check_bundle_manifest(bundle_manifest, bundle_manifest_sha256) if bundle_manifest else
                 {"status": "missing", "next_step": "provide the authorized owner's SHA-256 bundle manifest"}
             ),
         }
@@ -246,12 +285,15 @@ def main():
     parser.add_argument("--mode", choices=("full", "numerical", "fixture"), default="full")
     parser.add_argument("--bundle-manifest", type=Path,
                         help="owner-supplied sha256sum manifest for restored raw and processed data")
+    parser.add_argument("--bundle-manifest-sha256", required=False,
+                        help="trusted out-of-band SHA-256 digest of the original owner manifest")
     parser.add_argument("--semantic-store", type=Path, default=SEMANTIC_STORE,
                         help="isolated semantic store to inspect in full-data mode")
     parser.add_argument("--allow-unprojected-semantic", action="store_true",
                         help="validate all restored inputs before building the semantic projection")
     args = parser.parse_args()
     result = run(args.mode, args.bundle_manifest, args.semantic_store,
+                 bundle_manifest_sha256=args.bundle_manifest_sha256,
                  allow_unprojected_semantic=args.allow_unprojected_semantic)
     print(json.dumps(result, indent=2, sort_keys=True))
     return 0 if result["status"] == "pass" else 2

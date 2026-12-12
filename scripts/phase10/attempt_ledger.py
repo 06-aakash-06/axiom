@@ -123,7 +123,10 @@ def finish_attempt(attempt_id, *, status, path=None, **metadata):
         raise ValueError("Attempt result must be completed, failed or skipped.")
     allowed = {
         "provider_metadata", "input_tokens", "output_tokens", "elapsed_s", "billed_usd",
-        "raw_response_sha256", "validation", "error_type",
+        "raw_response_sha256", "validation", "error_type", "request_sha256",
+        "http_status", "http_outcome", "model_identity", "finish_reason", "reasoning_tokens",
+        "validation_error_path", "violated_constraint", "safe_response_shape",
+        "private_response_path", "provider_diagnostics",
     }
     if set(metadata) - allowed:
         raise ValueError("Attempt receipt contains fields outside its private allowlist.")

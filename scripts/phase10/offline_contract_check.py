@@ -33,23 +33,15 @@ class _FixtureProvider:
 
     def propose(self, prompt, schema):
         if self.stage == "compiler_selection":
-            rows = self._packet(prompt)["candidate_pairs"]
+            packet = self._packet(prompt)
+            rows = packet["pairs"]
+            endpoints = packet["endpoints"]
             chosen = next((row for row in rows
-                           if any("paddy" in item.casefold() and "excluding" not in item.casefold()
-                                  for item in (row[2], row[4]))), rows[0])
-            response = {
-                "action": "select", "candidate_id": chosen[0],
-                "reason": "Select an exact paddy pair whose measures need checking.",
-                "analyst_objective": "Determine whether the market price and crop statistic share a usable scope.",
-            }
+                           if "paddy" in (endpoints[row[1]][1] + endpoints[row[2]][1]).casefold()),
+                          rows[0])
+            response = {"candidate_id": chosen[0]}
         elif self.stage == "compiler_evidence":
-            candidate = self._packet(prompt)["candidate"]
-            response = {
-                "action": "inspect", "facet": "native_series",
-                "term_handle": candidate["left"]["term_handle"],
-                "counterexample_facet": "none",
-                "reason": "Read each selected endpoint's exact series measure and unit.",
-            }
+            response = {"request": "inspect_native_series"}
         else:
             packet = self._packet(prompt)
             pair = packet["selected_pair"]
@@ -61,6 +53,7 @@ class _FixtureProvider:
                 citations.append(evidence)
             response = {
                 "decision": "distinct_from",
+                "selection_rationale": "The two source categories may drive different analyst comparisons.",
                 "interpretation": "The selected descriptors measure different statistical quantities.",
                 "basis_evidence_handles": [],
                 "contrast_evidence_handles": citations,

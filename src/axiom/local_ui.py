@@ -9,6 +9,8 @@ from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import shlex
+import sys
 from http.cookies import SimpleCookie
 from secrets import token_urlsafe
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
@@ -32,8 +34,8 @@ from src.discovery.model import Ollama, local_discovery_provider
 
 ROOT = Path(__file__).resolve().parents[2]
 SEMANTIC_STORE = Path(os.environ.get("AXIOM_SEMANTIC_STORE", str(DEFAULT_SEMANTIC_STORE)))
-PHASE10_STORE = ROOT / ".axiom" / "phase10" / "semantic.sqlite"
-PHASE10_RUNS = ROOT / ".axiom" / "phase10" / "runs"
+PHASE10_STORE = ROOT / ".axiom" / "phase10" / "release-gate-v1" / "semantic.sqlite"
+PHASE10_RUNS = ROOT / ".axiom" / "phase10" / "release-gate-v1" / "runs"
 VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/graph":"Economic graph","/knowledge-review":"Knowledge review","/registry":"Knowledge registry","/impact":"Impact analysis"}
 
 
@@ -79,12 +81,12 @@ def knowledge_review_view():
                 ("reject", "Independently reviewed and rejected the claim."),
                 ("leave_unresolved", "Review is incomplete; preserve as unresolved."),
             ):
-                review_commands[decision] = (
-                    ".venv313/bin/python -m src.axiom.semantic_cli "
-                    "--store .axiom/phase10/semantic.sqlite review " + claim_id
-                    + " --decision " + decision + " --reason '" + reason
-                    + "' --expected-graph-version " + version["id"]
-                )
+                review_commands[decision] = shlex.join([
+                    sys.executable, "-m", "src.axiom.semantic_cli",
+                    "--store", str(Path(PHASE10_STORE).resolve()), "review", claim_id,
+                    "--decision", decision, "--reason", reason,
+                    "--expected-graph-version", version["id"],
+                ])
         items.append({
             "case_id": result.get("case_id", result_path.stem),
             "run_id": result.get("run_id"),
@@ -106,7 +108,7 @@ def knowledge_review_view():
         })
     return "", {
         "status": "ready" if items else "no_runs",
-        "isolated_store": ".axiom/phase10/semantic.sqlite",
+        "isolated_store": ".axiom/phase10/release-gate-v1/semantic.sqlite",
         "graph_version": version.get("id") if version else None,
         "human_review_required": any(item["human_review_required"] for item in items),
         "published_automatically": False,

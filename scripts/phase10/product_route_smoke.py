@@ -44,6 +44,30 @@ CASES = (
         "payload": _proposal(geography="Tamil Nadu", period="October 2026"),
         "value": "7.29",
     },
+    {
+        "question": "What was the CPI index for All India, General, October 2026?",
+        "payload": _proposal(measure="index", geography="All India", category="General",
+                              period="October 2026"),
+        "value": "110.05",
+    },
+    {
+        "question": "What was the CPI index for All India, General, September 2026 (final release)?",
+        "payload": _proposal(measure="index", geography="All India", category="General",
+                              period="September 2026", edition="final"),
+        "value": "109.49",
+    },
+    {
+        "question": "What was the CPI index for All India, Food and beverages, October 2026?",
+        "payload": _proposal(measure="index", geography="All India", category="Food and beverages",
+                              period="October 2026"),
+        "value": "112.78",
+    },
+    {
+        "question": "What was the CPI index for Tamil Nadu, General, October 2026?",
+        "payload": _proposal(measure="index", geography="Tamil Nadu", category="General",
+                              period="October 2026"),
+        "value": "111.01",
+    },
 )
 DECOMPOSITION_QUESTION = (
     "Explain Tomato CPI annual inflation in Kerala (Rural) from "
@@ -154,16 +178,22 @@ def run():
             if index == 0:
                 cookie = (set_cookie or "").split(";", 1)[0]
             result = results[-1] if results else {}
+            if not isinstance(result.get("answer"), dict):
+                raise AssertionError(f"Ask Axiom factual UI check {index + 1} returned no typed fact.")
             claim = (result.get("claims") or [{}])[0]
             verified = claim.get("verification", {}).get("verified") is True
             value = str((result.get("answer") or {}).get("value", ""))
+            measure = ((result.get("answer", {}).get("scope") or {}).get("measure"))
+            expected_measure = case["payload"]["measure"] or "yoy"
             if not (status == 200 and "Numerical claims verified" in body
-                    and case["value"] in body and value == case["value"] and verified):
+                    and case["value"] in body and value == case["value"] and verified
+                    and measure == expected_measure):
                 raise AssertionError(f"Ask Axiom factual UI check {index + 1} did not verify.")
             operands = claim.get("operands", ())
             route_checks.append({
                 "question": case["question"], "value": value,
                 "unit": result["answer"].get("unit"),
+                "measure": measure,
                 "independent_binding_verification": verified,
                 "release_vintage": operands[0].get("vintage_kind") if operands else None,
             })

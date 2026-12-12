@@ -11,6 +11,7 @@ from src.axiom.groq_provider import (
     MODEL_ID,
     GroqCloudProvider,
     GroqHTTPError,
+    GroqProviderError,
     build_request_body,
     compile_groq_strict_schema,
     curl_exchange,
@@ -243,6 +244,7 @@ class GroqProviderContractTests(unittest.TestCase):
         self.assertEqual(call.model_identity, MODEL_ID)
         self.assertEqual(call.finish_reason, "stop")
         self.assertEqual(call.billed_usd, 0.0)
+        self.assertEqual(call.provider_metadata["http_outcome"], "received_2xx")
         self.assertIn("response_body_sha256", call.provider_metadata)
         self.assertIn("raw_response_text_sha256", call.provider_metadata)
         self.assertNotIn("Authorization", call.provider_metadata)
@@ -321,6 +323,31 @@ class GroqProviderContractTests(unittest.TestCase):
         self.assertIsNone(diagnostics["sanitized_error_message"])
         self.assertNotIn("secret request content", json.dumps(diagnostics))
         self.assertIn("elapsed_s", diagnostics)
+
+    def test_2xx_envelope_failures_retain_safe_outcome_and_usage_diagnostics(self):
+        payload = {
+            "model": MODEL_ID, "choices": [],
+            "usage": {"prompt_tokens": 27, "completion_tokens": 8,
+                      "completion_tokens_details": {"reasoning_tokens": 3}},
+        }
+        with patch.dict(os.environ, {"GROQ_API_KEY": "test-only-key"}), \
+             patch("src.axiom.groq_provider.subprocess.run",
+                   return_value=fake_curl_response(200, payload)):
+            with self.assertRaises(GroqProviderError) as raised:
+                GroqCloudProvider(stage="boundary_diagnostic").propose(
+                    "Synthetic packet.", GroqProviderContractTests.schema,
+                )
+        diagnostics = raised.exception.diagnostics
+        self.assertEqual(diagnostics["http_status"], 200)
+        self.assertEqual(diagnostics["http_outcome"], "received_2xx")
+        self.assertEqual(diagnostics["model_identity"], MODEL_ID)
+        self.assertEqual(diagnostics["input_tokens"], 27)
+        self.assertEqual(diagnostics["output_tokens"], 8)
+        self.assertEqual(diagnostics["reasoning_tokens"], 3)
+        self.assertIsNone(diagnostics["finish_reason"])
+        self.assertEqual(diagnostics["response_shape"]["required_choice_count"], 1)
+        self.assertNotIn("Synthetic packet", json.dumps(diagnostics))
+        self.assertNotIn("test-only-key", json.dumps(diagnostics))
 
     def test_curl_response_parser_selects_final_block_after_interim_headers(self):
         response = fake_curl_response(
