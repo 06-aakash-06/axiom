@@ -89,3 +89,7 @@ def test_live_tool_contract_replays_and_delivers_first_result(projected):
     assert result["graph_version"] == frame["graph_version"]
     with pytest.raises(ValueError, match="frozen"):
         investigate(frame | {"max_tools": 7}, path=projected, policy="deterministic")
+
+    with patch("src.axiom.economic_catalogue.EconomicCatalogue.validate_artifact", return_value=False):
+        with pytest.raises(ValueError, match="Pinned source preflight failed"):
+            investigate(frame, path=projected, policy="model", provider_factory=propose)

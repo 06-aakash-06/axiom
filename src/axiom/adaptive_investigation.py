@@ -81,6 +81,27 @@ def _qualification(left, right, catalogue):
     return qualification
 
 
+def _check_source_availability(endpoints, graph):
+    """Verify the bounded native histories before offering numerical actions."""
+    verified = set()
+    for endpoint in endpoints:
+        native = endpoint["binding"]
+        _, series = graph.binding(native["dataset"], native["series_id"], native["capture_id"])
+        try:
+            rows = graph.catalogue.history(series, capture=native["capture_id"], limit=400)
+            for row in rows:
+                key = row.source.path, row.source.digest
+                if key not in verified:
+                    if not graph.catalogue.validate_artifact(row):
+                        raise QueryError("The capture digest did not match.")
+                    verified.add(key)
+        except (OSError, ValueError) as error:
+            raise QueryError(
+                f'Pinned source preflight failed for {endpoint["handle"]} ({series.label}). '
+                "Restore the authorized capture before running the inquiry."
+            ) from error
+
+
 def _native_paths(frame, graph):
     """Bind live navigable term-to-series paths in the chosen graph snapshot."""
     receipt = {}
@@ -113,6 +134,7 @@ def freeze_inquiry(question, selectors, *, path, catalogue=None):
         raise QueryError("Project the native catalogue before freezing an investigation.")
     graph = NativeSemanticGraph(graph_id=version["id"], path=path, catalogue=catalogue)
     endpoints = [_endpoint(graph, code, f"E{index}") for index, code in enumerate(sorted(selectors))]
+    _check_source_availability(endpoints, graph)
     pairs = []
     for index, (left, right) in enumerate(combinations(endpoints, 2)):
         pairs.append({"handle": f"P{index}", "operands": [left["handle"], right["handle"]],
@@ -131,9 +153,8 @@ def _verify_frame(frame, graph):
             or frame["max_model_calls"] != MAX_MODEL_CALLS or frame["projection_id"] != graph.projection_id):
         raise QueryError("The frozen investigation or its runtime bounds changed.")
     endpoints = {item["handle"]: item for item in frame["endpoints"]}
+    _check_source_availability(endpoints.values(), graph)
     for endpoint in endpoints.values():
-        binding = endpoint["binding"]
-        graph.binding(binding["dataset"], binding["series_id"], binding["capture_id"])
         if not lookup_term(graph.projection_id, endpoint["term_id"], path=graph.path):
             raise QueryError("The projected endpoint no longer resolves.")
     for pair in frame["pairs"]:
@@ -281,7 +302,8 @@ def _execute(action, frame, graph, tools, saved):
                                                  path=graph.path, verify_sources=True)
         lag_zero = next((row for row in outcome.get("lag_results", ()) if row["lag_months"] == 0), {})
         if not replay.get("fully_verified") or lag_zero.get("pearson") is None:
-            raise QueryError(f"Association unavailable after replay: {outcome['status']}")
+            raise QueryError(f"Association unavailable: computation={outcome['status']}, "
+                             f"verification={replay['status']}")
         saved[target] = (plan, outcome)
         finding = {"pearson": lag_zero["pearson"], "n": lag_zero["usable_paired_changes"],
                    "window": outcome["window"], "profile": plan["profile_id"], "plan_id": plan["id"],

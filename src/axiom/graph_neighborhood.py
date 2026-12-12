@@ -224,7 +224,7 @@ def _edge_card(edge, status, authority, snapshot_status, current_status, view, c
     evidence_ids = tuple(_decoded_field(claim, "evidence_ids", ())) if claim else ()
     references = _claim_references(claim, graph_path) if claim else {}
     scope = {key: list(value) for key, value in vars(edge.scope).items()}
-    if claim and snapshot_status == "published" and claim["predecessor"]:
+    if claim and snapshot_status == "published" and claim.get("predecessor"):
         assertion = dict(_decoded_field(claim, "scope", ()))
         if "subject_binding" in assertion and "object_binding" in assertion:
             scope = assertion
