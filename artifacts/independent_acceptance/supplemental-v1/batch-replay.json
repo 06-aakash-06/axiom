@@ -1,0 +1,1005 @@
+{
+  "parallel": {
+    "authoritative_graph_writes": 0,
+    "context": {
+      "graph_version": null,
+      "source_root": "authorized local source root; path omitted",
+      "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a"
+    },
+    "elapsed_ms": 83.362917,
+    "ended_at": "2026-12-12T17:20:42.706306+00:00",
+    "execution_mode": "parallel",
+    "overlap_pairs": [
+      [
+        "all_india_oct",
+        "tn_oct"
+      ]
+    ],
+    "receipts": [
+      {
+        "depends_on": [],
+        "elapsed_ms": 62.919292,
+        "end_ns": 1010000854605875,
+        "ended_at": "2026-12-12T17:20:42.686400+00:00",
+        "error": null,
+        "graph_version": null,
+        "kind": "factual_lookup",
+        "output": {
+          "evidence_references": [
+            {
+              "id": 1454926,
+              "kind": "api",
+              "period": "2026-10",
+              "source": {
+                "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                "row": 3,
+                "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+              },
+              "status": "provisional",
+              "vintage": "2026-12-04T15:11:06.328478+00:00"
+            },
+            {
+              "kind": "document",
+              "page": null,
+              "path": "data/raw/publications/october.pdf",
+              "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+              "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+            }
+          ],
+          "record": {
+            "applicability": {
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ],
+              "snapshot_rule": "official-observation@1",
+              "status": "passed"
+            },
+            "claim": {
+              "base_year": 2024,
+              "category": "GENERAL",
+              "comparison_period": null,
+              "geography": "All India",
+              "measure": "yoy",
+              "operation": "fact",
+              "period": "2026-10",
+              "sector": "Combined",
+              "series": "Current",
+              "unit": "percent_yoy"
+            },
+            "documents": [
+              {
+                "page": null,
+                "path": "data/raw/publications/october.pdf",
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+              }
+            ],
+            "operands": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "geography": "All India",
+                "id": 1454926,
+                "index_centi": 11005,
+                "kind": "api",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 3,
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+                },
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "weight": "100",
+                "yoy_centi": 609
+              }
+            ],
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "result": {
+              "published": "6.090000"
+            },
+            "rule": {
+              "expression": "published value",
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough"
+            },
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "verification": "pending"
+          },
+          "verification": {
+            "source_operands": 1,
+            "verification_mode": "publisher_passthrough",
+            "verified": true
+          }
+        },
+        "scope": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": null,
+          "geography": "All India",
+          "measure": "yoy",
+          "operation": "fact",
+          "period": "2026-10",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percent_yoy"
+        },
+        "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "start_ns": 1010000791686583,
+        "started_at": "2026-12-12T17:20:42.623479+00:00",
+        "status": "succeeded",
+        "task_id": "all_india_oct",
+        "verified": true
+      },
+      {
+        "depends_on": [],
+        "elapsed_ms": 65.01225,
+        "end_ns": 1010000856722625,
+        "ended_at": "2026-12-12T17:20:42.688516+00:00",
+        "error": null,
+        "graph_version": null,
+        "kind": "factual_lookup",
+        "output": {
+          "evidence_references": [
+            {
+              "id": 1456083,
+              "kind": "api",
+              "period": "2026-10",
+              "source": {
+                "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                "row": 1160,
+                "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+              },
+              "status": "provisional",
+              "vintage": "2026-12-04T15:11:06.328478+00:00"
+            },
+            {
+              "kind": "document",
+              "page": null,
+              "path": "data/raw/publications/october.pdf",
+              "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+              "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+            }
+          ],
+          "record": {
+            "applicability": {
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ],
+              "snapshot_rule": "official-observation@1",
+              "status": "passed"
+            },
+            "claim": {
+              "base_year": 2024,
+              "category": "GENERAL",
+              "comparison_period": null,
+              "geography": "Tamil Nadu",
+              "measure": "yoy",
+              "operation": "fact",
+              "period": "2026-10",
+              "sector": "Combined",
+              "series": "Current",
+              "unit": "percent_yoy"
+            },
+            "documents": [
+              {
+                "page": null,
+                "path": "data/raw/publications/october.pdf",
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+              }
+            ],
+            "operands": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "geography": "Tamil Nadu",
+                "id": 1456083,
+                "index_centi": 11101,
+                "kind": "api",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 1160,
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+                },
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "weight": "8.00155942715326",
+                "yoy_centi": 729
+              }
+            ],
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "result": {
+              "published": "7.290000"
+            },
+            "rule": {
+              "expression": "published value",
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough"
+            },
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "verification": "pending"
+          },
+          "verification": {
+            "source_operands": 1,
+            "verification_mode": "publisher_passthrough",
+            "verified": true
+          }
+        },
+        "scope": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "measure": "yoy",
+          "operation": "fact",
+          "period": "2026-10",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percent_yoy"
+        },
+        "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "start_ns": 1010000791710375,
+        "started_at": "2026-12-12T17:20:42.623503+00:00",
+        "status": "succeeded",
+        "task_id": "tn_oct",
+        "verified": true
+      },
+      {
+        "depends_on": [],
+        "elapsed_ms": 47.807125,
+        "end_ns": 1010000839433625,
+        "ended_at": "2026-12-12T17:20:42.671230+00:00",
+        "error": "QueryError: No official CPI observation for All India, Combined, GENERAL, 2027-12 (Current).",
+        "graph_version": null,
+        "kind": "factual_lookup",
+        "output": null,
+        "scope": null,
+        "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "start_ns": 1010000791626500,
+        "started_at": "2026-12-12T17:20:42.623419+00:00",
+        "status": "failed",
+        "task_id": "unavailable_control",
+        "verified": false
+      },
+      {
+        "depends_on": [
+          "tn_oct",
+          "all_india_oct"
+        ],
+        "elapsed_ms": 17.529375,
+        "end_ns": 1010000874447708,
+        "ended_at": "2026-12-12T17:20:42.706242+00:00",
+        "error": null,
+        "graph_version": null,
+        "kind": "verified_comparison",
+        "output": {
+          "aggregation": {
+            "dependency_task_ids": [
+              "tn_oct",
+              "all_india_oct"
+            ],
+            "first": "7.290000",
+            "first_minus_second": "1.200000",
+            "second": "6.090000",
+            "unit": "percentage_point"
+          },
+          "evidence_references": [
+            {
+              "id": 1456083,
+              "kind": "api",
+              "period": "2026-10",
+              "source": {
+                "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                "row": 1160,
+                "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+              },
+              "status": "provisional",
+              "vintage": "2026-12-04T15:11:06.328478+00:00"
+            },
+            {
+              "id": 1454926,
+              "kind": "api",
+              "period": "2026-10",
+              "source": {
+                "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                "row": 3,
+                "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+              },
+              "status": "provisional",
+              "vintage": "2026-12-04T15:11:06.328478+00:00"
+            },
+            {
+              "kind": "document",
+              "page": null,
+              "path": "data/raw/publications/october.pdf",
+              "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+              "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+            }
+          ],
+          "record": {
+            "claim": {
+              "base_year": 2024,
+              "category": "GENERAL",
+              "comparison_period": "2026-10",
+              "geography": "Tamil Nadu",
+              "measure": "yoy",
+              "operation": "comparison",
+              "other_geography": "All India",
+              "period": "2026-10",
+              "sector": "Combined",
+              "series": "Current",
+              "unit": "percentage_point"
+            },
+            "documents": [
+              {
+                "page": null,
+                "path": "data/raw/publications/october.pdf",
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+              }
+            ],
+            "operands": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "geography": "Tamil Nadu",
+                "id": 1456083,
+                "index_centi": 11101,
+                "kind": "api",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 1160,
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+                },
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "weight": "8.00155942715326",
+                "yoy_centi": 729
+              },
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "geography": "All India",
+                "id": 1454926,
+                "index_centi": 11005,
+                "kind": "api",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 3,
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+                },
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "weight": "100",
+                "yoy_centi": 609
+              }
+            ],
+            "result": {
+              "first": "7.290000",
+              "first_minus_second": "1.200000",
+              "second": "6.090000"
+            },
+            "rule": {
+              "expression": "published YoY rate A minus published YoY rate B",
+              "key": "verified-published-fact-difference@1",
+              "mode": "exact_fact_aggregation"
+            },
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "source_claims": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "comparison_period": null,
+                "geography": "Tamil Nadu",
+                "measure": "yoy",
+                "operation": "fact",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "unit": "percent_yoy"
+              },
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "comparison_period": null,
+                "geography": "All India",
+                "measure": "yoy",
+                "operation": "fact",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "unit": "percent_yoy"
+              }
+            ],
+            "verification": "independently_replayed_fact_dependencies_and_exact_fraction_difference"
+          },
+          "verification": {
+            "exact_difference": "1.200000",
+            "formula": "published YoY rate A minus published YoY rate B",
+            "source_operands": 2,
+            "verification_mode": "independent_published_fact_aggregation",
+            "verified": true,
+            "verified_fact_claims": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "comparison_period": null,
+                "geography": "Tamil Nadu",
+                "measure": "yoy",
+                "operation": "fact",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "unit": "percent_yoy"
+              },
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "comparison_period": null,
+                "geography": "All India",
+                "measure": "yoy",
+                "operation": "fact",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "unit": "percent_yoy"
+              }
+            ]
+          }
+        },
+        "scope": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": "2026-10",
+          "geography": "Tamil Nadu",
+          "measure": "yoy",
+          "operation": "comparison",
+          "other_geography": "All India",
+          "period": "2026-10",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percentage_point"
+        },
+        "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "start_ns": 1010000856918333,
+        "started_at": "2026-12-12T17:20:42.688711+00:00",
+        "status": "succeeded",
+        "task_id": "verified_gap",
+        "verified": true
+      }
+    ],
+    "started_at": "2026-12-12T17:20:42.622940+00:00",
+    "status": "partial",
+    "timed_out": false,
+    "worker_limit": 4
+  },
+  "same_verified_outputs": true,
+  "serial": {
+    "authoritative_graph_writes": 0,
+    "context": {
+      "graph_version": null,
+      "source_root": "authorized local source root; path omitted",
+      "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a"
+    },
+    "elapsed_ms": 42.239333,
+    "ended_at": "2026-12-12T17:20:42.748672+00:00",
+    "execution_mode": "serial",
+    "overlap_pairs": [],
+    "receipts": [
+      {
+        "depends_on": [],
+        "elapsed_ms": 13.088125,
+        "end_ns": 1010000887781250,
+        "ended_at": "2026-12-12T17:20:42.719575+00:00",
+        "error": null,
+        "graph_version": null,
+        "kind": "factual_lookup",
+        "output": {
+          "evidence_references": [
+            {
+              "id": 1454926,
+              "kind": "api",
+              "period": "2026-10",
+              "source": {
+                "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                "row": 3,
+                "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+              },
+              "status": "provisional",
+              "vintage": "2026-12-04T15:11:06.328478+00:00"
+            },
+            {
+              "kind": "document",
+              "page": null,
+              "path": "data/raw/publications/october.pdf",
+              "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+              "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+            }
+          ],
+          "record": {
+            "applicability": {
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ],
+              "snapshot_rule": "official-observation@1",
+              "status": "passed"
+            },
+            "claim": {
+              "base_year": 2024,
+              "category": "GENERAL",
+              "comparison_period": null,
+              "geography": "All India",
+              "measure": "yoy",
+              "operation": "fact",
+              "period": "2026-10",
+              "sector": "Combined",
+              "series": "Current",
+              "unit": "percent_yoy"
+            },
+            "documents": [
+              {
+                "page": null,
+                "path": "data/raw/publications/october.pdf",
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+              }
+            ],
+            "operands": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "geography": "All India",
+                "id": 1454926,
+                "index_centi": 11005,
+                "kind": "api",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 3,
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+                },
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "weight": "100",
+                "yoy_centi": 609
+              }
+            ],
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "result": {
+              "published": "6.090000"
+            },
+            "rule": {
+              "expression": "published value",
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough"
+            },
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "verification": "pending"
+          },
+          "verification": {
+            "source_operands": 1,
+            "verification_mode": "publisher_passthrough",
+            "verified": true
+          }
+        },
+        "scope": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": null,
+          "geography": "All India",
+          "measure": "yoy",
+          "operation": "fact",
+          "period": "2026-10",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percent_yoy"
+        },
+        "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "start_ns": 1010000874693125,
+        "started_at": "2026-12-12T17:20:42.706486+00:00",
+        "status": "succeeded",
+        "task_id": "all_india_oct",
+        "verified": true
+      },
+      {
+        "depends_on": [],
+        "elapsed_ms": 12.783334,
+        "end_ns": 1010000900670125,
+        "ended_at": "2026-12-12T17:20:42.732464+00:00",
+        "error": null,
+        "graph_version": null,
+        "kind": "factual_lookup",
+        "output": {
+          "evidence_references": [
+            {
+              "id": 1456083,
+              "kind": "api",
+              "period": "2026-10",
+              "source": {
+                "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                "row": 1160,
+                "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+              },
+              "status": "provisional",
+              "vintage": "2026-12-04T15:11:06.328478+00:00"
+            },
+            {
+              "kind": "document",
+              "page": null,
+              "path": "data/raw/publications/october.pdf",
+              "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+              "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+            }
+          ],
+          "record": {
+            "applicability": {
+              "operands": 1,
+              "publication_bases": [
+                "snapshot_retrieved_at"
+              ],
+              "snapshot_rule": "official-observation@1",
+              "status": "passed"
+            },
+            "claim": {
+              "base_year": 2024,
+              "category": "GENERAL",
+              "comparison_period": null,
+              "geography": "Tamil Nadu",
+              "measure": "yoy",
+              "operation": "fact",
+              "period": "2026-10",
+              "sector": "Combined",
+              "series": "Current",
+              "unit": "percent_yoy"
+            },
+            "documents": [
+              {
+                "page": null,
+                "path": "data/raw/publications/october.pdf",
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+              }
+            ],
+            "operands": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "geography": "Tamil Nadu",
+                "id": 1456083,
+                "index_centi": 11101,
+                "kind": "api",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 1160,
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+                },
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "weight": "8.00155942715326",
+                "yoy_centi": 729
+              }
+            ],
+            "precision_limitation": "This is the published statistic for the pinned source.",
+            "result": {
+              "published": "7.290000"
+            },
+            "rule": {
+              "expression": "published value",
+              "key": "official-observation@1",
+              "mode": "publisher_passthrough"
+            },
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "verification": "pending"
+          },
+          "verification": {
+            "source_operands": 1,
+            "verification_mode": "publisher_passthrough",
+            "verified": true
+          }
+        },
+        "scope": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": null,
+          "geography": "Tamil Nadu",
+          "measure": "yoy",
+          "operation": "fact",
+          "period": "2026-10",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percent_yoy"
+        },
+        "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "start_ns": 1010000887886791,
+        "started_at": "2026-12-12T17:20:42.719679+00:00",
+        "status": "succeeded",
+        "task_id": "tn_oct",
+        "verified": true
+      },
+      {
+        "depends_on": [],
+        "elapsed_ms": 0.2385,
+        "end_ns": 1010000901014791,
+        "ended_at": "2026-12-12T17:20:42.732808+00:00",
+        "error": "QueryError: No official CPI observation for All India, Combined, GENERAL, 2027-12 (Current).",
+        "graph_version": null,
+        "kind": "factual_lookup",
+        "output": null,
+        "scope": null,
+        "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "start_ns": 1010000900776291,
+        "started_at": "2026-12-12T17:20:42.732569+00:00",
+        "status": "failed",
+        "task_id": "unavailable_control",
+        "verified": false
+      },
+      {
+        "depends_on": [
+          "tn_oct",
+          "all_india_oct"
+        ],
+        "elapsed_ms": 15.712083,
+        "end_ns": 1010000916824916,
+        "ended_at": "2026-12-12T17:20:42.748619+00:00",
+        "error": null,
+        "graph_version": null,
+        "kind": "verified_comparison",
+        "output": {
+          "aggregation": {
+            "dependency_task_ids": [
+              "tn_oct",
+              "all_india_oct"
+            ],
+            "first": "7.290000",
+            "first_minus_second": "1.200000",
+            "second": "6.090000",
+            "unit": "percentage_point"
+          },
+          "evidence_references": [
+            {
+              "id": 1456083,
+              "kind": "api",
+              "period": "2026-10",
+              "source": {
+                "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                "row": 1160,
+                "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+              },
+              "status": "provisional",
+              "vintage": "2026-12-04T15:11:06.328478+00:00"
+            },
+            {
+              "id": 1454926,
+              "kind": "api",
+              "period": "2026-10",
+              "source": {
+                "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                "row": 3,
+                "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+              },
+              "status": "provisional",
+              "vintage": "2026-12-04T15:11:06.328478+00:00"
+            },
+            {
+              "kind": "document",
+              "page": null,
+              "path": "data/raw/publications/october.pdf",
+              "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+              "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+            }
+          ],
+          "record": {
+            "claim": {
+              "base_year": 2024,
+              "category": "GENERAL",
+              "comparison_period": "2026-10",
+              "geography": "Tamil Nadu",
+              "measure": "yoy",
+              "operation": "comparison",
+              "other_geography": "All India",
+              "period": "2026-10",
+              "sector": "Combined",
+              "series": "Current",
+              "unit": "percentage_point"
+            },
+            "documents": [
+              {
+                "page": null,
+                "path": "data/raw/publications/october.pdf",
+                "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+              }
+            ],
+            "operands": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "geography": "Tamil Nadu",
+                "id": 1456083,
+                "index_centi": 11101,
+                "kind": "api",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 1160,
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+                },
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "weight": "8.00155942715326",
+                "yoy_centi": 729
+              },
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "geography": "All India",
+                "id": 1454926,
+                "index_centi": 11005,
+                "kind": "api",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "source": {
+                  "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+                  "row": 3,
+                  "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+                },
+                "status": "provisional",
+                "vintage": "2026-12-04T15:11:06.328478+00:00",
+                "vintage_kind": "snapshot_retrieved_at",
+                "weight": "100",
+                "yoy_centi": 609
+              }
+            ],
+            "result": {
+              "first": "7.290000",
+              "first_minus_second": "1.200000",
+              "second": "6.090000"
+            },
+            "rule": {
+              "expression": "published YoY rate A minus published YoY rate B",
+              "key": "verified-published-fact-difference@1",
+              "mode": "exact_fact_aggregation"
+            },
+            "schema_version": 2,
+            "snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+            "source_claims": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "comparison_period": null,
+                "geography": "Tamil Nadu",
+                "measure": "yoy",
+                "operation": "fact",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "unit": "percent_yoy"
+              },
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "comparison_period": null,
+                "geography": "All India",
+                "measure": "yoy",
+                "operation": "fact",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "unit": "percent_yoy"
+              }
+            ],
+            "verification": "independently_replayed_fact_dependencies_and_exact_fraction_difference"
+          },
+          "verification": {
+            "exact_difference": "1.200000",
+            "formula": "published YoY rate A minus published YoY rate B",
+            "source_operands": 2,
+            "verification_mode": "independent_published_fact_aggregation",
+            "verified": true,
+            "verified_fact_claims": [
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "comparison_period": null,
+                "geography": "Tamil Nadu",
+                "measure": "yoy",
+                "operation": "fact",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "unit": "percent_yoy"
+              },
+              {
+                "base_year": 2024,
+                "category": "GENERAL",
+                "comparison_period": null,
+                "geography": "All India",
+                "measure": "yoy",
+                "operation": "fact",
+                "period": "2026-10",
+                "sector": "Combined",
+                "series": "Current",
+                "unit": "percent_yoy"
+              }
+            ]
+          }
+        },
+        "scope": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": "2026-10",
+          "geography": "Tamil Nadu",
+          "measure": "yoy",
+          "operation": "comparison",
+          "other_geography": "All India",
+          "period": "2026-10",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percentage_point"
+        },
+        "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "start_ns": 1010000901112833,
+        "started_at": "2026-12-12T17:20:42.732906+00:00",
+        "status": "succeeded",
+        "task_id": "verified_gap",
+        "verified": true
+      }
+    ],
+    "started_at": "2026-12-12T17:20:42.706427+00:00",
+    "status": "partial",
+    "timed_out": false,
+    "worker_limit": 1
+  },
+  "status": "succeeded"
+}

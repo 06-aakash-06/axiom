@@ -1,0 +1,84 @@
+{
+  "adapter": "supplemental-acceptance-v1",
+  "adapter_sha256": "bad5111886a479675497c92fed226c855c42d648f00d5cfd0b1f11043ac633c5",
+  "frozen_baseline_modified": false,
+  "limits": [
+    "Technical entry-point checks; not a universal correctness result.",
+    "Frozen blocked statuses and two retrospective model failures are unchanged.",
+    "Concurrent execution is evidenced by overlap; no speedup claim is made."
+  ],
+  "paid_services": 0,
+  "product_model_calls": 0,
+  "recorded_at_utc": "2026-12-12T17:20:42.760257+00:00",
+  "repository_head": "090802c2ab2431e07e3850a69cd298fa1c5d1c24",
+  "sections": {
+    "economic_checks": {
+      "abnormal_screen_replayed": true,
+      "abnormal_values_match": true,
+      "accounting_replayed": true,
+      "accounting_values_match": true,
+      "association_replayed": true,
+      "association_values_match": true,
+      "causal_refusal_and_scope_control": true,
+      "complete": true,
+      "graph_unchanged": true,
+      "sensitivity_replayed": true,
+      "sensitivity_value_match": true
+    },
+    "economic_observed": {
+      "abnormal_primary_flags": 0,
+      "aligned_monthly_changes": 21,
+      "calendar_sensitivity_flagged_months": [
+        "2020-04",
+        "2020-09",
+        "2021-05"
+      ],
+      "leave_one_month_out_r": -0.03245581907128995,
+      "pearson_r": 0.0454433532705042,
+      "transport_yoy_change_pp_fraction": "342725/409293"
+    },
+    "orchestration_checks": {
+      "aggregation_matches_exact_pp": true,
+      "overlap_observed": true,
+      "partial_failure_reported": true,
+      "read_only_graph": true,
+      "serial_parallel_verified_outputs_match": true,
+      "unavailable_task_preserved_as_failure": true,
+      "verified_comparison_present": true
+    },
+    "persistent_session_checks": {
+      "context_change_requests_clarification": true,
+      "first_fact_verified": true,
+      "follow_up_verified": true,
+      "graph_unconsulted": true,
+      "started": true,
+      "two_verified_findings_retained": true
+    },
+    "source_prerequisites": {
+      "checks": [
+        {
+          "actual_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "expected_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "path": "data/processed/cpi.sqlite",
+          "status": "pass"
+        },
+        {
+          "actual_sha256": "dad3ba4910ba412f872607bbb6bd39471cd563e69f5d9ea98ba93a398e801a2b",
+          "expected_sha256": "dad3ba4910ba412f872607bbb6bd39471cd563e69f5d9ea98ba93a398e801a2b",
+          "path": "data/processed/economic.sqlite",
+          "status": "pass"
+        },
+        {
+          "checked": 115,
+          "path": "research/phase6a/samples (manifest-bound files)",
+          "status": "pass"
+        }
+      ],
+      "cpi_capture": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "economic_db_sha256": "dad3ba4910ba412f872607bbb6bd39471cd563e69f5d9ea98ba93a398e801a2b",
+      "source_root": "authorized local source root; path omitted",
+      "status": "pass"
+    }
+  },
+  "status": "pass"
+}

@@ -1,0 +1,418 @@
+{
+  "clarification": {
+    "answer": "A geography change needs its own month/year, or an explicit 'same period' instruction. The previous period was not reused.",
+    "context_action": "clarify",
+    "executed_tools": [
+      "deterministic_scope_resolution"
+    ],
+    "graph_version_consulted": null,
+    "session_id": "supplemental-v1-session",
+    "status": "clarification_required",
+    "unresolved_question": "What about Kerala?"
+  },
+  "first": {
+    "answer": {
+      "published": "6.090000"
+    },
+    "context_action": "independent_scope",
+    "evidence_references": [
+      {
+        "id": 1454926,
+        "kind": "api",
+        "period": "2026-10",
+        "source": {
+          "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+          "row": 3,
+          "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+          "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+        },
+        "status": "provisional",
+        "vintage": "2026-12-04T15:11:06.328478+00:00"
+      },
+      {
+        "kind": "document",
+        "page": null,
+        "path": "data/raw/publications/october.pdf",
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      }
+    ],
+    "executed_tools": [
+      "deterministic_scope_resolution",
+      "official_cpi_retrieval",
+      "independent_record_verification"
+    ],
+    "findings": [
+      {
+        "answer": {
+          "published": "6.090000"
+        },
+        "claim": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": null,
+          "geography": "All India",
+          "measure": "yoy",
+          "operation": "fact",
+          "period": "2026-10",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percent_yoy"
+        },
+        "evidence_references": [
+          {
+            "id": 1454926,
+            "kind": "api",
+            "period": "2026-10",
+            "source": {
+              "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+              "row": 3,
+              "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+            },
+            "status": "provisional",
+            "vintage": "2026-12-04T15:11:06.328478+00:00"
+          },
+          {
+            "kind": "document",
+            "page": null,
+            "path": "data/raw/publications/october.pdf",
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          }
+        ],
+        "verification": {
+          "source_operands": 1,
+          "verification_mode": "publisher_passthrough",
+          "verified": true
+        }
+      }
+    ],
+    "graph_version_consulted": null,
+    "request": {
+      "base_year": 2024,
+      "category": "GENERAL",
+      "comparison_period": null,
+      "geography": "All India",
+      "measure": "yoy",
+      "operation": "fact",
+      "period": "2026-10",
+      "sector": "Combined",
+      "series": "Current",
+      "unit": "percent_yoy"
+    },
+    "session_id": "supplemental-v1-session",
+    "status": "answered",
+    "verification": {
+      "source_operands": 1,
+      "verification_mode": "publisher_passthrough",
+      "verified": true
+    }
+  },
+  "follow_up": {
+    "answer": {
+      "published": "5.540000"
+    },
+    "context_action": "previous_month",
+    "evidence_references": [
+      {
+        "id": 1386122,
+        "kind": "api",
+        "period": "2026-09",
+        "source": {
+          "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+          "row": 3,
+          "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038",
+          "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+        },
+        "status": "final",
+        "vintage": "2026-12-04T15:10:29.378735+00:00"
+      },
+      {
+        "kind": "document",
+        "page": null,
+        "path": "data/raw/publications/october.pdf",
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      }
+    ],
+    "executed_tools": [
+      "deterministic_scope_resolution",
+      "official_cpi_retrieval",
+      "independent_record_verification"
+    ],
+    "findings": [
+      {
+        "answer": {
+          "published": "5.540000"
+        },
+        "claim": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": null,
+          "geography": "All India",
+          "measure": "yoy",
+          "operation": "fact",
+          "period": "2026-09",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percent_yoy"
+        },
+        "evidence_references": [
+          {
+            "id": 1386122,
+            "kind": "api",
+            "period": "2026-09",
+            "source": {
+              "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+              "row": 3,
+              "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038",
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+            },
+            "status": "final",
+            "vintage": "2026-12-04T15:10:29.378735+00:00"
+          },
+          {
+            "kind": "document",
+            "page": null,
+            "path": "data/raw/publications/october.pdf",
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          }
+        ],
+        "verification": {
+          "source_operands": 1,
+          "verification_mode": "publisher_passthrough",
+          "verified": true
+        }
+      }
+    ],
+    "graph_version_consulted": null,
+    "request": {
+      "base_year": 2024,
+      "category": "GENERAL",
+      "comparison_period": null,
+      "geography": "All India",
+      "measure": "yoy",
+      "operation": "fact",
+      "period": "2026-09",
+      "sector": "Combined",
+      "series": "Current",
+      "unit": "percent_yoy"
+    },
+    "session_id": "supplemental-v1-session",
+    "status": "answered",
+    "verification": {
+      "source_operands": 1,
+      "verification_mode": "publisher_passthrough",
+      "verified": true
+    }
+  },
+  "show": {
+    "active_scope": {
+      "dataset": "CPI",
+      "geography": "All India",
+      "graph_version_consulted": {
+        "status": "not_consulted",
+        "version": null
+      },
+      "last_evidence_references": [
+        {
+          "id": 1386122,
+          "kind": "api",
+          "period": "2026-09",
+          "source": {
+            "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+            "row": 3,
+            "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038",
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+          },
+          "status": "final",
+          "vintage": "2026-12-04T15:10:29.378735+00:00"
+        },
+        {
+          "kind": "document",
+          "page": null,
+          "path": "data/raw/publications/october.pdf",
+          "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+          "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+        }
+      ],
+      "last_verified_answer": {
+        "published": "5.540000"
+      },
+      "last_verified_claim": {
+        "base_year": 2024,
+        "category": "GENERAL",
+        "comparison_period": null,
+        "geography": "All India",
+        "measure": "yoy",
+        "operation": "fact",
+        "period": "2026-09",
+        "sector": "Combined",
+        "series": "Current",
+        "unit": "percent_yoy"
+      },
+      "native_binding": {
+        "base_year": 2024,
+        "category_code": "GENERAL",
+        "category_label": "CPI (General)",
+        "geography": "All India",
+        "population": "Combined",
+        "series": "Current"
+      },
+      "period": "2026-09",
+      "population": "Combined",
+      "release_vintage": {
+        "source_snapshot_sha256": "21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "status": "final",
+        "vintage": "2026-12-04T15:10:29.378735+00:00",
+        "vintage_kind": "snapshot_retrieved_at"
+      },
+      "selected_measure": {
+        "measure": "yoy",
+        "unit": "percent_yoy"
+      }
+    },
+    "conversation": [
+      {
+        "context_action": "independent_scope",
+        "sequence": 1,
+        "statement": "What was All India headline inflation in October 2026?",
+        "status": "answered"
+      },
+      {
+        "context_action": "previous_month",
+        "sequence": 2,
+        "statement": "What about the previous month?",
+        "status": "answered"
+      },
+      {
+        "context_action": "clarify",
+        "sequence": 3,
+        "statement": "What about Kerala?",
+        "status": "clarification_required"
+      }
+    ],
+    "created_at": "2026-12-12T17:20:41.716476+00:00",
+    "graph_version_consulted": {
+      "status": "not_consulted",
+      "version": null
+    },
+    "previously_executed_tools": [
+      "deterministic_scope_resolution",
+      "official_cpi_retrieval",
+      "independent_record_verification"
+    ],
+    "revision": 3,
+    "session_id": "supplemental-v1-session",
+    "unresolved_questions": [
+      {
+        "question": "What about Kerala?",
+        "sequence": 3,
+        "statement": "What about Kerala?"
+      }
+    ],
+    "updated_at": "2026-12-12T17:20:42.329325+00:00",
+    "verified_findings": [
+      {
+        "answer": {
+          "published": "6.090000"
+        },
+        "claim": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": null,
+          "geography": "All India",
+          "measure": "yoy",
+          "operation": "fact",
+          "period": "2026-10",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percent_yoy"
+        },
+        "evidence_references": [
+          {
+            "id": 1454926,
+            "kind": "api",
+            "period": "2026-10",
+            "source": {
+              "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+              "row": 3,
+              "sha256": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+            },
+            "status": "provisional",
+            "vintage": "2026-12-04T15:11:06.328478+00:00"
+          },
+          {
+            "kind": "document",
+            "page": null,
+            "path": "data/raw/publications/october.pdf",
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          }
+        ],
+        "ordinal": 1,
+        "sequence": 1,
+        "verification": {
+          "source_operands": 1,
+          "verification_mode": "publisher_passthrough",
+          "verified": true
+        }
+      },
+      {
+        "answer": {
+          "published": "5.540000"
+        },
+        "claim": {
+          "base_year": 2024,
+          "category": "GENERAL",
+          "comparison_period": null,
+          "geography": "All India",
+          "measure": "yoy",
+          "operation": "fact",
+          "period": "2026-09",
+          "sector": "Combined",
+          "series": "Current",
+          "unit": "percent_yoy"
+        },
+        "evidence_references": [
+          {
+            "id": 1386122,
+            "kind": "api",
+            "period": "2026-09",
+            "source": {
+              "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+              "row": 3,
+              "sha256": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038",
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+            },
+            "status": "final",
+            "vintage": "2026-12-04T15:10:29.378735+00:00"
+          },
+          {
+            "kind": "document",
+            "page": null,
+            "path": "data/raw/publications/october.pdf",
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          }
+        ],
+        "ordinal": 1,
+        "sequence": 2,
+        "verification": {
+          "source_operands": 1,
+          "verification_mode": "publisher_passthrough",
+          "verified": true
+        }
+      }
+    ]
+  },
+  "start": {
+    "session_id": "supplemental-v1-session",
+    "source_root": "authorized local source root; path omitted",
+    "status": "created",
+    "store": "isolated local test store; path omitted"
+  }
+}

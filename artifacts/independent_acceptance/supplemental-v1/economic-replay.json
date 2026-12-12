@@ -1,0 +1,2009 @@
+{
+  "abnormal_movement": {
+    "authority": "retrospective_abnormal_movement_screen",
+    "baseline": {
+      "coverage_fraction": 1.0,
+      "excluded_nonpositive_months": [],
+      "expected_changes": 71,
+      "mad": "3/692",
+      "median": "3/692",
+      "missing_change_months": [],
+      "usable_changes": 71
+    },
+    "causal_authority": false,
+    "flag_operands": {
+      "2020-04": [
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "locators": [
+            "row 174; 174"
+          ],
+          "observation_id": "65efa7fe70fe871ea6f7084aebc3da15c7058dcc6e23b8344d261e952c2d3a1f",
+          "period": "2020-03",
+          "publication_status": "unknown",
+          "source_path": "data/raw/cpi/back/0001.json.gz",
+          "source_sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb",
+          "value": "783/10",
+          "vintage": "2026-12-04T15:11:34.809193+00:00"
+        },
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "locators": [
+            "row 171; 171"
+          ],
+          "observation_id": "3155dd1bc197fda66c7c4b9aab936e35099560a6c6778d2824d89c65b6cf99d7",
+          "period": "2020-04",
+          "publication_status": "unknown",
+          "source_path": "data/raw/cpi/back/0001.json.gz",
+          "source_sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb",
+          "value": "797/10",
+          "vintage": "2026-12-04T15:11:34.809193+00:00"
+        }
+      ],
+      "2020-09": [
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "locators": [
+            "row 159; 159"
+          ],
+          "observation_id": "f7f6b69bdefbdb018a4f18a32d32cceefe6eb89a5202d3470e72e2186f8697d4",
+          "period": "2020-08",
+          "publication_status": "unknown",
+          "source_path": "data/raw/cpi/back/0001.json.gz",
+          "source_sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb",
+          "value": "163/2",
+          "vintage": "2026-12-04T15:11:34.809193+00:00"
+        },
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "locators": [
+            "row 156; 156"
+          ],
+          "observation_id": "28b85e883bf9a40711a2526de11551bf6dbfb5aa4ca5b4c3282959e3623c93ba",
+          "period": "2020-09",
+          "publication_status": "unknown",
+          "source_path": "data/raw/cpi/back/0001.json.gz",
+          "source_sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb",
+          "value": "412/5",
+          "vintage": "2026-12-04T15:11:34.809193+00:00"
+        }
+      ],
+      "2021-05": [
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "locators": [
+            "row 135; 135"
+          ],
+          "observation_id": "59ccbf8d9e8e708a217ffc413869d2a704f8b7a8f9358a3a6f9ba62152848c15",
+          "period": "2021-04",
+          "publication_status": "unknown",
+          "source_path": "data/raw/cpi/back/0001.json.gz",
+          "source_sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb",
+          "value": "831/10",
+          "vintage": "2026-12-04T15:11:34.809193+00:00"
+        },
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "locators": [
+            "row 132; 132"
+          ],
+          "observation_id": "9aaf10152f5d2029201efc18caa6f0445d6567fe21eea57b64075f94d3e77258",
+          "period": "2021-05",
+          "publication_status": "unknown",
+          "source_path": "data/raw/cpi/back/0001.json.gz",
+          "source_sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb",
+          "value": "169/2",
+          "vintage": "2026-12-04T15:11:34.809193+00:00"
+        }
+      ]
+    },
+    "flags": [],
+    "plan": {
+      "baseline_end": "2019-12",
+      "baseline_start": "2014-01",
+      "binding": {
+        "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "dataset": "cpi",
+        "descriptor_digest": "af469002b2064b465c350ebed7664865fb8d40315f93c98431a3185d25763e84",
+        "selector": {
+          "area": {
+            "level": "national",
+            "path": [
+              "India"
+            ]
+          },
+          "base_year": "2024",
+          "code": "GENERAL",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "measure": "index",
+          "native_edition": "Back",
+          "population": "Combined",
+          "unit": "index_point"
+        },
+        "series_id": "c45acee00f07509eefae580196e84c2cb8d72e8b0265aa565c09dd8b8add32d2"
+      },
+      "expected_periods": [
+        "2014-01",
+        "2014-02",
+        "2014-03",
+        "2014-04",
+        "2014-05",
+        "2014-06",
+        "2014-07",
+        "2014-08",
+        "2014-09",
+        "2014-10",
+        "2014-11",
+        "2014-12",
+        "2015-01",
+        "2015-02",
+        "2015-03",
+        "2015-04",
+        "2015-05",
+        "2015-06",
+        "2015-07",
+        "2015-08",
+        "2015-09",
+        "2015-10",
+        "2015-11",
+        "2015-12",
+        "2016-01",
+        "2016-02",
+        "2016-03",
+        "2016-04",
+        "2016-05",
+        "2016-06",
+        "2016-07",
+        "2016-08",
+        "2016-09",
+        "2016-10",
+        "2016-11",
+        "2016-12",
+        "2017-01",
+        "2017-02",
+        "2017-03",
+        "2017-04",
+        "2017-05",
+        "2017-06",
+        "2017-07",
+        "2017-08",
+        "2017-09",
+        "2017-10",
+        "2017-11",
+        "2017-12",
+        "2018-01",
+        "2018-02",
+        "2018-03",
+        "2018-04",
+        "2018-05",
+        "2018-06",
+        "2018-07",
+        "2018-08",
+        "2018-09",
+        "2018-10",
+        "2018-11",
+        "2018-12",
+        "2019-01",
+        "2019-02",
+        "2019-03",
+        "2019-04",
+        "2019-05",
+        "2019-06",
+        "2019-07",
+        "2019-08",
+        "2019-09",
+        "2019-10",
+        "2019-11",
+        "2019-12",
+        "2020-01",
+        "2020-02",
+        "2020-03",
+        "2020-04",
+        "2020-05",
+        "2020-06",
+        "2020-07",
+        "2020-08",
+        "2020-09",
+        "2020-10",
+        "2020-11",
+        "2020-12",
+        "2021-01",
+        "2021-02",
+        "2021-03",
+        "2021-04",
+        "2021-05",
+        "2021-06",
+        "2021-07",
+        "2021-08",
+        "2021-09",
+        "2021-10",
+        "2021-11",
+        "2021-12",
+        "2022-01",
+        "2022-02",
+        "2022-03",
+        "2022-04",
+        "2022-05",
+        "2022-06",
+        "2022-07",
+        "2022-08",
+        "2022-09",
+        "2022-10",
+        "2022-11",
+        "2022-12"
+      ],
+      "id": "mad-plan:6e14256d095347e5d8f4bda9c72edfbdb26a8b0c4b45db4d4de509dee2a055b3",
+      "mad_scale": 0.67448975,
+      "minimum_baseline_changes": 24,
+      "minimum_coverage": 0.8,
+      "no_interpolation_or_gap_bridging": true,
+      "predictive_authority": false,
+      "profile_id": "robust_monthly_mad_v1",
+      "profile_version": 1,
+      "scan_end": "2022-12",
+      "scan_start": "2020-01",
+      "seasonal_sensitivity_policy": {
+        "enabled_when_baseline_changes_at_least": 36,
+        "method": "month_median_removed_then_pooled_median_mad",
+        "minimum_prior_changes_per_calendar_month": 3
+      },
+      "status": "frozen",
+      "threshold": 3.5,
+      "vintage_policy": {
+        "allow_unknown": true,
+        "edition": null,
+        "require_final": false,
+        "vintage": null
+      }
+    },
+    "publication_vintage": {
+      "finding": "directly_applicable",
+      "policy": {
+        "allow_unknown": true,
+        "edition": null,
+        "require_final": false,
+        "vintage": null
+      },
+      "status": "unknown_accepted_by_policy"
+    },
+    "replay": {
+      "artifacts": 1,
+      "captured_artifact_integrity_only": true,
+      "flags_checked": 0,
+      "fully_verified": true,
+      "replay_verified": true,
+      "scores_checked": 36,
+      "source_verified": true,
+      "status": "verified",
+      "tolerance": 1e-10
+    },
+    "scan": {
+      "coverage_fraction": 1.0,
+      "excluded_nonpositive_months": [],
+      "expected_changes": 36,
+      "missing_change_months": [],
+      "usable_changes": 36
+    },
+    "score_parameters": {
+      "scale": 0.67448975,
+      "threshold": 3.5,
+      "threshold_calibrated_on_scan": false
+    },
+    "scores": [
+      {
+        "change": "-1/792",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2020-01",
+        "signed_score": -0.870932050925926
+      },
+      {
+        "change": "-6/791",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2020-02",
+        "signed_score": -1.854633636219975
+      },
+      {
+        "change": "-2/785",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2020-03",
+        "signed_score": -1.0708777814225054
+      },
+      {
+        "change": "14/783",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2020-04",
+        "signed_score": 2.1073138677096637
+      },
+      {
+        "change": "-2/797",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2020-05",
+        "signed_score": -1.0649095801965704
+      },
+      {
+        "change": "1/159",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2020-06",
+        "signed_score": 0.3040152961215933
+      },
+      {
+        "change": "11/800",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2020-07",
+        "signed_score": 1.4647669070833336
+      },
+      {
+        "change": "4/811",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2020-08",
+        "signed_score": 0.09287055743937525
+      },
+      {
+        "change": "9/815",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2020-09",
+        "signed_score": 1.0435970242331287
+      },
+      {
+        "change": "5/412",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2020-10",
+        "signed_score": 1.2136449870550161
+      },
+      {
+        "change": "1/278",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2020-11",
+        "signed_score": -0.11484118045563549
+      },
+      {
+        "change": "-1/93",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2020-12",
+        "signed_score": -2.3474177320788527
+      },
+      {
+        "change": "-5/828",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2021-01",
+        "signed_score": -1.6139964066022543
+      },
+      {
+        "change": "2/823",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2021-02",
+        "signed_score": -0.29640396061158364
+      },
+      {
+        "change": "1/825",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2021-03",
+        "signed_score": -0.4859051411111111
+      },
+      {
+        "change": "5/826",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2021-04",
+        "signed_score": 0.2672917411218725
+      },
+      {
+        "change": "14/831",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2021-05",
+        "signed_score": 1.9466320702968312
+      },
+      {
+        "change": "1/169",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2021-06",
+        "signed_score": 0.24611558925049307
+      },
+      {
+        "change": "3/425",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2021-07",
+        "signed_score": 0.42373826647058827
+      },
+      {
+        "change": "1/428",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2021-08",
+        "signed_score": -0.3109796978193146
+      },
+      {
+        "change": "1/429",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2021-09",
+        "signed_score": -0.3118270405982906
+      },
+      {
+        "change": "3/215",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2021-10",
+        "signed_score": 1.496426096511628
+      },
+      {
+        "change": "3/436",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2021-11",
+        "signed_score": 0.3960306788990826
+      },
+      {
+        "change": "-3/878",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2021-12",
+        "signed_score": -1.2060921497722097
+      },
+      {
+        "change": "-2/875",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2022-01",
+        "signed_score": -1.030106441047619
+      },
+      {
+        "change": "2/873",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2022-02",
+        "signed_score": -0.3180583586292478
+      },
+      {
+        "change": "8/875",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2022-03",
+        "signed_score": 0.7479770141904761
+      },
+      {
+        "change": "13/883",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2022-04",
+        "signed_score": 1.6160764225179314
+      },
+      {
+        "change": "1/112",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2022-05",
+        "signed_score": 0.7146379494047619
+      },
+      {
+        "change": "5/904",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2022-06",
+        "signed_score": 0.18603183370206489
+      },
+      {
+        "change": "4/909",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2022-07",
+        "signed_score": 0.010140843325999266
+      },
+      {
+        "change": "5/913",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2022-08",
+        "signed_score": 0.17754914558232932
+      },
+      {
+        "change": "5/918",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2022-09",
+        "signed_score": 0.17290841085693537
+      },
+      {
+        "change": "8/923",
+        "direction": "positive",
+        "flagged": false,
+        "period": "2022-10",
+        "signed_score": 0.6740025779162152
+      },
+      {
+        "change": "-1/931",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2022-11",
+        "signed_score": -0.8416028566953098
+      },
+      {
+        "change": "-1/186",
+        "direction": "negative",
+        "flagged": false,
+        "period": "2022-12",
+        "signed_score": -1.5109537410394265
+      }
+    ],
+    "seasonal_sensitivity": {
+      "baseline_changes": 71,
+      "evaluated_months": [
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2020-01",
+          "signed_score": 0.07171037915380947
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2020-02",
+          "signed_score": -3.114092349362526
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2020-03",
+          "signed_score": -1.72101174515422
+        },
+        {
+          "direction": "positive",
+          "flagged": true,
+          "period": "2020-04",
+          "signed_score": 4.5065050295868305
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2020-05",
+          "signed_score": -3.1304055123257064
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2020-06",
+          "signed_score": -0.4278214599683069
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2020-07",
+          "signed_score": 1.5981838464257663
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2020-08",
+          "signed_score": -0.7218973443147697
+        },
+        {
+          "direction": "positive",
+          "flagged": true,
+          "period": "2020-09",
+          "signed_score": 4.615556841786543
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2020-10",
+          "signed_score": 2.5746432576859712
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2020-11",
+          "signed_score": 0.24648997035343476
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2020-12",
+          "signed_score": -2.1583942122993625
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2021-01",
+          "signed_score": -1.7030546939907198
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2021-02",
+          "signed_score": 0.6076466670245328
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2021-03",
+          "signed_score": -0.3238393430076354
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2021-04",
+          "signed_score": 0.11172148340419046
+        },
+        {
+          "direction": "positive",
+          "flagged": true,
+          "period": "2021-05",
+          "signed_score": 4.06248282471606
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2021-06",
+          "signed_score": -0.5661114704030094
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2021-07",
+          "signed_score": -0.8882512212622559
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2021-08",
+          "signed_score": -1.6864696890092719
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2021-09",
+          "signed_score": 1.37820697944134
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2021-10",
+          "signed_score": 3.2500491395249114
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2021-11",
+          "signed_score": 1.4666770590072977
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2021-12",
+          "signed_score": 0.5675941426668895
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2022-01",
+          "signed_score": -0.30846819618632637
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2022-02",
+          "signed_score": 0.5559264236995243
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2022-03",
+          "signed_score": 2.6232148884019364
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2022-04",
+          "signed_score": 3.3332135728145484
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2022-05",
+          "signed_score": 1.1199380513383679
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2022-06",
+          "signed_score": -0.709617951364065
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2022-07",
+          "signed_score": -1.8761040974394239
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2022-08",
+          "signed_score": -0.5196475667130462
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2022-09",
+          "signed_score": 2.5359688104131046
+        },
+        {
+          "direction": "positive",
+          "flagged": false,
+          "period": "2022-10",
+          "signed_score": 1.2857394199350787
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2022-11",
+          "signed_score": -1.4893371213877062
+        },
+        {
+          "direction": "negative",
+          "flagged": false,
+          "period": "2022-12",
+          "signed_score": -0.16054965832576548
+        }
+      ],
+      "flags": [
+        {
+          "direction": "positive",
+          "flagged": true,
+          "period": "2020-04",
+          "signed_score": 4.5065050295868305
+        },
+        {
+          "direction": "positive",
+          "flagged": true,
+          "period": "2020-09",
+          "signed_score": 4.615556841786543
+        },
+        {
+          "direction": "positive",
+          "flagged": true,
+          "period": "2021-05",
+          "signed_score": 4.06248282471606
+        }
+      ],
+      "interpretation_limit": "Predeclared month-median sensitivity; no predictive authority.",
+      "median_absolute_deviation": "146921/80943720",
+      "minimum_per_calendar_month": 3,
+      "status": "computed"
+    },
+    "source_verification": {
+      "checks": [
+        {
+          "error": null,
+          "path": "data/raw/cpi/back/0001.json.gz",
+          "sha256": "d6c4adaa1baa2a8bcdc6e49fc7f68de89b92658b99ba52e826cdc895adb9ffdb",
+          "verified": true
+        }
+      ],
+      "status": "source_verified"
+    },
+    "status": "computed",
+    "total_flags": 0
+  },
+  "accounting": {
+    "authority": "within_division_arithmetic",
+    "findings": [
+      {
+        "authority": "diagnostic_unregistered",
+        "baseline_derived_rate": "25300/5053",
+        "convention": "numerator_first",
+        "current_index_effect": "950/5053",
+        "derived_rate_change": "342725/409293",
+        "observation_ids": [
+          "cpi|07|All India|Combined|monthly|index|2024|2026-09|842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038|row 24; 1386143",
+          "cpi|07|All India|Combined|monthly|index|2024|2025-09|1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8|row 24; 560495",
+          "cpi|07|All India|Combined|monthly|index|2024|2026-10|37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606|row 24; 1454947",
+          "cpi|07|All India|Combined|monthly|index|2024|2025-10|312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5|row 24; 629299"
+        ],
+        "prior_year_index_effect": "265775/409293",
+        "reference_derived_rate": "14675/2511",
+        "result_id": "t6-9d1702f4e33f",
+        "unit": "percentage_point",
+        "verification": "scope_and_operands_replayed"
+      }
+    ],
+    "replay": {
+      "replay_tool": "t7-9d1702f4e33f",
+      "status": "complete",
+      "verified_tool": "t6-9d1702f4e33f"
+    },
+    "scope": {
+      "baseline": "2026-09",
+      "code": "07",
+      "geography": "All India",
+      "population": "Combined",
+      "reference": "2026-10"
+    },
+    "sources": [
+      {
+        "edition": "Current snapshot",
+        "expected": 1,
+        "id": "cpi|07|All India|Combined|monthly|index|2024|2026-09|842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038|row 24; 1386143",
+        "locators": [
+          "row 24; 1386143"
+        ],
+        "method": "publisher reported",
+        "observed": 1,
+        "period": "2026-09",
+        "publication_status": "final",
+        "series": {
+          "base_year": "2024",
+          "code": "07",
+          "concept": "transport",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "granularity": "national",
+          "label": "Transport",
+          "measure": "index",
+          "population": "Combined",
+          "unit": "index_point"
+        },
+        "source": {
+          "digest": "842f4fcdd0dcb96b61f964de21d3adf24d853adc1f9a76922cd3ccfbd8fd7038",
+          "path": "data/raw/cpi/current/2026-09/division/0001.json.gz",
+          "retrieved_at": "2026-12-04T15:10:29.378735+00:00",
+          "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+        },
+        "status_sources": [
+          {
+            "digest": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "path": "data/raw/publications/october.pdf",
+            "retrieved_at": "unknown",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          }
+        ],
+        "value": "2653/25",
+        "vintage": "2026-12-04T15:10:29.378735+00:00"
+      },
+      {
+        "edition": "Current snapshot",
+        "expected": 1,
+        "id": "cpi|07|All India|Combined|monthly|index|2024|2025-09|1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8|row 24; 560495",
+        "locators": [
+          "row 24; 560495"
+        ],
+        "method": "publisher reported",
+        "observed": 1,
+        "period": "2025-09",
+        "publication_status": "unknown",
+        "series": {
+          "base_year": "2024",
+          "code": "07",
+          "concept": "transport",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "granularity": "national",
+          "label": "Transport",
+          "measure": "index",
+          "population": "Combined",
+          "unit": "index_point"
+        },
+        "source": {
+          "digest": "1d60ce5f7ca7fa191b8df29df45eee54e8b19203ea452b20026b5df153c1f9c8",
+          "path": "data/raw/cpi/current/2025-09/division/0001.json.gz",
+          "retrieved_at": "2026-12-04T15:03:52.717621+00:00",
+          "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+        },
+        "status_sources": [],
+        "value": "5053/50",
+        "vintage": "2026-12-04T15:03:52.717621+00:00"
+      },
+      {
+        "edition": "Current snapshot",
+        "expected": 1,
+        "id": "cpi|07|All India|Combined|monthly|index|2024|2026-10|37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606|row 24; 1454947",
+        "locators": [
+          "row 24; 1454947"
+        ],
+        "method": "publisher reported",
+        "observed": 1,
+        "period": "2026-10",
+        "publication_status": "provisional",
+        "series": {
+          "base_year": "2024",
+          "code": "07",
+          "concept": "transport",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "granularity": "national",
+          "label": "Transport",
+          "measure": "index",
+          "population": "Combined",
+          "unit": "index_point"
+        },
+        "source": {
+          "digest": "37506e58b4b6be032c4d7415b6fc8ec3d6d3398f27cab18ec8df78be7f542606",
+          "path": "data/raw/cpi/current/2026-10/division/0001.json.gz",
+          "retrieved_at": "2026-12-04T15:11:06.328478+00:00",
+          "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+        },
+        "status_sources": [
+          {
+            "digest": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "path": "data/raw/publications/october.pdf",
+            "retrieved_at": "unknown",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          }
+        ],
+        "value": "10631/100",
+        "vintage": "2026-12-04T15:11:06.328478+00:00"
+      },
+      {
+        "edition": "Current snapshot",
+        "expected": 1,
+        "id": "cpi|07|All India|Combined|monthly|index|2024|2025-10|312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5|row 24; 629299",
+        "locators": [
+          "row 24; 629299"
+        ],
+        "method": "publisher reported",
+        "observed": 1,
+        "period": "2025-10",
+        "publication_status": "unknown",
+        "series": {
+          "base_year": "2024",
+          "code": "07",
+          "concept": "transport",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "geography": "All India",
+          "granularity": "national",
+          "label": "Transport",
+          "measure": "index",
+          "population": "Combined",
+          "unit": "index_point"
+        },
+        "source": {
+          "digest": "312e2aefceaccc0a96d4ea3d6428b79f30ac584dd44478ba28e25ce36d07b2a5",
+          "path": "data/raw/cpi/current/2025-10/division/0001.json.gz",
+          "retrieved_at": "2026-12-04T15:04:21.743074+00:00",
+          "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&viz_req=true&page=1"
+        },
+        "status_sources": [],
+        "value": "2511/25",
+        "vintage": "2026-12-04T15:04:21.743074+00:00"
+      }
+    ],
+    "status": "complete",
+    "termination": "deterministic_calculation_and_independent_replay"
+  },
+  "alternatives": [
+    "Exchange rates and a shared global oil shock can move wholesale and retail fuel measures together.",
+    "Excise/VAT and administered pump pricing can dampen or delay changes at retail.",
+    "Fares, vehicle prices, other Transport components and the prior-year comparison base can change Transport inflation independently of Petrol CPI."
+  ],
+  "association": {
+    "authority": "descriptive_association",
+    "bindings": {
+      "left": {
+        "capture_id": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+        "dataset": "wpi",
+        "descriptor_digest": "214f367fee54320c736f7cf668e43500ffc60266145bf1a1b4dab3318266f63e",
+        "series_id": "a9975f476f7015dc57ca2f456a78bd589c7b649a6dc52d0bc3786b6b41957c22"
+      },
+      "right": {
+        "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "dataset": "cpi",
+        "descriptor_digest": "4059d2ce14faf80fed80391e645f4384d419ea1a9a78166c6934046fea6af99b",
+        "series_id": "c256a79a381965a69f325065ceb831ba3c49e8aadf21b218635477e73294c87a"
+      }
+    },
+    "causal_authority": false,
+    "paired_changes": 21,
+    "pearson": 0.0454433532705042,
+    "plan_id": "analysis-plan:176e3203cbfb45ee4d8b39f372930e63003c1585e6fe7898a0f2d8aa457be402",
+    "publication_vintage": {
+      "eligible_for_analysis": true,
+      "left": {
+        "finding": "directly_applicable",
+        "status": "unknown_accepted_by_policy"
+      },
+      "policy": {
+        "allow_unknown": true,
+        "edition": null,
+        "require_final": false,
+        "vintage": null
+      },
+      "right": {
+        "finding": "directly_applicable",
+        "status": "unknown_accepted_by_policy"
+      }
+    },
+    "qualification": {
+      "blockers": [],
+      "causal_authority": false,
+      "common_end": "2026-10",
+      "common_period_count": 22,
+      "common_start": "2025-01",
+      "eligible": true,
+      "exact_geography": true,
+      "frequency_calendar_compatible": true,
+      "interpretation_limits": [
+        "Distinct native measures and collection stages remain separate.",
+        "No semantic equivalence, unit conversion or causal authority."
+      ],
+      "left_geography": [
+        "national",
+        "India"
+      ],
+      "left_series_id": "a9975f476f7015dc57ca2f456a78bd589c7b649a6dc52d0bc3786b6b41957c22",
+      "measurements": [
+        "index",
+        "index"
+      ],
+      "product_name_mapping": "literal_normalized_item_label_only",
+      "profile_id": "cpi_wpi_index_change_short_v1",
+      "profile_version": 1,
+      "raw_level_comparison": "not_authorized_by_monthly_change_profile",
+      "right_geography": [
+        "national",
+        "India"
+      ],
+      "right_series_id": "c256a79a381965a69f325065ceb831ba3c49e8aadf21b218635477e73294c87a",
+      "units": [
+        "index_point",
+        "index_point"
+      ]
+    },
+    "replay": {
+      "fully_verified": true,
+      "lag_checks": [
+        {
+          "lag_months": 0,
+          "recomputed_pairs": 21,
+          "recomputed_pearson": 0.0454433532705042,
+          "tolerance": 1e-10
+        }
+      ],
+      "limitations": [
+        "Replay establishes numerical reproducibility, not independent confirmation.",
+        "Source verification establishes captured-byte integrity, not semantic truth.",
+        "No statistical association establishes causation."
+      ],
+      "mismatches": [],
+      "pearson_tolerance": 1e-10,
+      "replay_verified": true,
+      "source_checks": [
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-01/item/0001.json.gz",
+          "sha256": "760fa10e8233e89e5aa1f73612772428c54e013d253e38815c900fcc48416622",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-02/item/0001.json.gz",
+          "sha256": "02e1315823d526066344ab6887d975265f16813289db4e95fb4631aa0db0d833",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-03/item/0001.json.gz",
+          "sha256": "e8ff9b274d7d7e177f036d8cbe92632485480f83f5315a5858d1f6918c176f31",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-04/item/0001.json.gz",
+          "sha256": "e5ef151f19b02ee83e2d3dd735d9aabf5df426b63c4c70f59bc67328e59e2b9c",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-05/item/0001.json.gz",
+          "sha256": "4ccc6744e7f46e6c5f38bfe26eaf337e53ac2e25c9d6a771199e0cf31207ccda",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-06/item/0001.json.gz",
+          "sha256": "739ba63400e3dd19403813716ce8afe90c4998fbf4e510d62fbcc7cf96e45ce3",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-07/item/0001.json.gz",
+          "sha256": "6379e68adf4c83a08342e39de11ee9ca4038596dff5f9e3ce11d2b8cee2db859",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-08/item/0001.json.gz",
+          "sha256": "61100fbfcd738c18c5b59e1e7238dec8e83a5402fc4e2b14f224ff0955751505",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-09/item/0001.json.gz",
+          "sha256": "dddb7f600cd766db5e8513a4e979dd71dc478f04aa0f1e567982719fe16c6ded",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-10/item/0001.json.gz",
+          "sha256": "f9221c6ba9806fc182525b29fc57964b419139696feee1785c7c38bfec3769fa",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-11/item/0001.json.gz",
+          "sha256": "bcab3aa66c78c184226729dc6980a741a0c51a554d090012e904f1c856938ab4",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2025-12/item/0001.json.gz",
+          "sha256": "08adcbd6ca17e5ee5ee1be43d6ab687a4b22f711a24015bc1bdf4123ffec26b7",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-01/item/0001.json.gz",
+          "sha256": "7dab4357c04488854bae792f4c0fab91adab6093d98ceef92f714cc6d71ce9c5",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-02/item/0001.json.gz",
+          "sha256": "29f8e0fbd6d15069ad0df442ce6a5457aefa48b77d5d793c612546e485d51237",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-03/item/0001.json.gz",
+          "sha256": "c614e0da84d9c169d20e0793afa62878600a38b640d23e1bccb6c345e50d6abb",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-04/item/0001.json.gz",
+          "sha256": "3709c68236771281932c45811a3e49e1eec2db1ab8948649e282e755382c8f28",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-05/item/0001.json.gz",
+          "sha256": "94a5612cf5c9a9ac6d6c829d06d441155bf79281ae06e289585f6e214d7a5400",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-06/item/0001.json.gz",
+          "sha256": "374d63bcf5bd5885eba30729f3404e2e47d81c9f2d8f17d2c2dbf19420d6d11d",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-07/item/0001.json.gz",
+          "sha256": "606a9722361fe34437602b4abfff48ac794b05285a71fe12ec936b7a94d8f561",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-08/item/0001.json.gz",
+          "sha256": "396385fd4c9b6fe0af718f96cfb584f0da4b52a25bbd21482497d8114ed3814a",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-09/item/0001.json.gz",
+          "sha256": "cc7202bbcd2c9814f6ccf7ec2b3ed5ea513ad9a558c6fd058463f72e96dc9609",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/cpi/current/2026-10/item/0001.json.gz",
+          "sha256": "4d8e1afeb3d2f09c54639b43066e99a3d394f1be409b9637e024c898c8a44a52",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-1.json",
+          "sha256": "523a1320f258b8b064ea60c78a0426d792cb188f193aa91c756369453931ddef",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-104.json",
+          "sha256": "602e0b1873d713abb5e49e02e01224c03483d9e09295e897e7317f25548cbca4",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-109.json",
+          "sha256": "bfb41a61a45c030609f3bc9877018f87474e04de5d18a1d1778f3a8f3cc776f5",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-115.json",
+          "sha256": "7e4a9c5ce9be983068b2b3c24e43fa8ffa21e81be0e9614dafebdba3fed2dc65",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-121.json",
+          "sha256": "bbdd824512dfe34b93c1e12d71cabe745de2dcfe74b5e8ace639c750bf738e96",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-13.json",
+          "sha256": "4d107f042da226bf512da6a925532a032032c205ae09965b0b1e4480d69db891",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-18.json",
+          "sha256": "b15cdc8c063376d669278def338e4e3660113f0dce8f6efbaceda9d51d89664d",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-24.json",
+          "sha256": "e8e617878c720a12018d65c94968133945f91ec969d9fe231768aff672f90b51",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-30.json",
+          "sha256": "d85a5df39f2268ce73c2808d26cb8355eebfe52203ed8ca602a1c1fdf780ddd4",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-35.json",
+          "sha256": "96e0aa9a0db247e310a12563fdcec3ec5856141f69444c5dbf152099e8e6f669",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-41.json",
+          "sha256": "b634c71324e824f6872eca7c1c5ecc156777c527ee914af372fdf3e6be7b906f",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-47.json",
+          "sha256": "0d50c965c855f3171a152940a31e11586270c9d5b0a0c40211dbb2154d43fc0a",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-52.json",
+          "sha256": "fca4bfc8d68485905d29a4f8885bc4612c0f7fc662553d74c4fa7d91201273a9",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-58.json",
+          "sha256": "1ed49cbe9b7f68f4af38e76723908a92420321c6e8c4263c291828782e5634ef",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-64.json",
+          "sha256": "195d43d65993d5263e8a8e1c626dcb022cc7ac3856f6fb10d679d530d1654b13",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-7.json",
+          "sha256": "614a36c900894021f0eecd56c1d8a67bc1a707df835acff72765268e15538b93",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-70.json",
+          "sha256": "4125c31292f1b6f3b77cc94ffb0bc323762f118be4a72960ce3b9a422625570b",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-75.json",
+          "sha256": "411fcf8f5d3b9fb6db6d018f02482140745b2483d7ed99bdbef70cbdd9cbefff",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-81.json",
+          "sha256": "dc1225a5604e2d6067dc96e23dcb847460d2f66790ba0a62ce97541b17cea675",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-87.json",
+          "sha256": "c85453c3fe1361c418fbc2f582da19fbdc785cb3e986b20c563581b2b971c912",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-92.json",
+          "sha256": "65c0c1689c219228d87078ee985d75d8fbfbba4e5c5d8ccda5197654f0e202c5",
+          "verified": true
+        },
+        {
+          "error": null,
+          "path": "data/raw/phase9b/wpi-bulk/wpi-98.json",
+          "sha256": "d7ad48f2a4343a0e403d62944f286ce816880b7fab5f1347dd74c549db6bd71f",
+          "verified": true
+        }
+      ],
+      "source_verified": true,
+      "status": "verified"
+    },
+    "selected_operands": {
+      "left": [
+        {
+          "capture_id": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+          "edition": "unknown",
+          "locators": [
+            "JSON data row 40"
+          ],
+          "observation_id": "b4d6efcbc53fe0f74ea58c28822387666043ed4fa3c716eba9d6d79032f247d7",
+          "period": "2025-01",
+          "publication_status": "unknown",
+          "source_path": "data/raw/phase9b/wpi-bulk/wpi-121.json",
+          "source_sha256": "bbdd824512dfe34b93c1e12d71cabe745de2dcfe74b5e8ace639c750bf738e96",
+          "source_url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=121",
+          "value": "93",
+          "vintage": "unknown"
+        },
+        {
+          "capture_id": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+          "edition": "unknown",
+          "locators": [
+            "JSON data row 48"
+          ],
+          "observation_id": "5a43b49e1c1b7f4c1b498699e6a85b8dff076510709bcda1c6201e9318e78ac5",
+          "period": "2026-05",
+          "publication_status": "unknown",
+          "source_path": "data/raw/phase9b/wpi-bulk/wpi-30.json",
+          "source_sha256": "d85a5df39f2268ce73c2808d26cb8355eebfe52203ed8ca602a1c1fdf780ddd4",
+          "source_url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=30",
+          "value": "601/5",
+          "vintage": "unknown"
+        },
+        {
+          "capture_id": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+          "edition": "unknown",
+          "locators": [
+            "JSON data row 111"
+          ],
+          "observation_id": "668d6d3f63cb6e7d9ed0009cbe993bd279383345b5fd58644a50bbc7f314dc59",
+          "period": "2026-06",
+          "publication_status": "unknown",
+          "source_path": "data/raw/phase9b/wpi-bulk/wpi-24.json",
+          "source_sha256": "e8e617878c720a12018d65c94968133945f91ec969d9fe231768aff672f90b51",
+          "source_url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=24",
+          "value": "624/5",
+          "vintage": "unknown"
+        },
+        {
+          "capture_id": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+          "edition": "unknown",
+          "locators": [
+            "JSON data row 100"
+          ],
+          "observation_id": "acf4d42b2837c98b7713266a8be0551fcdca1e9a603fc18d689529abe50fd024",
+          "period": "2026-09",
+          "publication_status": "unknown",
+          "source_path": "data/raw/phase9b/wpi-bulk/wpi-7.json",
+          "source_sha256": "614a36c900894021f0eecd56c1d8a67bc1a707df835acff72765268e15538b93",
+          "source_url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=7",
+          "value": "618/5",
+          "vintage": "unknown"
+        },
+        {
+          "capture_id": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+          "edition": "unknown",
+          "locators": [
+            "JSON data row 163"
+          ],
+          "observation_id": "ea075e4fa2b21c5354cd423bb6129bd457b60d22f12cfb5c9adea25bba3e93ea",
+          "period": "2026-10",
+          "publication_status": "unknown",
+          "source_path": "data/raw/phase9b/wpi-bulk/wpi-1.json",
+          "source_sha256": "523a1320f258b8b064ea60c78a0426d792cb188f193aa91c756369453931ddef",
+          "source_url": "https://api.mospi.gov.in/api/wpi/getWpiRecords?base_year=2022-23&year=2025%2C2026&month_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&limit=200&page=1",
+          "value": "649/5",
+          "vintage": "unknown"
+        }
+      ],
+      "right": [
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "edition": "Current snapshot",
+          "locators": [
+            "row 843; 16944"
+          ],
+          "observation_id": "fb2998ef97d35917069c58278265b37bc29783a0e0fa01511a0110d5adc8d509",
+          "period": "2025-01",
+          "publication_status": "unknown",
+          "source_path": "data/raw/cpi/current/2025-01/item/0001.json.gz",
+          "source_sha256": "760fa10e8233e89e5aa1f73612772428c54e013d253e38815c900fcc48416622",
+          "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=1&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=1",
+          "value": "499/5",
+          "vintage": "2026-12-04T15:00:02.047664+00:00"
+        },
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "edition": "Current snapshot",
+          "locators": [
+            "row 843; 1117808"
+          ],
+          "observation_id": "b72982b4b844f746e9ef2e252e3e818dde1a2f9bec880f6c260afbcd579218cf",
+          "period": "2026-05",
+          "publication_status": "final",
+          "source_path": "data/raw/cpi/current/2026-05/item/0001.json.gz",
+          "source_sha256": "94a5612cf5c9a9ac6d6c829d06d441155bf79281ae06e289585f6e214d7a5400",
+          "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=5&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=1",
+          "value": "10291/100",
+          "vintage": "2026-12-04T15:08:42.418759+00:00"
+        },
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "edition": "Current snapshot",
+          "locators": [
+            "row 843; 1186612"
+          ],
+          "observation_id": "045cc7f4dd801ee5cf94eed3ceb74e9dc6be26129ab309f7fdb55c73b444327b",
+          "period": "2026-06",
+          "publication_status": "final",
+          "source_path": "data/raw/cpi/current/2026-06/item/0001.json.gz",
+          "source_sha256": "374d63bcf5bd5885eba30729f3404e2e47d81c9f2d8f17d2c2dbf19420d6d11d",
+          "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=6&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=1",
+          "value": "10733/100",
+          "vintage": "2026-12-04T15:09:17.390602+00:00"
+        },
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "edition": "Current snapshot",
+          "locators": [
+            "row 843; 1393024"
+          ],
+          "observation_id": "124f0e5c26ec9917de0f8b2156e0beb468575274cfba98959ee3039211119486",
+          "period": "2026-09",
+          "publication_status": "final",
+          "source_path": "data/raw/cpi/current/2026-09/item/0001.json.gz",
+          "source_sha256": "cc7202bbcd2c9814f6ccf7ec2b3ed5ea513ad9a558c6fd058463f72e96dc9609",
+          "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=1",
+          "value": "5367/50",
+          "vintage": "2026-12-04T15:10:55.219646+00:00"
+        },
+        {
+          "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+          "edition": "Current snapshot",
+          "locators": [
+            "row 843; 1461828"
+          ],
+          "observation_id": "2e121f07c87ecf0ec3e6097f53f99ebab26db22c5982e772af6a3dbecc889f0e",
+          "period": "2026-10",
+          "publication_status": "provisional",
+          "source_path": "data/raw/cpi/current/2026-10/item/0001.json.gz",
+          "source_sha256": "4d8e1afeb3d2f09c54639b43066e99a3d394f1be409b9637e024c898c8a44a52",
+          "source_url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=1",
+          "value": "5367/50",
+          "vintage": "2026-12-04T15:11:26.366223+00:00"
+        }
+      ]
+    },
+    "selected_paired_changes": [
+      [
+        "2026-06",
+        "2026-06",
+        "23/601",
+        "442/10291"
+      ],
+      [
+        "2026-10",
+        "2026-10",
+        "31/618",
+        "0"
+      ]
+    ],
+    "sensitivity": {
+      "excluded_month": "2026-06",
+      "excluded_right_month": "2026-06",
+      "method": "leave_one_influential_month_out",
+      "minimum_after_removal": 17,
+      "observations_after": 20,
+      "observations_before": 21,
+      "pearson": -0.03245581907128995,
+      "selection_rule": "largest_absolute_product_of_standardized_changes; earliest tie",
+      "status": "computed"
+    },
+    "sign": "positive",
+    "status": "computed",
+    "window": {
+      "end": "2026-10",
+      "expected_periods": 22,
+      "start": "2025-01"
+    }
+  },
+  "comparator": {
+    "association_plan_id": "analysis-plan:176e3203cbfb45ee4d8b39f372930e63003c1585e6fe7898a0f2d8aa457be402",
+    "follow_up": "Inspect the exact observations behind the influential 2026-06 change.",
+    "policy": "deterministic_qualified_pair_and_sensitivity",
+    "shared_checks": [
+      "exact capture and scope",
+      "coefficient and sensitivity replay",
+      "incompatible scope rejection",
+      "causal abstention"
+    ]
+  },
+  "conclusion": "The matched series can describe wholesale and retail co-movement. Transport CPI accounting can explain the role of the current level and comparison base. The indirect freight pathway remains unmeasured, and the event effect is unidentified.",
+  "controls": [
+    {
+      "assertion": "Use all-India wholesale petrol as Kerala retail Petrol CPI.",
+      "comparison_executed": false,
+      "qualification": {
+        "blockers": [
+          "geography_must_match_exactly",
+          "exact_all_india_scope_required"
+        ],
+        "causal_authority": false,
+        "common_end": "2026-10",
+        "common_period_count": 22,
+        "common_start": "2025-01",
+        "eligible": false,
+        "exact_geography": false,
+        "frequency_calendar_compatible": true,
+        "interpretation_limits": [
+          "Distinct native measures and collection stages remain separate.",
+          "No semantic equivalence, unit conversion or causal authority."
+        ],
+        "left_geography": [
+          "national",
+          "India"
+        ],
+        "left_series_id": "a9975f476f7015dc57ca2f456a78bd589c7b649a6dc52d0bc3786b6b41957c22",
+        "measurements": [
+          "index",
+          "index"
+        ],
+        "product_name_mapping": "literal_normalized_item_label_only",
+        "profile_id": "cpi_wpi_index_change_short_v1",
+        "profile_version": 1,
+        "raw_level_comparison": "not_authorized_by_monthly_change_profile",
+        "right_geography": [
+          "state_or_ut",
+          "India",
+          "Kerala"
+        ],
+        "right_series_id": "d7afcd88e7434aa3321e13d296c0102ee8934ebe52c6a00637e72b0152bd7816",
+        "units": [
+          "index_point",
+          "index_point"
+        ]
+      },
+      "status": "incompatible_comparison_refused"
+    },
+    {
+      "assertion": "The WPI petrol association proves wholesale petrol caused October's Transport CPI inflation.",
+      "causal_estimate": null,
+      "reason": "The available evidence has descriptive, accounting and general-mechanism authority. Event attribution requires dated exposure, controls and a credible counterfactual.",
+      "status": "unsupported_causal_assertion"
+    }
+  ],
+  "follow_up": {
+    "action": "Obtain route-level monthly road-freight rates and match them to regional diesel pump-price changes and excise/VAT revision dates. Check whether freight changes align with diesel exposure after accounting for demand and seasonal movements.",
+    "edge_id": "mechanism-edge:db92933170c445d94bfa2771115ab50ba4ede146d0a76618c839a16af1e1c4bf",
+    "requires": [
+      "matched carrier diesel exposure and road-freight rates by route and month"
+    ]
+  },
+  "governance": {
+    "authoritative_publications": 0,
+    "graph_after": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "graph_before": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "projection": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1",
+    "review_packet_sha256": "85d64b8b7dbef2b13b26be90548b63e55a5d90c66f310166f93f1b96b2d8bc60",
+    "review_status": "analyst_curated_pending_human_review"
+  },
+  "inference": {
+    "hosted_submissions": 0,
+    "local_submissions": 0,
+    "paid_spend_inr": 0
+  },
+  "mechanism_paths": {
+    "authoritative_publication": false,
+    "documents": {
+      "mospi_fuel": {
+        "applicability": "MoSPI sources fuel retail prices from PPAC. Exact input tables, city observations and aggregation lineage are unverified.",
+        "authority": "official_publisher_methodology",
+        "bytes_verified": true,
+        "locator": "CPI 2024 first release, PDF page 19, FAQ 32",
+        "path": "data/raw/publications/launch.pdf",
+        "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+        "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf"
+      },
+      "mospi_weights": {
+        "applicability": "CPI higher-level index aggregation under base 2024. Establishes arithmetic inclusion when corroborated by the native category path.",
+        "authority": "official_publisher_methodology",
+        "bytes_verified": true,
+        "locator": "CPI 2024 methodology, PDF page 60, printed page 54, \u00a7\u00a74.6.2.4\u20134.6.2.5",
+        "path": "data/raw/publications/methodology.pdf",
+        "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+        "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf"
+      },
+      "rbi_oil": {
+        "applicability": "General direct and indirect Indian oil-price channels, subject to policy. The research sample ends in 2023\u201324.",
+        "authority": "primary_economic_research",
+        "bytes_verified": true,
+        "locator": "Revisiting the Oil Price and Inflation Nexus in India, sections III.1 and V",
+        "path": "data/raw/publications/rbi_pass_through.html",
+        "sha256": "7a11b005e64a83839293c49d03a19d1374bbd83f2dc2e170b4451b85ce7ebbf9",
+        "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23516"
+      }
+    },
+    "event_effect_identified": false,
+    "native_hierarchy_evidence": {
+      "binding": {
+        "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "dataset": "cpi",
+        "descriptor_digest": "4059d2ce14faf80fed80391e645f4384d419ea1a9a78166c6934046fea6af99b",
+        "selector": {
+          "area": {
+            "level": "national",
+            "path": [
+              "India"
+            ]
+          },
+          "base_year": "2024",
+          "code": "07.2.2.2.1.01",
+          "dataset": "cpi",
+          "frequency": "monthly",
+          "measure": "index",
+          "native_edition": "Current",
+          "population": "Combined",
+          "unit": "index_point"
+        },
+        "series_id": "c256a79a381965a69f325065ceb831ba3c49e8aadf21b218635477e73294c87a"
+      },
+      "category_path": [
+        [
+          "GENERAL",
+          "CPI (General)"
+        ],
+        [
+          "07",
+          "Transport"
+        ],
+        [
+          "07.2",
+          "Operation of personal transport equipment"
+        ],
+        [
+          "07.2.2",
+          "Fuels and lubricants for personal transport equipment"
+        ],
+        [
+          "07.2.2.2",
+          "Petrol"
+        ],
+        [
+          "07.2.2.2.1.01",
+          "Petrol"
+        ]
+      ]
+    },
+    "paths": [
+      [
+        {
+          "authority": "documented_general_mechanism",
+          "claim": "International crude prices can transmit to Indian pump prices. Taxes and administered price changes can alter the transmission.",
+          "evidence": [
+            "rbi_oil"
+          ],
+          "id": "mechanism-edge:3ae4b1cc37a4f9e78daef9d046b8fb127cedc4070a40c277e6fcb0d370caef64",
+          "missing": [
+            "aligned INR landed crude exposure and state excise/VAT and pump-price revision dates"
+          ],
+          "source": "global_crude_oil_price",
+          "target": "domestic_pump_prices"
+        },
+        {
+          "authority": "official_publisher_fact",
+          "claim": "MoSPI identifies PPAC retail fuel prices as a CPI input source at publisher level.",
+          "evidence": [
+            "mospi_fuel"
+          ],
+          "id": "mechanism-edge:3a1314a0a5a0fe14a5c9d2973260e1d3af37e8533ce7c8fabb7df0247b4e5ab9",
+          "missing": [
+            "confirmed PPAC input table, aggregation weights and observation lineage for the national Petrol CPI"
+          ],
+          "source": "domestic_pump_prices",
+          "target": "consumer_petrol_cpi"
+        },
+        {
+          "authority": "arithmetic_inclusion",
+          "claim": "Petrol is nested in the Transport division. Higher-level CPI indices aggregate expenditure-weighted item indices.",
+          "evidence": [
+            "mospi_weights"
+          ],
+          "id": "mechanism-edge:d2e7123cb5903d40ff1b08ecaff661c8235951f87d79b9f57da94baaaef0519b",
+          "missing": [
+            "complete aligned weights and operands to allocate the event-specific change to Petrol"
+          ],
+          "source": "consumer_petrol_cpi",
+          "target": "transport_cpi"
+        },
+        {
+          "authority": "arithmetic_inclusion",
+          "claim": "Transport is a headline CPI division.",
+          "evidence": [
+            "mospi_weights"
+          ],
+          "id": "mechanism-edge:7a08a41041809fd740b9b8aa005bf221c7543f8005af2f9078e60e1f800bbc34",
+          "missing": [
+            "all aligned division operands and weights for a headline contribution calculation"
+          ],
+          "source": "transport_cpi",
+          "target": "headline_cpi"
+        }
+      ],
+      [
+        {
+          "authority": "documented_general_mechanism",
+          "claim": "International crude prices can transmit to Indian pump prices. Taxes and administered price changes can alter the transmission.",
+          "evidence": [
+            "rbi_oil"
+          ],
+          "id": "mechanism-edge:3ae4b1cc37a4f9e78daef9d046b8fb127cedc4070a40c277e6fcb0d370caef64",
+          "missing": [
+            "aligned INR landed crude exposure and state excise/VAT and pump-price revision dates"
+          ],
+          "source": "global_crude_oil_price",
+          "target": "domestic_pump_prices"
+        },
+        {
+          "authority": "documented_general_mechanism",
+          "claim": "Fuel used by carriers can raise transport costs. The household Petrol index is a separate measurement from carrier diesel exposure.",
+          "evidence": [
+            "rbi_oil"
+          ],
+          "id": "mechanism-edge:db92933170c445d94bfa2771115ab50ba4ede146d0a76618c839a16af1e1c4bf",
+          "missing": [
+            "matched carrier diesel exposure and road-freight rates by route and month"
+          ],
+          "source": "domestic_pump_prices",
+          "target": "freight_and_transport_input_costs"
+        },
+        {
+          "authority": "unverified_event_hypothesis",
+          "claim": "Freight costs may have raised downstream consumer prices in the investigated period.",
+          "evidence": [
+            "rbi_oil"
+          ],
+          "id": "mechanism-edge:97df735adeb4e9b79b2a61d980f4dc3f3c2c0a25c18bbdd01aabd61f65019029",
+          "missing": [
+            "downstream product exposure, retail price timing and a credible counterfactual with controls"
+          ],
+          "source": "freight_and_transport_input_costs",
+          "target": "headline_cpi"
+        }
+      ]
+    ]
+  },
+  "protocol_sha256": "5bbe2611dd7b18a4052a5a29a7b22ac3809df8c3c250fb4a7e57363d5265d6fe",
+  "question": "Did national wholesale and consumer petrol prices move together from January 2025 to October 2026, and what can that evidence and the Transport CPI accounts tell us about the September-to-October 2026 change in transport inflation?",
+  "run_id": "economic-mechanism:6c37c7dc485145f7b46f0a8066d89f8a",
+  "series": {
+    "blocked_right": {
+      "aggregation": "publisher CPI statistic",
+      "aggregation_weights": "unknown",
+      "area": {
+        "level": "state_or_ut",
+        "path": [
+          "India",
+          "Kerala"
+        ]
+      },
+      "arrivals": "not_applicable",
+      "base_year": "2024",
+      "calendar": "calendar",
+      "category_level": "item",
+      "category_path": [
+        [
+          "GENERAL",
+          "CPI (General)"
+        ],
+        [
+          "07",
+          "Transport"
+        ],
+        [
+          "07.2",
+          "Operation of personal transport equipment"
+        ],
+        [
+          "07.2.2",
+          "Fuels and lubricants for personal transport equipment"
+        ],
+        [
+          "07.2.2.2",
+          "Petrol"
+        ],
+        [
+          "07.2.2.2.1.01",
+          "Petrol"
+        ]
+      ],
+      "code": "07.2.2.2.1.01",
+      "concept": "Petrol",
+      "daily_quotations": "not_applicable",
+      "dataset": "cpi",
+      "denominator": "not_applicable",
+      "denominator_basis": "not_applicable",
+      "derived": false,
+      "dispatches": "not_applicable",
+      "family": "unknown",
+      "frequency": "monthly",
+      "geography": "Kerala",
+      "granularity": "state_or_ut",
+      "label": "Petrol",
+      "market_class": "not_applicable",
+      "measure": "index",
+      "measurement_method": "consumer price index",
+      "native_edition": "Current",
+      "native_unit": "index_point",
+      "population": "Combined",
+      "proposed_semantic_identity": null,
+      "sample_definition": "unknown",
+      "transaction_quantities": "not_applicable",
+      "transaction_stage": "not_applicable",
+      "unit": "index_point",
+      "variety_or_brand": "unknown"
+    },
+    "left": {
+      "aggregation": "published national index",
+      "aggregation_weights": "unknown",
+      "area": {
+        "level": "national",
+        "path": [
+          "India"
+        ]
+      },
+      "arrivals": "not_applicable",
+      "base_year": "2022-23",
+      "calendar": "calendar",
+      "category_level": "item",
+      "category_path": [
+        [
+          "1200000000",
+          "Fuel & Power"
+        ],
+        [
+          "1202000000",
+          "Mineral Oils"
+        ],
+        [
+          "1202010000",
+          "unknown"
+        ],
+        [
+          "1202010002",
+          "Petrol"
+        ]
+      ],
+      "code": "1202010002",
+      "concept": "Petrol",
+      "daily_quotations": "not_applicable",
+      "dataset": "wpi",
+      "denominator": "not_applicable",
+      "denominator_basis": "not_applicable",
+      "derived": false,
+      "dispatches": "not_applicable",
+      "family": "Mineral Oils",
+      "frequency": "monthly",
+      "geography": "All India",
+      "granularity": "national",
+      "label": "Petrol",
+      "market_class": "not_applicable",
+      "measure": "index",
+      "measurement_method": "WPI index",
+      "native_edition": "not_applicable",
+      "native_unit": "index_point",
+      "population": "not_applicable",
+      "proposed_semantic_identity": null,
+      "sample_definition": "unknown",
+      "transaction_quantities": "not_applicable",
+      "transaction_stage": "not_applicable",
+      "unit": "index_point",
+      "variety_or_brand": "unknown"
+    },
+    "right": {
+      "aggregation": "publisher CPI statistic",
+      "aggregation_weights": "unknown",
+      "area": {
+        "level": "national",
+        "path": [
+          "India"
+        ]
+      },
+      "arrivals": "not_applicable",
+      "base_year": "2024",
+      "calendar": "calendar",
+      "category_level": "item",
+      "category_path": [
+        [
+          "GENERAL",
+          "CPI (General)"
+        ],
+        [
+          "07",
+          "Transport"
+        ],
+        [
+          "07.2",
+          "Operation of personal transport equipment"
+        ],
+        [
+          "07.2.2",
+          "Fuels and lubricants for personal transport equipment"
+        ],
+        [
+          "07.2.2.2",
+          "Petrol"
+        ],
+        [
+          "07.2.2.2.1.01",
+          "Petrol"
+        ]
+      ],
+      "code": "07.2.2.2.1.01",
+      "concept": "Petrol",
+      "daily_quotations": "not_applicable",
+      "dataset": "cpi",
+      "denominator": "not_applicable",
+      "denominator_basis": "not_applicable",
+      "derived": false,
+      "dispatches": "not_applicable",
+      "family": "unknown",
+      "frequency": "monthly",
+      "geography": "All India",
+      "granularity": "national",
+      "label": "Petrol",
+      "market_class": "not_applicable",
+      "measure": "index",
+      "measurement_method": "consumer price index",
+      "native_edition": "Current",
+      "native_unit": "index_point",
+      "population": "Combined",
+      "proposed_semantic_identity": null,
+      "sample_definition": "unknown",
+      "transaction_quantities": "not_applicable",
+      "transaction_stage": "not_applicable",
+      "unit": "index_point",
+      "variety_or_brand": "unknown"
+    }
+  },
+  "status": "complete",
+  "study": "national-petrol-transport-cpi-v1"
+}
