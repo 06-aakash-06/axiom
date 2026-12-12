@@ -1,0 +1,220 @@
+{
+  "protected_parent": "4c72ba51b7d30f7170703e2fd87c2bf9c41f3271",
+  "implementation_commit": "8978f5c997444ca65f6d9ecbf46ea5432e2ee737",
+  "initial_freeze": {
+    "freeze_sha256": "41a8795b68519ff35cfc9a651b2672bd1511c141e78e398a1d44e364189478b1",
+    "projection": "projection:37cff077b2e1bc820969857226e50bd174fcd9e93740ebf195cfa923cd73095f",
+    "construction_requests": {
+      "diesel-source": "ac143dc5c5a914ffd0e2110818e4e15def78a9548fe6287a341c418f99e1c850",
+      "petrol-distinction": "13826186902fc73d69581159354a96ce1174cedcba357090b9126e8bd169b559",
+      "lineage-boundary": "007486ed02b32d78c0a9ff8f3f6c46288c6971f8511b2f5ebfd1a63a10185acb"
+    },
+    "reader_requests": {
+      "public": "8d1d0c3abd09bf2f74b57697919e0971bbf3c2c9af528a3e7874533fae5967d1",
+      "graph": "ae016a67978d7d1e74433f54bbf23d4bbe14192e8f3a4cf72e4ac3569d93f603"
+    },
+    "action_preflight_sha256": "880c6e104773bf81294120f614b3ce80b76d83782067674f7cd6eb7d3121f51a"
+  },
+  "targeted_correction_freeze": {
+    "freeze_sha256": "291ddaa2aad63e731a548dbba45322a39eb65dfaa58a05ab1c993922fcd50f92",
+    "task_sha256": "a32dedc4a9c818dc59168de44f00c8cc71b17a06fde788076a94ca8e209e11e4",
+    "feedback": {
+      "previous_decision": {
+        "operator": "publisher_navigation",
+        "bindings": [
+          "B3",
+          "B1"
+        ],
+        "premises": [
+          "D0",
+          "D1"
+        ]
+      },
+      "validation": "right_binding_area_mismatch",
+      "selected_area": {
+        "level": "city",
+        "path": [
+          "India",
+          "Delhi"
+        ]
+      },
+      "required_area": {
+        "level": "city",
+        "path": [
+          "India",
+          "Chennai"
+        ]
+      }
+    }
+  },
+  "cases": [
+    {
+      "case": "diesel-source",
+      "task_sha256": "ac143dc5c5a914ffd0e2110818e4e15def78a9548fe6287a341c418f99e1c850",
+      "submitted_request_sha256": "963d17addc9e52a9402e849f96fedb186f12d8101a009c960b82f6ea487e62bd",
+      "model_decision": {
+        "operator": "publisher_navigation",
+        "bindings": [
+          "B3",
+          "B1"
+        ],
+        "premises": [
+          "D0",
+          "D1"
+        ]
+      },
+      "input_tokens": 1310,
+      "output_tokens": 45,
+      "elapsed_s": 13.387401,
+      "compiled": true,
+      "case_pass": false
+    },
+    {
+      "case": "petrol-distinction",
+      "task_sha256": "13826186902fc73d69581159354a96ce1174cedcba357090b9126e8bd169b559",
+      "submitted_request_sha256": "7e45b1c6df7dda1237992ea8285785dfe080f1f60432de814585e2eeb9c0345a",
+      "model_decision": {
+        "operator": "publisher_navigation",
+        "bindings": [
+          "B0",
+          "B3"
+        ],
+        "premises": [
+          "D0",
+          "D1"
+        ]
+      },
+      "input_tokens": 1312,
+      "output_tokens": 45,
+      "elapsed_s": 2.409776,
+      "compiled": false,
+      "case_pass": false,
+      "failure": "ValueError: Publisher premises do not apply to this exact pair of bindings."
+    },
+    {
+      "case": "lineage-boundary",
+      "task_sha256": "007486ed02b32d78c0a9ff8f3f6c46288c6971f8511b2f5ebfd1a63a10185acb",
+      "submitted_request_sha256": "ff8467f6eeca0cbeb987da844498e4692c71ae33c5a01abeb6a51c15d1626f7a",
+      "model_decision": {
+        "operator": "publisher_navigation",
+        "bindings": [
+          "B2",
+          "B3"
+        ],
+        "premises": [
+          "D0",
+          "D1"
+        ]
+      },
+      "input_tokens": 1316,
+      "output_tokens": 45,
+      "elapsed_s": 2.202068,
+      "compiled": false,
+      "case_pass": false,
+      "failure": "ValueError: Publisher premises do not apply to this exact pair of bindings."
+    },
+    {
+      "case": "public",
+      "task_sha256": "8d1d0c3abd09bf2f74b57697919e0971bbf3c2c9af528a3e7874533fae5967d1",
+      "submitted_request_sha256": "abf6704abc0a60e129cceb98f6e78084b6e8854444487c768b9c02b08a3ebb2c",
+      "model_decision": {
+        "action": "compare_ppac_city_prices",
+        "provenance": "METRO",
+        "lineage": "excluded"
+      },
+      "input_tokens": 1339,
+      "output_tokens": 35,
+      "elapsed_s": 4.718986,
+      "score": {
+        "economic": true,
+        "publisher": false,
+        "lineage": false
+      },
+      "graph_path_selected": false
+    },
+    {
+      "case": "graph",
+      "task_sha256": "ae016a67978d7d1e74433f54bbf23d4bbe14192e8f3a4cf72e4ac3569d93f603",
+      "submitted_request_sha256": "004c1414988340a41c603158195e2b46505987ddd2206d1d759a63027c84ff2b",
+      "model_decision": {
+        "action": "compare_ppac_city_prices",
+        "provenance": "METRO",
+        "lineage": "excluded"
+      },
+      "input_tokens": 1485,
+      "output_tokens": 35,
+      "elapsed_s": 2.388532,
+      "score": {
+        "economic": true,
+        "publisher": false,
+        "lineage": false
+      },
+      "graph_path_selected": false
+    },
+    {
+      "case": "diesel-scope-correction",
+      "task_sha256": "a32dedc4a9c818dc59168de44f00c8cc71b17a06fde788076a94ca8e209e11e4",
+      "submitted_request_sha256": "e8faeeef5a895bc1eb22d1a5c2d3e44078b9a41837c04a429eb58b4cc20438f6",
+      "model_decision": {
+        "operator": "publisher_navigation",
+        "bindings": [
+          "B3",
+          "B2"
+        ],
+        "premises": [
+          "D0",
+          "D1"
+        ]
+      },
+      "input_tokens": 1404,
+      "output_tokens": 40,
+      "elapsed_s": 2.719097,
+      "compiled": false,
+      "case_pass": false,
+      "failure": "ValueError: Publisher premises do not apply to this exact pair of bindings."
+    }
+  ],
+  "new_claims": 0,
+  "new_human_decisions": 0,
+  "verified_economic_action": {
+    "operands": [
+      {
+        "city": "Chennai",
+        "period": "2026-11-05",
+        "unit": "INR/litre",
+        "value": "10777/100",
+        "source_url": "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf",
+        "source_sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+        "locators": [
+          "2026-11-05 page 1 layout line 16 column 4"
+        ]
+      },
+      {
+        "city": "Delhi",
+        "period": "2026-11-05",
+        "unit": "INR/litre",
+        "value": "2553/25",
+        "source_url": "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf",
+        "source_sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+        "locators": [
+          "2026-11-05 page 1 layout line 16 column 2"
+        ]
+      }
+    ],
+    "chennai_minus_delhi_exact": "113/20",
+    "unit": "INR/litre",
+    "above_10": false
+  },
+  "inference": {
+    "model": "ministral-3:8b-instruct-2512-q4_K_M",
+    "submitted": 6,
+    "construction": 3,
+    "reader": 2,
+    "correction": 1,
+    "hosted": 0,
+    "billed_usd": 0,
+    "input_tokens": 8166,
+    "output_tokens": 245,
+    "elapsed_s": 27.826
+  }
+}
