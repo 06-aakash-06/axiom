@@ -1,44 +1,58 @@
-# Axiom submission
+# Axiom final submission index
 
-**Primary entry point** is the [final submission branch](https://github.com/06-aakash-06/axiom/tree/codex/axiom-final-submission). It packages the verified investigative code with a public-source, model-free reviewer route and the submission files. The repository homepage opens the older main branch.
+This is the definitive integration candidate on `codex/axiom-definitive-submission`, based on protected release `4c72ba51b7d30f7170703e2fd87c2bf9c41f3271`. The candidate is pushed only after the final checks in `TECHNICAL-QA.md`. The protected release remains an unchanged fallback.
 
-| Submit | File |
+## Submit
+
+| Item | File or link |
 | --- | --- |
-| Repository | [Branch README](../../README.md) |
-| Evaluation report, three pages | [Axiom-Evaluation-Report.pdf](Axiom-Evaluation-Report.pdf) |
-| Pitch deck, eight slides | [Axiom-Pitch.pdf](Axiom-Pitch.pdf) |
-| Demo recording, 2:54 with on-screen captions | [Axiom-Demo.mp4](Axiom-Demo.mp4) |
+| Repository | [Axiom definitive submission branch](https://github.com/06-aakash-06/axiom/tree/codex/axiom-definitive-submission) |
+| Evaluation report, 3 pages | [Axiom-Evaluation-Report.pdf](Axiom-Evaluation-Report.pdf) |
+| Pitch, 8 slides | [Axiom-Pitch.pdf](Axiom-Pitch.pdf) |
+| Captioned demo, 2:54 | [Axiom-Demo.mp4](Axiom-Demo.mp4) |
 
-## Reviewer setup
+Submit those three files and the commit-specific repository link. The demo predates this integration: it demonstrates the compact factual route, recorded approved-edge replay and historical product experiments. It does not demonstrate the new persistent session, statistical-mechanism replay, or concurrent investigation CLI.
 
-From a fresh checkout of this branch with Python 3.13, Poppler (`pdftotext`) and network access:
+## Run the compact reviewer route
+
+From a fresh checkout with Python 3.13, Poppler (`pdftotext`) and network access:
 
 ```sh
+git clone --branch codex/axiom-definitive-submission https://github.com/06-aakash-06/axiom.git
+cd axiom
 scripts/compact_reviewer.sh
 ```
 
-The command creates a local environment, verifies public source hashes, replays the four CPI pairs, builds and exercises the compact evidence workspace, then replays the recorded historical fuel approval. Look for `mode: recorded human approval, model-free path replay`, six path evidence references, and Chennai **107.77 INR/litre** on 5 November 2026. The command uses zero inference and writes zero new human decisions. If a current API capture differs, archived CPI results still replay. Endpoint availability is reported separately. The full historical data archive is unnecessary for this sequence.
+The command verifies five pinned public inputs, replays all eight CPI index/rate values, and replays the recorded fuel relationship and six evidence references, including Chennai PPAC **₹107.77/litre** on 5 November 2026. It makes zero model calls and creates zero human decisions. The combined final run completed in under 15 minutes; exact runtime and capture checks are recorded in the independent acceptance report.
 
-Fresh-checkout setup completed in **9 seconds** with five public inputs, eight measures matching both archive and API, three source-evidence tools, and six graph-path evidence references. Archive-only setup passed in **6 seconds** with zero API replays and the same verified PPAC result. These wall times include the script’s dependency step and exclude cloning and prerequisite installation.
+To open the optional local application after setup:
 
-## What to demonstrate
+```sh
+AXIOM_SEMANTIC_STORE=.axiom/compact-reviewer/semantic.sqlite \
+  .venv-reviewer/bin/python -m src.axiom.local_ui --port 8765
+```
 
-Use the [ten-minute script](PITCH.md) in order. Run the compact command and show the live evidence workspace and recorded approval replay. Use recorded outputs for guided model choices, autonomous selection, adaptive investigation and the matched reader. Use the protected local restore or the marked recording for statistical discovery and decomposition. [Technical handover](TECHNICAL.md) · [Learning guide](LEARN.md)
+## Learn and rehearse
 
-## Provenance and branch map
+- Read [LEARN.md](LEARN.md) in order, then work through its exercises.
+- Rehearse the [10-minute pitch and technical Q&A](PITCH.md).
+- Use the standalone [technical Q&A](TECHNICAL-QA.md) for detailed reviewer questions.
+- Use [DEMO.md](DEMO.md) for the current video boundary and live/recorded switch points.
+- Use [TECHNICAL.md](TECHNICAL.md) for code paths, formulas, scope and system boundaries.
 
-| Revision | Purpose |
-| --- | --- |
-| [Frozen release, `2e62f2a`](https://github.com/06-aakash-06/axiom/tree/2e62f2a9120673b828ea471df89984368527cfc6) | Earlier independently audited compact product, guided evidence, recorded guided failure and quantitative investigation |
-| [Autonomous experiment, `85ae950`](https://github.com/06-aakash-06/axiom/tree/85ae95092dee509a200db5d890d00431db9a0310/artifacts/autonomous-proof) | Model-owned pair selection and acquisition, zero passing verdicts in four attempts |
-| [Investigative intelligence, `2ba2292`](https://github.com/06-aakash-06/axiom/tree/2ba2292757b4c6326bc8ad4b3ed87cae8afd2075/artifacts/investigative-intelligence) | Adaptive investigation, immutable amendments, owner approval, live matched reader and model-free traversal |
-| [Final submission branch](https://github.com/06-aakash-06/axiom/tree/codex/axiom-final-submission) | Same investigative code with reviewer packaging and recorded public-source fuel replay |
+## Evaluation and evidence
 
-The genuine historical decision applies only to publisher-level PPAC source navigation. The compact replay reconstructs the exported one-edge transition, verifies its content identities and reruns the PPAC observation. It does not re-create the historical review event or import the old graph into the compact store. The original reviewer identity, raw model output, private store and full review envelope remain local. The original review digest is a recorded reference in the export. Both matched live arms chose the same public-source action, returned zero graph citations and verified the same observation. Paddy remains pending.
+- [Independent acceptance results](../independent_acceptance/REPORT.md) explain the frozen 40-case score and separately versioned full-data checks.
+- `../independent_acceptance/baseline.json` is the original frozen result. Candidate and integrated outputs are in `../independent_acceptance/candidates/` and `../independent_acceptance/integrated/`.
+- [Economic mechanism study](../economic-mechanisms/RESULTS.md) includes sources, methods, limits and a replay command.
+- [Supplementary semantic experiment](../semantic-completion/RESULTS.md) preserves the 0/3 accepted construction result and zero live graph uptake; its application changes are excluded.
+- [Archive and cleanup inventory](ARCHIVE-AND-CLEANUP.md) classifies local worktrees and remote branches. It is a review plan; it removes no data or branches.
 
-## Owner checklist
+The full captured-data databases and raw files stay in a protected local worktree. They are not required for the compact submission. The recorded full-data adapter outputs are excerpts with source identities, not a replacement for the private capture bundle.
 
-- Submit the commit-specific repository link from the handover and upload the three files above. Confirm that all four links open as a reviewer.
-- Rehearse the sequence once on the pitch machine. Keep the captioned recording and the compact terminal receipt ready if a network or UI step fails.
-- State your personal contribution in your own words. Disclose that Codex supported implementation, testing, evaluation runs, and submission preparation. Identify earlier model roles as Axiom product behavior.
-- Treat the earlier design check-in as a historical requirement. The original one-page submission and call completion were outside this freeze verification.
+## Owner actions
+
+1. Review the final pushed commit and upload the three submission items above.
+2. Rehearse the eight slides and 10-minute pitch, then personalize the contribution statement.
+3. Disclose AI coding and evaluation assistance. Axiom's recorded product-model actions and the human approval are identified separately in the report.
+4. Keep the protected `4c72ba5` release and all private capture bundles until submission is accepted.

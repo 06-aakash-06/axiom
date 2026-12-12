@@ -1,36 +1,31 @@
-# Ten-minute pitch and demonstration
+# Ten-minute pitch and technical Q&A
 
-Start the compact command before screen sharing. Keep its successful output in a terminal tab. If rerunning on stage, start it as you explain the four reference checks. Optional browser walkthrough:
+Use the 8-slide [pitch deck](Axiom-Pitch.pdf). Prepare the compact command before screen sharing. The video is a 2:54 fallback for earlier product behavior; it does not show the new statistical study or orchestration. Do not enter live model or review commands during the pitch.
 
-```sh
-AXIOM_SEMANTIC_STORE=.axiom/compact-reviewer/semantic.sqlite \
-  .venv-reviewer/bin/python -m src.axiom.local_ui --port 8765
-```
-
-Open [Ask Axiom](http://127.0.0.1:8765/) for the structured lookup. The compact terminal path is the fallback for all public-source checks. The [captioned submission recording](Axiom-Demo.mp4) is the fallback for the complete sequence.
-
-| Time | Slide and spoken point | Show and identify the evidence |
+| Time | Slide | Spoken point and evidence |
 | --- | --- | --- |
-| 0:00–0:55 | 1. An analyst sees two official series labelled petrol. CPI is a monthly index and PPAC is a daily city price. Treating the label as a join key can give the wrong answer. | Open on the title and state Track B, with verified retrieval as the support layer. |
-| 0:55–2:15 | 2. Native publisher identity matters. Explain term, binding, observation, evidence and release status. | **Primary live.** Show all four index/YoY pairs from compact output. Open Structured CPI for All India Combined General, October 2026, as issued. Show the provisional label, 110.05 index and 6.09% YoY. Contrast with September final 109.49 and 5.54%. |
-| 2:15–3:25 | 3. A model can choose a tool and propose a relation. Typed tools and deterministic validation control what enters the draft. | **Primary live.** Open [Semantic Studio](http://127.0.0.1:8765/semantic) in its evidence workspace. Choose the fuel methodology question, confirm the exact scope and show two native scopes and two publisher passages. **Recorded supplement.** Explain how the guided Explorer chose the sourcing relation and evidence. |
-| 3:25–4:25 | 4. Choice is observable. Correct semantic authority still needs checking. | **Autonomous experiment, recorded.** Show the selected Kerala Onion pair and evidence request. Three candidate choices and three evidence acquisitions succeeded. Zero of four verdict attempts passed. Explain one failure, the unsupported CPI-input exclusion. |
-| 4:25–5:30 | 5. One real adaptive sequence changed the next comparison after seeing evidence. | **Investigative supplement, recorded.** Kerala lady’s finger–brinjal CPI changes yielded r=0.135. The next action kept lady’s finger and selected carrot, r=0.373. Both n=21 and both source-replayed. The deterministic policy instead tested sensitivity. Report 23/24 vs 12/24 and distinguish the missing DES capture in the second live case from model error. |
-| 5:30–7:15 | 6. Correction, approval and graph traversal are separate actions. | **Primary recorded replay, executed live.** Show the original claim ID link, graph before and after, path `Pb996adc6c1ef` and six evidence references. Then show Chennai **₹107.77/litre**, 5 November 2026, captured PPAC page 1. Explain that approval happened historically and the demonstration creates zero decisions. Show the matched reader result immediately. Both arms selected public-source `S0`, zero graph citations, same price. |
-| 7:15–8:40 | 7. Show what quantitative evidence can and cannot establish. | **Recorded full-capture evidence.** Show the Kerala survey with 12/12 displayed pairs replayed and 14→22 unique endpoints in the balanced selection. Show the September–October Kerala Rural Tomato decomposition receipt and arithmetic scope from the original recorded workflow. For a local full-restore demo, use `/investigation`, preview the Kerala Rural Tomato scope and confirm. |
-| 8:40–10:00 | 8. State the verified slice, the remaining evaluation gap and the next platform connection. | Use the final limitations slide. Mention compact public setup, full-data boundary, owner-only approval, preserved negatives and AI assistance. End with next steps you can defend: held-out semantic scoring, richer source coverage, and versioned publication across layers. |
+| 0:00–1:00 | 1. The boundary problem | CPI Petrol is a monthly index; PPAC Chennai is a daily pump price. Similar labels do not establish shared scope or source lineage. Axiom keeps publisher terms and exact bindings attached to evidence. |
+| 1:00–2:10 | 2. A result a reviewer can replay | Run `scripts/compact_reviewer.sh`. Show All India General October: provisional index 110.05, YoY 6.09%; contrast final September 109.49, 5.54%. Point to hashes and official release evidence. |
+| 2:10–3:20 | 3. Evidence and human approval | Show the recorded fuel relationship replay. Explain that a model can propose evidence or a relationship, deterministic checks bound the scope, and a person approved the publisher-level sourcing claim. State that exact CPI input lineage remains open. |
+| 3:20–4:35 | 4. A quantitative check with a null-like result | Show the captured national WPI/CPI petrol study: 21 monthly changes, r=+0.0454; after leaving out selected June 2026, r=−0.0325. The sign changes near zero. This descriptive association does not identify a pass-through effect. |
+| 4:35–5:45 | 5. Accounting and mechanism evidence | Transport CPI YoY rose 0.8374 pp; the current-index term is +0.1880 pp and prior-year-base term +0.6494 pp. Show documented direct and indirect channels, missing freight evidence, and why the decomposition is not a petrol contribution or causal estimate. |
+| 5:45–7:00 | 6. Historical sensitivity | Show the separate retrospective Back-series CPI screen: 0/36 primary flags, 3/36 under calendar-month sensitivity (April 2020, September 2020, May 2021). Explain the rule dependence and why this is not a prediction. |
+| 7:00–8:15 | 7. Persistent and concurrent work | Recorded CLI receipts show an October fact followed by a deterministic previous-month answer, a clarification when geography changes, overlapping read-only tasks, verified aggregation, and one retained task failure. No product model calls, graph writes or speedup claim. |
+| 8:15–10:00 | 8. What passed and what remains open | State the frozen score 28/40 pass, 8 blocked, 1 not executed, 1 not applicable. N07 remains blocked by an inactive reviewed rule. I01, G03 and H03 remain unresolved. Name the protected fallback commit and disclose AI assistance. |
 
-If an API page changes, point to the archived values and the API availability flag. If a source hash or replay fails, surface the failed check and switch to the recorded evidence. Avoid entering live model modes or review commands during the pitch.
+## Demonstration fallback
+
+The current recording shows the older compact factual workflow, recorded fuel-edge/PPAC replay and historical product experiments. It predates integration. Do not present it as showing the integrated economic-mechanism CLI, persistent session or concurrent task batch. See [DEMO.md](DEMO.md) for the measured content boundary and file hash.
 
 ## Five-minute Q&A rehearsal
 
-- **Is the new edge causal?** FAQ 32 supports publisher-level source navigation. It does not identify a table row, city series, averaging procedure, or CPI input lineage. Causal attribution needs a separate identification design.
-- **What is genuinely agentic?** The model selected an actual candidate, evidence request, tool or next step within a displayed action space. In the vegetable case the next comparison changed after a verified first observation. Arithmetic, provenance, graph writes and admission are deterministic or human controlled.
-- **Did the reader improve?** Both live arms independently chose the public-source action, returned zero graph citations and reproduced the same result. A separate deterministic graph action traversed the approved edge. This establishes actionability of the graph path only.
-- **Why a small local model?** Loopback Ministral was practical for the bounded tool contract and costs. Exact-choice parsing exposes decision failures. The evaluations did not establish a model advantage over a deterministic policy.
-- **What does the compact check prove?** Four exact scoped values replay against the archive and against matching API captures. The historical publication receipt and an official PPAC reading replay without the full archive. Larger survey and decomposition claims come from the captured-data workflow.
-- **Why is correlation insufficient?** Both series can move with seasonality, policy or common shocks. Lag tests and sensitivity diagnose association and stability. Neither supplies the identifying assumptions a causal claim needs.
-- **What happens when evidence is weak?** A mismatched source, scope or archive hash can block calculation or publication. The missing DES capture caused a live abstention. Restoring the source enabled zero-inference numerical replay, leaving the original failure in the results.
-- **What should scale next?** Independent blinded labels, broader held-out items, data-vintage management, and an external identity and signing policy for publication. The local authorization record and digest are reproducible audit evidence, with no external identity attestation.
+- **Does r=0.045 prove there is no effect?** No. It is a weak contemporaneous association over 21 changes. The window does not test every lag, nonlinear or common-shock explanation.
+- **Did petrol add 0.8374 points to Transport inflation?** The number is the Transport division’s rate change. Its verified arithmetic separates current-index and comparison-base terms. It does not allocate a petrol contribution.
+- **What caused the 2020 sensitivity flags?** The screen identifies months for review. It has no causal label or calibrated forecast. Collection/imputation changes and economic changes need separate evidence.
+- **What does the approval prove?** A human approved a narrow publisher-level source relationship. The replay verifies exported identities and the downstream public PPAC observation. It does not reconstruct the private review event, reviewer identity, or exact CPI input lineage.
+- **Was the model better than a deterministic policy?** No such conclusion was established. The two adaptive questions were small, historical and confounded by a missing capture in one case. The matched live Reader showed no incremental action or accuracy.
+- **Is the concurrent investigation an agent swarm?** No. It runs deterministic typed read-only tasks concurrently. It verifies inputs and results, preserves a partial failure and aggregates valid dependencies. There is no parallel model reasoning and no demonstrated speed advantage.
+- **Why is N07 blocked when you calculated a difference?** The adapter calculated a different-scope, same-month geographic contrast. Frozen N07 is a same-geography period comparison governed by an inactive reviewed rule. No approval was created.
+- **What does “28 passes” mean?** Those are directly observed outcomes in this frozen small acceptance benchmark. They do not establish universal correctness or semantic accuracy; blocked and unexecuted cases remain visible.
 
-**Disclosure to say aloud:** “AI coding assistance supported implementation, test writing, evaluation execution and submission preparation. Axiom’s recorded Explorer and Reader calls are measured product behavior. The approval of the scoped fuel correction was a human decision.”
+**Disclosure to say aloud:** “AI coding assistance supported implementation, testing, evaluation runs and submission preparation. Recorded Explorer and Reader calls are Axiom product behavior. The scoped fuel correction received human approval.”

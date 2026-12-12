@@ -1,86 +1,41 @@
-# Axiom — economic intelligence prototype
+# Axiom — verified economic investigation
 
-Axiom combines publisher-native economic data, verified factual retrieval, bounded statistical investigation, and a reviewable semantic graph. It is designed to help an analyst move from a question to evidence, investigate useful relationships, and preserve what was learned with its source, scope, uncertainty, and history.
+Axiom is a Track B semantic intelligence prototype over Indian official statistics. It keeps publisher concepts, data scope, units, release vintage and source identity attached to each result. Deterministic software checks source bindings, arithmetic, evidence obligations and replay. Bounded local models can select investigation actions; people remain responsible for approving semantic relationships.
 
-Deterministic software owns exact source binding, arithmetic, candidate contracts, evidence applicability checks, graph writes, and replay. A model may select a question worth investigating and interpret source evidence inside a bounded workflow. Statistical association can prioritize a semantic check; it cannot prove semantic equivalence, causation, or prediction. Human review is required before an exploratory semantic claim becomes authoritative.
+## Submission
 
-## Submission entry point
+Start with the [submission index](artifacts/submission/START-HERE.md) for the three-page evaluation report, eight-slide pitch, captioned demonstration, technical handover and learning guide. The submission branch is `codex/axiom-definitive-submission`, created from the protected release `4c72ba51b7d30f7170703e2fd87c2bf9c41f3271`.
 
-Start with the [submission index](artifacts/submission/START-HERE.md) for the report, eight-slide pitch, demo recording, technical handover and learning guide. Use the final submission branch for public-source review. The earlier frozen product and both experiments remain available at the exact revisions in that index.
+## Compact reviewer setup
 
-## Reviewer setup
-
-From a fresh checkout, run the compact public-source setup. It requires Python 3.13 and Poppler (`pdftotext`).
+From a fresh checkout with Python 3.13 and Poppler (`pdftotext`):
 
 ```sh
 scripts/compact_reviewer.sh
+```
+
+The one-command path checks five publisher file hashes, replays four CPI index/rate pairs (eight values), and replays the recorded fuel approval and downstream PPAC observation. It uses zero model calls, creates zero human decisions, and does not require the private full-data archive. A compact local UI is optional:
+
+```sh
 AXIOM_SEMANTIC_STORE=.axiom/compact-reviewer/semantic.sqlite \
   .venv-reviewer/bin/python -m src.axiom.local_ui --port 8765
 ```
 
-Open [Ask Axiom](http://127.0.0.1:8765) and use Structured CPI lookup. The setup downloads five publisher files (3,963,249 bytes), checks their pinned SHA-256 digests, builds a small CPI database and independently replays all four reference pairs. When a changing API page no longer matches its capture, the as-issued MoSPI PDF still provides the pinned reference values. Setup reports each API replay separately. The compact route demonstrates source evidence and exact CPI and PPAC scopes when the pinned source pages are available. It then checks the recorded fuel approval and graph transition, traverses the historical edge, and verifies the Chennai PPAC reading from the publisher capture. This replay uses zero model calls, creates zero decisions and ships no raw source files. See [the compact reviewer guide](artifacts/final-bridge/REVIEWER.md).
+## Integrated capabilities
 
-The full captured-data workflow adds economic discovery, decomposition and the larger native catalogue. It requires an authorized capture bundle, its separately confirmed owner manifest, and the pinned research captures. The [full reviewer guide](artifacts/phase10/REVIEWER_SETUP.md) documents the protected setup. The full external restore remains conditional on those artifacts.
+- **Economic investigation:** source-bound WPI/CPI changes, sensitivity, historical abnormal-movement checks, Transport CPI decomposition, documented mechanisms and explicit refusal controls. Results are descriptive; the pathway is an analyst-curated packet pending review.
+- **Persistent deterministic investigation:** verified findings are kept apart from user statements. Follow-ups resolve supported period changes and ask for clarification when geography changes.
+- **Read-only orchestration:** typed independent tasks can execute concurrently, attach source receipts and aggregate verified facts. A failed task leaves valid independent results available; no graph writes occur.
+- **Frozen acceptance:** the original 40-case inventory and baseline remain unchanged. New full-data technical checks are recorded separately in `artifacts/independent_acceptance/supplemental-v1/`.
 
-## Economic mechanism investigation
+## Acceptance and limits
 
-The model-free national petrol study links source-verified wholesale and consumer price changes to the CPI basket and a separate freight hypothesis. The case includes an independent Transport CPI accounting replay, historical abnormal-movement checks and two refusal controls. Read the [results and replay command](artifacts/economic-mechanisms/RESULTS.md).
+The protected compact baseline records 28 passes, 8 blocked, 1 not executed and 1 not applicable, plus two separate retrospective model failures. The full-data supplementary adapter independently replays descriptive association, sensitivity, abnormal movement, deterministic follow-up and concurrent result aggregation. It does not promote frozen cases from blocked status. See the [acceptance report](artifacts/independent_acceptance/REPORT.md) for exact source hashes, regression boundaries and open cases.
 
-## Current state
+The national petrol example produced 21 monthly changes with Pearson r = 0.0454; omitting the preselected influential month gave r = −0.0325. This unstable near-zero association does not identify a transmission effect. The retrospective CPI screen flagged 0/36 scan months under its primary rule and 3/36 under its calendar-month sensitivity. Neither is a prediction. The verified Transport division accounting change is 0.8374 percentage points; it is not an allocation to petrol or proof of a cause.
 
-- **Ask Axiom** supports model-free exact CPI scope and edition selection with citation and replay. Natural-language interpretation is available through the existing local provider path.
-- **Semantic Studio** supports a deterministic evidence workspace and bounded local guided, methodology and autonomous workflows. The original guided fuel draft preserved a lineage error. A separately attributed, evidence-bound successor later received genuine human approval. The paddy successor remains pending.
-- **Knowledge Explorer and Review** show native publisher terms, graph versions and proposals. A local human decision is required before publication. In the later matched live comparison, both readers selected the public-source lookup and gave zero graph citations. A separate deterministic traversal replayed the approved edge and observation.
-- **Discovery and Investigation** use exact source bindings and numerical replay. The endpoint-balanced survey completed 12 independently replayed pairs on the captured Kerala frame.
+No claim is made of universal correctness, reliable autonomous ontology construction, improved live-reader decisions, parallel model reasoning or a concurrency speedup. Live-model and independent semantic adjudication cases remain unresolved.
 
-See the [release handover](artifacts/final-bridge/HANDOVER.md), the [technical guide](artifacts/final-bridge/TECHNICAL_GUIDE.md), and the [previous Phase 10 handover](artifacts/phase10/HANDOVER.md).
+## Data and safety
 
-## Run the local application
-
-After installing dependencies and restoring the required data:
-
-```sh
-AXIOM_SEMANTIC_STORE=.axiom/phase10/reviewer/semantic.sqlite \
-  .venv-reviewer/bin/python -m src.axiom.local_ui --port 8765
-```
-
-Open `http://127.0.0.1:8765/`. Main routes:
-
-- `/` — Ask Axiom factual retrieval
-- `/investigation` — CPI decomposition and scoped investigation
-- `/discovery` — preview and execute bounded economic discovery
-- `/graph` — versioned graph exploration
-- `/knowledge-review` — read-only view of isolated Phase 10 candidate evidence
-
-Catalogue discovery can also run through the CLI:
-
-```sh
-.venv-reviewer/bin/python -m src.axiom.semantic_cli discovery preview \
-  "Explore Kerala's economy and identify interesting relationships worth investigating." \
-  --scope Kerala
-```
-
-Confirm the exact scope and the returned run ID before execution:
-
-```sh
-.venv-reviewer/bin/python -m src.axiom.semantic_cli discovery execute <RUN_ID> \
-  --scope Kerala --max-model-calls 0
-```
-
-This catalogue-wide mode compares a bounded sample of captured series and replays the numeric results. It does not publish semantic claims or grant causal authority.
-
-## Verification
-
-For the full offline regression, first use the protected full-data restore and pinned test fixtures. The compact public setup verifies the scoped submission without those fixtures. The full regression command is:
-
-```sh
-.venv-reviewer/bin/python -m pytest -q --ignore=tests/test_references.py
-```
-
-The excluded reference module performs official-source checks and archived-release comparisons. A separate Phase 10 validation recorded four CPI checks against the captured October 2026 release. The code and results are summarized in [CPI validation evidence](artifacts/phase10/HANDOVER.md).
-
-## Data and privacy
-
-`data/raw/`, `data/processed/`, `.axiom/`, credentials, and model weights are excluded from Git. Keep source bundles and semantic stores local. Do not commit confidential assignment material, unrestricted model responses, private prompts, or account-access logs. Consult [repository data policy](docs/repository-data.md) before restoring or sharing source material.
-
-Historical handovers describe the implementation and evidence available at their recorded phase. They remain useful for replay, but newer Phase 10 evidence supersedes their status statements.
+Raw captures, processed databases, semantic stores, credentials, model weights and environments remain outside Git. The original assignment PDF is restricted and is not included. Consult [repository data policy](docs/repository-data.md) before restoring or sharing data. The [archive inventory](artifacts/submission/ARCHIVE-AND-CLEANUP.md) describes preserved worktrees and branches without deleting them.

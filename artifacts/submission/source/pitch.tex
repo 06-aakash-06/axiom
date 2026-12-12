@@ -1,0 +1,139 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage{fontspec}
+\usepackage{tabularx,booktabs,array,xcolor,hyperref}
+\setsansfont{Arial}
+\definecolor{AxiomGreen}{HTML}{0D3B32}
+\definecolor{AxiomMint}{HTML}{CFE4D9}
+\definecolor{AxiomPaper}{HTML}{F4F5EF}
+\definecolor{AxiomInk}{HTML}{182822}
+\definecolor{AxiomGrey}{HTML}{566660}
+\definecolor{AxiomGold}{HTML}{B98B38}
+\setbeamercolor{normal text}{fg=AxiomInk,bg=AxiomPaper}
+\setbeamercolor{frametitle}{fg=AxiomGreen,bg=AxiomPaper}
+\setbeamercolor{structure}{fg=AxiomGreen}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}{\vspace{3mm}\insertframetitle\par\vspace{-1mm}\color{AxiomMint}\rule{\linewidth}{0.7pt}}
+\setbeamertemplate{footline}{\hfill\scriptsize\color{AxiomGrey}Axiom / definitive submission\hspace{3mm}\insertframenumber/8\hspace{5mm}\vspace{2mm}}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamerfont{normal text}{size=\small}
+\setlength{\parskip}{4pt}
+\hypersetup{colorlinks=true,urlcolor=AxiomGreen}
+\newcommand{\source}[1]{\vfill{\tiny\color{AxiomGrey}Evidence: #1}\par}
+\newcommand{\card}[2]{\begin{beamercolorbox}[rounded=true,sep=8pt,wd=\linewidth]{normal text}\textcolor{AxiomGreen}{\bfseries #1}\par\vspace{3pt}#2\end{beamercolorbox}}
+\newcommand{\tagline}[1]{{\scriptsize\color{AxiomGrey}#1}}
+\begin{document}
+
+\begin{frame}{Axiom: preserve the publisher’s scope}
+\tagline{TRACK B / INDIAN OFFICIAL STATISTICS · Source-bound facts, bounded analysis, human-controlled publication.}
+\small The compact reviewer path checks five pinned public inputs and replays four CPI pairs: eight exact values.
+\vspace{0mm}
+\begin{tabularx}{\linewidth}{@{}Xlrr@{}}
+\toprule
+\textbf{Scope} & \textbf{Release} & \textbf{Index} & \textbf{YoY}\\
+\midrule
+All India / Combined / General / Sep 2026 & final & 109.49 & 5.54\%\\
+All India / Combined / General / Oct 2026 & provisional & 110.05 & 6.09\%\\
+All India / Combined / Food and Beverages / Oct & provisional & 112.78 & 8.51\%\\
+Tamil Nadu / Combined / General / Oct 2026 & provisional & 111.01 & 7.29\%\\
+\bottomrule
+\end{tabularx}
+\vspace{0mm}
+\begin{columns}[T]
+\column{.48\linewidth}\card{CPI Petrol}{Monthly index; source and category remain attached.}
+\column{.48\linewidth}\card{PPAC Chennai Petrol}{Daily INR/litre observation; a different unit and source scope.}
+\end{columns}
+\source{compact reviewer replay; captured November 2026 CPI release.}
+\end{frame}
+
+\begin{frame}{2. Separate proposal, verification and publication}
+\begin{columns}[T]
+\column{.31\linewidth}\card{Evidence}{Native term, exact scope and source hash.}
+\column{.31\linewidth}\card{Deterministic checks}{Units, calculations, replay and typed receipts.}
+\column{.31\linewidth}\card{Human authority}{A person approves claims; exploration cannot publish.}
+\end{columns}
+\vspace{2mm}
+\begin{beamercolorbox}[rounded=true,sep=6pt,wd=\linewidth]{normal text}
+Historic fuel correction: a narrower publisher-sourcing claim received owner approval. Replay checks six references and Chennai PPAC (INR 107.77/litre). Exact CPI input lineage remains unknown.
+\end{beamercolorbox}
+\source{Recorded approval reference; zero new decisions.}
+\end{frame}
+
+\begin{frame}{3. The measured petrol association is near zero}
+\begin{columns}[T]
+\column{.54\linewidth}
+\card{21 aligned monthly changes}{National WPI Petrol and national CPI Petrol, January 2025–October 2026.\par\vspace{5pt}{\LARGE\bfseries r = +0.045443}}\par\vspace{5pt}
+\card{Preselected sensitivity}{Omit influential June 2026; recompute 20 changes.\par\vspace{5pt}{\LARGE\bfseries r = −0.032456}}
+\column{.42\linewidth}
+\card{Interpretation}{The sign changes near zero. This capture supplies little stable same-month signal.}\par\vspace{6pt}
+\card{Boundary}{No causal coefficient, event attribution, lagged effect or forecast. Association does not rule out other relationships.}
+\end{columns}
+\source{Pinned WPI/CPI databases; exact observations and replay in the economic receipt.}
+\end{frame}
+
+\begin{frame}{4. Accounting is not causal attribution}
+\small Transport CPI’s derived YoY rate rose \textbf{0.837359 pp} from September to October 2026.
+\vspace{2mm}
+\begin{columns}[T]
+\column{.49\linewidth}\card{Current-index term}{\Large +0.188007 pp\par\normalsize Four source-bound indices replayed.}
+\column{.49\linewidth}\card{Prior-year base term}{\Large +0.649351 pp\par\normalsize Lower prior-year index term.}
+\end{columns}
+\vspace{2mm}
+\begin{beamercolorbox}[rounded=true,sep=6pt,wd=\linewidth]{normal text}
+Publisher sourcing and basket inclusion are documented. Freight transmission remains a hypothesis; dated exposure and a counterfactual are missing.
+\end{beamercolorbox}
+\source{Arithmetic replay; analyst pathway pending review.}
+\end{frame}
+
+\begin{frame}{5. A historical screen depends on its diagnostic}
+\begin{columns}[T]
+\column{.49\linewidth}\card{Primary scaled-MAD screen}{71 pre-pandemic baseline changes\par 36 scan changes\par\vspace{4pt}{\LARGE\bfseries 0 / 36 flags}}
+\column{.49\linewidth}\card{Calendar-month sensitivity}{\vspace{2pt}{\LARGE\bfseries 3 / 36 flags}\par\vspace{3pt}April 2020 · September 2020 · May 2021}
+\end{columns}
+\vspace{6mm}
+\begin{beamercolorbox}[rounded=true,sep=9pt,wd=\linewidth]{normal text}
+These retrospective deviations are review leads. Different specifications return different flags. They do not identify a shock or provide a calibrated alert.
+\end{beamercolorbox}
+\source{Separate official national CPI Back series, January 2014–December 2022; replayed thresholds and operands.}
+\end{frame}
+
+\begin{frame}{6. Preserve context and partial results}
+\begin{columns}[T]
+\column{.47\linewidth}
+\card{Persistent follow-up}{Oct All India YoY 6.09\%.\par “Previous month” → verified final Sep 5.54\%.\par Geography change → clarification.}
+\column{.47\linewidth}
+\card{Read-only batch}{Independent reads overlapped; verified serial and concurrent results matched. An unavailable 2027 task stayed failed.}
+\end{columns}
+\vspace{2mm}
+\begin{beamercolorbox}[rounded=true,sep=6pt,wd=\linewidth]{normal text}
+Deterministic typed tasks; partial status; zero model calls and graph writes. Overlap observed, no speedup claim.
+\end{beamercolorbox}
+\source{Pinned captures checked by supplemental adapter v1.}
+\end{frame}
+
+\begin{frame}{7. Independent acceptance stays bounded}
+\begin{columns}[T]
+\column{.43\linewidth}
+\card{Frozen 40-case result}{\LARGE\bfseries 28 pass\par\large 8 blocked\par 1 not executed · 1 not applicable\par\normalsize All prior passes retained.}
+\column{.53\linewidth}
+\card{Full-data production checks}{Economic, session and concurrent CLI replays passed against pinned sources.}\par\vspace{2pt}
+\card{Offline regression}{257 tests + 169 subtests passed; exclusions disclosed.}
+\end{columns}
+\vspace{1mm}
+\tagline{N07 gated · S06–S08 need review · I01 unrun · G03/H03 open.}
+\source{Frozen and supplemental acceptance records.}
+\end{frame}
+
+\begin{frame}{8. Reproduce the slice; state the limit}
+\begin{beamercolorbox}[rounded=true,sep=6pt,wd=\linewidth]{normal text}
+\centering\large\texttt{scripts/compact\_reviewer.sh}\par\vspace{2pt}\small Five pinned inputs · eight CPI values · PPAC replay · zero model calls or new decisions
+\end{beamercolorbox}
+\vspace{3mm}
+\begin{columns}[T]
+\column{.48\linewidth}\card{Established}{Scoped values, source-bound arithmetic, approval replay and verified deterministic workflows.}
+\column{.48\linewidth}\card{Still unproven}{Universal correctness, model advantage, autonomous ontology reliability, causal attribution or concurrency speedup.}
+\end{columns}
+\vspace{3mm}
+\tagline{Protected fallback: 4c72ba5 · AI coding assistance disclosed in the report.}
+\end{frame}
+
+\end{document}

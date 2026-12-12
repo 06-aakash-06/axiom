@@ -2,6 +2,16 @@
 
 Axiom is a Track B semantic layer over Indian official statistics. It preserves each publisher’s economic meaning, provides typed tools for investigating evidence, and records how a proposed relationship changes after human review. Track C-style factual retrieval and verification support this slice. The compact submission adds a read-only replay of the approved fuel edge and public observation.
 
+## Definitive integration
+
+The submission candidate starts from protected release `4c72ba51b7d30f7170703e2fd87c2bf9c41f3271` and selectively integrates the economic investigation at `bbe9d28`, persistent investigation and orchestration at `c83d8be`, and frozen benchmark at `995f971`. Only the semantic experiment’s protocol and negative results are included; its application changes are excluded. Its three construction cases yielded **0/3 accepted cases** and **zero live graph uptake**.
+
+The economic path runs through `scripts/economic_mechanisms.py`. It binds the WPI and CPI series to their captured databases, replays observations and calculations, checks the CPI category hierarchy, performs a same-month association and preselected leave-one-month-out sensitivity, independently checks Transport CPI decomposition, and runs a separate historical abnormal-movement screen. The result includes refusal controls for cross-geography substitution and event-specific causal attribution. The pathway packet is documented and pending human review; it publishes zero authoritative claims.
+
+`scripts/investigation.py` is a model-free interface for persistent sessions and read-only task batches. `investigation_memory.py` stores verified findings separately from conversation. A supported “previous month” turn resolves from the accepted scope; an unsupported geography change requests clarification. `investigation_orchestration.py` runs a bounded typed task graph, checks each source-bound receipt, and aggregates facts only through an independently verified exact-difference rule. Failed independent tasks remain failed while verified results from other tasks remain available. These are deterministic factual tools, not parallel model reasoning.
+
+Full-data evaluation uses `scripts/independent_acceptance/supplemental_v1.py`. This separately versioned adapter verifies the pinned CPI and economic database bytes and manifest-bound research samples before invoking actual production entry points. Its outputs do not alter the 40-case inventory, expected results, baseline or original blocked statuses.
+
 ## Component map
 
 | Component | Responsibility and contract |
