@@ -78,6 +78,9 @@ CREATE TABLE IF NOT EXISTS decision(
  decision TEXT NOT NULL, reviewer TEXT NOT NULL, reason TEXT NOT NULL,
  expected_graph_version TEXT NOT NULL, created_at TEXT NOT NULL
 );
+CREATE TABLE IF NOT EXISTS amendment_review_receipt(
+ decision_sequence INTEGER PRIMARY KEY REFERENCES decision(sequence), review_digest TEXT NOT NULL
+);
 CREATE TABLE IF NOT EXISTS graph_version(
  id TEXT PRIMARY KEY, parent_id TEXT, projection_id TEXT NOT NULL REFERENCES projection(id),
  digest TEXT NOT NULL, created_at TEXT NOT NULL, decision_sequence INTEGER,
@@ -505,21 +508,30 @@ def revalidate_dependencies(projection_id, *, changed=(), missing_datasets=(),
 
 
 def record_decision(claim_id, decision, reviewer, reason, expected_graph_version,
-                    next_status, projection_id, path=STORE):
+                    next_status, projection_id, path=STORE, *, review_digest=None):
     """Append an authenticated-by-caller decision and publish an immutable graph snapshot."""
     with writer(path) as db:
+        db.execute("BEGIN IMMEDIATE")
         active = db.execute("SELECT graph_id FROM active_graph WHERE singleton=1").fetchone()
         actual_version = active[0] if active else ""
         if actual_version != expected_graph_version:
             raise ValueError("The active graph changed. Reload and review the current version.")
-        claim = db.execute("SELECT id FROM claim WHERE id=?", (claim_id,)).fetchone()
+        claim = db.execute(
+            "SELECT COALESCE((SELECT e.status FROM claim_status_event e WHERE e.claim_id=c.id "
+            "ORDER BY e.sequence DESC LIMIT 1),c.status) FROM claim c WHERE c.id=?",
+            (claim_id,),
+        ).fetchone()
         if not claim:
             raise ValueError("Unknown semantic claim.")
+        if claim[0] in {"published", "reviewed", "rejected"}:
+            raise ValueError("Published or terminal claims require a new version to change.")
         cursor = db.execute(
             "INSERT INTO decision(claim_id,decision,reviewer,reason,expected_graph_version,created_at) "
             "VALUES(?,?,?,?,?,?)",
             (claim_id, decision, reviewer, reason, expected_graph_version, now()),
         )
+        if review_digest:
+            db.execute("INSERT INTO amendment_review_receipt VALUES (?,?)", (cursor.lastrowid, review_digest))
         db.execute("INSERT INTO claim_status_event(claim_id,status,reason,projection_id,created_at) "
                    "VALUES(?,?,?,?,?)", (claim_id, next_status, reason, projection_id, now()))
         edge_set = current_claim_edges(db)

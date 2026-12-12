@@ -223,6 +223,11 @@ def _proposal_edges(graph, nodes, existing_edges, statuses, path):
 def _edge_card(edge, status, authority, snapshot_status, current_status, view, claim, graph_path):
     evidence_ids = tuple(_decoded_field(claim, "evidence_ids", ())) if claim else ()
     references = _claim_references(claim, graph_path) if claim else {}
+    scope = {key: list(value) for key, value in vars(edge.scope).items()}
+    if claim and snapshot_status == "published" and claim["predecessor"]:
+        assertion = dict(_decoded_field(claim, "scope", ()))
+        if "subject_binding" in assertion and "object_binding" in assertion:
+            scope = assertion
     return {
         "id": edge.id,
         "source": edge.subject,
@@ -235,7 +240,7 @@ def _edge_card(edge, status, authority, snapshot_status, current_status, view, c
         "snapshot_status": snapshot_status,
         "current_status": current_status,
         "view": view,
-        "scope": {key: list(value) for key, value in vars(edge.scope).items()},
+        "scope": scope,
         "preconditions": edge.preconditions,
         "limitations": edge.limitations,
         "evidence_requirements": edge.evidence_requirements,

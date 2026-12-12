@@ -6,12 +6,16 @@ import unittest
 from unittest.mock import patch
 
 from src.axiom import methodology
+from src.axiom.amendment_reader import freeze_reader, run_reader
+from src.axiom.claim_amendment import prepare_amendment
+from src.axiom.semantic_contracts import Claim, Obligation
+from src.axiom.semantic_store import get_claim, reader as store_reader, save_claim
 from src.axiom.graph_reader import build_reader_packet, validate_reader_response
 from src.axiom.semantic_bridge import (
     FUEL_QUESTION, PRIMARY_MODEL, MeteredLocal, build_frame, budget,
     exact_choice, execute_reader_source_inspection, investigate,
 )
-from src.axiom.semantic_governance import review_claim
+from src.axiom.semantic_governance import review_claim, validate_claim
 from src.axiom.semantic_projection import project
 from src.axiom.semantic_store import graph_version
 from src.discovery.fixtures import ROOT, STORE as CPI_STORE
@@ -116,21 +120,72 @@ class BridgeWorkbench(unittest.TestCase):
         with self.assertRaises(ValueError):
             review_claim(claim_id, "publish", "simulation of stale authorization", "graph:stale",
                          path=self.path)
-        final = review_claim(claim_id, "publish", "Fixture-only publication of a synthetic model response.",
-                             version["id"], path=self.path)
+        parent = get_claim(claim_id, self.path)
+        amendment = prepare_amendment(claim_id, path=self.path)
+        successor = amendment["claim"]
+        self.assertEqual(get_claim(claim_id, self.path), parent)
+        self.assertEqual(successor["predecessor"], claim_id)
+        self.assertEqual(successor["version"], parent["version"] + 1)
+        self.assertNotEqual(successor["id"], parent["id"])
+        self.assertEqual(amendment["predecessor"]["rationale"], parent["rationale"])
+        successor_scope = dict(json.loads(successor["scope"]))
+        self.assertIn("unverified", successor_scope["lineage"])
+        self.assertIn("series_id", json.loads(successor_scope["object_binding"]))
+
+        wrong = Claim.create(
+            successor["run_id"], successor["subject_id"], successor["relation"], successor["object_id"],
+            scope=(successor_scope | {"lineage": "verified city input"}).items(),
+            rationale="The Chennai PPAC series is used in the CPI observation.",
+            evidence_ids=json.loads(successor["evidence_ids"]),
+            obligations=tuple(Obligation(**item) for item in json.loads(successor["obligations"])),
+            version=successor["version"], predecessor=claim_id,
+        )
+        save_claim(wrong, self.path)
+        self.assertFalse(validate_claim(wrong.id, version["projection_id"], path=self.path)[0])
+        with self.assertRaisesRegex(ValueError, "review digest"):
+            review_claim(successor["id"], "publish", "Fixture only.", version["id"], path=self.path)
+        plan = self.path.parent / "reader.json"
+        freeze_reader(self.path, successor["id"], plan)
+        public_action = {"status": "public_source_only", "action": "S0"}
+        call = ModelCall(json.dumps(public_action), 0, 0, 0, 0, finish_reason="stop", done=True,
+                         model_identity=PRIMARY_MODEL)
+        with patch("src.discovery.model.Ollama.propose", return_value=call):
+            baseline = run_reader(self.path, plan, "before")
+        self.assertEqual(baseline["downstream"]["status"], "verified")
+        with self.assertRaisesRegex(ValueError, "single|isolated human-approved"):
+            run_reader(self.path, plan, "after")
+
+        final = review_claim(successor["id"], "publish", "Fixture-only approval of the scoped amendment.",
+                             version["id"], path=self.path, review_digest=amendment["review_digest"])
+        self.assertEqual(graph_version(version["id"], self.path)["edges_json"], version["edges_json"])
+        self.assertEqual(graph_version(final, self.path)["parent_id"], version["id"])
+        self.assertEqual(get_claim(claim_id, self.path), parent)
+        self.assertEqual(dict(graph_version(final, self.path)["edges_json"])[successor["id"]], "published")
+        with store_reader(self.path) as db:
+            self.assertEqual(db.execute("SELECT review_digest FROM amendment_review_receipt").fetchone()[0],
+                             amendment["review_digest"])
         with self.assertRaisesRegex(ValueError, "current published version"):
             build_reader_packet(FUEL_QUESTION, root=self.root, projection_id=version["projection_id"],
                                 graph_version_id=version["id"], path=self.path)
-        published = build_reader_packet(FUEL_QUESTION, root=self.root,
-                                        projection_id=version["projection_id"],
-                                        graph_version_id=final, path=self.path)
+        frozen = json.loads(plan.read_text())
+        published = build_reader_packet(graph_version_id=final, path=self.path, **frozen["config"])
+        self.assertEqual(baseline["result"]["packet"]["public_source_context"],
+                         published["packet"]["public_source_context"])
         server = published["server_bindings"]
-        handle = next(key for key, item in server["paths"].items() if claim_id in item["claim_ids"])
+        handle = next(key for key, item in server["paths"].items() if successor["id"] in item["claim_ids"])
         action = {"status": "answered", "path_decisions": [
             {"path_handle": handle, "permitted_use": "context_only", "next_action": "inspect_native_series"}
         ]}
+        with self.assertRaisesRegex(ValueError, "path"):
+            validate_reader_response({"status": "answered", "path_decisions": [
+                {**action["path_decisions"][0], "path_handle": "P999"}]}, published["packet"], server)
         reader = validate_reader_response(action, published["packet"], server)
         result = execute_reader_source_inspection({**reader, "server_bindings": server}, path=self.path)
         self.assertEqual(result["status"], "verified")
         self.assertEqual(result["unit"], "INR/litre")
-        self.assertEqual(result["claim_id"], claim_id)
+        self.assertEqual(result["claim_id"], successor["id"])
+        call.response = json.dumps(action)
+        with patch("src.discovery.model.Ollama.propose", return_value=call):
+            after = run_reader(self.path, plan, "after")
+        self.assertEqual(after["downstream"]["claim_id"], successor["id"])
+        self.assertEqual(after["result"]["citations"][0]["claim_ids"], (successor["id"],))

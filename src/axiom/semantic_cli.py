@@ -138,6 +138,15 @@ def _parser():
     review.add_argument("--decision", choices=("publish", "reject", "leave_unresolved"), required=True)
     review.add_argument("--reason", required=True)
     review.add_argument("--expected-graph-version", required=True)
+    review.add_argument("--review-digest")
+    amend = commands.add_parser("amend", help="prepare a separately attributed scoped successor")
+    amend.add_argument("claim_id")
+    package = commands.add_parser("amendment", help="inspect the immutable correction and review digest")
+    package.add_argument("claim_id")
+    study = commands.add_parser("amendment-reader", help="freeze or run the matched independent reader")
+    study.add_argument("stage", choices=("freeze", "before", "after"))
+    study.add_argument("plan", type=Path)
+    study.add_argument("--claim")
 
     trace = commands.add_parser("trace", help="read a run's model and typed-tool event log")
     trace.add_argument("run_id")
@@ -177,12 +186,39 @@ def _parser():
     investigate.add_argument("--projection")
     investigate.add_argument("--selected-by", default="operator")
     investigate.add_argument("--selection-reason", default="")
+    inquiry = commands.add_parser("inquiry", help="freeze or run a bounded capture-pinned investigation")
+    inquiry_commands = inquiry.add_subparsers(dest="inquiry_action", required=True)
+    freeze = inquiry_commands.add_parser("freeze")
+    freeze.add_argument("question")
+    freeze.add_argument("frame", type=Path)
+    freeze.add_argument("--series", action="append", required=True,
+                        help="dataset:native-code:geography; choose India or a state")
+    run = inquiry_commands.add_parser("run")
+    run.add_argument("frame", type=Path)
+    run.add_argument("--policy", choices=("deterministic", "model"), required=True)
+    inquiry_commands.add_parser("budget")
     return parser
 
 
 def main(argv=None):
     args = _parser().parse_args(argv)
     path = args.store
+    if args.command == "inquiry":
+        from src.axiom.adaptive_investigation import freeze_inquiry, investigate
+        from src.axiom.investigation_runtime import inference_account
+        if args.inquiry_action == "freeze":
+            result = freeze_inquiry(args.question, args.series, path=path)
+            with open(args.frame, "x", opener=lambda name, flags: os.open(name, flags, 0o600)) as stream:
+                json.dump(result, stream, ensure_ascii=False, indent=2)
+            _print({"sha256": result["sha256"], "pairs": len(result["pairs"]),
+                    "eligible": sum(pair["qualification"]["eligible"] for pair in result["pairs"])})
+        elif args.inquiry_action == "run":
+            result = investigate(json.loads(args.frame.read_text()), path=path, policy=args.policy)
+            _print(result)
+            return int(result["status"] != "complete")
+        else:
+            _print(inference_account(path))
+        return 0
     if args.command == "neighborhood":
         version_id = args.version
         if version_id == "active":
@@ -299,9 +335,25 @@ def main(argv=None):
         _print({"projection_id": projection,
                 "candidates": graph.candidates(statuses=statuses, max_bindings=args.max_bindings)})
         return 0
+    if args.command == "amendment-reader":
+        from src.axiom.amendment_reader import freeze_reader, run_reader
+        if args.stage == "freeze":
+            if not args.claim:
+                raise SystemExit("Pass the exact fuel successor with --claim.")
+            result = freeze_reader(path, args.claim, args.plan)
+        else:
+            result = run_reader(path, args.plan, args.stage)
+        _print(result)
+        return int("failure" in result)
+    if args.command in {"amend", "amendment"}:
+        from src.axiom.claim_amendment import amendment_package, prepare_amendment
+        action = prepare_amendment if args.command == "amend" else amendment_package
+        _print(action(args.claim_id, path=path))
+        return 0
     if args.command == "review":
         _print({"graph_version": review_claim(
             args.claim_id, args.decision, args.reason, args.expected_graph_version, path=path,
+            review_digest=args.review_digest,
         )})
         return 0
     if args.command == "trace":

@@ -51,7 +51,7 @@ _NEXT_ACTIONS_BY_USE = {
 
 def build_reader_packet(question, *, root, projection_id, graph_version_id,
                         evidence_budget=MAX_READER_EVIDENCE, depth=3, node_limit=40,
-                        path=STORE, catalogue=None):
+                        path=STORE, catalogue=None, public_context=(), public_action=None):
     """Build a compact packet and a server-only identity map from one graph snapshot."""
     if not isinstance(question, str) or not question.strip() or len(question) > 500:
         raise QueryError("A bounded natural-language graph question is required.")
@@ -178,7 +178,8 @@ def build_reader_packet(question, *, root, projection_id, graph_version_id,
             "to": node_handles[edge["target"]],
             "authority": edge["authority"],
             "status": edge["status"],
-            "scope": SOURCE_SCOPE if edge["relation"] == SOURCE_RELATION else edge["scope"],
+            "scope": (edge["scope"] if edge["scope"].get("authority_scope") else
+                      SOURCE_SCOPE if edge["relation"] == SOURCE_RELATION else edge["scope"]),
             "rationale": ("Consult the named publisher for source context under the documented scope."
                           if edge["relation"] == SOURCE_RELATION else str(edge["rationale"])[:240]),
             "evidence_handles": relevant_evidence,
@@ -280,6 +281,10 @@ def build_reader_packet(question, *, root, projection_id, graph_version_id,
             "evidence_truncated_paths": max(0, len(ordered_paths) - len(selected_paths)),
         },
     }
+    if public_context:
+        packet["public_source_context"] = list(public_context)
+    if public_action:
+        packet["public_source_action"] = public_action
     return {
         "packet": packet,
         "server_bindings": server_bindings,
@@ -329,7 +334,13 @@ def reader_response_schema(packet):
         "required": ["status", "reason_code", "missing_evidence_handles"],
         "additionalProperties": False,
     }
-    return {"oneOf": ([answer, abstain] if answer else [abstain])}
+    branches = [answer, abstain] if answer else [abstain]
+    if packet.get("public_source_action"):
+        branches.append({"type": "object", "properties": {
+            "status": {"type": "string", "enum": ["public_source_only"]},
+            "action": {"type": "string", "enum": [packet["public_source_action"]["handle"]]},
+        }, "required": ["status", "action"], "additionalProperties": False})
+    return {"oneOf": branches}
 
 
 def validate_reader_response(response, packet, server_bindings):
@@ -349,6 +360,12 @@ def validate_reader_response(response, packet, server_bindings):
             "validation_path=$; constraint=one_bounded_answer_or_abstention_shape; "
             "detail=reader response does not match the bounded answer/abstention contract"
         )
+    if response["status"] == "public_source_only":
+        if response["action"] != packet["public_source_action"]["handle"]:
+            raise ValueError("The public source action must be present in the reader packet.")
+        return {"status": "public_source_only", "action": response["action"], "citations": (),
+                "graph_version_id": server_bindings["graph_version_id"],
+                "projection_id": server_bindings["projection_id"]}
     if response["status"] == "abstain":
         missing = response["missing_evidence_handles"]
         if response["reason_code"] not in _READER_REASON_CODES[5:]:
@@ -436,6 +453,10 @@ def validate_reader_response(response, packet, server_bindings):
                 "constraint=direct_join_block_requires_published_distinct_from; "
                 "detail=direct-join exclusion requires a published distinct_from relationship"
             )
+        if permitted_use == "block_direct_join" and any(
+                packet_edges[edge]["scope"].get("authority_scope") == "exact native measurement distinction"
+                for edge in path_card["edge_handles"]):
+            raise ValueError("An exact binding distinction supports scope review only in this term-root reader.")
         reason_code = {
             "metadata_identity_only": "identity_only",
             "context_only": "related_context",
@@ -491,12 +512,13 @@ def validate_reader_response(response, packet, server_bindings):
 
 def read_with_graph(question, *, root, projection_id, graph_version_id, provider,
                     evidence_budget=MAX_READER_EVIDENCE, depth=3, node_limit=40,
-                    path=STORE, catalogue=None, allocation_role=None, attempt_root=None):
+                    path=STORE, catalogue=None, allocation_role=None, attempt_root=None,
+                    public_context=(), public_action=None):
     """Traverse current published knowledge, call a distinct reader role, and verify citations."""
     result = build_reader_packet(
         question, root=root, projection_id=projection_id, graph_version_id=graph_version_id,
         evidence_budget=evidence_budget, depth=depth, node_limit=node_limit,
-        path=path, catalogue=catalogue,
+        path=path, catalogue=catalogue, public_context=public_context, public_action=public_action,
     )
     packet = result["packet"]
     prompt = (
@@ -510,8 +532,14 @@ def read_with_graph(question, *, root, projection_id, graph_version_id, provider
         "native series inspection or scope metadata comparison but cannot merge series. Choose "
         "only a published path and evidence attached to it. If support is insufficient, abstain "
         "using a reason code. The graph version is represented by G0; the server resolves the "
-        "exact version and renders factual statements from its records. Packet: "
-        + json.dumps(packet, ensure_ascii=False, separators=(",", ":"))
+        "exact version and renders factual statements from its records. "
+        + ("Public source context is available independently of the graph. Use it to assess "
+           "relevance, but cite only complete graph paths for graph-backed actions. "
+           if public_context else "")
+        + ("If the public source action is useful without a graph path, return public_source_only "
+           "with its action handle. If both are useful, prefer a complete applicable graph path. "
+           if public_action else "")
+        + "Packet: " + json.dumps(packet, ensure_ascii=False, separators=(",", ":"))
     )
     stage_provider = provider.for_stage("reader") if hasattr(provider, "for_stage") else provider
     schema = reader_response_schema(packet)

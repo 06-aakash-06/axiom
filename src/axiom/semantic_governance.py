@@ -91,11 +91,21 @@ def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
     obligations = json.loads(claim["obligations"])
     if any(item["authority"] == AUTHORITY and not matches_passage(item) for item in evidence):
         return False, "Methodology evidence does not match the pinned source passage and locator."
+    from src.axiom.claim_amendment import is_amendment, validate_amendment
+    amended = is_amendment(claim, path)
+    if amended:
+        try:
+            validate_amendment(claim, projection_id, catalogue, path)
+        except (ValueError, TypeError, KeyError, OSError) as error:
+            return False, str(error)
     if claim["relation"] == RELATION:
         from src.axiom.semantic_store import lookup_term
         left, right = (lookup_term(projection_id, endpoint, path=path)
                        for endpoint in (claim["subject_id"], claim["object_id"]))
-        if not matched_fuel(left, right) or dict(json.loads(claim["scope"])) != SOURCE_SCOPE:
+        source_scope = dict(json.loads(claim["scope"]))
+        if amended:
+            source_scope = {key: source_scope.get(key) for key in SOURCE_SCOPE}
+        if not matched_fuel(left, right) or source_scope != SOURCE_SCOPE:
             return False, "The documented source scope requires an exact base-2024 CPI fuel item and its corresponding PPAC product."
         refs = {item["id"]: item for item in evidence}
         for name, key in (("documented_publisher_sourcing", "cpi-fuel-source"),
@@ -145,7 +155,7 @@ def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
 
 
 def review_claim(claim_id, decision, reason, expected_graph_version, *, reviewer=None,
-                 projection_id=None, path=STORE, catalogue=None):
+                 projection_id=None, path=STORE, catalogue=None, review_digest=None):
     """Only a local trusted operator can publish a semantic claim."""
     current_user = getuser()
     reviewer = reviewer or current_user
@@ -164,7 +174,16 @@ def review_claim(claim_id, decision, reason, expected_graph_version, *, reviewer
         "reject": "rejected",
         "leave_unresolved": "unresolved",
     }[decision]
+    approved_review_digest = None
     if decision == "publish":
+        from src.axiom.claim_amendment import AMENDMENT_REQUIRED, amendment_package, is_amendment
+        if claim_id in AMENDMENT_REQUIRED:
+            raise ValueError("This original draft has an unresolved scope issue. Review a scoped amendment.")
+        if is_amendment(claim, path):
+            packet = amendment_package(claim_id, path=path, graph_id=expected_graph_version)
+            if packet["review_digest"] != review_digest:
+                raise ValueError("Publication requires the exact amendment review digest.")
+            approved_review_digest = review_digest
         valid, explanation = validate_claim(claim_id, projection_id, path=path, catalogue=catalogue)
         if not valid:
             raise ValueError(explanation)
@@ -172,6 +191,7 @@ def review_claim(claim_id, decision, reason, expected_graph_version, *, reviewer
                       "leave_unresolved": "human_unresolved"}[decision]
     return record_decision(
         claim_id, decision_label, reviewer, reason, expected_graph_version, next_status, projection_id, path,
+        review_digest=approved_review_digest,
     )
 
 
