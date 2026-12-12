@@ -6,8 +6,10 @@ from uuid import uuid4
 
 from scripts.semantic_bridge import _record
 from src.axiom.semantic_bridge import (
-    PRIMARY_MODEL, _fingerprint, acquire, build_frame, compile_decision, investigate, visible_menu,
+    PRIMARY_MODEL, _fingerprint, _render_scope_verdict, _scope_verdict_schema, acquire,
+    build_frame, compile_decision, investigate, visible_menu,
 )
+from src.axiom.semantic_compiler import validate_json_decision
 from src.axiom.semantic_graph import NativeSemanticGraph
 from src.axiom.semantic_store import finish_run, graph_version, save_run
 from src.axiom.semantic_tools import SemanticTools
@@ -18,8 +20,11 @@ QUESTIONS = {
     "production": ("For a Kerala analyst balancing production reports and market prices, how should "
                    "official banana and coconut data be used to investigate changes in local supply "
                    "and food prices?"),
+    "product_scope": ("For Kerala household food prices, which official data on coconut, coconut oil "
+                      "and tapioca would you compare to investigate a change in prices without "
+                      "confusing products or market scopes?"),
 }
-ALLOCATIONS = {"household": "primary", "production": "control"}
+ALLOCATIONS = {"household": "primary", "production": "control", "product_scope": "runtime"}
 AUDIT_QUESTION = (
     "Do the exact native descriptor and cited official passages establish the Kannur quote's "
     "transaction stage or explicitly exclude it from CPI inputs? Does the proposed downstream "
@@ -60,6 +65,15 @@ def comparator(frame, path):
     result = {"run_id": run_id, "candidate": candidate["id"], "decision": decision,
               "evidence": evidence, "tool_calls": 3 if document_handles else 2}
     try:
+        if frame.get("reasoning") == "typed_scope":
+            original = {key: decision[key] for key in ("relation", "left_scope", "right_scope",
+                        "left_document", "right_document", "next_action")}
+            original.update(basis=changes[:3], unresolved="input_lineage" if changes else "more_evidence_needed",
+                            rejected_alternative="direct_substitution" if changes else "none")
+            checked = validate_json_decision(json.dumps(original),
+                                            _scope_verdict_schema(evidence, candidate["endpoints"]))
+            decision = _render_scope_verdict(checked, evidence)
+            result.update(original_decision=original, decision=decision)
         result.update(compile_decision(decision, evidence, candidate["endpoints"], tools,
                                        scoped=bool(candidate.get("scopes"))))
     except (OSError, ValueError, KeyError) as error:
@@ -83,7 +97,8 @@ def main():
         parser.error("Create a fresh, isolated projection at semantic.sqlite first.")
     frozen = root / f"{args.case}-freeze.json"
     if args.stage == "freeze":
-        frame = build_frame(QUESTIONS[args.case], "autonomous", path=store)
+        frame = build_frame(QUESTIONS[args.case], "autonomous", path=store,
+                            typed_reasoning=args.case == "product_scope")
         if len(frame["menu"]) < 3 or "methodology_sha256" not in frame:
             parser.error("This evaluation requires at least three scoped alternatives.")
         result = {"frame": frame, "model": PRIMARY_MODEL, "frame_sha256": _fingerprint(frame),

@@ -9,7 +9,7 @@ from src.axiom import methodology
 from src.axiom.graph_reader import build_reader_packet, validate_reader_response
 from src.axiom.semantic_bridge import (
     FUEL_QUESTION, PRIMARY_MODEL, MeteredLocal, build_frame, budget,
-    exact_choice, execute_reader_source_inspection, investigate,
+    _render_scope_verdict, exact_choice, execute_reader_source_inspection, investigate,
 )
 from src.axiom.semantic_governance import review_claim
 from src.axiom.semantic_projection import project
@@ -19,6 +19,25 @@ from src.discovery.model import ModelCall
 
 
 class BridgeContracts(unittest.TestCase):
+    def test_typed_verdict_preserves_model_facets_and_rejects_unsupported_claims(self):
+        left = {"measure": "index", "unit": "index_point", "frequency": "monthly",
+                "transaction_stage": "not_applicable"}
+        right = {"measure": "price", "unit": "INR/kg", "frequency": "monthly",
+                 "transaction_stage": "retail"}
+        evidence = {"S1": {"content": left}, "S2": {"content": right}}
+        original = {"relation": "distinct_from", "left_scope": "S1", "right_scope": "S2",
+                    "basis": ["unit"], "rejected_alternative": "direct_substitution",
+                    "unresolved": "input_lineage", "next_action": "exclude_direct_join"}
+        rendered = _render_scope_verdict(original, evidence)
+        self.assertEqual(rendered["basis"], ["unit"])
+        self.assertIn("index_point versus INR/kg", rendered["interpretation"])
+        self.assertNotIn("interpretation", original)
+        for invalid in ({"basis": ["frequency"]}, {"basis": ["unit", "unit"]},
+                        {"rejected_alternative": "documented_input_lineage"},
+                        {"unresolved": "transaction_stage"}, {"right_scope": "none"}):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                _render_scope_verdict({**original, **invalid}, evidence)
+
     def test_choice_entire_action_and_whitespace(self):
         self.assertEqual(exact_choice(" \tC1\r\n", ("C1", "abstain")), "C1")
         for bad in ('"C1"', "**C1**", "C1 C2", "C100", "C1\u00a0"):
