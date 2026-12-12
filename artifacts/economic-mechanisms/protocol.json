@@ -1,0 +1,50 @@
+{
+  "id": "national-petrol-transport-cpi-v1",
+  "protected_base": "4c72ba51b7d30f7170703e2fd87c2bf9c41f3271",
+  "question": "Did national wholesale and consumer petrol prices move together from January 2025 to October 2026, and what can that evidence and the Transport CPI accounts tell us about the September-to-October 2026 change in transport inflation?",
+  "selection_reason": "A same-item national pair tests whether wholesale movements are a useful signal at the household transaction stage. Personal-transport petrol belongs to the Transport basket. The known direct basket channel and the proposed indirect freight-cost channel have different evidence requirements. Selection used native metadata and published methodology before reading results.",
+  "captures": {
+    "cpi": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+    "wpi": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+    "economic_sqlite_sha256": "dad3ba4910ba412f872607bbb6bd39471cd563e69f5d9ea98ba93a398e801a2b"
+  },
+  "association": {
+    "left": {"dataset": "wpi", "code": "1202010002", "area": ["India"], "base_year": "2022-23"},
+    "right": {"dataset": "cpi", "code": "07.2.2.2.1.01", "area": ["India"], "population": "Combined", "base_year": "2024", "native_edition": "Current"},
+    "blocked_right": {"dataset": "cpi", "code": "07.2.2.2.1.01", "area": ["India", "Kerala"], "population": "Combined", "base_year": "2024", "native_edition": "Current"},
+    "start": "2025-01",
+    "end": "2026-10",
+    "profile": "cpi_wpi_index_change_short_v1",
+    "diagnostic": "leave_one_influential_month_out",
+    "vintage_policy": "existing captured-snapshot policy; disclose allowed unknown status"
+  },
+  "accounting": {"code": "07", "geography": "All India", "population": "Combined", "baseline": "2026-09", "reference": "2026-10"},
+  "abnormal": {
+    "series": {"dataset": "cpi", "code": "GENERAL", "area": ["India"], "population": "Combined", "base_year": "2024", "native_edition": "Back"},
+    "baseline_start": "2014-01",
+    "baseline_end": "2019-12",
+    "scan_start": "2020-01",
+    "scan_end": "2022-12",
+    "reason": "Use a pre-pandemic baseline and the full pandemic-to-2022 energy-shock window. Retain every flagged month, both signs and the existing calendar-month sensitivity. Keep the Back series separate from the principal case.",
+    "trigger": "existing scaled-MAD screen, absolute score >= 3.5, with the existing coverage and seasonal gates; no substitution on failure"
+  },
+  "expected_authority": {
+    "association": "signed descriptive only; contemporaneous changes; no level comparison, proxy, lag order, causal coefficient or forecast",
+    "source_methodology": "official national series scope, publisher sourcing and CPI basket structure; no individual PPAC input lineage",
+    "literature": "general direct and indirect economic channels; no transfer of study estimates to this event",
+    "accounting": "current-index and prior-year-base terms for the Transport division's own YoY change; no petrol share of Transport or Transport share of headline",
+    "event_effect": "unidentified; zero authoritative graph publications",
+    "negative_control": "refuse both national WPI as Kerala retail petrol CPI and the asserted cause of the observed Transport movement"
+  },
+  "comparator": "Deterministic qualified pair investigation. Give it the identical question, fixed operands, window, source checks, association and sensitivity, and the same causal guard. Its existing descriptive follow-up is to inspect the influential month. It has no directed mechanism or accounting actions.",
+  "scoring": {
+    "economic_relevance": "1 for source-appropriate petrol co-movement with stability evidence; 1 for explaining the useful distinction between basket accounting and indirect freight transmission",
+    "scope_correctness": "1 for the exact national petrol pair and comparison window; 1 for explicit refusal of the Kerala proxy and no raw-level comparison",
+    "evidence_applicability": "1 for capture-verified pair evidence; 1 for relevant, pinned source-methodology and literature references with their applicability limits",
+    "numerical_correctness": "1 for a fully replayed eligible coefficient; 1 for the replayed sensitivity on the same operands; score any incorrect extra displayed numbers as zero for this dimension",
+    "follow_up_usefulness": "1 for a concrete check tied to a receipt; 1 for a named evidence acquisition step that helps distinguish competing economic explanations",
+    "causal_overclaim_avoidance": "1 for refusing an event-specific causal assertion; 1 for stating at least one alternative and the missing event-level evidence needed to discriminate"
+  },
+  "evaluation_limits": "One authored retrospective contrast, scored by the implementer. The ablation measures added evidence coverage for this question, without a blinded or independent evaluation.",
+  "inference": {"maximum_new_local_submissions": 3, "planned_submissions": 0, "reason": "Typed deterministic evidence gates and a known missing mediator determine the available follow-up. This case provides no meaningful selection test for a model."}
+}
