@@ -16,7 +16,7 @@ The setup obtains five official files directly from MoSPI and PPAC, verifies eac
 
 - Source payload: 3,963,249 bytes across five files. The publisher files are transferred individually. No separate compressed bundle was built.
 - Publisher pin list SHA-256: `63a5ebc327669533fbda1091ae4be92e83bbf4d5173b9dc1fc34608d2d6b8caa`.
-- Measured on 12 December 2026: 8.56 seconds elapsed in a fresh local checkout, with pip cache disabled. Source acquisition, dependency installation, CPI database assembly and replay were included. Existing Python and Poppler installations, Git clone time, and browser exercises were outside the timer.
+- Measured on 12 December 2026: 8.56 seconds elapsed in a fresh local checkout, with pip cache disabled. A second fresh checkout measured 8.09 seconds on the committed implementation. Source acquisition, dependency installation, CPI database assembly and replay were included. Existing Python and Poppler installations, Git clone time, and browser exercises were outside the timer.
 - Exact scope: base-2024 national and Tamil Nadu reference values, the compact fuel item API scope, the captured PPAC retail fuel table and the methodology passages. The full Kerala/WPI discovery and CPI decomposition require the authorized full captured-data restore.
 
 For a local live semantic trial, install Ollama and start its loopback service with a supported model already installed. Ministral 3 8B Instruct Q4_K_M is the tested model. Confirm a live mode in Semantic Studio only after its scope and inference ceiling are displayed. The evidence workspace works with Ollama stopped.
