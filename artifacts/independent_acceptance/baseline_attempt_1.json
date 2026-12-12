@@ -1,0 +1,1149 @@
+{
+  "baseline_scope_status_counts": {
+    "blocked": 5,
+    "fail": 21,
+    "not_applicable": 1,
+    "not_executed": 1,
+    "pass": 10
+  },
+  "baseline_verdict": "PARTIAL",
+  "benchmark_id": "axiom-independent-acceptance-v1",
+  "capture_validation": {
+    "files": [
+      {
+        "bytes": 646229,
+        "origin_matches": true,
+        "path": "publications/october.pdf",
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "status": "pass"
+      },
+      {
+        "bytes": 3313350,
+        "origin_matches": true,
+        "path": "publications/retail_sample.pdf",
+        "sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+        "status": "pass"
+      },
+      {
+        "bytes": 1359,
+        "origin_matches": true,
+        "path": "validation/division_9.json",
+        "sha256": "21edb2a4606896f1da6d2d7a5cecc5647f7a166c402f7a6a89b3feb5e70725da",
+        "status": "pass"
+      },
+      {
+        "bytes": 1355,
+        "origin_matches": true,
+        "path": "validation/division_10.json",
+        "sha256": "f0923711e98396b6031be169c2310e1f438401158a8b441cf498b63c617ae703",
+        "status": "pass"
+      },
+      {
+        "bytes": 956,
+        "origin_matches": true,
+        "path": "validation/fuel-items-sep.json",
+        "sha256": "e5efbea0668e36076f62d8ebf617b82f744a06c04cf8930e010953c7987235d8",
+        "status": "pass"
+      }
+    ],
+    "manifest": {
+      "entries": 5,
+      "sha256": "63a5ebc327669533fbda1091ae4be92e83bbf4d5173b9dc1fc34608d2d6b8caa"
+    }
+  },
+  "cases": [
+    {
+      "category": "Numerical correctness",
+      "evidence": [
+        "scripts/compact_reviewer.py",
+        "production structured_lookup and verifier"
+      ],
+      "id": "N01",
+      "observed": {
+        "index": {
+          "api": null,
+          "archive": null,
+          "value": null
+        },
+        "yoy": {
+          "api": null,
+          "archive": null,
+          "value": null
+        }
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Numerical correctness",
+      "evidence": [
+        "scripts/compact_reviewer.py",
+        "production structured_lookup and verifier"
+      ],
+      "id": "N02",
+      "observed": {
+        "index": {
+          "api": null,
+          "archive": null,
+          "value": null
+        },
+        "yoy": {
+          "api": null,
+          "archive": null,
+          "value": null
+        }
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Numerical correctness",
+      "evidence": [
+        "scripts/compact_reviewer.py",
+        "production structured_lookup and verifier"
+      ],
+      "id": "N03",
+      "observed": {
+        "index": {
+          "api": null,
+          "archive": null,
+          "value": null
+        },
+        "yoy": {
+          "api": null,
+          "archive": null,
+          "value": null
+        }
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Numerical correctness",
+      "evidence": [
+        "scripts/compact_reviewer.py",
+        "production structured_lookup and verifier"
+      ],
+      "id": "N04",
+      "observed": {
+        "index": {
+          "api": null,
+          "archive": null,
+          "value": null
+        },
+        "yoy": {
+          "api": null,
+          "archive": null,
+          "value": null
+        }
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Numerical correctness",
+      "evidence": [
+        "pinned native item API capture",
+        "production typed lookup and source replay"
+      ],
+      "id": "N05",
+      "observed": {
+        "index": "107.34",
+        "item_level_source_row": true,
+        "label": "Petrol",
+        "yoy": "7.51"
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Numerical correctness",
+      "evidence": [
+        "pinned native item API capture",
+        "production typed lookup and source replay"
+      ],
+      "id": "N06",
+      "observed": {
+        "index": "108.47",
+        "item_level_source_row": true,
+        "label": "Diesel",
+        "yoy": "8.41"
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Numerical correctness",
+      "evidence": [
+        "production comparison operation",
+        "Decimal identity 6.09 - 5.54"
+      ],
+      "id": "N07",
+      "observed": {},
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Numerical correctness",
+      "evidence": [
+        "recorded_fuel_replay.py",
+        "pinned PPAC observation"
+      ],
+      "id": "N08",
+      "observed": {
+        "city": "Chennai",
+        "locators": [
+          "2026-11-05 page 1 layout line 16 column 4"
+        ],
+        "period": "2026-11-05",
+        "source_sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+        "source_url": "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf",
+        "unit": "INR/litre",
+        "value_decimal": "107.77",
+        "value_exact": "10777/100"
+      },
+      "origin": "optional_platform_capability",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Semantic correctness",
+      "evidence": [
+        "native API rows and verified scoped lookups"
+      ],
+      "id": "S01",
+      "observed": {
+        "Tamil_Nadu_index": "111.01",
+        "distinct_geographies": [
+          "All India",
+          "Tamil Nadu"
+        ]
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Semantic correctness",
+      "evidence": [
+        "pinned native category hierarchy",
+        "read-only compact SQLite catalogue"
+      ],
+      "id": "S02",
+      "observed": {
+        "01": {
+          "label": "Food and beverages",
+          "level": "division"
+        },
+        "07.2.2.1.1.01": {
+          "label": "Diesel",
+          "level": "item"
+        },
+        "07.2.2.2.1.01": {
+          "label": "Petrol",
+          "level": "item"
+        },
+        "GENERAL": {
+          "label": "CPI (General)",
+          "level": "general"
+        }
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Semantic correctness",
+      "evidence": [
+        "production measure bindings",
+        "month-on-month query parser"
+      ],
+      "id": "S03",
+      "observed": {
+        "mom_rejected": false
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Semantic correctness",
+      "evidence": [
+        "production as-issued lookup",
+        "pinned official release PDF"
+      ],
+      "id": "S04",
+      "observed": {
+        "2026-09": {
+          "source": {
+            "page": 1,
+            "path": "data/raw/publications/october.pdf",
+            "section": "Key Statistics, national table",
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          },
+          "status": "final",
+          "vintage_kind": "as_issued"
+        },
+        "2026-10": {
+          "source": {
+            "page": 1,
+            "path": "data/raw/publications/october.pdf",
+            "section": "Key Statistics, national table",
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+          },
+          "status": "provisional",
+          "vintage_kind": "as_issued"
+        }
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Semantic correctness",
+      "evidence": [
+        "test_factual_phase6c.py",
+        "test_factual_phase7a.py"
+      ],
+      "id": "S05",
+      "observed": {
+        "deterministic_contract_groups": [
+          "scope"
+        ],
+        "live_model_quality_measured": false
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Semantic correctness",
+      "evidence": [
+        "zero-inference baseline boundary"
+      ],
+      "id": "S06",
+      "origin": "optional_platform_capability",
+      "reason": "full aligned time series and independent semantic adjudication unavailable",
+      "score_scope": "baseline",
+      "status": "blocked"
+    },
+    {
+      "category": "Semantic correctness",
+      "evidence": [
+        "zero-inference baseline boundary"
+      ],
+      "id": "S07",
+      "origin": "reviewer_feedback",
+      "reason": "frozen alternate windows/specifications and robustness adjudication unavailable",
+      "score_scope": "baseline",
+      "status": "blocked"
+    },
+    {
+      "category": "Semantic correctness",
+      "evidence": [
+        "zero-inference baseline boundary"
+      ],
+      "id": "S08",
+      "origin": "optional_platform_capability",
+      "reason": "full reference history and independently justified alert threshold unavailable",
+      "score_scope": "baseline",
+      "status": "blocked"
+    },
+    {
+      "category": "Semantic correctness",
+      "evidence": [
+        "test_phase9g2_reader.py",
+        "test_investigation_phase6f.py"
+      ],
+      "id": "S09",
+      "observed": {
+        "deterministic_contract_groups": [
+          "reader"
+        ],
+        "live_model_quality_measured": false
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Data provenance and scope",
+      "evidence": [
+        "manifest, bytes, SHA-256 and HTTP sidecars"
+      ],
+      "id": "P01",
+      "observed": {
+        "captures": [
+          {
+            "bytes": 646229,
+            "origin_matches": true,
+            "path": "publications/october.pdf",
+            "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+            "status": "pass"
+          },
+          {
+            "bytes": 3313350,
+            "origin_matches": true,
+            "path": "publications/retail_sample.pdf",
+            "sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+            "status": "pass"
+          },
+          {
+            "bytes": 1359,
+            "origin_matches": true,
+            "path": "validation/division_9.json",
+            "sha256": "21edb2a4606896f1da6d2d7a5cecc5647f7a166c402f7a6a89b3feb5e70725da",
+            "status": "pass"
+          },
+          {
+            "bytes": 1355,
+            "origin_matches": true,
+            "path": "validation/division_10.json",
+            "sha256": "f0923711e98396b6031be169c2310e1f438401158a8b441cf498b63c617ae703",
+            "status": "pass"
+          },
+          {
+            "bytes": 956,
+            "origin_matches": true,
+            "path": "validation/fuel-items-sep.json",
+            "sha256": "e5efbea0668e36076f62d8ebf617b82f744a06c04cf8930e010953c7987235d8",
+            "status": "pass"
+          }
+        ],
+        "manifest_sha256": "63a5ebc327669533fbda1091ae4be92e83bbf4d5173b9dc1fc34608d2d6b8caa"
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Data provenance and scope",
+      "evidence": [
+        "production claim operand",
+        "read-only exact API row"
+      ],
+      "id": "P02",
+      "observed": {
+        "path": "data/raw/validation/division_10.json",
+        "row": 1,
+        "sha256": "f0923711e98396b6031be169c2310e1f438401158a8b441cf498b63c617ae703",
+        "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&state_code=1%2C31&sector_code=3&division_code=0%2C1&viz_req=true&page=1"
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Data provenance and scope",
+      "evidence": [
+        "as-issued claim operand",
+        "pinned October release PDF"
+      ],
+      "id": "P03",
+      "observed": {
+        "page": 1,
+        "path": "data/raw/publications/october.pdf",
+        "section": "Key Statistics, national table",
+        "sha256": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+        "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf"
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Data provenance and scope",
+      "evidence": [
+        "recorded publisher obligation and exact PPAC row replay"
+      ],
+      "id": "P04",
+      "observed": {
+        "authority_scope": "publisher-level source navigation",
+        "model_calls": 0,
+        "new_decisions": 0,
+        "obligation_roles": [
+          "documented_publisher_sourcing",
+          "non_equivalence_check",
+          "published_source_scope"
+        ],
+        "replayed_observation": {
+          "city": "Chennai",
+          "locators": [
+            "2026-11-05 page 1 layout line 16 column 4"
+          ],
+          "period": "2026-11-05",
+          "source_sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+          "source_url": "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf",
+          "unit": "INR/litre",
+          "value_decimal": "107.77",
+          "value_exact": "10777/100"
+        }
+      },
+      "origin": "reviewer_feedback",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Agentic functionality",
+      "evidence": [
+        "test_phase10_semantic_compiler.py"
+      ],
+      "id": "A01",
+      "observed": {
+        "deterministic_contract_groups": [
+          "tool"
+        ],
+        "live_model_quality_measured": false
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Agentic functionality",
+      "evidence": [
+        "test_investigation_phase6e.py"
+      ],
+      "id": "A02",
+      "observed": {
+        "deterministic_contract_groups": [
+          "followup"
+        ],
+        "live_model_quality_measured": false
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Agentic functionality",
+      "evidence": [
+        "test_factual_phase6b.py",
+        "test_factual_phase6b1.py"
+      ],
+      "id": "A03",
+      "observed": {
+        "deterministic_contract_groups": [
+          "context"
+        ],
+        "live_model_quality_measured": false
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Agentic functionality",
+      "evidence": [
+        "test_investigation_phase6e.py"
+      ],
+      "id": "A04",
+      "observed": {
+        "deterministic_contract_groups": [
+          "followup"
+        ],
+        "live_model_quality_measured": false
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Agentic functionality",
+      "evidence": [
+        "test_semantic_bridge.py",
+        "test_phase9g2_context_budget.py"
+      ],
+      "id": "A05",
+      "observed": {
+        "deterministic_contract_groups": [
+          "recovery"
+        ],
+        "live_model_quality_measured": false
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Incremental model usefulness",
+      "evidence": [
+        "zero-inference baseline boundary"
+      ],
+      "id": "I01",
+      "origin": "written_assignment",
+      "reason": "fresh blinded model comparison prohibited by zero-inference scope",
+      "score_scope": "baseline",
+      "status": "not_executed"
+    },
+    {
+      "category": "Incremental model usefulness",
+      "evidence": [
+        "artifacts/phase9c2/INITIAL_TRANCHE.json",
+        "artifacts/phase9c2/live_evaluation.jsonl"
+      ],
+      "id": "I02",
+      "observed": {
+        "assigned_cases": 2,
+        "claims_in_results": 0,
+        "independent_acceptance_in_source": false,
+        "recorded_case_results": 2
+      },
+      "origin": "reviewer_feedback",
+      "reason": "retrospective: no supported claim in two recorded cases; not fresh held-out evidence",
+      "score_scope": "retrospective",
+      "status": "fail"
+    },
+    {
+      "category": "Incremental model usefulness",
+      "evidence": [
+        "artifacts/phase10/release-gate-v1-preflight.json",
+        "artifacts/phase10/hosted_failure_report.json",
+        "artifacts/phase10/release-gate-v1-results.jsonl"
+      ],
+      "id": "I03",
+      "observed": {
+        "attempts": 1,
+        "automatic_publication": false,
+        "decision_produced": false,
+        "failed_stage": "compiler_selection"
+      },
+      "origin": "reviewer_feedback",
+      "reason": "retrospective: failed closed with no candidate decision; not protected-submission evidence",
+      "score_scope": "retrospective",
+      "status": "fail"
+    },
+    {
+      "category": "Graph utility",
+      "evidence": [
+        "recorded connected graph path and evidence replay"
+      ],
+      "id": "G01",
+      "observed": {
+        "authority": "publisher-level source navigation",
+        "citations_replayed": 6,
+        "path_id": "Pb996adc6c1ef"
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Graph utility",
+      "evidence": [
+        "test_phase9g2_reader.py",
+        "test_investigation_phase6f.py"
+      ],
+      "id": "G02",
+      "observed": {
+        "deterministic_contract_groups": [
+          "reader"
+        ],
+        "live_model_quality_measured": false
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Graph utility",
+      "evidence": [
+        "zero-inference baseline boundary"
+      ],
+      "id": "G03",
+      "origin": "optional_platform_capability",
+      "reason": "no new human-approved relation or paired fresh reader evidence; inference prohibited",
+      "score_scope": "baseline",
+      "status": "blocked"
+    },
+    {
+      "category": "Human governance",
+      "evidence": [
+        "recorded approval/amendment and graph hash replay"
+      ],
+      "id": "H01",
+      "observed": {
+        "graph_after": "graph:b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a",
+        "graph_before": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "historic_review_digest": "911efe7b009e506165e2aea2967330654a0ff02684d0fa5e310a5be88c431c16"
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Human governance",
+      "evidence": [
+        "recorded approval/amendment and graph hash replay"
+      ],
+      "id": "H02",
+      "observed": {
+        "claim_id": "claim:e5eda3cc3a8c912a11b3d088ab24c5e0b02ad4243f87b0e30905f4bb1f013578",
+        "edge_id": "edge:8200cfa0052d67be5da8838d",
+        "graph_after": "graph:b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a",
+        "graph_before": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+        "predecessor": "claim:beadd5237ba79450ed15591857d20c5cd36ed1f602395d9909b6fb6fc33e6be5"
+      },
+      "origin": "reviewer_feedback",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Human governance",
+      "evidence": [
+        "zero-inference baseline boundary"
+      ],
+      "id": "H03",
+      "origin": "independent_benchmark_scope",
+      "reason": "no qualified independent human adjudication was assigned",
+      "score_scope": "baseline",
+      "status": "blocked"
+    },
+    {
+      "category": "Platform functionality",
+      "evidence": [
+        "timed compact reviewer setup"
+      ],
+      "id": "F01",
+      "observed": {
+        "elapsed_seconds": 14.478,
+        "limit_seconds": 900
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Platform functionality",
+      "evidence": [
+        "submission compact reviewer route"
+      ],
+      "id": "F02",
+      "observed": {
+        "archive_and_api_match": true,
+        "model_calls": 0,
+        "new_human_decisions": 0,
+        "recorded_replay": false,
+        "reference_measures": 8
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Platform functionality",
+      "evidence": [
+        "outgoing changed text files credential scan"
+      ],
+      "id": "F03",
+      "observed": {
+        "changed_paths": 5,
+        "credential_candidate_files": [],
+        "excluded_asset_paths": [],
+        "scope": "current outgoing tree changes only; no repository history scan",
+        "status": "pass",
+        "text_files_scanned": 4
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "pass"
+    },
+    {
+      "category": "Platform functionality",
+      "evidence": [
+        "setup and replay ledger"
+      ],
+      "id": "F04",
+      "observed": {
+        "hosted_or_paid_calls": null,
+        "model_downloads": 0,
+        "product_model_calls": null,
+        "scripted_test_providers": true
+      },
+      "origin": "independent_benchmark_scope",
+      "score_scope": "baseline",
+      "status": "fail"
+    },
+    {
+      "category": "Platform functionality",
+      "evidence": [
+        "assignment permits simple data load for Track B"
+      ],
+      "id": "F05",
+      "observed": {
+        "selected_track": "B"
+      },
+      "origin": "written_assignment",
+      "score_scope": "baseline",
+      "status": "not_applicable"
+    }
+  ],
+  "category_summary": {
+    "Agentic functionality": {
+      "applicable_cases": 5,
+      "blocked": 0,
+      "cases": 5,
+      "execution_coverage": 1.0,
+      "fail": 4,
+      "not_applicable": 0,
+      "not_executed": 0,
+      "pass": 1,
+      "pass_over_applicable": 0.2
+    },
+    "Data provenance and scope": {
+      "applicable_cases": 4,
+      "blocked": 0,
+      "cases": 4,
+      "execution_coverage": 1.0,
+      "fail": 1,
+      "not_applicable": 0,
+      "not_executed": 0,
+      "pass": 3,
+      "pass_over_applicable": 0.75
+    },
+    "Graph utility": {
+      "applicable_cases": 3,
+      "blocked": 1,
+      "cases": 3,
+      "execution_coverage": 0.6667,
+      "fail": 2,
+      "not_applicable": 0,
+      "not_executed": 0,
+      "pass": 0,
+      "pass_over_applicable": 0.0
+    },
+    "Human governance": {
+      "applicable_cases": 3,
+      "blocked": 1,
+      "cases": 3,
+      "execution_coverage": 0.6667,
+      "fail": 2,
+      "not_applicable": 0,
+      "not_executed": 0,
+      "pass": 0,
+      "pass_over_applicable": 0.0
+    },
+    "Incremental model usefulness": {
+      "applicable_cases": 1,
+      "blocked": 0,
+      "cases": 1,
+      "execution_coverage": 0.0,
+      "fail": 0,
+      "not_applicable": 0,
+      "not_executed": 1,
+      "pass": 0,
+      "pass_over_applicable": 0.0
+    },
+    "Numerical correctness": {
+      "applicable_cases": 8,
+      "blocked": 0,
+      "cases": 8,
+      "execution_coverage": 1.0,
+      "fail": 6,
+      "not_applicable": 0,
+      "not_executed": 0,
+      "pass": 2,
+      "pass_over_applicable": 0.25
+    },
+    "Platform functionality": {
+      "applicable_cases": 4,
+      "blocked": 0,
+      "cases": 5,
+      "execution_coverage": 1.0,
+      "fail": 2,
+      "not_applicable": 1,
+      "not_executed": 0,
+      "pass": 2,
+      "pass_over_applicable": 0.5
+    },
+    "Semantic correctness": {
+      "applicable_cases": 9,
+      "blocked": 3,
+      "cases": 9,
+      "execution_coverage": 0.6667,
+      "fail": 4,
+      "not_applicable": 0,
+      "not_executed": 0,
+      "pass": 2,
+      "pass_over_applicable": 0.2222
+    }
+  },
+  "compact_setup": {
+    "files": 5,
+    "manifest_sha256": "63a5ebc327669533fbda1091ae4be92e83bbf4d5173b9dc1fc34608d2d6b8caa",
+    "reference_replays": [
+      {
+        "api_replayed": true,
+        "archive_replayed": true,
+        "category": "GENERAL",
+        "geography": "All India",
+        "measure": "index",
+        "period": "2026-09",
+        "value": "109.49"
+      },
+      {
+        "api_replayed": true,
+        "archive_replayed": true,
+        "category": "GENERAL",
+        "geography": "All India",
+        "measure": "yoy",
+        "period": "2026-09",
+        "value": "5.54"
+      },
+      {
+        "api_replayed": true,
+        "archive_replayed": true,
+        "category": "GENERAL",
+        "geography": "All India",
+        "measure": "index",
+        "period": "2026-10",
+        "value": "110.05"
+      },
+      {
+        "api_replayed": true,
+        "archive_replayed": true,
+        "category": "GENERAL",
+        "geography": "All India",
+        "measure": "yoy",
+        "period": "2026-10",
+        "value": "6.09"
+      },
+      {
+        "api_replayed": true,
+        "archive_replayed": true,
+        "category": "01",
+        "geography": "All India",
+        "measure": "index",
+        "period": "2026-10",
+        "value": "112.78"
+      },
+      {
+        "api_replayed": true,
+        "archive_replayed": true,
+        "category": "01",
+        "geography": "All India",
+        "measure": "yoy",
+        "period": "2026-10",
+        "value": "8.51"
+      },
+      {
+        "api_replayed": true,
+        "archive_replayed": true,
+        "category": "GENERAL",
+        "geography": "Tamil Nadu",
+        "measure": "index",
+        "period": "2026-10",
+        "value": "111.01"
+      },
+      {
+        "api_replayed": true,
+        "archive_replayed": true,
+        "category": "GENERAL",
+        "geography": "Tamil Nadu",
+        "measure": "yoy",
+        "period": "2026-10",
+        "value": "7.29"
+      }
+    ],
+    "semantic_mode": "methodology evidence, zero calls",
+    "semantic_tools": 3,
+    "source_bytes": 3963249,
+    "unavailable_api_pages": {}
+  },
+  "evaluated_at_utc": "2026-12-12T14:52:57.535671+00:00",
+  "harness_freeze_sha256": "aae69bca61be2edc2667377d729aeacb80a434a6a2c82dafe081a202c82d8c73",
+  "historical_results_excluded_from_baseline": true,
+  "historical_retrospective_status_counts": {
+    "fail": 2
+  },
+  "outgoing_file_scan": {
+    "changed_paths": 5,
+    "credential_candidate_files": [],
+    "excluded_asset_paths": [],
+    "scope": "current outgoing tree changes only; no repository history scan",
+    "status": "pass",
+    "text_files_scanned": 4
+  },
+  "preserved_baseline_regression_check": {
+    "checked": false,
+    "regressed_case_ids": [],
+    "status": "not_requested"
+  },
+  "protected_submission_sha": "4c72ba51b7d30f7170703e2fd87c2bf9c41f3271",
+  "recorded_replay": {
+    "authority": "publisher-level source navigation",
+    "citations_replayed": 6,
+    "claim_id": "claim:e5eda3cc3a8c912a11b3d088ab24c5e0b02ad4243f87b0e30905f4bb1f013578",
+    "compact_endpoint_terms_present": {
+      "cpi": true,
+      "ppac": true
+    },
+    "edge_id": "edge:8200cfa0052d67be5da8838d",
+    "graph_after": "graph:b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a",
+    "graph_before": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "historic_review_digest": "911efe7b009e506165e2aea2967330654a0ff02684d0fa5e310a5be88c431c16",
+    "historical_live_reader": {
+      "after": {
+        "action": "S0",
+        "citations": [],
+        "status": "public_source_only",
+        "successor_paths": 9
+      },
+      "before": {
+        "action": "S0",
+        "citations": [],
+        "status": "public_source_only",
+        "successor_paths": 0
+      }
+    },
+    "mode": "recorded human approval, model-free path replay",
+    "model_calls": 0,
+    "new_decisions": 0,
+    "path_id": "Pb996adc6c1ef",
+    "predecessor": "claim:beadd5237ba79450ed15591857d20c5cd36ed1f602395d9909b6fb6fc33e6be5",
+    "verified_ppac": {
+      "city": "Chennai",
+      "locators": [
+        "2026-11-05 page 1 layout line 16 column 4"
+      ],
+      "period": "2026-11-05",
+      "source_sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+      "source_url": "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf",
+      "unit": "INR/litre",
+      "value_decimal": "107.77",
+      "value_exact": "10777/100"
+    }
+  },
+  "runtime_errors": [
+    "comparison lookup: RuntimeError: No reviewed comparison rule active. Experimental answers require explicit opt-in.",
+    "measure contract: KeyError: 'unit'"
+  ],
+  "setup_elapsed_seconds": 14.478,
+  "software_test_suites": {
+    "context": {
+      "modules": {
+        "test_factual_phase6b.py": {
+          "failure_tail": "\n- ('All India', 'Rural', 'GENERAL')\n+ ('Kerala', 'Rural', '01.1.7.2.1.03')\n\n----------------------------------------------------------------------\nRan 7 tests in 0.152s\n\nFAILED (failures=11)",
+          "return_code": 1,
+          "seconds": 0.323,
+          "status": "fail",
+          "tests": 7
+        },
+        "test_factual_phase6b1.py": {
+          "failure_tail": "    self.assertIn(message, response[\"answer\"])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'geography' not found in 'I could not match the stated commodity or category to the CPI catalogue.'\n\n----------------------------------------------------------------------\nRan 11 tests in 0.015s\n\nFAILED (failures=14, errors=5)",
+          "return_code": 1,
+          "seconds": 0.191,
+          "status": "fail",
+          "tests": 11
+        }
+      },
+      "status": "fail"
+    },
+    "followup": {
+      "modules": {
+        "test_investigation_phase6e.py": {
+          "failure_tail": "    self.assertIsNotNone(proposal.token)\n    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^\nAssertionError: unexpectedly None\n\n----------------------------------------------------------------------\nRan 11 tests in 0.008s\n\nFAILED (failures=1, errors=10)",
+          "return_code": 1,
+          "seconds": 0.231,
+          "status": "fail",
+          "tests": 11
+        }
+      },
+      "status": "fail"
+    },
+    "graph": {
+      "modules": {
+        "test_phase9g2_graph.py": {
+          "failure_tail": null,
+          "return_code": 0,
+          "seconds": 0.231,
+          "status": "pass",
+          "tests": 6
+        }
+      },
+      "status": "pass"
+    },
+    "reader": {
+      "modules": {
+        "test_investigation_phase6f.py": {
+          "failure_tail": "    self.assertEqual(preview[\"status\"], \"confirmation_required\")\n                     ~~~~~~~^^^^^^^^^^\nKeyError: 'status'\n\n----------------------------------------------------------------------\nRan 7 tests in 0.004s\n\nFAILED (errors=7)",
+          "return_code": 1,
+          "seconds": 0.349,
+          "status": "fail",
+          "tests": 7
+        },
+        "test_phase9g2_reader.py": {
+          "failure_tail": null,
+          "return_code": 0,
+          "seconds": 0.235,
+          "status": "pass",
+          "tests": 8
+        }
+      },
+      "status": "fail"
+    },
+    "recovery": {
+      "modules": {
+        "test_phase9g2_context_budget.py": {
+          "failure_tail": "    with self.assertRaisesRegex(ContextBudgetError, \"model mismatch\"):\n         ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: \"model mismatch\" does not match \"The pinned tokenizer for qwen3:8b-q4_K_M is unavailable or changed.\"\n\n----------------------------------------------------------------------\nRan 9 tests in 0.005s\n\nFAILED (failures=2, errors=9)",
+          "return_code": 1,
+          "seconds": 0.117,
+          "status": "fail",
+          "tests": 9
+        },
+        "test_semantic_bridge.py": {
+          "failure_tail": null,
+          "return_code": 0,
+          "seconds": 16.83,
+          "status": "pass",
+          "tests": 6
+        }
+      },
+      "status": "fail"
+    },
+    "scope": {
+      "modules": {
+        "test_factual_phase6c.py": {
+          "failure_tail": null,
+          "return_code": 0,
+          "seconds": 0.181,
+          "status": "pass",
+          "tests": 3
+        },
+        "test_factual_phase7a.py": {
+          "failure_tail": "- clarification_required\n+ answered\n\n\n----------------------------------------------------------------------\nRan 3 tests in 0.005s\n\nFAILED (failures=1, errors=5)",
+          "return_code": 1,
+          "seconds": 0.202,
+          "status": "fail",
+          "tests": 3
+        }
+      },
+      "status": "fail"
+    },
+    "tool": {
+      "modules": {
+        "test_phase10_semantic_compiler.py": {
+          "failure_tail": null,
+          "return_code": 0,
+          "seconds": 0.237,
+          "status": "pass",
+          "tests": 13
+        }
+      },
+      "status": "pass"
+    }
+  },
+  "tested_revision": {
+    "branch": "codex/axiom-independent-benchmark",
+    "sha": "23a130f8d1e2550e19ad1a247ac9518c479ca646"
+  }
+}

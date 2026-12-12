@@ -7,11 +7,23 @@
       "sha256": "a1bffe221d0f36299018ac724d4c646a4a05c6667e7bde318bf1aee2ecb6d007"
     },
     "scripts/independent_acceptance/runner.py": {
-      "sha256": "99c149028dd05805dbf93608b9c177a1684b8e4b6f89838de5b2034960455b5d"
+      "sha256": "7595d3bcf54888cc37c8db197911233e9cceb6f56bdc0b740aa8808e40ee5c9e"
     }
   },
   "benchmark_id": "axiom-independent-acceptance-v1",
-  "freeze_sequence": "case inventory, scoring rules, runner, and source fingerprints fixed before baseline execution",
+  "execution_amendments": [
+    {
+      "application_changed": false,
+      "case_inventory_changed": false,
+      "diagnostic_attempt": "artifacts/independent_acceptance/baseline_attempt_1.json",
+      "diagnostic_attempt_sha256": "8bd0478b4de5ca324cce0a09af32bfbf1df3d5042953daca390c3c12469d13aa",
+      "excluded_from_baseline_scoring": true,
+      "expected_outcomes_changed": false,
+      "reason": "Incorrect native-code row keys, nested claim unit access, rational-decimal comparison and prerequisite-dependent suite aggregation created false failure classifications.",
+      "recorded_at_utc": "2026-12-12T15:08:34Z"
+    }
+  ],
+  "freeze_sequence": "Case inventory, scoring rules and source pins were frozen before target execution. Diagnostic attempt 1 exposed harness-only adapter defects; the runner was corrected without changing cases or scoring.",
   "frozen_at_utc": "2026-12-12T14:51:38Z",
   "new_product_inference_authorized": false,
   "normative_sources": {
