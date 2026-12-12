@@ -17,6 +17,10 @@ from urllib.parse import parse_qs, quote, urlencode, urlsplit
 from uuid import uuid4
 
 from src.axiom.bridge_ui import review_index, structured_form, studio
+from src.axiom.research_ui import (
+    investigation_report, overview, recorded_fuel, scope_summary, structured_explore,
+)
+from src.axiom.workstation_ui import disclosure, facts, friendly, receipt, shell, table, text
 from src.axiom.impact import ClaimStore, impact
 from src.axiom.factual import Session, run
 from src.axiom.investigation_agent import (
@@ -38,8 +42,18 @@ ROOT = Path(__file__).resolve().parents[2]
 SEMANTIC_STORE = Path(os.environ.get("AXIOM_SEMANTIC_STORE", str(DEFAULT_SEMANTIC_STORE)))
 PHASE10_STORE = ROOT / ".axiom" / "phase10" / "release-gate-v1" / "semantic.sqlite"
 PHASE10_RUNS = ROOT / ".axiom" / "phase10" / "release-gate-v1" / "runs"
-VIEWS={"/":"Ask Axiom","/semantic":"Semantic Studio","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/graph":"Economic graph","/knowledge-review":"Knowledge review","/registry":"Knowledge registry","/impact":"Impact analysis"}
-
+VIEWS = {
+    "/": "Overview",
+    "/explore": "CPI lookup",
+    "/semantic": "Semantic workspace",
+    "/investigation": "Scoped CPI investigation",
+    "/discovery": "Discovery laboratory",
+    "/discovery/graph": "Exploratory graph",
+    "/graph": "Economic graph",
+    "/knowledge-review": "Claim review",
+    "/registry": "Rule registry",
+    "/impact": "Impact replay",
+}
 
 
 INVESTIGATION_EXAMPLE = ("Explain Tomato CPI annual inflation in Kerala (Rural) from "
@@ -105,8 +119,10 @@ def knowledge_review_view():
 
 def investigation_view(parameters, session):
     origin = parameters.get("from_discovery", [""])[0]
+    question = parameters.get("scope", [""])[0][:500]
     form = ('<form method="post"><label for="scope">Scoped CPI question</label>'
-            + f'<input id="scope" name="scope" maxlength="500" placeholder="{INVESTIGATION_EXAMPLE}">'
+            + f'<textarea id="scope" name="scope" rows="2" maxlength="500" aria-describedby="scope-hint" '
+            + f'placeholder="{INVESTIGATION_EXAMPLE}">{escape(question)}</textarea><p id="scope-hint">Include one item, population, geography and two months. Confirming a scoped investigation can use the configured local model.</p>'
             + (f'<input type="hidden" name="from_discovery" value="{escape(origin)}">' if origin else "")
             + '<button>Preview scope</button></form>'
             + '<form method="post"><button name="reset" value="1">Reset investigation</button></form>')
@@ -138,14 +154,14 @@ def investigation_view(parameters, session):
         '<section><h2>Verified CPI decomposition</h2>'
         '<form method="post"><input type="hidden" name="action" value="preview_decomposition">'
         '<label for="decomposition_question">CPI movement question</label>'
-        f'<input id="decomposition_question" name="decomposition_question" maxlength="500" value="{escape(INVESTIGATION_EXAMPLE)}">'
+        f'<textarea id="decomposition_question" name="decomposition_question" rows="2" maxlength="500">{escape(INVESTIGATION_EXAMPLE)}</textarea>'
         '<button>Preview exact scope</button></form>'
     )
     pending_request = getattr(session, "decomposition_request", None)
     pending_token = getattr(session, "decomposition_token", None)
     if pending_request:
         decomposition_form += ('<p>Confirm the exact scope before retrieving and replaying this decomposition.</p>'
-                               '<pre>' + escape(json.dumps(pending_request, default=encode, indent=2)) + '</pre>'
+                                + scope_summary(pending_request) +
                                '<form method="post"><input type="hidden" name="action" value="execute_decomposition">'
                                f'<input type="hidden" name="decomposition_token" value="{escape(pending_token or "")}">'
                                + (f'<input type="hidden" name="from_discovery" value="{escape(origin)}">' if origin else "")
@@ -153,15 +169,17 @@ def investigation_view(parameters, session):
     elif getattr(session, "decomposition_issues", ()):
         decomposition_form += '<p>Scope needs clarification: ' + escape("; ".join(session.decomposition_issues)) + '</p>'
     decomposition_form += '</section>'
-    form += decomposition_form
     if session.pending:
         pending = session.pending
         if pending.token:
-            form += ('<form method="post"><p>Review the proposed scope below before running.</p>'
+            form += ('<form method="post"><p>Review the proposed scope before running.</p>'
                      + (f'<input type="hidden" name="from_discovery" value="{escape(origin)}">' if origin else "")
                      + f'<button name="confirm" value="{escape(pending.token)}">Confirm and run</button></form>')
-            return form, {"status": "confirmation_required" if pending.request else "clarification_required",
-                      "scope": pending.request, "issues": pending.issues}
+        return form + decomposition_form, {
+            "status": "confirmation_required" if pending.request else "clarification_required",
+            "scope": pending.request, "issues": pending.issues,
+        }
+    form += decomposition_form
     if session.current:
         result = session.current
         if origin:
@@ -189,7 +207,8 @@ def investigation_view(parameters, session):
                 path=SEMANTIC_STORE,
             )
         return form, {key: result[key] for key in (
-            "status", "request", "completeness", "findings", "hypotheses", "sources", "termination")
+            "status", "request", "completeness", "findings", "hypotheses", "sources", "termination",
+            "trace", "model_calls", "authority", "limitations", "gaps", "model_rounds")
             if key in result}
     return form, {"example": INVESTIGATION_EXAMPLE}
 
@@ -286,7 +305,7 @@ def discovery_view(parameters, state):
             f'<input type="hidden" name="preview_run_id" value="{escape(preview["run_id"])}">'
             f'{scope_input}<button>Confirm scope and execute</button></form>'
         )
-    form += '<form method="post"><input type="hidden" name="action" value="reset"><button>Reset discovery</button></form>'
+    form += '<form method="post"><input type="hidden" name="action" value="reset"><button class="secondary">Reset discovery</button></form>'
     return form, {"preview": preview, "result": result}
 
 
@@ -376,6 +395,7 @@ def view(path,parameters,registry,session=None):
         shown_version = version["id"] if version else requested_version
         form=('<form method="get"><label for="root">Entity ID or native alias</label>'
               f'<input id="root" name="root" value="{escape(root)}" required maxlength="240">'
+              '<details><summary>Graph version and filters</summary>'
               f'<label for="projection">Projection ID</label><input id="projection" name="projection" value="{escape(projection)}" readonly>'
               f'<label for="version">Graph version ID or active</label><input id="version" name="version" value="{escape(shown_version)}" required maxlength="180">'
               f'<label for="depth">Depth (0–3)</label><input id="depth" name="depth" type="number" min="0" max="3" value="{depth}">'
@@ -383,7 +403,7 @@ def view(path,parameters,registry,session=None):
               '<label for="status">Optional authority/status filter</label>'
               f'<select id="status" name="status" multiple size="5">{status_options}</select>'
               '<p>With no filter, this view uses the selected version’s current snapshot.</p>'
-              '<button>Traverse graph</button></form>')
+              '</details><div class="actions"><button>Traverse graph</button></div></form>')
         if result.get("next_cursor"):
             query_items = [
                 ("root", root), ("projection", projection), ("version", version["id"]),
@@ -394,7 +414,7 @@ def view(path,parameters,registry,session=None):
         return form, result
     if path=="/investigation":
         return investigation_view(parameters, session if session is not None else InvestigationSession())
-    if path=="/":
+    if path in {"/", "/explore"}:
         structured, lookup = structured_form(parameters, registry)
         if lookup is not None:
             return structured, lookup
@@ -403,8 +423,10 @@ def view(path,parameters,registry,session=None):
         form=('<form><label for="q">Statistical question</label><input id="q" name="q" maxlength="500" value="'+escape(question)+'">'
               + (f'<input type="hidden" name="from_discovery" value="{escape(run_link)}">' if run_link else "")
               + '<button>Investigate</button></form>')
-        form = structured + "<h2>Natural-language CPI</h2>" + form
         form += '<form><button name="reset" value="1">Reset conversation</button></form>'
+        form = structured + '<div class="block">' + disclosure(
+            "Natural-language CPI lookup", '<p class="help">Uses a local model to interpret the question.</p>' + form,
+        ) + '</div>'
         if session and parameters.get("reset")==["1"]:
             session.reset()
             return form,{"status":"reset"}
@@ -443,9 +465,16 @@ def view(path,parameters,registry,session=None):
 
 
 def page(path,params,registry,session=None):
-    form,result=view(path,params,registry,session)
-    nav=" ".join(f'<a href="{url}">{title}</a>' for url,title in VIEWS.items())
-    content=escape(json.dumps(result,ensure_ascii=False,indent=2,default=encode))
+    if path == "/" and not params:
+        return shell(path, VIEWS[path], overview(registry))
+    display_path = "/explore" if path == "/" else path
+    form, result = view(path, params, registry, session)
+    if display_path == "/explore":
+        return shell(display_path, VIEWS[display_path], structured_explore(form, result))
+    if path == "/investigation":
+        return shell(path, VIEWS[path], investigation_report(form, result))
+    if path in {"/knowledge-review", "/discovery"}:
+        content = escape(json.dumps(result, ensure_ascii=False, indent=2, default=encode))
     if path=="/knowledge-review":
         sections=[]
         sections.append('<p><strong>READ ONLY · ISOLATED PHASE 10 STORE</strong> · '
@@ -481,49 +510,52 @@ def page(path,params,registry,session=None):
         if not result.get("runs"):
             sections.append('<p>No Phase 10 run is recorded in the private local workspace.</p>')
         sections.append('<details><summary>Machine-readable review state</summary><pre>'+content+'</pre></details>')
-        return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-                f'<title>Axiom · {VIEWS[path]}</title><style>body{{font:16px system-ui;max-width:70rem;margin:auto;padding:2rem;color:#182238;background:#fbfcff}}'
-                'nav{display:flex;gap:1rem;flex-wrap:wrap}a{color:#16488b}section{border-top:1px solid #ccd5e1;margin-top:2rem;padding-top:1rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#eaf0f9;padding:1rem}code{overflow-wrap:anywhere}</style>'
-                f'<nav aria-label="Views">{nav}</nav><main><h1>{VIEWS[path]}</h1>{form}{"".join(sections)}</main></html>')
-    if path=="/graph":
-        edges=result.get("edges",())
-        paths=result.get("paths",())
-        node_rows="".join(
-            '<tr><td>'+escape(str(node.get("kind","")))+'</td><td>'
-            +escape(str(node.get("label",node.get("id",""))))+'</td><td>'
-            +escape(str(node.get("id","")))+'</td></tr>'
-            for node in result.get("nodes",())
+        return shell(path, VIEWS[path], recorded_fuel() + form + disclosure("Local Phase 10 review", "".join(sections)))
+    if path == "/graph":
+        nodes = result.get("nodes", ())
+        edges = result.get("edges", ())
+        by_id = {node["id"]: node.get("label") or node["id"] for node in nodes}
+        node_types = {"source_term": "Native term", "native_economic_series": "Exact native series"}
+        if nodes:
+            panel = (
+                f'<p class="status">{friendly(result.get("view"))} snapshot</p>'
+                f'<h2>{text(by_id.get(result["root_id"], result["root_id"]))}</h2>'
+                f'<p class="help">{len(nodes)} entities · {len(edges)} relationships</p>'
+                '<h3>Relationships</h3>'
+                + (table(("From", "Relationship", "To", "Status", "Authority"), [
+                    (text(by_id.get(edge["source"], edge["source"])), friendly(edge["relation"]),
+                     text(by_id.get(edge["target"], edge["target"])), friendly(edge["status"]),
+                     friendly(edge["authority"])) for edge in edges
+                ]) if edges else '<p class="help">No relationships match the selected scope and filters.</p>')
+                + '<h3>Entities</h3>'
+                + table(("Label", "Type"), [
+                    (text(node["label"]), node_types.get(node["kind"]) or friendly(node["kind"])) for node in nodes
+                ])
+                + receipt("Ordered evidence paths", result.get("paths", ()))
+                + receipt("Canonical identifiers, coverage and graph references", result)
+            )
+        elif result.get("status") == "no_graph_version":
+            panel = '<h2>Graph unavailable</h2><p class="help">Open an initialized semantic projection to traverse a graph version.</p>'
+        else:
+            panel = (
+                '<h2>Choose an entity</h2><p class="help">Enter a native alias or canonical ID. '
+                'The selected version controls which published relationships are available.</p>'
+                '<p><a href="/graph?root=term%3Acpi%3AGENERAL">Open the General CPI concept</a></p>'
+                + receipt("Active graph and projection identifiers", result)
+            )
+        return shell(
+            path, VIEWS[path], '<div class="work-grid graph-grid"><section class="desk"><h2>Traversal scope</h2>'
+            + form + '</section><section class="result-card">' + panel + '</section></div>',
         )
-        edge_rows="".join(
-            '<tr><td>'+escape(str(edge.get("source","")))+'</td><td>'
-            +escape(str(edge.get("relation","")))+'</td><td>'
-            +escape(str(edge.get("target","")))+'</td><td>'
-            +escape(str(edge.get("status","")))+'</td><td>'
-            +escape(str(edge.get("authority","")))+'</td></tr>'
-            for edge in edges
-        )
-        path_rows="".join(
-            '<li><strong>'+escape(str(item.get("path_id","")))+'</strong> '
-            +escape(' → '.join(map(str,item.get("node_ids",()))))
-            +' · evidence '+escape(', '.join(map(str,item.get("evidence_ids",()))))+'</li>'
-            for item in paths
-        )
-        panel=(f'<p>{escape(str(result.get("view",result.get("status",""))))} · '
-               f'projection {escape(str(result.get("projection_id","")))} · '
-               f'graph {escape(str(result.get("graph_version_id","")))} · '
-               f'{len(result.get("nodes",()))} connected nodes · {len(edges)} connected edges</p>'
-               '<h2>Entities</h2><table><thead><tr><th>Type</th><th>Label</th><th>Canonical ID</th></tr></thead>'
-               '<tbody>'+node_rows+'</tbody></table><h2>Relationships</h2>'
-               '<table><thead><tr><th>From</th><th>Relationship</th><th>To</th><th>Status</th><th>Authority</th></tr></thead>'
-               '<tbody>'+edge_rows+'</tbody></table><h2>Ordered evidence paths</h2><ol>'+path_rows+'</ol>'
-               '<details><summary>Coverage, gaps and graph references</summary><pre>'+content+'</pre></details>')
-        return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-                f'<title>Axiom · {VIEWS[path]}</title><style>body{{font:16px system-ui;max-width:70rem;margin:auto;padding:2rem;color:#182238}}'
-                'nav{display:flex;gap:1rem;flex-wrap:wrap}label{display:block}input{padding:.5rem;margin:.2rem 0 1rem}table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ccd5e1;padding:.4rem;text-align:left;vertical-align:top}a{color:#16488b}pre{overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}</style>'
-                f'<nav aria-label="Views">{nav}</nav><main><h1>{VIEWS[path]}</h1>{form}{panel}</main></html>')
     if path=="/discovery/graph":
         nodes=result.get("nodes", ())
         edges=result.get("edges", ())
+        if not nodes and not edges:
+            return shell(
+                path, VIEWS[path], '<section class="result-card"><h2>No exploratory paths</h2>'
+                '<p class="help">A completed discovery run with recorded relationships can be inspected here.</p>'
+                '<p><a href="/discovery">Open discovery</a></p></section>',
+            )
         node_rows="".join(
             '<tr><td>' + escape(str(item.get("kind", ""))) + '</td><td>'
             + escape(str(item.get("id", ""))) + '</td><td>'
@@ -546,10 +578,7 @@ def page(path,params,registry,session=None):
                '<th>Authority</th><th>Description</th></tr></thead><tbody>'+node_rows+'</tbody></table>'
                '<h2>Edges</h2><table><thead><tr><th>From</th><th>Relation</th><th>To</th>'
                '<th>Authority</th></tr></thead><tbody>'+edge_rows+'</tbody></table>')
-        return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-                f'<title>Axiom · {VIEWS[path]}</title><style>body{{font:16px system-ui;max-width:70rem;margin:auto;padding:2rem;color:#182238}}'
-                'nav{display:flex;gap:1rem;flex-wrap:wrap}table{border-collapse:collapse;width:100%;margin:1rem 0}td,th{border:1px solid #ccd5e1;padding:.4rem;text-align:left;vertical-align:top}a{color:#16488b}</style>'
-                f'<nav aria-label="Views">{nav}</nav><main><h1>{VIEWS[path]}</h1>{panel}</main></html>')
+        return shell(path, VIEWS[path], panel)
     if path=="/discovery":
         preview=result.get("preview") if isinstance(result,dict) else None
         run=result.get("result") if isinstance(result,dict) else None
@@ -684,7 +713,7 @@ def page(path,params,registry,session=None):
                 lag_summary=("; ".join(lag_rows) if lag_rows else "No verified lag result")
                 if row.get("lag_results"):
                     lag_summary += '; right-relative: +k pairs left change at t with right change at t+k'
-                receipt=row.get("replay_receipt",{})
+                replay_receipt = row.get("replay_receipt", {})
                 native=row.get("native_bindings",{})
                 identity=(f'left {native.get("left",{}).get("series_id","")} · '
                           f'capture {native.get("left",{}).get("capture_id","")} · '
@@ -702,10 +731,11 @@ def page(path,params,registry,session=None):
                                f'&amp;projection={quote(row.get("graph_projection_id", ""),safe="")}'
                                f'&amp;version={quote(row["graph_version_id"],safe="")}')
                     graph_link=f'<a href="{graph_url}">Open versioned graph neighbourhood</a>'
-                replay_text=(f'{receipt.get("status","not_run")} · '
-                             f'captured artifact {receipt.get("source_verified",False)} · '
-                             f'source verified {receipt.get("source_verified",False)} · '
-                             f'fully verified {receipt.get("fully_verified",False)}')
+                replay_text = (
+                    f'{replay_receipt.get("status", "not_run")} · '
+                    f'captured artifact {replay_receipt.get("source_verified", False)} · '
+                    f'fully verified {replay_receipt.get("fully_verified", False)}'
+                )
                 panel.append(f'<tr><td>{escape(label)}<br><small>{escape(identity)}</small><br>'
                              f'<small>Selection endpoint exposure: {escape(endpoint_text or "not recorded")}</small></td>'
                              f'<td>{escape(row.get("profile_id",""))} · '
@@ -748,8 +778,9 @@ def page(path,params,registry,session=None):
                          f'<a href="/discovery/graph?run_id={quote(run["run_id"])}">Read-only exploratory graph</a></p>')
             if run.get("existing_route_receipts"):
                 panel.append('<h3>Verified application receipts</h3><ul>')
-                for receipt in run["existing_route_receipts"]:
-                    label=(f'{receipt.get("kind")} · verified={receipt.get("verified")} · {receipt.get("summary")}')
+                for route_receipt in run["existing_route_receipts"]:
+                    label = (f'{route_receipt.get("kind")} · verified={route_receipt.get("verified")} · '
+                             f'{route_receipt.get("summary")}')
                     panel.append('<li>'+escape(label)+'</li>')
                 panel.append('</ul>')
             if run.get("delivered_evidence"):
@@ -762,35 +793,49 @@ def page(path,params,registry,session=None):
             panel.append('<details><summary>Agent decisions and provenance</summary><pre>'+content+'</pre></details></section>')
         if not preview and not run:
             panel.append('<p>Enter an economic question to preview exact native scope and bounded coverage.</p>')
-        panel_html="".join(panel)
-        return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-                f'<title>Axiom · {VIEWS[path]}</title><style>'
-                'body{font:16px system-ui;max-width:70rem;margin:auto;padding:2rem;color:#182238;background:#fbfcff}'
-                'nav{display:flex;gap:1rem;flex-wrap:wrap}a{color:#16488b}input,select{box-sizing:border-box;width:83%;padding:.6rem;margin:.25rem 0 1rem}'
-                'label{display:block}button{padding:.6rem;margin-bottom:1rem}table{border-collapse:collapse;width:100%;margin:1rem 0;background:white}'
-                'th,td{text-align:left;vertical-align:top;border:1px solid #ccd5e1;padding:.45rem}pre{padding:1rem;background:#eaf0f9;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}'
-                'section{margin-top:1.5rem}</style><nav aria-label="Views">'+nav+'</nav><main>'
-                f'<h1>{VIEWS[path]}</h1><p>Review namespace: {registry.namespace}</p>{form}{panel_html}</main></html>')
-    if path=="/semantic":
-        panel = ""
-    elif path=="/" and "answer" in result:
-        answer=result["answer"]
-        summary=escape(answer if isinstance(answer,str) else json.dumps(answer,ensure_ascii=False,indent=2))
-        verdict=("Numerical claims verified" if result.get("claims") and
-                 all(c["verification"]["verified"] for c in result["claims"]) else "No numerical claim")
-        panel=(f'<h2>Answer</h2><p>{escape(result["status"].replace("_"," ").capitalize())} · {verdict}</p>'
-               f'<pre>{summary}</pre><details><summary>Investigation steps and source evidence</summary><pre>{content}</pre></details>')
+        panel_html = "".join(panel)
+        if preview or run:
+            body = '<section class="desk"><h2>Research question</h2>' + form + '</section><div class="block">' + panel_html + '</div>'
+        else:
+            body = (
+                '<div class="work-grid"><section class="desk"><h2>Research question</h2>' + form
+                + '</section><section class="result-card"><h2>Discovery workflow</h2>'
+                '<ol class="trace"><li>Preview scope and coverage</li><li>Confirm scope</li><li>Inspect associations</li></ol>'
+                + panel_html + '</section></div>'
+            )
+        return shell(path, VIEWS[path], body)
+    if path == "/semantic":
+        panel = form
+    elif path == "/registry":
+        active = result["active"]
+        panel = form + facts((("Review namespace", result["namespace"]), ("Active rules", len(active))))
+        if result["states"]:
+            panel += table(("Rule", "Review state"), [
+                (f"<code>{text(key)}</code>", friendly(value)) for key, value in result["states"].items()
+            ])
+        panel += receipt("Rule definitions and decisions", result)
+    elif path == "/impact":
+        panel = form
+        if result.get("message"):
+            panel += f'<p class="help">{text(result["message"])}</p>'
+            panel += (
+                '<p class="help">Sandbox replay requires matching source captures and a private local copy of the '
+                'sandbox review ledger in the demo directory.</p>'
+                '<pre>python -m src.axiom.local_ui --sandbox</pre>'
+            )
+        else:
+            claims = result.get("claims", ())
+            panel += (
+                '<section class="block"><h2>Claim outcomes</h2>'
+                + table(("Research question", "Original result", "Status"), [
+                    (text(row.get("question")), text(row.get("original_result")), friendly(row.get("status")))
+                    for row in claims
+                ])
+                + receipt("Event, historical replay and revalidation", result) + '</section>'
+            )
     else:
-        panel=f"<pre>{content}</pre>"
-    return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
-            f'<title>Axiom · {VIEWS[path]}</title><style>'
-            'body{font:16px system-ui;max-width:61rem;margin:auto;padding:2rem;color:#182238;background:#fbfcff}'
-            'nav{display:flex;gap:1rem;flex-wrap:wrap}a{color:#16488b}h1{margin-bottom:.4rem}'
-            'input,select{box-sizing:border-box;width:100%;max-width:42rem;padding:.6rem;margin:.25rem 0 .75rem}'
-            'label{display:block}button{padding:.6rem}code{overflow-wrap:anywhere}summary{cursor:pointer}'
-            'pre{padding:1rem;background:#eaf0f9;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}</style>'
-            f'<nav aria-label="Views">{nav}</nav><main><h1>{VIEWS[path]}</h1><p>Review namespace: {registry.namespace}</p>'
-            f'{form}{panel}</main></html>')
+        panel = form + receipt("Result details", result)
+    return shell(path, VIEWS[path], panel)
 
 
 def make_server(registry,port=0):
@@ -800,7 +845,7 @@ def make_server(registry,port=0):
             self.render()
 
         def do_POST(self):
-            if urlsplit(self.path).path not in {"/", "/semantic", "/investigation", "/discovery", "/graph"}:
+            if urlsplit(self.path).path not in {"/", "/explore", "/semantic", "/investigation", "/discovery", "/graph"}:
                 self.send_error(404)
                 return
             try:
@@ -829,7 +874,7 @@ def make_server(registry,port=0):
                     sessions[key]=(Session(), InvestigationSession(), {}, {})
                 factual, investigation, discovery, semantic_state = sessions[key]
                 parameters = form if form is not None else parse_qs(url.query)
-                if form is None and url.path in {"/", "/semantic"}:
+                if form is None and url.path in {"/", "/explore", "/semantic"}:
                     parameters.pop("action", None)
                 if url.path == "/semantic":
                     body = page(url.path, parameters, registry, semantic_state).encode()
@@ -841,10 +886,16 @@ def make_server(registry,port=0):
                     body = page(url.path, parameters, registry).encode()
                 else:
                     body = page(url.path, parameters, registry, factual).encode()
-            except (OSError,ValueError,KeyError) as error:
-                self.send_error(422,explain=str(error))
-                return
-            self.send_response(200)
+            except (OSError, ValueError, KeyError) as error:
+                body = shell(
+                    url.path, "Request could not be completed",
+                    f'<p role="alert">{text(error)}</p><p><a href="{url.path}">Return to the workspace</a></p>',
+                    error=True,
+                ).encode()
+                status = 422
+            else:
+                status = 200
+            self.send_response(status)
             self.send_header("Content-Type","text/html; charset=utf-8")
             self.send_header("Cache-Control","no-store")
             self.send_header("Set-Cookie",f"axiom_session={key}; HttpOnly; SameSite=Strict; Path=/")

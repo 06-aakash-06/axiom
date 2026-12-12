@@ -14,6 +14,7 @@ from src.axiom.semantic_bridge import (
 )
 from src.axiom.semantic_store import get_claim, graph_version, reader
 from src.discovery.fixtures import STORE as CPI_STORE
+from src.axiom.workstation_ui import friendly, table, text
 
 
 def _value(params, key, default=""):
@@ -41,62 +42,92 @@ def _details(title, payload):
     return f"<details><summary>{escape(title)}</summary><pre>{text}</pre></details>"
 
 
-def structured_form(params, registry):
-    geography = _value(params, "geography", "All India")
-    category = _value(params, "category", "GENERAL")
-    period = _value(params, "period", "2026-10")
-    sector = _value(params, "sector", "Combined")
-    measure = _value(params, "measure", "yoy")
-    edition = _value(params, "edition", "latest:2026-11-12")
+def _cpi_selection(params):
+    return (
+        _value(params, "geography", "All India"),
+        _value(params, "category", "GENERAL"),
+        _value(params, "period", "2026-10"),
+        _value(params, "sector", "Combined"),
+        _value(params, "measure", "yoy"),
+        _value(params, "edition", "latest:2026-11-12"),
+    )
+
+
+def lookup_result(params, registry):
     if not CPI_STORE.is_file():
-        return "<p>Restore a verified CPI capture to enable structured lookup.</p>", None
+        return {"status": "unavailable", "answer": "Restore a verified CPI capture.", "claims": []}
+    geography, category, period, sector, measure, edition = _cpi_selection(params)
+    scope = catalogue()
+    try:
+        if geography not in scope["geographies"] or not any(row[0] == category for row in scope["categories"]):
+            raise ValueError("Choose a displayed geography and category.")
+        plan = Plan("fact", period, geography, sector, category, measure, edition=edition or None)
+        return structured_lookup(plan, registry)
+    except ValueError as error:
+        return {"status": "unavailable", "answer": str(error), "claims": []}
+
+
+def structured_form(params, registry):
+    geography, category, period, sector, measure, edition = _cpi_selection(params)
+    if not CPI_STORE.is_file():
+        return '<p role="status">Restore a verified CPI capture to enable structured lookup.</p>', None
     scope = catalogue()
     categories = [(row[0], f"{row[1]} · {row[0]}") for row in scope["categories"]]
+    editions = [
+        ("latest:2026-11-12", "As issued through 12 November 2026"),
+        ("", "Latest captured API snapshot"),
+        ("provisional", "Archived provisional"), ("final", "Archived final"),
+    ]
     form = (
-        '<section><h2>Structured CPI lookup</h2><form method="post">'
-        '<input type="hidden" name="action" value="structured_cpi">'
-        + _select("geography", "Geography", [(name, name) for name in scope["geographies"]], geography)
-        + _select("sector", "Population", [(name, name) for name in ("Combined", "Rural", "Urban")], sector)
-        + _select("category", "Native category or item", categories, category)
-        + _input("period", "Reference month", period, 7, "month")
-        + _select("measure", "Statistic", [("index", "Index (points)"), ("yoy", "Annual inflation (%)")], measure)
-        + _select("edition", "Publication edition", [
-            ("latest:2026-11-12", "As issued through 12 November 2026"),
-            ("", "Latest captured API snapshot"),
-            ("provisional", "Archived provisional"), ("final", "Archived final"),
-        ], edition)
-        + '<button>Verify CPI lookup</button></form></section>'
+        '<section class="desk"><h2>Structured CPI lookup</h2><form method="post">'
+        '<input type="hidden" name="action" value="structured_cpi"><div class="controls">'
+        '<div>' + _select("geography", "Geography", [(name, name) for name in scope["geographies"]], geography) + '</div>'
+        '<div>' + _select("sector", "Population", [(name, name) for name in ("Combined", "Rural", "Urban")], sector) + '</div>'
+        '<div class="wide">' + _select("category", "Native category or item", categories, category) + '</div>'
+        '<div>' + _input("period", "Reference month", period, 7, "month") + '</div>'
+        '<div>' + _select("measure", "Statistic", [("index", "Index (points)"), ("yoy", "Annual inflation (%)")], measure) + '</div>'
+        '<div class="wide">' + _select("edition", "Publication edition", editions, edition) + '</div>'
+        '</div><button>Verify CPI lookup</button></form></section>'
     )
-    result = None
-    if _value(params, "action") == "structured_cpi":
-        try:
-            if geography not in scope["geographies"] or not any(code == category for code, _ in categories):
-                raise ValueError("Choose a displayed geography and category.")
-            plan = Plan("fact", period, geography, sector, category, measure, edition=edition or None)
-            result = structured_lookup(plan, registry)
-        except ValueError as error:
-            result = {"status": "unavailable", "answer": str(error), "claims": []}
+    result = lookup_result(params, registry) if _value(params, "action") == "structured_cpi" else None
     return form, result
 
 
 def _evidence_list(rows):
-    parts = ['<h3>Source evidence</h3><ul>']
+    descriptors = []
+    passages = []
     for row in rows:
         content = dict(row["content"])
+        if content.get("descriptor"):
+            descriptor = json.loads(content["descriptor"])
+            unit = {"index_point": "index points", "percent_yoy": "%"}.get(
+                descriptor["unit"], descriptor["unit"],
+            )
+            descriptors.append(tuple(text(value) for value in (
+                row["dataset"].upper(), descriptor["label"], descriptor["geography"],
+                descriptor["frequency"], unit,
+            )))
+            continue
         url = content.get("url")
-        publisher = escape(content.get("publisher", row["dataset"]))
-        title = f'<a href="{escape(url)}">{publisher}</a>' if url else publisher
-        text = [content.get("excerpt"), content.get("document_scope"), content.get("limit")]
-        parts.append(f'<li><strong>{title}</strong> · {escape(row["authority"])}'
-                     + (f' · {escape(row["locator"])}' if url else "")
-                     + "".join(f"<p>{escape(item)}</p>" for item in text if item)
-                     + "</li>")
-    return "".join(parts) + "</ul>"
+        publisher = text(content.get("publisher", row["dataset"]))
+        title = f'<a href="{text(url)}">{publisher}</a>' if url else publisher
+        notes = (content.get("excerpt"), content.get("document_scope"), content.get("limit"))
+        passages.append(
+            f'<li><strong>{title}</strong><p class="source-note">{text(content.get("publication_date"))} · '
+            f'{friendly(row["authority"])}</p>'
+            + "".join(f"<p>{text(item)}</p>" for item in notes if item)
+            + (f'<p class="source-note">{text(row["locator"])}</p>' if url else "") + "</li>"
+        )
+    return (
+        '<h3>Exact series bindings</h3>'
+        + table(("Dataset", "Series", "Geography", "Frequency", "Unit"), descriptors)
+        if descriptors else ""
+    ) + ('<h3>Source evidence</h3><ul class="source-list">' + "".join(passages) + "</ul>" if passages else "")
 
 
 def _result_panel(result, path):
     disposition = result["disposition"].replace("_", " ")
-    html = [f'<section><h2>{escape(disposition.capitalize())}</h2>']
+    html = [f'<section class="result-card block"><p class="status">{escape(disposition)}</p><h2>Evidence assessment</h2>']
     if result.get("reason"):
         html.append(f'<p>{escape(result["reason"])}</p>')
     if result.get("decision"):
@@ -116,11 +147,18 @@ def _result_panel(result, path):
         status = event[0] if event else claim["status"]
         html.append(f'<p><strong>Graph status</strong> {escape(status)} · '
                     f'<a href="/graph?{link}">Explore connected graph</a></p>')
-        html.append(f'<p><strong>Review version</strong> <code>{escape(result["graph_version"])}</code></p>'
-                    f'<p><strong>Claim/evidence digest</strong> <code>{escape(result["review_digest"])}</code></p>')
+        html.append(_details("Claim identifiers and review version", {
+            "claim_id": claim_id, "version": result["graph_version"], "digest": result["review_digest"],
+        }))
         html.append('<p>Review and publish from the protected local CLI after inspecting the claim.</p>')
     if result.get("evidence"):
         html.append(_evidence_list(result["evidence"]))
+    if result.get("timeline"):
+        html.append('<h3>Execution stages</h3><ol class="trace">' + "".join(
+            f'<li>{friendly(item["stage"])}</li>' for item in result["timeline"]
+        ) + '</ol>')
+    if result.get("tool_calls") is not None:
+        html.append(f'<p class="help">{text(result["tool_calls"])} evidence-tool calls</p>')
     html.append(_details("Execution timeline and receipts", result))
     return "".join(html) + "</section>"
 
@@ -135,10 +173,12 @@ def studio(params, state, *, path):
     right = _value(params, "right")
     action = _value(params, "action")
     out = [
-        '<p><a href="/semantic">Fuel source case</a> · '
+        '<div class="work-grid"><section class="desk"><h2>Research question</h2>',
+        '<p class="help"><a href="/semantic">Fuel source case</a> · '
         f'<a href="/semantic?{urlencode({"question": BOUNDARY_QUESTION})}">Paddy scope control</a></p>',
         '<form method="post"><input type="hidden" name="action" value="preview">',
-        _input("question", "Economic question", question, 350),
+        '<label for="question">Economic question</label>'
+        f'<textarea id="question" name="question" rows="2" maxlength="350">{escape(question)}</textarea>',
         _select("mode", "Execution mode", [
             ("evidence", "Evidence workspace · 0 calls"),
             ("guided", "Guided · choose evidence and evaluate"),
@@ -148,7 +188,12 @@ def studio(params, state, *, path):
         '<details><summary>Supply a publisher pair from Knowledge Explorer</summary>',
         _input("left", "First exact native term ID", left, 90),
         _input("right", "Second exact native term ID", right, 90),
-        '</details><button>Preview exact scope</button></form>',
+        '</details><div class="actions"><button>Preview exact scope</button></div></form></section>',
+        '<section class="result-card"><p class="kicker">Semantic workflow</p><h2>From concepts to evidence</h2>'
+        '<ol class="trace"><li>Preview native terms</li><li>Confirm evidence scope</li><li>Assess relationship</li></ol>'
+        '<p class="help">The evidence workspace uses publisher material and makes zero model calls. '
+        'Publishing a relationship requires a human decision in the protected local CLI.</p>'
+        '<p><a href="/knowledge-review">Review candidates and historical decisions</a></p></section></div>',
     ]
     try:
         if action == "preview":
@@ -162,10 +207,11 @@ def studio(params, state, *, path):
             available = [(key, f"{key} · {left} calls available") for key, left in remaining if left >= estimate]
             allocation = "" if not estimate else _select("allocation", "Inference allowance", available, "")
             can_run = bool(available or not estimate)
-            out += ["<h2>Confirmed scope preview</h2><ul>"]
+            out += ['<section class="result-card block"><h2>Confirmed scope preview</h2><ul class="source-list">']
             for option in visible_menu(frame):
                 labels = " ↔ ".join(f'{term["publisher"]} · {term["label"]}' for term in option["terms"])
-                out.append(f'<li>{escape(option["candidate"])} · {escape(labels)}</li>')
+                out.append(f'<li><strong>{escape(labels)}</strong>'
+                           '<p class="help">Native publisher terms</p></li>')
             out += [f'</ul><p>Maximum {estimate} loopback model calls. API spend ₹0.</p>']
             if can_run:
                 out += ['<form method="post"><input type="hidden" name="action" value="execute">',
@@ -175,6 +221,7 @@ def studio(params, state, *, path):
             else:
                 out += ['<p>The available inference allowance is below this workflow’s maximum. '
                         'Select the evidence workspace for a model-free investigation.</p>']
+            out.append("</section>")
         elif action == "execute":
             pending = state.get("pending")
             if not pending or not compare_digest(_value(params, "token"), pending[0]):
@@ -208,5 +255,6 @@ def review_index(path):
         f'<li><a href="/semantic?{urlencode({"run_id": run["id"]})}">'
         f'{escape(run["status"].replace("_", " "))}</a></li>' for run in runs
     )
-    return (f'<h2>Semantic Studio runs</h2><p>Active graph <code>{escape(graph["id"])}</code></p>'
-            f'<ul>{links}</ul>' if links else "")
+    return ('<section class="block"><h2>Semantic workspace runs</h2>'
+            f'<ul class="source-list">{links}</ul>'
+            + _details("Active graph version", graph["id"]) + '</section>' if links else "")
