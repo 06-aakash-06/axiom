@@ -10,5 +10,6 @@ if [[ ! -x "$venv/bin/python" ]]; then
 fi
 "$venv/bin/python" -m pip install --disable-pip-version-check -q -r requirements.lock
 "$venv/bin/python" -m scripts.compact_reviewer "$@"
+"$venv/bin/python" -m scripts.recorded_fuel_replay
 echo "Compact setup completed in $((SECONDS - started))s including dependency installation and source reacquisition."
 printf 'Start Axiom with AXIOM_SEMANTIC_STORE=.axiom/compact-reviewer/semantic.sqlite %q -m src.axiom.local_ui --port 8765\n' "$venv/bin/python"
