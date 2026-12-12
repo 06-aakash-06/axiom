@@ -4,26 +4,28 @@ Axiom combines publisher-native economic data, verified factual retrieval, bound
 
 Deterministic software owns exact source binding, arithmetic, candidate contracts, evidence applicability checks, graph writes, and replay. A model may select a question worth investigating and interpret source evidence inside a bounded workflow. Statistical association can prioritize a semantic check; it cannot prove semantic equivalence, causation, or prediction. Human review is required before an exploratory semantic claim becomes authoritative.
 
-## Current state
-
-- The integrated local application has factual CPI retrieval and decomposition, catalogue-wide economic discovery, graph exploration, and a read-only isolated knowledge-review workspace.
-- The production CLI and local UI share the same captured-data discovery workflow. Endpoint-aware selection reduces repeated exposure on the frozen comparison frame while preserving source-family coverage and numerical replay.
-- A bounded semantic compiler and isolated hosted campaign runner are implemented. One hosted JSON Object Mode inference returned a response but failed local action-schema validation at candidate selection. The campaign stopped without a retry; no evidence tool ran, claim was compiled, human review occurred, or reader used new knowledge. Token usage and duration for that failed validation are unknown. The authoritative graph was unchanged.
-- The final Phase 10 state and evidence are summarized in [the handover](artifacts/phase10/HANDOVER.md). Earlier implementation evidence remains in [`artifacts/`](artifacts/).
-
 ## Reviewer setup
 
-Use Python 3.13.11. A full economic demonstration requires the authorized owner-restored source bundle and processed databases, plus every excluded sample capture listed in the pinned capture manifest (Phase 9A and Phase 6A). These data are intentionally excluded from Git. Restore them locally and create `.axiom/reviewer-data.sha256` with paths relative to the repository root for `data/raw/` and `data/processed/`. Do not download or redistribute a replacement bundle as part of setup.
-
-From a clean checkout with the authorized bundle restored, a matching manifest present, and no existing `.axiom/semantic.sqlite`, run:
+From a fresh checkout, run the compact public-source setup. It requires Python 3.13 and Poppler (`pdftotext`).
 
 ```sh
-PYTHON_BIN=python3.13 scripts/phase10/reviewer_setup.sh
+scripts/compact_reviewer.sh
+AXIOM_SEMANTIC_STORE=.axiom/compact-reviewer/semantic.sqlite \
+  .venv-reviewer/bin/python -m src.axiom.local_ui --port 8765
 ```
 
-The helper creates a virtual environment, installs pinned application dependencies plus pytest, checks both manifests before projection, and uses a separate reviewer store at `.axiom/phase10/reviewer/semantic.sqlite`. It exercises four factual UI cases and the scoped CPI decomposition route, runs the catalogue-wide survey and independently replays its results. It makes **zero model calls and zero official economic-data requests**; package installation may use the configured Python package index. It refuses to replace an existing reviewer store and does not touch `.axiom/semantic.sqlite`. See [reviewer setup and evidence](artifacts/phase10/REVIEWER_SETUP.md) for restore requirements and modes when the data bundle is unavailable.
+Open [Ask Axiom](http://127.0.0.1:8765) and use Structured CPI lookup. The setup downloads five publisher files (3,963,249 bytes), checks their pinned SHA-256 digests, builds a small CPI database and independently replays all four reference pairs. When a changing API page no longer matches its capture, the as-issued MoSPI PDF still provides the pinned reference values. Setup reports each API replay separately. The compact route demonstrates source evidence and exact CPI and PPAC scopes when the pinned source pages are available. It uses zero model calls and ships no raw source files. See [the compact reviewer guide](artifacts/final-bridge/REVIEWER.md).
 
-The fresh local clone rehearsal completed in 30.9 seconds after restoring the authorized bundle and pinned samples. It used cached package artifacts; data restore and manifest creation were completed before timing. See the [measured reviewer result](artifacts/phase10/reviewer_setup_result.json). A public reviewer still needs the owner-restored data and capture files.
+The full captured-data workflow adds economic discovery, decomposition and the larger native catalogue. It requires an authorized capture bundle, its separately confirmed owner manifest, and the pinned research captures. The [full reviewer guide](artifacts/phase10/REVIEWER_SETUP.md) documents the protected setup. The full external restore remains conditional on those artifacts.
+
+## Current state
+
+- **Ask Axiom** supports model-free exact CPI scope and edition selection with citation and replay. Natural-language interpretation is available through the existing local provider path.
+- **Semantic Studio** supports a deterministic evidence workspace and bounded local guided, methodology and autonomous workflows. Live results include a targeted fuel-source candidate pending human review, a paddy scope control, and a separate autonomous selection check.
+- **Knowledge Explorer and Review** show native publisher terms, graph versions and proposals. A local human decision is required before publication. The independent reader baseline abstained. The after-publication live comparison remains pending.
+- **Discovery and Investigation** use exact source bindings and numerical replay. The endpoint-balanced survey completed 12 independently replayed pairs on the captured Kerala frame.
+
+See the [release handover](artifacts/final-bridge/HANDOVER.md), the [technical guide](artifacts/final-bridge/TECHNICAL_GUIDE.md), and the [previous Phase 10 handover](artifacts/phase10/HANDOVER.md).
 
 ## Run the local application
 

@@ -1,0 +1,7 @@
+[
+  {"path":"publications/october.pdf","url":"https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf","bytes":646229,"sha256":"ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d"},
+  {"path":"publications/retail_sample.pdf","url":"https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf","bytes":3313350,"sha256":"9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47"},
+  {"path":"validation/division_9.json","url":"https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&state_code=1%2C31&sector_code=3&division_code=0%2C1&viz_req=true&page=1","bytes":1359,"sha256":"21edb2a4606896f1da6d2d7a5cecc5647f7a166c402f7a6a89b3feb5e70725da"},
+  {"path":"validation/division_10.json","url":"https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&state_code=1%2C31&sector_code=3&division_code=0%2C1&viz_req=true&page=1","bytes":1355,"sha256":"f0923711e98396b6031be169c2310e1f438401158a8b441cf498b63c617ae703"},
+  {"path":"validation/fuel-items-sep.json","url":"https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&state_code=1&sector_code=3&division_code=7&group_code=23&class_code=55&sub_class_code=116%2C117&item_code=280%2C281&viz_req=true&page=1","bytes":956,"sha256":"e5efbea0668e36076f62d8ebf617b82f744a06c04cf8930e010953c7987235d8"}
+]
