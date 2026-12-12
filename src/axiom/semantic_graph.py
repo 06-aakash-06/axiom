@@ -23,6 +23,7 @@ RELATION_MAP = {
     "is_a": Relation.IS_A,
     "semantic_equivalent": Relation.SEMANTIC_EQUIVALENT,
     "related_to": Relation.RELATED_TO,
+    "documented_price_source": Relation.DOCUMENTED_PRICE_SOURCE,
     "distinct_from": Relation.DISTINCT_FROM,
     "variant_of": Relation.VARIANT_OF,
     "potentially_influences": Relation.POTENTIALLY_INFLUENCES,

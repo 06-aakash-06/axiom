@@ -467,3 +467,26 @@ def run(question, registry, *, session=None, provider=None):
                         "operands": [operand for record in records for operand in record["operands"]]}
     session.pending = None
     return {"status": "answered", "answer": rendered, "claims": records, "trace": trace}
+
+
+def structured_lookup(plan, registry):
+    """Resolve a user-confirmed lookup with the same production binding and replay."""
+    from src.discovery.fixtures import STORE
+    if not STORE.is_file():
+        return {"status": "unavailable", "answer": "Restore an official CPI capture first.",
+                "claims": [], "trace": []}
+    request = Request("cpi", "lookup", plan, None, {"scope": "user-selected form"})
+    trace = [{"stage": "user_confirmed_scope", "plan": asdict(plan)}]
+    try:
+        record = execute_plan(plan, registry)
+        verdict = verify_binding(plan, record, registry)
+        trace.append({"stage": "independent_binding_and_source_replay", "result": verdict})
+        answer = {**render(request, [record]), "scope": claim_metadata(plan),
+                  "comparison_period": None}
+        if verdict["verified"] and validate_answer(request, [record], answer):
+            return {"status": "answered", "answer": answer, "trace": trace,
+                    "claims": [{**record, "verification": verdict}]}
+    except (QueryError, RegistryError) as error:
+        return {"status": "unavailable", "answer": str(error), "claims": [], "trace": trace}
+    return {"status": "verification_failed", "answer": "Source replay failed.",
+            "claims": [], "trace": trace}

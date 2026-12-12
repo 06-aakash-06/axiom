@@ -485,7 +485,7 @@ class SemanticTools:
         }
 
     def propose(self, subject_id, relation, object_id, rationale, obligations,
-                concepts=(), alternatives=(), evidence_ids=(), predecessor=None):
+                concepts=(), alternatives=(), evidence_ids=(), predecessor=None, scope=()):
         if relation not in RELATIONS:
             raise QueryError("Unsupported relation.")
         if len(concepts) > 2 or len(obligations) > 8 or len(alternatives) > 4:
@@ -555,7 +555,7 @@ class SemanticTools:
                 raise QueryError("A revision must refer to a claim from this run.")
             version = previous["version"] + 1
         claim = Claim.create(
-            self.run_id, subject_id, relation, object_id, rationale=rationale,
+            self.run_id, subject_id, relation, object_id, scope=scope, rationale=rationale,
             evidence_ids=tuple(sorted(evidence_set)), obligations=tuple(normalized_obligations),
             alternatives=tuple(str(value)[:500] for value in alternatives),
             version=version, predecessor=predecessor,

@@ -6,7 +6,7 @@ import json
 SCHEMA_VERSION = 1
 RELATIONS = frozenset({
     "denotes", "is_a", "semantic_equivalent", "related_to", "distinct_from",
-    "variant_of", "potentially_influences",
+    "variant_of", "potentially_influences", "documented_price_source",
 })
 
 

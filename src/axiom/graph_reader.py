@@ -6,6 +6,7 @@ import uuid
 
 from src.axiom.data import QueryError
 from src.axiom.graph_neighborhood import graph_neighborhood
+from src.axiom.methodology import RELATION as SOURCE_RELATION, SOURCE_SCOPE
 from src.axiom.semantic_store import (
     STORE, evidence_rows, graph_version as read_graph_version,
 )
@@ -24,10 +25,11 @@ _EVIDENCE_FIELDS = {
     "area", "base_year", "calendar", "category_path", "definition",
     "frequency", "geography", "label", "measure", "measurements", "native_labels",
     "population", "product", "transaction_stage", "unit", "units",
+    "document_scope", "excerpt", "limit",
 }
 _METADATA_AUTHORITIES = {
     "official_catalogue_metadata", "captured_official_source",
-    "captured_source_term_metadata", "economic_catalogue_series",
+    "captured_source_term_metadata", "economic_catalogue_series", "official_publisher_methodology",
 }
 _READER_REASON_CODES = (
     "identity_only", "related_context", "scope_not_aligned",
@@ -107,7 +109,11 @@ def build_reader_packet(question, *, root, projection_id, graph_version_id,
         ]
         text = " ".join((*labels, *edge_text)).casefold()
         overlap = sum(term in text for term in query_terms)
-        return (-overlap, len(path_record["edge_ids"]), path_record["path_id"])
+        source_lookup = bool(query_terms & {"source", "sources", "publisher", "publishers", "methodology"})
+        source_path = source_lookup and any(
+            allowed_edges[edge_id]["relation"] == SOURCE_RELATION
+            for edge_id in path_record["edge_ids"])
+        return (not source_path, -overlap, len(path_record["edge_ids"]), path_record["path_id"])
 
     candidates = sorted((item for item in ordered_paths if item["edge_ids"]), key=path_priority)
     selected_paths = []
@@ -172,8 +178,9 @@ def build_reader_packet(question, *, root, projection_id, graph_version_id,
             "to": node_handles[edge["target"]],
             "authority": edge["authority"],
             "status": edge["status"],
-            "scope": edge["scope"],
-            "rationale": str(edge["rationale"])[:240],
+            "scope": SOURCE_SCOPE if edge["relation"] == SOURCE_RELATION else edge["scope"],
+            "rationale": ("Consult the named publisher for source context under the documented scope."
+                          if edge["relation"] == SOURCE_RELATION else str(edge["rationale"])[:240]),
             "evidence_handles": relevant_evidence,
         })
     compact_paths = []

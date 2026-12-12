@@ -60,6 +60,7 @@ class Relation(StrEnum):
     DENOTES = "denotes"
     SEMANTIC_EQUIVALENT = "semantic_equivalent"
     RELATED_TO = "related_to"
+    DOCUMENTED_PRICE_SOURCE = "documented_price_source"
     DISTINCT_FROM = "distinct_from"
     VARIANT_OF = "variant_of"
 
@@ -76,7 +77,7 @@ STRUCTURAL = {Relation.IS_A, Relation.COMPONENT_OF, Relation.AVAILABLE_FROM, Rel
               Relation.CLASSIFIED_UNDER, Relation.HAS_NATIVE_SERIES}
 MAPPING = {Relation.MEASURED_BY, Relation.CONTEXTUAL_EVIDENCE_FOR}
 SEMANTIC_RELATIONS = {Relation.DENOTES, Relation.SEMANTIC_EQUIVALENT, Relation.RELATED_TO,
-                      Relation.DISTINCT_FROM, Relation.VARIANT_OF}
+                      Relation.DISTINCT_FROM, Relation.VARIANT_OF, Relation.DOCUMENTED_PRICE_SOURCE}
 SYMMETRIC_SEMANTIC = {Relation.SEMANTIC_EQUIVALENT, Relation.RELATED_TO, Relation.DISTINCT_FROM}
 SCOPED_EDGE_IDENTITIES = {Relation.CLASSIFIED_UNDER, Relation.HAS_NATIVE_SERIES} | SEMANTIC_RELATIONS
 SUBJECTS = {Kind.CONCEPT, Kind.FAMILY, Kind.GRADE, Kind.CATEGORY}
@@ -100,6 +101,7 @@ ENDPOINTS = {
     Relation.DENOTES: ({Kind.SOURCE_TERM}, {Kind.CONCEPT, Kind.FAMILY, Kind.GRADE}),
     Relation.SEMANTIC_EQUIVALENT: (SEMANTIC_SUBJECTS, SEMANTIC_SUBJECTS),
     Relation.RELATED_TO: (SEMANTIC_SUBJECTS, SEMANTIC_SUBJECTS),
+    Relation.DOCUMENTED_PRICE_SOURCE: ({Kind.SOURCE_TERM}, {Kind.SOURCE_TERM}),
     Relation.DISTINCT_FROM: (SEMANTIC_SUBJECTS, SEMANTIC_SUBJECTS),
     Relation.VARIANT_OF: (SEMANTIC_SUBJECTS, SEMANTIC_SUBJECTS),
 }
@@ -306,7 +308,7 @@ def seed_ontology(datasets=None, *, scoped_target: Request | None = None):
     with closing(connect()) as db:
         hierarchy = {code: (label, level, parent) for code, label, level, parent in db.execute(
             "SELECT code,label,level,parent_code FROM category ORDER BY code")}
-    codes = {TRANSPORT, FUEL, PASSENGER, ONION, BRINJAL, PETROL, DIESEL}
+    codes = {TRANSPORT, FUEL, PASSENGER, ONION, BRINJAL, PETROL, DIESEL} & hierarchy.keys()
     for code in tuple(codes):
         parent = hierarchy[code][2]
         while parent is not None:
@@ -338,6 +340,8 @@ def seed_ontology(datasets=None, *, scoped_target: Request | None = None):
             node(concept(key), Kind.CONCEPT, label.removesuffix(" (Kg.)"), native_concept=key)
             mappings[code] = key
     for code, key in mappings.items():
+        if code not in codes:
+            continue
         edge(category(code), Relation.IS_A, concept(key), "Scoped CPI item denotes this commodity.",
              ("Frozen MoSPI CPI labels and Kerala DES dataset 86 item metadata"
               if code in DES_ADDITIONS else "Frozen MoSPI CPI labels and Phase 6A compatibility report"),
@@ -415,11 +419,14 @@ def seed_ontology(datasets=None, *, scoped_target: Request | None = None):
 
     anchor = "2026-10"
     if scoped_target is None:
+        available_geographies = set(catalogue()["geographies"])
         for place in ("Tamil Nadu", "Kerala", "All India"):
+            if place not in available_geographies:
+                continue
             selected = (ONION, BRINJAL)
             if place == "Tamil Nadu":
                 selected += (TRANSPORT, FUEL, PASSENGER, PETROL, DIESEL)
-            for code in selected:
+            for code in (code for code in selected if code in codes):
                 for population in ("Combined", "Rural", "Urban"):
                     for unit in ("index_point", "percent_yoy"):
                         bind(Request("cpi", code, place, anchor, unit, population=population), category(code))
@@ -428,7 +435,7 @@ def seed_ontology(datasets=None, *, scoped_target: Request | None = None):
         selected = {target.code, *(code for code, (_, _, parent) in hierarchy.items() if parent == target.code)}
         if target.code == TRANSPORT and target.geography == "Tamil Nadu":
             selected.update((FUEL, PASSENGER, PETROL, DIESEL))
-        for code in sorted(selected):
+        for code in sorted(selected & hierarchy.keys()):
             for unit in ("index_point", "percent_yoy"):
                 bind(replace(target, code=code, period=anchor, unit=unit), category(code))
     for code, (_, _, key) in WPI.items():
@@ -452,7 +459,7 @@ def seed_ontology(datasets=None, *, scoped_target: Request | None = None):
              status=Review.PROPOSED, preconditions=("Comparable reference windows and landed exposure.",),
              limitations=("No pass-through coefficient or causal claim.",),
              evidence_requirements=("Aligned INR landed crude exposure", "Taxes, subsidies and pricing decisions"))
-        for code in (FUEL, PASSENGER):
+        for code in (code for code in (FUEL, PASSENGER) if code in codes):
             edge(concept(key), Relation.POTENTIALLY_INFLUENCES, category(code),
                  "Pump price changes may affect household fuel costs or fare-setting.",
                  "Proposed domain hypothesis; Phase 6A fuel chain design", scope=EdgeScope((tn,), commodities=(key,)),

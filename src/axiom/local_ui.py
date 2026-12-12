@@ -10,12 +10,14 @@ import json
 import os
 from pathlib import Path
 import shlex
+import sqlite3
 import sys
 from http.cookies import SimpleCookie
 from secrets import token_urlsafe
 from urllib.parse import parse_qs, quote, urlencode, urlsplit
 from uuid import uuid4
 
+from src.axiom.bridge_ui import review_index, structured_form, studio
 from src.axiom.impact import ClaimStore, impact
 from src.axiom.factual import Session, run
 from src.axiom.investigation_agent import bind_findings, confirm, encode, stage_question
@@ -36,7 +38,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SEMANTIC_STORE = Path(os.environ.get("AXIOM_SEMANTIC_STORE", str(DEFAULT_SEMANTIC_STORE)))
 PHASE10_STORE = ROOT / ".axiom" / "phase10" / "release-gate-v1" / "semantic.sqlite"
 PHASE10_RUNS = ROOT / ".axiom" / "phase10" / "release-gate-v1" / "runs"
-VIEWS={"/":"Ask Axiom","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/graph":"Economic graph","/knowledge-review":"Knowledge review","/registry":"Knowledge registry","/impact":"Impact analysis"}
+VIEWS={"/":"Ask Axiom","/semantic":"Semantic Studio","/investigation":"Scoped investigation","/discovery":"Discovery laboratory","/discovery/graph":"Exploratory graph","/graph":"Economic graph","/knowledge-review":"Knowledge review","/registry":"Knowledge registry","/impact":"Impact analysis"}
 
 
 
@@ -294,13 +296,18 @@ def discovery_view(parameters, state):
     preview = state.get("preview")
     result = state.get("result")
     if result and result.get("run_id"):
-        with reader(SEMANTIC_STORE) as db:
-            result["existing_route_receipts"] = [
-                json.loads(row["payload"]) for row in db.execute(
-                    "SELECT payload FROM run_event WHERE run_id=? AND kind='existing_route_receipt' ORDER BY sequence",
-                    (result["run_id"],),
-                )
-            ]
+        try:
+            with reader(SEMANTIC_STORE) as db:
+                result["existing_route_receipts"] = [
+                    json.loads(row["payload"]) for row in db.execute(
+                        "SELECT payload FROM run_event WHERE run_id=? AND kind='existing_route_receipt' ORDER BY sequence",
+                        (result["run_id"],),
+                    )
+                ]
+        except sqlite3.OperationalError as error:
+            if str(error) != "no such table: run_event":
+                raise
+            result["existing_route_receipts"] = []
     question = (result or preview or {}).get("question", "")
     mode = (result or preview or {}).get("mode", "retrospective")
     form = (
@@ -378,8 +385,15 @@ class _MeteredFactualProvider:
 
 
 def view(path,parameters,registry,session=None):
+    if path=="/semantic":
+        if SEMANTIC_STORE.resolve() == DEFAULT_SEMANTIC_STORE.resolve():
+            return '<p>Set <code>AXIOM_SEMANTIC_STORE</code> to an isolated projection to open Semantic Studio.</p>', {}
+        return studio(parameters, session, path=SEMANTIC_STORE), {}
     if path=="/knowledge-review":
-        return knowledge_review_view()
+        form, result = knowledge_review_view()
+        index = (review_index(SEMANTIC_STORE) if SEMANTIC_STORE.resolve() !=
+                 DEFAULT_SEMANTIC_STORE.resolve() else "")
+        return index + form, result
     if path=="/discovery":
         return discovery_view(parameters, session)
     if path=="/discovery/graph":
@@ -438,11 +452,15 @@ def view(path,parameters,registry,session=None):
     if path=="/investigation":
         return investigation_view(parameters, session if session is not None else InvestigationSession())
     if path=="/":
+        structured, lookup = structured_form(parameters, registry)
+        if lookup is not None:
+            return structured, lookup
         question=parameters.get("q",[""])[0]
         run_link = parameters.get("from_discovery", [""])[0]
         form=('<form><label for="q">Statistical question</label><input id="q" name="q" maxlength="500" value="'+escape(question)+'">'
               + (f'<input type="hidden" name="from_discovery" value="{escape(run_link)}">' if run_link else "")
               + '<button>Investigate</button></form>')
+        form = structured + "<h2>Natural-language CPI</h2>" + form
         form += '<form><button name="reset" value="1">Reset conversation</button></form>'
         if session and parameters.get("reset")==["1"]:
             session.reset()
@@ -810,7 +828,9 @@ def page(path,params,registry,session=None):
                 'th,td{text-align:left;vertical-align:top;border:1px solid #ccd5e1;padding:.45rem}pre{padding:1rem;background:#eaf0f9;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}'
                 'section{margin-top:1.5rem}</style><nav aria-label="Views">'+nav+'</nav><main>'
                 f'<h1>{VIEWS[path]}</h1><p>Review namespace: {registry.namespace}</p>{form}{panel_html}</main></html>')
-    if path=="/" and "answer" in result:
+    if path=="/semantic":
+        panel = ""
+    elif path=="/" and "answer" in result:
         answer=result["answer"]
         summary=escape(answer if isinstance(answer,str) else json.dumps(answer,ensure_ascii=False,indent=2))
         verdict=("Numerical claims verified" if result.get("claims") and
@@ -823,7 +843,8 @@ def page(path,params,registry,session=None):
             f'<title>Axiom · {VIEWS[path]}</title><style>'
             'body{font:16px system-ui;max-width:61rem;margin:auto;padding:2rem;color:#182238;background:#fbfcff}'
             'nav{display:flex;gap:1rem;flex-wrap:wrap}a{color:#16488b}h1{margin-bottom:.4rem}'
-            'input{box-sizing:border-box;width:83%;padding:.6rem}label{display:block}button{padding:.6rem}'
+            'input,select{box-sizing:border-box;width:100%;max-width:42rem;padding:.6rem;margin:.25rem 0 .75rem}'
+            'label{display:block}button{padding:.6rem}code{overflow-wrap:anywhere}summary{cursor:pointer}'
             'pre{padding:1rem;background:#eaf0f9;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}</style>'
             f'<nav aria-label="Views">{nav}</nav><main><h1>{VIEWS[path]}</h1><p>Review namespace: {registry.namespace}</p>'
             f'{form}{panel}</main></html>')
@@ -836,7 +857,7 @@ def make_server(registry,port=0):
             self.render()
 
         def do_POST(self):
-            if urlsplit(self.path).path not in {"/investigation", "/discovery", "/graph"}:
+            if urlsplit(self.path).path not in {"/", "/semantic", "/investigation", "/discovery", "/graph"}:
                 self.send_error(404)
                 return
             try:
@@ -862,10 +883,14 @@ def make_server(registry,port=0):
                 if key not in sessions:
                     if len(sessions)>=128:
                         sessions.pop(next(iter(sessions)))
-                    sessions[key]=(Session(), InvestigationSession(), {})
-                factual, investigation, discovery = sessions[key]
+                    sessions[key]=(Session(), InvestigationSession(), {}, {})
+                factual, investigation, discovery, semantic_state = sessions[key]
                 parameters = form if form is not None else parse_qs(url.query)
-                if url.path == "/investigation":
+                if form is None and url.path in {"/", "/semantic"}:
+                    parameters.pop("action", None)
+                if url.path == "/semantic":
+                    body = page(url.path, parameters, registry, semantic_state).encode()
+                elif url.path == "/investigation":
                     body = page(url.path, parameters, registry, investigation).encode()
                 elif url.path == "/discovery":
                     body = page(url.path, parameters, registry, discovery).encode()

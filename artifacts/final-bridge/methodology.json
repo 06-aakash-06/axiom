@@ -1,0 +1,54 @@
+[
+  {
+    "key": "cpi-fuel-source",
+    "dataset": "cpi",
+    "publisher": "MoSPI via the Press Information Bureau",
+    "publication": "First Press Release of Consumer Price Index on Base 2024=100",
+    "publication_date": "2026-02-12",
+    "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227012&reg=48&lang=2",
+    "locator": "FAQ 32, source of fuel prices in the CPI 2024 series",
+    "source_sha256": "55f6d69b38b970af1d97fcda3925cc55ff2b6f64d4c2ef85671d05304a09230c",
+    "excerpt": "Retail selling prices (RSP) of fuel items are collected from the Petroleum Planning and Analysis Cell (PPAC), Ministry of Petroleum & Natural Gas.",
+    "document_scope": "CPI base 2024, fuel prices for petrol, diesel, LPG, CNG and PNG",
+    "limit": "Publisher-level sourcing. No identification of a particular input table, observation, period, city or aggregation formula."
+  },
+  {
+    "key": "ppac-metro-table",
+    "dataset": "ppac",
+    "publisher": "Petroleum Planning & Analysis Cell",
+    "publication": "Retail Selling Price of Petrol and Diesel in Metro Cities",
+    "publication_date": "2026-11-06",
+    "url": "https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/rsp-of-petrol-and-diesel-in-metro-cities-since-16-6-2017",
+    "locator": "Captured PPAC table posted 6-Nov-26, page 1, column headings",
+    "source_sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+    "excerpt": "Retail Selling Price of Petrol / Retail Selling Price of Diesel. Date of Revision. (Rs./Litre)",
+    "document_scope": "Petrol and diesel retail prices for Delhi, Mumbai, Chennai and Kolkata, recorded by effective revision date",
+    "limit": "The captured table is a city price series. Daily observations are derived by carrying each revision forward within captured coverage."
+  },
+  {
+    "key": "kerala-price-manual",
+    "dataset": "kerala_market",
+    "publisher": "Kerala Department of Economics and Statistics",
+    "publication": "Price Manual 2025",
+    "publication_date": "2025",
+    "url": "https://www.ecostat.kerala.gov.in/publication-detail/price-manual-2025",
+    "locator": "Printed pp. 102–104, Retail Prices, Schedule 5.1",
+    "source_sha256": "8f86853260074f892e15d0525d3dd153abd5349fc815649604c410b9ebd4f02a",
+    "excerpt": "Daily Retail Prices of Essential Commodities",
+    "document_scope": "District-level schedule identifies retail market stage, collection date, commodity, variety and source unit",
+    "limit": "The retail schedule is separate from wholesale reporting, crop statistics, and the Market Intelligence series. Specific varieties and units differ."
+  },
+  {
+    "key": "kerala-retail-analysis",
+    "dataset": "kerala_des",
+    "publisher": "Kerala Department of Economics and Statistics",
+    "publication": "Retail Prices of Essential Commodities: Analysis Report",
+    "publication_date": null,
+    "url": "https://www.ecostat.kerala.gov.in/publication-detail/retail-prices-of-essential-commodities",
+    "locator": "Printed p. 2, Chapter I, price collection methodology",
+    "source_sha256": "7aa728e1069b8212e78e71cac51b37f7a2eae9268c1ed0c42f06618ebb89c942",
+    "excerpt": "from fixed retail outlets during peak market transaction hours",
+    "document_scope": "Daily collection across 14 Kerala district centres on working days, with consistency of variety and quality",
+    "limit": "The publication describes retail collection. It cannot establish direct equivalence with another market stage, outlet population or crop output."
+  }
+]

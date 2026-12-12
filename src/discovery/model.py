@@ -1,5 +1,6 @@
 """Provider-neutral proposal interface and a loopback-only Ollama adapter."""
 from dataclasses import asdict, dataclass
+from hashlib import sha256
 import json
 from time import perf_counter
 from typing import Protocol
@@ -53,8 +54,7 @@ class Ollama:
                       temperature=self.temperature, seed=self.seed, timeout=self.timeout,
                       think=self.think)
 
-    def propose(self, prompt, schema):
-        start = perf_counter()
+    def request_bytes(self, prompt, schema):
         request_body = {
             "model": self.model, "prompt": prompt, "format": schema, "stream": False,
             "options": {"temperature": self.temperature, "seed": self.seed,
@@ -62,15 +62,23 @@ class Ollama:
         }
         if self.think is not None:
             request_body["think"] = self.think
-        body = json.dumps(request_body).encode()
+        if schema is None:
+            del request_body["format"]
+        return json.dumps(request_body).encode()
+
+    def propose(self, prompt, schema):
+        start = perf_counter()
+        body = self.request_bytes(prompt, schema)
         request = Request("http://127.0.0.1:11434/api/generate", data=body,
                           headers={"Content-Type": "application/json"})
         with urlopen(request, timeout=self.timeout) as response:
+            status = response.status
             result = json.load(response)
         metadata = {key: result.get(key) for key in (
             "model", "created_at", "done_reason", "total_duration", "load_duration",
             "prompt_eval_duration", "eval_duration", "prompt_eval_count", "eval_count",
         ) if key in result}
+        metadata.update(http_status=status, request_sha256=sha256(body).hexdigest())
         return ModelCall(
             result["response"], result.get("prompt_eval_count", 0),
             result.get("eval_count", 0), perf_counter() - start, 0.0,

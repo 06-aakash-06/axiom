@@ -5,6 +5,7 @@ import json
 from src.axiom.economic_catalogue import EconomicCatalogue
 from src.axiom.semantic_contracts import EvidenceRef, RELATIONS
 from src.axiom.semantic_projection import DATASET_IDS
+from src.axiom.methodology import AUTHORITY, RELATION, SOURCE_SCOPE, matched_fuel, matches_passage
 from src.axiom.semantic_store import (
     STORE, evidence_rows, get_claim, record_decision, set_claim_status, writer,
 )
@@ -14,6 +15,7 @@ REQUIRED_OBLIGATIONS = {
     "is_a": ("definition_scope", "hierarchy_check", "counterexample_search"),
     "semantic_equivalent": ("definition_match", "scope_match", "counterexample_search"),
     "related_to": ("relationship_basis", "non_equivalence_check"),
+    RELATION: ("documented_publisher_sourcing", "published_source_scope", "non_equivalence_check"),
     "distinct_from": ("distinguishing_feature",),
     "variant_of": ("variant_attribute", "broader_concept_check"),
     "potentially_influences": ("mechanism_rationale", "alternative_explanation", "testable_observation"),
@@ -87,6 +89,42 @@ def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
         if replayed.id != item["id"] or replayed.digest != item["digest"]:
             return False, "Stored evidence record digest is internally inconsistent."
     obligations = json.loads(claim["obligations"])
+    if any(item["authority"] == AUTHORITY and not matches_passage(item) for item in evidence):
+        return False, "Methodology evidence does not match the pinned source passage and locator."
+    if claim["relation"] == RELATION:
+        from src.axiom.semantic_store import lookup_term
+        left, right = (lookup_term(projection_id, endpoint, path=path)
+                       for endpoint in (claim["subject_id"], claim["object_id"]))
+        if not matched_fuel(left, right) or dict(json.loads(claim["scope"])) != SOURCE_SCOPE:
+            return False, "The documented source scope requires an exact base-2024 CPI fuel item and its corresponding PPAC product."
+        refs = {item["id"]: item for item in evidence}
+        for name, key in (("documented_publisher_sourcing", "cpi-fuel-source"),
+                          ("published_source_scope", "ppac-metro-table")):
+            matching = next((item for item in obligations if item["name"] == name), {})
+            if not any(
+                ref in refs and refs[ref]["authority"] == AUTHORITY
+                and dict(refs[ref]["content"]).get("key") == key
+                for ref in matching.get("evidence_ids", ())
+            ):
+                return False, f"Required publisher evidence is missing: {name}."
+        contrast = next((item for item in obligations if item["name"] == "non_equivalence_check"), {})
+        descriptors = {}
+        for ref in contrast.get("evidence_ids", ()):
+            item = refs.get(ref)
+            if item and item["authority"] == "economic_catalogue_series":
+                try:
+                    descriptors[item["dataset"]] = json.loads(dict(item["content"])["descriptor"])
+                except (KeyError, TypeError, ValueError):
+                    return False, "A native-series scope citation has an invalid descriptor."
+        native_cpi, native_ppac = descriptors.get("cpi", {}), descriptors.get("ppac", {})
+        if (native_cpi.get("code"), native_cpi.get("base_year"), native_cpi.get("measure"),
+                native_cpi.get("unit"), native_cpi.get("frequency")) != (
+                    left["code"], "2024", "index", "index_point", "monthly"):
+            return False, "The left citation must be the corresponding base-2024 CPI fuel index."
+        if (native_ppac.get("code") != right["code"] or native_ppac.get("unit") != "INR/litre"
+                or native_ppac.get("measure") != "price"
+                or (native_ppac.get("area") or {}).get("level") != "city"):
+            return False, "The right citation must be the corresponding PPAC city retail price."
     found = {item["name"]: item for item in obligations}
     for required in REQUIRED_OBLIGATIONS[claim["relation"]]:
         item = found.get(required)
