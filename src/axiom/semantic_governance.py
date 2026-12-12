@@ -4,7 +4,7 @@ import json
 
 from src.axiom.economic_catalogue import EconomicCatalogue
 from src.axiom.semantic_contracts import EvidenceRef, RELATIONS
-from src.axiom.semantic_projection import DATASET_IDS
+from src.axiom.semantic_projection import DATASET_IDS, selector_filter
 from src.axiom.methodology import AUTHORITY, RELATION, SOURCE_SCOPE, matched_fuel, matches_passage
 from src.axiom.semantic_store import (
     STORE, evidence_rows, get_claim, record_decision, set_claim_status, writer,
@@ -20,6 +20,25 @@ REQUIRED_OBLIGATIONS = {
     "variant_of": ("variant_attribute", "broader_concept_check"),
     "potentially_influences": ("mechanism_rationale", "alternative_explanation", "testable_observation"),
 }
+
+
+def native_contrast_scope(rows):
+    """Derive the assertion boundary from two exact native-series evidence cards."""
+    if len(rows) != 2 or any(row["authority"] != "economic_catalogue_series" for row in rows):
+        raise ValueError("A native scope contrast needs two exact series descriptors.")
+    descriptors = [json.loads(dict(row["content"])["descriptor"]) for row in rows]
+    left, right = descriptors
+    facets = ("measure", "unit", "frequency", "area", "calendar", "base_year")
+    differences = [name for name in facets if left[name] != right[name]
+                   and "unknown" not in (left[name], right[name])]
+    if not differences:
+        raise ValueError("No material, known scope difference was verified.")
+    return {
+        "authority_scope": "exact native measurement distinction",
+        "differences": ", ".join(differences),
+        "permitted_use": "compare measurement scope or exclude direct substitution",
+        "limits": "no equivalence, observation lineage, statistical association or causal inference",
+    }
 
 
 def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
@@ -91,6 +110,40 @@ def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
     obligations = json.loads(claim["obligations"])
     if any(item["authority"] == AUTHORITY and not matches_passage(item) for item in evidence):
         return False, "Methodology evidence does not match the pinned source passage and locator."
+    scoped_contrast = (claim["relation"] == "distinct_from" and
+                       dict(json.loads(claim["scope"])).get("authority_scope") ==
+                       "exact native measurement distinction")
+    if scoped_contrast:
+        from dataclasses import asdict
+        from src.axiom.semantic_projection import _selector
+        scope_refs = next((item["evidence_ids"] for item in obligations
+                           if item["name"] == "distinguishing_feature"), ())
+        rows = [item for item in evidence if item["id"] in scope_refs]
+        try:
+            if dict(json.loads(claim["scope"])) != native_contrast_scope(rows):
+                return False, "The proposed scope does not match the validated measurement contrast."
+            resolved_endpoints = set()
+            with reader(path) as db:
+                for row in rows:
+                    binding = db.execute(
+                        "SELECT term_id,selector FROM native_binding WHERE projection_id=? AND "
+                        "dataset=? AND series_id=? AND capture_id=?",
+                        (projection_id, row["dataset"], row["locator"], row["capture_id"]),
+                    ).fetchone()
+                    if binding is None:
+                        return False, "The distinction cites a series outside the projected bindings."
+                    resolved_endpoints.add(binding["term_id"])
+                    selector = json.loads(binding["selector"])
+                    series = catalogue.resolve(selector_filter(selector), capture=row["capture_id"])
+                    if (series.id != row["locator"] or
+                            json.loads(json.dumps(_selector(series))) != selector or
+                            json.loads(json.dumps(asdict(series))) !=
+                            json.loads(dict(row["content"])["descriptor"])):
+                        return False, "A distinction citation does not replay against its native descriptor."
+            if resolved_endpoints != endpoints:
+                return False, "Native scope citations must rebind to both exact endpoints."
+        except (ValueError, TypeError, KeyError, OSError):
+            return False, "Could not replay the native scope contrast."
     if claim["relation"] == RELATION:
         from src.axiom.semantic_store import lookup_term
         left, right = (lookup_term(projection_id, endpoint, path=path)

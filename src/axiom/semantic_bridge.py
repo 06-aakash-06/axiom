@@ -3,6 +3,7 @@ from dataclasses import asdict
 from hashlib import sha256
 import json
 from pathlib import Path
+import re
 from time import perf_counter
 from urllib.error import HTTPError
 from uuid import uuid4
@@ -10,9 +11,12 @@ from uuid import uuid4
 from src.axiom import methodology
 from src.axiom.graph_reader import read_with_graph
 from src.axiom.datasets import FrozenDatasets, Request as DatasetRequest
+from src.axiom.economic_catalogue import EconomicCatalogue, SeriesFilter
+from src.axiom.economic_model import Geography
 from src.axiom.semantic_compiler import validate_json_decision
 from src.axiom.semantic_governance import validate_claim
 from src.axiom.semantic_graph import NativeSemanticGraph
+from src.axiom.semantic_projection import _selector
 from src.axiom.semantic_store import (
     add_evidence, append_event, evidence_rows, finish_run, get_claim, graph_version,
     lookup_term, reader, save_run, search_terms, writer,
@@ -119,11 +123,105 @@ def _term(projection, dataset, code, path):
 
 
 def _tokens(text):
-    import re
     return set(re.findall(r"[a-z]+", text.casefold())) - {
         "the", "a", "in", "and", "price", "prices", "which", "kerala", "cpi", "india",
         "all", "of", "to", "for", "retail", "market", "should", "from",
+        "an", "and", "before", "by", "can", "could", "data", "different", "food",
+        "household", "how", "inflation", "into", "is", "local", "monthly", "official",
+        "or", "source", "sources", "state", "than", "that", "use", "using", "what",
+        "when", "with", "analyst", "first", "series", "compare", "comparison",
+        "kg", "quintal", "ltr", "nos",
     }
+
+
+def _captures(projection, path):
+    with reader(path) as db:
+        row = db.execute("SELECT datasets FROM projection WHERE id=?", (projection,)).fetchone()
+    return {item[0]: item[1] for item in json.loads(row["datasets"]) if item[1]}
+
+
+def _native_preview(term, question, captures, catalogue):
+    dataset = term["dataset"]
+    cpi = dataset == "cpi"
+    local_cpi = cpi and bool(re.search(r"\bkerala\b", question, re.IGNORECASE))
+    if cpi:
+        area = (Geography("state_or_ut", ("India", "Kerala")) if local_cpi
+                else Geography("national", ("India",)))
+        query = SeriesFilter(dataset, code=term["code"], area=area, measure="index",
+                             population="Combined", base_year="2024", native_edition="Current")
+    else:
+        query = SeriesFilter(dataset, code=term["code"])
+    page = catalogue.series(query, limit=12, capture=captures[dataset]).series
+    if not page:
+        return None
+    series = next((item for item in page if item.measure == "production"), page[0])
+    return {"series_id": series.id, "capture_id": captures[dataset],
+            "selector": _selector(series), "category": [label for _, label in series.category_path][-3:],
+            "stage": series.transaction_stage}
+
+
+def _document_choices(candidate):
+    scoped = {
+        "cpi": "cpi-household-price-method",
+        "kerala_des": "kerala-state-retail-method",
+        "kerala_market": "kerala-market-intelligence-programme",
+    }
+    legacy = {"cpi": "cpi-fuel-source", "ppac": "ppac-metro-table",
+              "kerala_market": "kerala-price-manual", "kerala_des": "kerala-retail-analysis"}
+    datasets = {term["dataset"] for term in candidate["endpoints"]}
+    keys = {key for dataset, key in (scoped if candidate.get("scopes") else legacy).items()
+            if dataset in datasets}
+    return [passage for passage in methodology.passages() if passage["key"] in keys]
+
+
+def _economic_menu(question, projection, path):
+    """Find cross-source lexical leads and expose actual scopes before selection."""
+    captures = _captures(projection, path)
+    catalogue = EconomicCatalogue()
+    datasets = [key for key in ("cpi", "kerala_des", "kerala_market", "wpi",
+                                 "kerala_agriculture") if key in captures]
+    words = _tokens(question)
+    documented = {item["dataset"] for item in methodology.passages()}
+    scopes = {}
+    proposals = []
+    for word in sorted(words, key=lambda token: (-len(token), token))[:14]:
+        representatives = []
+        for dataset in datasets:
+            matches = search_terms(projection, dataset=dataset, query=word, limit=8, path=path)
+            matches = [term for term in matches if word in _tokens(term["label"])]
+            matches.sort(key=lambda term: (-len(words & _tokens(term["label"])),
+                                          len(_tokens(term["label"]) - words), term["label"]))
+            for term in matches[:4]:
+                if term["id"] not in scopes:
+                    scopes[term["id"]] = _native_preview(term, question, captures, catalogue)
+                if scopes[term["id"]]:
+                    representatives.append(term)
+                    break
+        for index, left in enumerate(representatives):
+            for right in representatives[index + 1:]:
+                family = (left["dataset"], right["dataset"])
+                shared = _tokens(left["label"]) & _tokens(right["label"])
+                score = len(shared & words) * 4 + len(shared) - len(
+                    (_tokens(left["label"]) | _tokens(right["label"])) - words - shared)
+                score += sum(dataset in documented for dataset in family)
+                if "production" in words and "kerala_agriculture" in family:
+                    score += 3
+                proposals.append((-score, family, word, left, right))
+    menu, families, topics, seen = [], set(), set(), set()
+    ordered = sorted(proposals, key=lambda row: (*row[:3], row[3]["id"], row[4]["id"]))
+    for unique_family, unique_topic in ((True, True), (True, False), (False, False)):
+        for _, family, topic, left, right in ordered:
+            pair = (left["id"], right["id"])
+            if pair in seen or (unique_family and family in families) or (unique_topic and topic in topics):
+                continue
+            seen.add(pair)
+            families.add(family)
+            topics.add(topic)
+            menu.append({"id": f"C{len(menu) + 1}", "endpoints": [left, right],
+                         "scopes": [scopes[key] for key in pair]})
+            if len(menu) == 5:
+                return menu
+    return menu
 
 
 def build_frame(question, mode, *, path=STORE, endpoints=()):
@@ -135,6 +233,12 @@ def build_frame(question, mode, *, path=STORE, endpoints=()):
     projection = version["projection_id"]
     if mode not in {"autonomous", "guided", "methodology", "evidence"}:
         raise ValueError("Unknown Semantic Studio mode.")
+    frame = {"question": question, "mode": mode, "projection": projection, "graph_version": version["id"]}
+    special = {"fuel", "petrol", "diesel", "ppac", "transport", "paddy"}
+    if mode == "autonomous" and not endpoints and not (special & _tokens(question)):
+        menu = _economic_menu(question, projection, path)
+        if menu:
+            return {**frame, "menu": menu, "methodology_sha256": _fingerprint(methodology.passages())}
     if endpoints:
         if mode == "autonomous":
             raise ValueError("Autonomous mode chooses its own pair. Use guided mode for fixed terms.")
@@ -180,19 +284,27 @@ def build_frame(question, mode, *, path=STORE, endpoints=()):
             for index, pair in enumerate(list(valid.values())[:8], 1)]
     if not menu:
         raise ValueError("No applicable publisher pair is available in this projection.")
-    return {"question": question, "mode": mode, "projection": projection,
-            "graph_version": version["id"], "menu": menu}
+    return {**frame, "menu": menu}
 
 
 def visible_menu(frame):
-    return [
-        {"candidate": choice["id"], "terms": [
-            {"publisher_dataset": item["dataset"], "publisher": PUBLISHERS.get(item["dataset"], item["dataset"]),
-             "label": item["label"]}
-            for item in choice["endpoints"]
-        ]}
-        for choice in frame["menu"]
-    ]
+    menu = []
+    for choice in frame["menu"]:
+        docs = {doc["dataset"] for doc in _document_choices(choice)}
+        terms = []
+        for index, item in enumerate(choice["endpoints"]):
+            card = {"publisher_dataset": item["dataset"],
+                    "publisher": PUBLISHERS.get(item["dataset"], item["dataset"]), "label": item["label"]}
+            if choice.get("scopes"):
+                scope = choice["scopes"][index]
+                selector = scope["selector"]
+                card.update(geography=selector["area"]["path"][-1], level=selector["area"]["level"],
+                            measure=selector["measure"], unit=selector["unit"], grain=selector["frequency"],
+                            hierarchy=scope["category"], stage=scope["stage"],
+                            evidence=["native series"] + (["official method"] if item["dataset"] in docs else []))
+            terms.append(card)
+        menu.append({"candidate": choice["id"], "terms": terms})
+    return menu
 
 
 def _enum(choices):
@@ -212,8 +324,12 @@ def _evidence_action(prompt, action_names):
 def acquire(frame, candidate, operation, tools):
     """Fetch typed scope descriptors plus any requested frozen publisher passages."""
     cards = []
-    for endpoint in candidate["endpoints"]:
-        result = tools.execute("list_bindings", {"term_id": endpoint["id"], "limit": 8, "offset": 0})
+    for index, endpoint in enumerate(candidate["endpoints"]):
+        arguments = {"term_id": endpoint["id"], "limit": 8, "offset": 0}
+        scope = candidate["scopes"][index] if candidate.get("scopes") else None
+        if scope:
+            arguments.update(selector=scope["selector"])
+        result = tools.execute("list_bindings", arguments)
         series = result.get("series", ())
         if not series:
             raise ValueError("An exact native series binding was unavailable for a selected endpoint.")
@@ -223,17 +339,21 @@ def acquire(frame, candidate, operation, tools):
                           or (endpoint["dataset"] == "cpi" and item["measure"] == "index")
                           or (endpoint["dataset"] == "kerala_agriculture"
                               and item["measure"] == "production")), series[0])
+        if scope:
+            preferred = next((item for item in series if (item["series_id"], item["capture_id"])
+                              == (scope["series_id"], scope["capture_id"])), None)
+            if preferred is None:
+                raise ValueError("The exact previewed native series or capture changed.")
+        fields = ("label", "geography", "frequency", "measure", "unit", "population",
+                  "base_year", "native_edition")
+        if scope:
+            fields += ("transaction_stage", "calendar")
         cards.append((preferred["evidence_id"], endpoint, "native_series",
-                      {key: preferred[key] for key in ("label", "geography", "frequency",
-                                                        "measure", "unit", "population",
-                                                        "base_year", "native_edition")}))
+                      {key: preferred[key] for key in fields}))
     if operation == "both":
-        with reader(tools.path) as db:
-            raw = db.execute("SELECT datasets FROM projection WHERE id=?",
-                             (frame["projection"],)).fetchone()[0]
-        captures = {item[0]: item[1] for item in json.loads(raw)}
+        captures = _captures(frame["projection"], tools.path)
         refs = []
-        for passage in methodology.passages():
+        for passage in _document_choices(candidate):
             endpoint = next((item for item in candidate["endpoints"]
                              if item["dataset"] == passage["dataset"]), None)
             capture = captures.get(passage["dataset"])
@@ -275,7 +395,7 @@ def _verdict_schema(evidence, endpoints, actions=NEXT_ACTIONS):
     })
 
 
-def compile_decision(decision, evidence, endpoints, tools):
+def compile_decision(decision, evidence, endpoints, tools, *, scoped=False):
     relation = decision["relation"]
     if relation == "abstain":
         return {"disposition": "abstained", "reason": decision["uncertainty"]}
@@ -313,6 +433,10 @@ def compile_decision(decision, evidence, endpoints, tools):
         if decision["next_action"] not in {"compare_scope", "exclude_direct_join"}:
             raise ValueError("A scope distinction must change a comparison or join.")
         obligations = {"distinguishing_feature": scope_ids}
+        if scoped:
+            from src.axiom.semantic_governance import native_contrast_scope
+            rows = evidence_rows(scope_ids, tools.path)
+            scope = native_contrast_scope(rows).items()
     else:
         raise ValueError("Unsupported relation.")
     note = "Source evidence and exact bindings resolved. Semantic sufficiency requires human review."
@@ -335,6 +459,9 @@ def investigate(frame, *, path=STORE, allocation=None, model=PRIMARY_MODEL, reco
     graph = graph_version(path=path)
     if (graph["id"], graph["projection_id"]) != (frame["graph_version"], frame["projection"]):
         raise ValueError("The graph changed. Preview the exact scope again.")
+    if ("methodology_sha256" in frame and
+            frame["methodology_sha256"] != _fingerprint(methodology.passages())):
+        raise ValueError("The pinned methodology collection changed. Preview the evidence again.")
     mode = frame["mode"]
     if selection_only and mode != "autonomous":
         raise ValueError("Selection-only checks require autonomous mode.")
@@ -399,9 +526,7 @@ def investigate(frame, *, path=STORE, allocation=None, model=PRIMARY_MODEL, reco
             event("methodology_skill_requested_by_user", operation)
         elif provider:
             stage = provider.stage = "evidence_request"
-            scope_datasets = {item["dataset"] for item in chosen["endpoints"]}
-            available_docs = [card["publication"] for card in methodology.passages()
-                              if card["dataset"] in scope_datasets]
+            available_docs = [card["publication"] for card in _document_choices(chosen)]
             options = ACTIONS if mode == "autonomous" else ACTIONS[:2]
             prompt = (
                 context + "Act as the evidence analyst. Choose the evidence tool to call now. "
@@ -475,7 +600,8 @@ def investigate(frame, *, path=STORE, allocation=None, model=PRIMARY_MODEL, reco
         event("model_verdict", decision)
         result["decision"] = decision
         stage = "compiler"
-        result.update(compile_decision(decision, evidence, chosen["endpoints"], tools))
+        result.update(compile_decision(decision, evidence, chosen["endpoints"], tools,
+                                       scoped=bool(chosen.get("scopes"))))
         event("compiler_disposition", result["disposition"])
         if result.get("claim"):
             claim = get_claim(result["claim"]["claim_id"], path)

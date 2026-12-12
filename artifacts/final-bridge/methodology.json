@@ -1,5 +1,18 @@
 [
   {
+    "key": "cpi-household-price-method",
+    "dataset": "cpi",
+    "publisher": "MoSPI",
+    "publication": "Frequently Asked Questions on CPI 2024 Series",
+    "publication_date": "2026-02-12",
+    "url": "https://www.mospi.gov.in/uploads/documents/documents/1770891066052-Annexure_V.pdf",
+    "locator": "Printed p. 1, FAQs 1, 4, 7–8",
+    "source_sha256": "7720b6404da8508dbf0c99ed56eae066a88bf2b873c2113c121326ffb53d69c4",
+    "excerpt": "Price data are collected monthly from rural and urban markets.",
+    "document_scope": "The base-2024 CPI tracks household retail price changes. In-person coverage spans rural and urban markets, with separate weekly online collection.",
+    "limit": "The FAQs describe the CPI measurement family. They identify no Kerala DES food input table or direct lineage."
+  },
+  {
     "key": "cpi-fuel-source",
     "dataset": "cpi",
     "publisher": "MoSPI via the Press Information Bureau",
@@ -50,5 +63,31 @@
     "excerpt": "from fixed retail outlets during peak market transaction hours",
     "document_scope": "Daily collection across 14 Kerala district centres on working days, with consistency of variety and quality",
     "limit": "The publication describes retail collection. It cannot establish direct equivalence with another market stage, outlet population or crop output."
+  },
+  {
+    "key": "kerala-state-retail-method",
+    "dataset": "kerala_des",
+    "publisher": "Kerala Department of Economics and Statistics",
+    "publication": "Retail Prices of Essential Commodities: Analysis Report",
+    "publication_date": "2026-03",
+    "url": "https://www.ecostat.kerala.gov.in/storage/publications/1898.pdf",
+    "locator": "Printed pp. 1–2, Chapter I, collection and statewide averages",
+    "source_sha256": "4fcae90d5f35a2a0f007717cde335e1e4e30f1f442a0e3f89176aaa5baed8430",
+    "excerpt": "consolidated monthly and yearly State averages derived from the daily retail price data",
+    "document_scope": "Working-day collection at fixed retail outlets across Kerala's 14 district centres. State averages retain item-specific varieties and units.",
+    "limit": "The report describes the 2012–2025 retail programme. It does not establish CPI outlet overlap, an index weighting scheme, or lineage for a particular later database row."
+  },
+  {
+    "key": "kerala-market-intelligence-programme",
+    "dataset": "kerala_market",
+    "publisher": "Kerala Department of Economics and Statistics",
+    "publication": "Price Manual 2025",
+    "publication_date": "2025",
+    "url": "https://www.ecostat.kerala.gov.in/storage/publications/1920.pdf",
+    "locator": "Printed pp. 27–29, Market Intelligence, Programme of Work",
+    "source_sha256": "8f86853260074f892e15d0525d3dd153abd5349fc815649604c410b9ebd4f02a",
+    "excerpt": "collect market information regarding arrivals, dispatches, stock, wholesale and retail prices",
+    "document_scope": "The Market Intelligence programme uses reporting centres and includes both market stages.",
+    "limit": "Programme-wide coverage cannot identify the transaction stage, sampling weights or exact inputs of a selected monthly market-centre quote."
   }
 ]

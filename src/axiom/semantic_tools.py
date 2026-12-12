@@ -412,11 +412,19 @@ class SemanticTools:
             "searched_terms": len(all_terms),
         }
 
-    def list_bindings(self, term_id, limit=8, offset=0):
+    def list_bindings(self, term_id, limit=8, offset=0, selector=None):
         if not 1 <= limit <= 12 or offset < 0:
             raise QueryError("Binding page must be at most 12 with a nonnegative offset.")
         term = self._require_term(term_id)
-        items, next_offset = self.graph.bindings(term_id, limit=limit, offset=offset)
+        filters = {}
+        if selector is not None:
+            from src.axiom.semantic_projection import selector_filter
+            scope = selector_filter(selector)
+            if (scope.dataset, scope.code) != (term["dataset"], term["code"]):
+                raise QueryError("The selector must resolve within the selected native term.")
+            filters = {name: getattr(scope, name) for name in (
+                "area", "measure", "population", "native_edition", "base_year", "frequency")}
+        items, next_offset = self.graph.bindings(term_id, limit=limit, offset=offset, **filters)
         descriptors = []
         for binding in items:
             series = self.graph.binding(binding.dataset, binding.series_id, binding.capture_id)[1]
@@ -432,6 +440,7 @@ class SemanticTools:
                 "geography": series.area.key, "frequency": series.frequency,
                 "measure": series.measure, "unit": series.unit, "population": series.population,
                 "base_year": series.base_year, "native_edition": series.native_edition,
+                "transaction_stage": series.transaction_stage, "calendar": series.calendar,
                 "evidence_id": ref.id,
             })
         return {"term_id": term_id, "term_label": term["label"], "series": tuple(descriptors),
