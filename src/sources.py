@@ -3,6 +3,7 @@
 import gzip
 import hashlib
 import json
+import os
 import threading
 from datetime import datetime, timezone
 from pathlib import Path
@@ -11,7 +12,7 @@ import requests
 from requests.adapters import HTTPAdapter
 from urllib3.util.retry import Retry
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(os.environ.get("AXIOM_DATA_ROOT", Path(__file__).resolve().parents[1])).expanduser().resolve()
 API = "https://api.mospi.gov.in/api"
 PORTAL = "https://esankhyiki.mospi.gov.in"
 CPI = API + "/cpi/getCPIData"

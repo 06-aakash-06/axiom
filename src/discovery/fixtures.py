@@ -3,11 +3,12 @@ from collections import defaultdict
 from dataclasses import asdict, dataclass
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
 import random
 import sqlite3
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(os.environ.get("AXIOM_DATA_ROOT", Path(__file__).resolve().parents[2])).expanduser().resolve()
 STORE = ROOT / "data/processed/cpi.sqlite"
 OUTPUT = ROOT / "artifacts/phase2"
 LAGS = (1, 2, 3, 4, 6, 9, 12)
