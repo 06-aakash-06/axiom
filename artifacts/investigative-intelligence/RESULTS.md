@@ -2,7 +2,7 @@
 
 **Adaptive investigation: partial.** Ministral made the tool and operand choices in both frozen questions. One question yielded two distinct source-verified calculations and a second comparison informed by the first receipt. The other ended in justified abstention after a source restore defect. The deterministic policy scored higher on this small, unblinded campaign.
 
-**Knowledge evolution: pending owner review.** The two coding-assistant-prepared successors are available for human adjudication. The fresh live reader baseline verified an official observation from public evidence. The owner chose to keep the fuel successor pending. No live graph version or after-reader result exists.
+**Knowledge evolution: approved fuel publication, with no observed reader improvement.** The owner approved the coding-assistant-prepared fuel successor. The isolated graph added its publisher-sourcing edge. The matched reader verified the same official price from the public-source action in both conditions. The paddy successor remains available for separate owner review.
 
 The branch starts at the frozen release `2e62f2a9120673b828ea471df89984368527cfc6`. Implementation is in `66bb7117ec4ff7c4cd53bc89d76098e130ba5cf4`. The [protocol](PROTOCOL.md) was committed at `51150d7c2b03d7056eaf526fd8d4cca08748e1e6` before adaptive model calls. Source-availability and graph-card compatibility fixes are in `25dceb292e6f683995ec342acefce142dec6d15c`. The release and prior experiment remain independently selectable.
 
@@ -45,15 +45,27 @@ This is implementer scoring against the frozen rubric. The proxy’s source-rest
 
 The model made **5/6** investigation requests, one for each submitted choice. The two model runs executed three actions, two with full verification, and reported zero prohibited numerical comparisons. Total provider telemetry was **7,870 input tokens, 15 output tokens and 26.605 seconds** across the investigation requests. Observed CLI execution times were **24.545 s** and **7.056 s** for the model, **2.846 s** and **0.022 s** for the deterministic policy, excluding shared frame construction and local startup. The deterministic policy executed four verified actions and made zero requests.
 
-The independent new reader used **1/2** attempts, **2,051 input and 25 output tokens**, in **14.159 seconds**. Controls **0/2**, corrections **0/2**. Total new local submissions **6/12**, paid/hosted spend **₹0**, and the previous campaign’s reserved after-reader unused. No additional model campaign followed the diagnostic.
+The independent matched reader used **2/2** attempts. Each arm recorded **2,051 input and 25 output tokens**, in **14.159 seconds** before and **14.222 seconds** after. Controls **0/2**, corrections **0/2**. Total local submissions **7/12**, paid/hosted spend **₹0**. The original campaign’s reserved after-reader remains unused.
 
 ## Knowledge amendments and independent reader
 
 - **Fuel.** The successor preserves the original model claim, hash, rationale and review history. It narrows the authority to publisher sourcing and navigation. MoSPI identifies PPAC as a source of retail fuel-price information for CPI compilation. PPAC’s metro publication is a useful research source. City-series, table and observation lineage remain unverified. The two exact bindings are scope examples. [MoSPI FAQ 32](https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227012&reg=48&lang=2) · [PPAC metro publication](https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/rsp-of-petrol-and-diesel-in-metro-cities-since-16-6-2017)
 - **Paddy.** The successor restricts the distinction to the monthly Kalady market-centre price in INR/quintal and annual Alappuzha production in tonnes. The distinction records exact source bindings, capture, geography, measure, calendar, unit and edition. A term-root reader can use the edge for scope review only.
 - **Governance.** The separate assistant-prepared run points to the version 1 model claim and provides a version 2 draft. The original records and graph snapshot persist. The protected review command checks the reviewed digest, exact current graph version and local human attribution. The accepted digest and graph decision are transactional. Test-only publication exercised the reader gate and a complete citation-backed native observation.
-- **Live baseline.** The original reserved allocation was kept because its baseline did not control for the corrected successor and its public-source access. In a separately sealed baseline the independent reader saw twelve graph paths and the same public context reserved for the after arm. It chose public-source action `S0` and retrieved **₹107.77/litre in Chennai on 5 November 2026**, with independent source replay. Both conditions can take that public action. A future successful after-reader could demonstrate graph navigation and a complete cited path. The baseline already demonstrated access to the observation. [Exact PPAC source, page 1](https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf)
-- **Owner checkpoint.** Both actual amendment packets remain in the local owner review package. The owner chose to keep fuel pending. The live active graph remains `graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364`. There were zero live publication decisions and zero live after-reader calls. No autonomous semantic success is attributed to these amendments.
+### Matched reader follow-up
+
+The owner approved the sealed fuel successor after the baseline. Preflight verified the exact stored proposal, four evidence records, approved digest, originating graph and frozen study. Publication appended one `documented_price_source` edge in the same projection. The graph advanced from `graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364` to `graph:b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a`. The predecessor claim, original run events, amendment record, evidence and baseline were preserved.
+
+| Live arm | Graph paths offered | Reader selection and citations | Verified downstream result |
+| --- | --- | --- | --- |
+| Before publication | 12 paths, zero using the successor | Public-source action `S0`, zero graph citations | Chennai petrol, **₹107.77/litre**, 5 November 2026 |
+| After publication | 12 paths, nine using the successor | Public-source action `S0`, zero graph citations | Identical value, capture, period, and source locator |
+
+The question, public context, action and traversal limits matched. The direct offered path `P0` (`Pb996adc6c1ef`) runs from the MoSPI CPI Petrol term through the human-reviewed `documented_price_source` edge `edge:8200cfa0052d67be5da8838d` to the PPAC Petrol term. Its evidence includes FAQ 32, the PPAC metro table and the exact scope cards. The live after-reader chose the independent public lookup. Both arms replayed page 1, layout line 16, column 4 of the same PPAC capture. [Exact PPAC source](https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf)
+
+A separate model-free check directed the path validator to `P0` and the downstream tool to `inspect_native_series`. The validator bound six evidence references to the contiguous path. The downstream tool independently replayed the same observation. This establishes that the edge was navigable and actionable. The matched live run showed zero graph citation uptake and no measured improvement in the action or numerical result.
+
+The paddy review packet was regenerated against the new graph and passed structural validation. Its claim and evidence are identical to the prior packet. Its graph-bound review digest changed. Paddy remains pending.
 
 ## Production CLI
 
@@ -85,10 +97,10 @@ The fresh compact reviewer checkout at the final code commit completed in **7 s*
 | All India Food and Beverages, October 2026 | 112.78 | 8.51% | Provisional |
 | Tamil Nadu Combined General, October 2026 | 111.01 | 7.29% | Provisional |
 
-The final combined offline regression (`python -m pytest -q --ignore=tests/test_references.py`) passed **257 tests and 175 subtests in 138.56 s**. The separate live reference suite passed **4 tests in 0.54 s**. The final production CLI smoke executed and verified two deterministic economic actions. The live after-reader gate refused the unapproved graph before any inference reservation.
+The final combined offline regression (`python -m pytest -q --ignore=tests/test_references.py`) passed **257 tests and 175 subtests in 138.56 s**. The separate live reference suite passed **4 tests in 0.54 s**. The final production CLI smoke executed and verified two deterministic economic actions. The live after-reader gate refused the unapproved graph before any inference reservation. After approval, the targeted graph and semantic bridge suites passed **12 tests and 8 subtests in 21.25 s**. The matched run consumed one authorized after-reader slot.
 
 The first combined offline run had **36 failures, 236 passes, one skip and 151 passing subtests**. It exposed missing ignored capture and tokenizer fixtures and one legacy graph-card compatibility regression. After restoring the fixtures and fixing the graph card, the next combined run had **one failure, 256 passes and 175 passing subtests**. The remaining diagnostic expected a populated default semantic projection, which was built locally in the isolated worktree before the final combined run. Both failed logs remain local.
 
 ## Decision
 
-Keep the frozen submission release. Retain this branch as technical supplementary evidence. It closes gaps in capture-bound adaptive execution, measured comparator coverage, immutable scoped correction and fair reader-baseline design. It leaves live semantic publication, incremental reader utility and incremental model benefit unproven. If the owner subsequently accepts the exact fuel packet, the sole next live graph action is publishing that successor against its frozen digest, then running the existing matched after arm before any other graph change.
+Keep the frozen submission release. Retain this branch as technical supplementary evidence. It closes gaps in capture-bound adaptive execution, measured comparator coverage, immutable scoped correction and fair reader-baseline design. The fuel follow-up establishes real human-governed publication and model-free graph execution in the isolated store. The matched reader showed no change in action or replay accuracy. Incremental reader and model benefit remain unproven.
