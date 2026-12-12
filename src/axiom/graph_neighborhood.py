@@ -223,21 +223,30 @@ def _proposal_edges(graph, nodes, existing_edges, statuses, path):
 def _edge_card(edge, status, authority, snapshot_status, current_status, view, claim, graph_path):
     evidence_ids = tuple(_decoded_field(claim, "evidence_ids", ())) if claim else ()
     references = _claim_references(claim, graph_path) if claim else {}
+    rationale = edge.rationale
+    limitations = edge.limitations
+    scope = {key: list(value) for key, value in vars(edge.scope).items()}
+    if claim and snapshot_status == "published" and edge.relation.value == "distinct_from":
+        assertion = dict(_decoded_field(claim, "scope", ()))
+        if assertion.get("authority_scope") == "exact native measurement distinction":
+            rationale = "The reviewed native measurements differ in " + assertion["differences"] + "."
+            limitations = (assertion["limits"],)
+            scope = assertion
     return {
         "id": edge.id,
         "source": edge.subject,
         "target": edge.object,
         "relation": edge.relation.value,
         "semantics": edge.semantics,
-        "rationale": edge.rationale,
+        "rationale": rationale,
         "authority": authority,
         "status": status,
         "snapshot_status": snapshot_status,
         "current_status": current_status,
         "view": view,
-        "scope": {key: list(value) for key, value in vars(edge.scope).items()},
+        "scope": scope,
         "preconditions": edge.preconditions,
-        "limitations": edge.limitations,
+        "limitations": limitations,
         "evidence_requirements": edge.evidence_requirements,
         "evidence_ids": evidence_ids,
         "claim_id": edge.claim_id,

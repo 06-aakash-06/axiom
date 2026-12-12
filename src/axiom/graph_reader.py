@@ -51,7 +51,7 @@ _NEXT_ACTIONS_BY_USE = {
 
 def build_reader_packet(question, *, root, projection_id, graph_version_id,
                         evidence_budget=MAX_READER_EVIDENCE, depth=3, node_limit=40,
-                        path=STORE, catalogue=None):
+                        path=STORE, catalogue=None, public_context=()):
     """Build a compact packet and a server-only identity map from one graph snapshot."""
     if not isinstance(question, str) or not question.strip() or len(question) > 500:
         raise QueryError("A bounded natural-language graph question is required.")
@@ -113,7 +113,10 @@ def build_reader_packet(question, *, root, projection_id, graph_version_id,
         source_path = source_lookup and any(
             allowed_edges[edge_id]["relation"] == SOURCE_RELATION
             for edge_id in path_record["edge_ids"])
-        return (not source_path, -overlap, len(path_record["edge_ids"]), path_record["path_id"])
+        scope_path = bool(query_terms & {"substitute", "substitution", "join"}) and any(
+            allowed_edges[edge_id]["relation"] == "distinct_from" and
+            allowed_edges[edge_id]["status"] == "published" for edge_id in path_record["edge_ids"])
+        return (not (source_path or scope_path), -overlap, len(path_record["edge_ids"]), path_record["path_id"])
 
     candidates = sorted((item for item in ordered_paths if item["edge_ids"]), key=path_priority)
     selected_paths = []
@@ -280,6 +283,8 @@ def build_reader_packet(question, *, root, projection_id, graph_version_id,
             "evidence_truncated_paths": max(0, len(ordered_paths) - len(selected_paths)),
         },
     }
+    if public_context:
+        packet["public_source_context"] = list(public_context)
     return {
         "packet": packet,
         "server_bindings": server_bindings,
@@ -491,12 +496,13 @@ def validate_reader_response(response, packet, server_bindings):
 
 def read_with_graph(question, *, root, projection_id, graph_version_id, provider,
                     evidence_budget=MAX_READER_EVIDENCE, depth=3, node_limit=40,
-                    path=STORE, catalogue=None, allocation_role=None, attempt_root=None):
+                    path=STORE, catalogue=None, allocation_role=None, attempt_root=None,
+                    public_context=()):
     """Traverse current published knowledge, call a distinct reader role, and verify citations."""
     result = build_reader_packet(
         question, root=root, projection_id=projection_id, graph_version_id=graph_version_id,
         evidence_budget=evidence_budget, depth=depth, node_limit=node_limit,
-        path=path, catalogue=catalogue,
+        path=path, catalogue=catalogue, public_context=public_context,
     )
     packet = result["packet"]
     prompt = (
@@ -510,7 +516,11 @@ def read_with_graph(question, *, root, projection_id, graph_version_id, provider
         "native series inspection or scope metadata comparison but cannot merge series. Choose "
         "only a published path and evidence attached to it. If support is insufficient, abstain "
         "using a reason code. The graph version is represented by G0; the server resolves the "
-        "exact version and renders factual statements from its records. Packet: "
+        "exact version and renders factual statements from its records. "
+        + ("Public source context is available independently of publication. It can inform "
+           "scope inspection through a compatible path. It grants no new path or citation "
+           "authority. Choose the useful action the available evidence permits. " if public_context else "")
+        + "Packet: "
         + json.dumps(packet, ensure_ascii=False, separators=(",", ":"))
     )
     stage_provider = provider.for_stage("reader") if hasattr(provider, "for_stage") else provider

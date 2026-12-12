@@ -9,6 +9,7 @@ from src.axiom.semantic_bridge import (
     budget, build_frame, execute_reader_source_inspection, investigate, reader_run, saved_result,
 )
 from src.axiom.semantic_store import get_claim, graph_version
+from src.axiom.semantic_reuse import freeze_study, read_study, run_study
 from src.axiom.investigation_agent import encode
 
 
@@ -38,6 +39,9 @@ def main():
     read.add_argument("stage", choices=("before", "after"))
     read.add_argument("--model", choices=(PRIMARY_MODEL, FALLBACK_MODEL), default=PRIMARY_MODEL)
     read.add_argument("--claim")
+    study = commands.add_parser("reader-study", help="freeze, run or inspect a before/after scope study")
+    study.add_argument("stage", choices=("freeze", "before", "after", "inspect"))
+    study.add_argument("run_id")
     args = parser.parse_args()
     try:
         if args.command == "run":
@@ -52,6 +56,13 @@ def main():
                 raise ValueError("Unknown Semantic Studio run.")
         elif args.command == "budget":
             result = budget(args.store)
+        elif args.command == "reader-study":
+            if args.stage == "freeze":
+                result = freeze_study(args.store, args.run_id)
+            elif args.stage == "inspect":
+                result = read_study(args.store, args.run_id)
+            else:
+                result = run_study(args.store, args.run_id, args.stage)
         else:
             directory = args.store.parent
             current = graph_version(path=args.store)

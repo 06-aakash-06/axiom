@@ -6,6 +6,7 @@ import unittest
 from unittest.mock import patch
 
 from src.axiom import methodology
+from src.axiom.economic_catalogue import EconomicCatalogue
 from src.axiom.graph_reader import build_reader_packet, validate_reader_response
 from src.axiom.semantic_bridge import (
     FUEL_QUESTION, PRIMARY_MODEL, MeteredLocal, build_frame, budget,
@@ -13,6 +14,7 @@ from src.axiom.semantic_bridge import (
 )
 from src.axiom.semantic_governance import review_claim
 from src.axiom.semantic_projection import project
+from src.axiom.semantic_reuse import freeze_study, run_study
 from src.axiom.semantic_store import graph_version
 from src.discovery.fixtures import ROOT, STORE as CPI_STORE
 from src.discovery.model import ModelCall
@@ -153,3 +155,61 @@ class BridgeWorkbench(unittest.TestCase):
         self.assertEqual(result["status"], "verified")
         self.assertEqual(result["unit"], "INR/litre")
         self.assertEqual(result["claim_id"], claim_id)
+
+
+@unittest.skipUnless(EconomicCatalogue().path.is_file() and CPI_STORE.is_file(),
+                     "Pinned local CPI and Kerala captures required for real-data fixture replay.")
+class TypedScopeReaderStudy(unittest.TestCase):
+    def test_frozen_study_review_transition_and_independent_source_replay(self):
+        def response(value):
+            payload = value if isinstance(value, str) else json.dumps(value)
+            return ModelCall(payload, 0, 0, 0, 0, finish_reason="stop", done=True,
+                             model_identity=PRIMARY_MODEL)
+
+        with TemporaryDirectory() as directory:
+            store = Path(directory) / "fixture.sqlite"
+            project(path=store)
+            question = "Which official measurements help investigate household potato and tomato prices in Kerala?"
+            frame = build_frame(question, "autonomous", path=store, typed_reasoning=True)
+            selected = next(option for option in frame["menu"] if
+                            {term["dataset"] for term in option["endpoints"]} == {"cpi", "kerala_des"})
+            original = {"relation": "distinct_from", "left_scope": "S1", "right_scope": "S2",
+                        "left_document": "S3", "right_document": "S4", "basis": ["measure", "unit"],
+                        "rejected_alternative": "direct_substitution", "unresolved": "input_lineage",
+                        "next_action": "exclude_direct_join"}
+            with patch("src.discovery.model.Ollama.propose", side_effect=[
+                response(selected["id"]), response({"action": "both"}), response(original),
+            ]):
+                explorer = investigate(frame, path=store, allocation="primary")
+            self.assertEqual(explorer.get("original_decision"), original, explorer.get("reason"))
+            self.assertEqual(explorer["disposition"], "reviewable_candidate", explorer.get("reason"))
+            plan = freeze_study(store, explorer["run_id"])
+            with self.assertRaisesRegex(ValueError, "actual publication"):
+                run_study(store, explorer["run_id"], "after")
+            with patch("src.discovery.model.Ollama.propose", return_value=response({
+                "status": "abstain", "reason_code": "no_published_path", "missing_evidence_handles": [],
+            })):
+                baseline = run_study(store, explorer["run_id"], "before")
+            self.assertEqual(baseline.get("result", {}).get("status"), "abstain", baseline.get("failure"))
+            self.assertEqual(baseline["result"]["packet"]["public_source_context"],
+                             plan["config"]["public_context"])
+            self.assertNotIn(plan["claim_id"], baseline["result"]["server_bindings"]["claim_ids"])
+            published = review_claim(plan["claim_id"], "publish", "Synthetic independent fixture decision.",
+                                     plan["graph_before"], path=store)
+            snapshot = graph_version(published, store)
+            self.assertEqual(snapshot["parent_id"], plan["graph_before"])
+            self.assertNotIn(plan["claim_id"], dict(graph_version(plan["graph_before"], store)["edges_json"]))
+            packet = build_reader_packet(graph_version_id=published, path=store, **plan["config"])
+            handle = next(key for key, value in packet["server_bindings"]["paths"].items()
+                          if plan["claim_id"] in value["claim_ids"])
+            with patch("src.discovery.model.Ollama.propose", return_value=response({
+                "status": "answered", "path_decisions": [{"path_handle": handle,
+                    "permitted_use": "block_direct_join", "next_action": "exclude_direct_join"}],
+            })):
+                after = run_study(store, explorer["run_id"], "after")
+            self.assertEqual(after.get("downstream", {}).get("status"), "verified", after.get("failure"))
+            self.assertTrue(after["changed_action"])
+            self.assertEqual(after["result"]["packet"]["public_source_context"],
+                             baseline["result"]["packet"]["public_source_context"])
+            self.assertEqual(len(after["downstream"]["readings"]), 2)
+            self.assertEqual({row["unit"] for row in after["downstream"]["readings"]}, {"index_point", "INR/kg"})

@@ -2,6 +2,8 @@
 from html import escape
 import json
 from secrets import compare_digest, token_urlsafe
+from shlex import join as command_line
+import sys
 from urllib.parse import urlencode
 
 from src.axiom import methodology
@@ -13,6 +15,7 @@ from src.axiom.semantic_bridge import (
     investigate, saved_result, visible_menu,
 )
 from src.axiom.semantic_store import get_claim, graph_version, reader
+from src.axiom.semantic_reuse import read_study
 from src.discovery.fixtures import STORE as CPI_STORE
 
 
@@ -87,6 +90,11 @@ def _evidence_list(rows):
         publisher = escape(content.get("publisher", row["dataset"]))
         title = f'<a href="{escape(url)}">{publisher}</a>' if url else publisher
         text = [content.get("excerpt"), content.get("document_scope"), content.get("limit")]
+        if row["authority"] == "economic_catalogue_series":
+            descriptor = json.loads(content["descriptor"])
+            geography = " / ".join(descriptor["area"]["path"])
+            text += [" · ".join((descriptor["label"], geography, descriptor["frequency"],
+                                 descriptor["measure"], descriptor["unit"], descriptor["population"]))]
         parts.append(f'<li><strong>{title}</strong> · {escape(row["authority"])}'
                      + (f' · {escape(row["locator"])}' if url else "")
                      + "".join(f"<p>{escape(item)}</p>" for item in text if item)
@@ -94,11 +102,46 @@ def _evidence_list(rows):
     return "".join(parts) + "</ul>"
 
 
+def _reader_study_panel(run_id, status, path):
+    study = read_study(path, run_id)
+    command = [sys.executable, "-m", "scripts.semantic_bridge", "--store", str(path.resolve()),
+               "reader-study"]
+    parts = ["<h3>Independent reader</h3>"]
+    if study["plan"]:
+        parts += [f'<p>{escape(study["plan"]["config"]["question"])}</p>',
+                  f'<p>Frozen reader digest <code>{escape(study["plan"]["sha256"])}</code></p>']
+        if not study["before"] and status in {"draft", "unresolved"}:
+            stage = "before"
+        elif study["before"] and not study["after"] and status == "published":
+            stage = "after"
+        else:
+            stage = None
+    else:
+        stage = "freeze" if status == "draft" else None
+    if stage:
+        calls = 0 if stage == "freeze" else 1
+        parts.append(f'<p>{stage.capitalize()} · {calls} local calls</p><pre>'
+                     + escape(command_line([*command, stage, run_id])) + "</pre>")
+    if not study["after"] and study["before"] and status != "published":
+        parts.append("<p>The post-publication reader requires a published claim.</p>")
+    for stage in ("before", "after"):
+        value = study[stage]
+        if value:
+            outcome = (value.get("result") or {}).get("status", "failed")
+            parts.append(f'<p>{stage.capitalize()} · {escape(outcome)}</p>')
+            if value.get("downstream"):
+                parts.append(_details("Downstream native source replay", value["downstream"]))
+            parts.append(_details(f"{stage.capitalize()} reader paths and source receipts", value))
+    return "".join(parts)
+
+
 def _result_panel(result, path):
     disposition = result["disposition"].replace("_", " ")
     html = [f'<section><h2>{escape(disposition.capitalize())}</h2>']
     if result.get("reason"):
         html.append(f'<p>{escape(result["reason"])}</p>')
+    if result.get("receipts"):
+        html.append('<p>Recorded local model output and deterministic tool receipts.</p>')
     if result.get("decision"):
         verdict = result["decision"]
         html.append(f'<h3>{escape(verdict["relation"].replace("_", " "))}</h3>'
@@ -106,19 +149,34 @@ def _result_panel(result, path):
                     f'<p><strong>Uncertainty</strong> {escape(verdict["uncertainty"])}</p>'
                     f'<p><strong>Alternative</strong> {escape(verdict["alternative"])}</p>'
                     f'<p><strong>Next action</strong> {escape(verdict["next_action"].replace("_", " "))}</p>')
+    if result.get("reasoning") == "typed_scope" and result.get("original_decision"):
+        html.append(_details("Original model decision", result["original_decision"]))
     if result.get("claim"):
         claim_id = result["claim"]["claim_id"]
         claim = get_claim(claim_id, path)
         link = urlencode({"root": claim["subject_id"], "version": "active"})
         with reader(path) as db:
-            event = db.execute("SELECT status FROM claim_status_event WHERE claim_id=? "
+            event = db.execute("SELECT status,reason FROM claim_status_event WHERE claim_id=? "
                                "ORDER BY sequence DESC LIMIT 1", (claim_id,)).fetchone()
         status = event[0] if event else claim["status"]
         html.append(f'<p><strong>Graph status</strong> {escape(status)} · '
                     f'<a href="/graph?{link}">Explore connected graph</a></p>')
         html.append(f'<p><strong>Review version</strong> <code>{escape(result["graph_version"])}</code></p>'
                     f'<p><strong>Claim/evidence digest</strong> <code>{escape(result["review_digest"])}</code></p>')
-        html.append('<p>Review and publish from the protected local CLI after inspecting the claim.</p>')
+        if event:
+            html.append(f'<p><strong>Latest review reason</strong> {escape(event["reason"])}</p>')
+        scope = dict(json.loads(claim["scope"]))
+        if scope:
+            html.append(_details("Typed claim and limits", scope))
+        if status in {"draft", "unresolved"}:
+            command = [sys.executable, "-m", "src.axiom.semantic_cli", "--store", str(path.resolve()),
+                       "review", claim_id, "--decision", "DECISION", "--reason", "INDEPENDENT_REASON",
+                       "--expected-graph-version", result["graph_version"]]
+            html.append('<details><summary>Protected human review command</summary>'
+                        '<p>Supply an actual independent reason and choose publish, reject or leave_unresolved.</p>'
+                        f'<pre>{escape(command_line(command))}</pre></details>')
+        if scope.get("authority_scope") == "exact native measurement distinction":
+            html.append(_reader_study_panel(result["run_id"], status, path))
     if result.get("evidence"):
         html.append(_evidence_list(result["evidence"]))
     html.append(_details("Execution timeline and receipts", result))
@@ -144,6 +202,7 @@ def studio(params, state, *, path):
             ("guided", "Guided · choose evidence and evaluate"),
             ("methodology", "Methodology · source-inspection handoff"),
             ("autonomous", "Autonomous · model selects candidate"),
+            ("autonomous_typed", "Autonomous · typed scope reasoning"),
         ], mode),
         '<details><summary>Supply a publisher pair from Knowledge Explorer</summary>',
         _input("left", "First exact native term ID", left, 90),
@@ -152,10 +211,12 @@ def studio(params, state, *, path):
     ]
     try:
         if action == "preview":
-            frame = build_frame(question, mode, path=path, endpoints=(left, right) if left or right else ())
+            typed = mode == "autonomous_typed"
+            frame = build_frame(question, "autonomous" if typed else mode, path=path,
+                                endpoints=(left, right) if left or right else (), typed_reasoning=typed)
             token = token_urlsafe(24)
             state["pending"] = (token, frame)
-            estimate = {"evidence": 0, "guided": 2, "methodology": 2, "autonomous": 3}[mode]
+            estimate = {"evidence": 0, "guided": 2, "methodology": 2, "autonomous": 3}[frame["mode"]]
             limits = budget(path)
             remaining = [(key, value["limit"] - value["submitted_or_reserved"]) for key, value in limits.items()
                          if key in {"primary", "runtime", "control", "fallback"}]
@@ -165,7 +226,14 @@ def studio(params, state, *, path):
             out += ["<h2>Confirmed scope preview</h2><ul>"]
             for option in visible_menu(frame):
                 labels = " ↔ ".join(f'{term["publisher"]} · {term["label"]}' for term in option["terms"])
-                out.append(f'<li>{escape(option["candidate"])} · {escape(labels)}</li>')
+                description = []
+                for term in option["terms"]:
+                    if "geography" in term:
+                        facets = [term["geography"], term["level"].replace("_", " "), term["measure"],
+                                  term["unit"], term["grain"], *term["evidence"]]
+                        description.append(" · ".join(facets))
+                scope = "".join(f'<div>{escape(item)}</div>' for item in description)
+                out.append(f'<li>{escape(option["candidate"])} · {escape(labels)}{scope}</li>')
             out += [f'</ul><p>Maximum {estimate} loopback model calls. API spend ₹0.</p>']
             if can_run:
                 out += ['<form method="post"><input type="hidden" name="action" value="execute">',
