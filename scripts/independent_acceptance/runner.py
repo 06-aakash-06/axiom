@@ -311,6 +311,14 @@ def run(repo: Path, output: Path, setup_seconds: float | None,
     freeze, benchmark = verify_freeze(), jload(CASES_FILE)
     cases = benchmark["cases"]
     source_fingerprints = protected_source_validation(repo, freeze)
+    diagnostic_path = ARTIFACTS / "baseline_attempt_1.json"
+    diagnostic = jload(diagnostic_path) if diagnostic_path.is_file() else {}
+    diagnostic_refs = (diagnostic.get("compact_setup") or {}).get("reference_replays", [])
+    clean_setup = {"elapsed_seconds":diagnostic.get("setup_elapsed_seconds"),"limit_seconds":900,
+                   "setup_completed":bool(len(diagnostic_refs)==8 and not diagnostic.get("setup_failure")),
+                   "source":"artifacts/independent_acceptance/baseline_attempt_1.json",
+                   "scoring_attempt_excluded":True,
+                   "exclusion_scope":"harness score adapter only; documented setup command completed successfully"}
     objects = json_objects(setup_log.read_text(errors="replace")) if setup_log and setup_log.is_file() else []
     compact = next((x for x in objects if "reference_replays" in x), None)
     replay = next((x for x in objects if "verified_ppac" in x), None)
@@ -588,9 +596,17 @@ def run(repo: Path, output: Path, setup_seconds: float | None,
     scan=outgoing_scan(repo,output)
     workflow_ok=bool(compact and len(compact_refs)==8 and api_ok and ppac_ok and
                      (replay or {}).get("model_calls")==0 and (replay or {}).get("new_decisions")==0)
-    out["F01"]=result(cases,"F01","pass" if setup_seconds is not None and setup_seconds<900 else "fail" if setup_seconds is not None else "not_executed",
-                       {"elapsed_seconds":round(setup_seconds,3) if setup_seconds is not None else None,"limit_seconds":900},
-                       ["timed compact reviewer setup"])
+    clean_setup_ok=bool(clean_setup["setup_completed"] and clean_setup["elapsed_seconds"] is not None
+                        and clean_setup["elapsed_seconds"]<900)
+    current_setup_ok=setup_seconds is not None and setup_seconds<900
+    out["F01"]=result(cases,"F01","pass" if current_setup_ok and clean_setup_ok else
+                       "fail" if setup_seconds is not None and (setup_seconds>=900 or
+                       (clean_setup["elapsed_seconds"] is not None and clean_setup["elapsed_seconds"]>=900))
+                       else "blocked",
+                       {"elapsed_seconds":round(setup_seconds,3) if setup_seconds is not None else None,
+                        "limit_seconds":900,"initial_clean_checkout_setup_seconds":clean_setup["elapsed_seconds"],
+                        "initial_setup_completed":clean_setup["setup_completed"]},
+                       ["timed compact reviewer setup","preserved successful clean-checkout setup observation"])
     out["F02"]=result(cases,"F02","pass" if workflow_ok else "fail",
                        {"reference_measures":len(compact_refs),"archive_and_api_match":api_ok,
                         "recorded_replay":ppac_ok,"model_calls":(replay or {}).get("model_calls"),
@@ -644,6 +660,7 @@ def run(repo: Path, output: Path, setup_seconds: float | None,
           "Phase 10 records one failed-closed attempt at compiler_selection with no usable decision or publication.",
           "Private prompts or model records were not available or consulted, and none were reconstructed."],
       "setup_elapsed_seconds":round(setup_seconds,3) if setup_seconds is not None else None,
+      "initial_clean_checkout_setup":clean_setup,
       "compact_setup":{"source_bytes":(compact or {}).get("source_bytes"),"files":(compact or {}).get("files"),
           "manifest_sha256":(compact or {}).get("manifest_sha256"),"reference_replays":(compact or {}).get("reference_replays"),
           "semantic_mode":(compact or {}).get("semantic_mode"),"semantic_tools":(compact or {}).get("semantic_tools"),

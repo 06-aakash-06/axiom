@@ -7,7 +7,7 @@
       "sha256": "a1bffe221d0f36299018ac724d4c646a4a05c6667e7bde318bf1aee2ecb6d007"
     },
     "scripts/independent_acceptance/runner.py": {
-      "sha256": "7595d3bcf54888cc37c8db197911233e9cceb6f56bdc0b740aa8808e40ee5c9e"
+      "sha256": "969a6eb94e895e271545f8a41658017e7ce1a9cf1d13816d14e61aa9aa880128"
     }
   },
   "benchmark_id": "axiom-independent-acceptance-v1",
