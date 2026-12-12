@@ -21,7 +21,7 @@ def require(condition, message):
         raise ValueError(message)
 
 
-def replay():
+def replay_path():
     record = json.loads(RECORD.read_text())
     require(digest(record) == RECORD_DIGEST, "The historical export does not match its published digest.")
     claim, before, after, decision = (record[key] for key in ("claim", "before", "after", "decision"))
@@ -92,6 +92,15 @@ def replay():
                 and card["locator"] == binding["series_id"] and card["capture_id"] == binding["capture_id"]
                 and digest(descriptor) == binding["descriptor_digest"]
                 and descriptor["code"] == term["code"], "The recorded source scope failed binding replay.")
+    return record, path, edge
+
+
+def replay():
+    record, path, edge = replay_path()
+    claim, before, after, decision = (record[key] for key in ("claim", "before", "after", "decision"))
+    source, target = record["terms"]
+    scope = dict(json.loads(claim["scope"]))
+    right = json.loads(scope["object_binding"])
     expected = record["expected_observation"]
     native = right["selector"]
     request = Request("ppac", native["code"], native["area"]["path"][-1], expected["period"],
@@ -110,8 +119,8 @@ def replay():
         "mode": "recorded human approval, model-free path replay", "new_decisions": 0, "model_calls": 0,
         "graph_before": before["id"], "graph_after": after["id"],
         "historic_review_digest": decision["review_digest"],
-        "claim_id": rebuilt.id, "predecessor": rebuilt.predecessor,
-        "path_id": path["path_id"], "edge_id": edge.id, "citations_replayed": len(refs),
+        "claim_id": claim["id"], "predecessor": claim["predecessor"],
+        "path_id": path["path_id"], "edge_id": edge.id, "citations_replayed": len(path["evidence_ids"]),
         "compact_endpoint_terms_present": present, "authority": scope["authority_scope"],
         "verified_ppac": {"city": request.geography, "period": request.period, "unit": request.unit,
                           "value_exact": str(result.value), "value_decimal": f"{float(result.value):.2f}",

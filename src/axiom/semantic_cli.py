@@ -143,6 +143,8 @@ def _parser():
     amend.add_argument("claim_id")
     package = commands.add_parser("amendment", help="inspect the immutable correction and review digest")
     package.add_argument("claim_id")
+    composition = commands.add_parser("composition", help="inspect an evidence composition and review digest")
+    composition.add_argument("claim_id")
     study = commands.add_parser("amendment-reader", help="freeze or run the matched independent reader")
     study.add_argument("stage", choices=("freeze", "before", "after"))
     study.add_argument("plan", type=Path)
@@ -355,6 +357,10 @@ def main(argv=None):
             args.claim_id, args.decision, args.reason, args.expected_graph_version, path=path,
             review_digest=args.review_digest,
         )})
+        return 0
+    if args.command == "composition":
+        from src.axiom.semantic_composition import composition_package
+        _print(composition_package(args.claim_id, path=path))
         return 0
     if args.command == "trace":
         _print({"run_id": args.run_id, "events": _events(args.run_id, path)})

@@ -32,7 +32,7 @@ def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
         return False, "Unsupported claim relation."
     from src.axiom.semantic_store import reader
     with reader(path) as db:
-        run = db.execute("SELECT projection_id,model_config FROM semantic_run WHERE id=?",
+        run = db.execute("SELECT projection_id,model_config,mode,status FROM semantic_run WHERE id=?",
                          (claim["run_id"],)).fetchone()
         if not run or run["projection_id"] != projection_id:
             return False, "Claim and evidence must be reviewed in their originating projection."
@@ -92,7 +92,16 @@ def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
     if any(item["authority"] == AUTHORITY and not matches_passage(item) for item in evidence):
         return False, "Methodology evidence does not match the pinned source passage and locator."
     from src.axiom.claim_amendment import is_amendment, validate_amendment
+    from src.axiom.semantic_composition import MODE, validate_composition
     amended = is_amendment(claim, path)
+    composed = run["mode"] == MODE
+    if composed:
+        try:
+            if run["status"] != "reviewable":
+                raise ValueError("The composition run is incomplete.")
+            validate_composition(claim, projection_id, json.loads(run["model_config"]), catalogue, path)
+        except (ValueError, TypeError, KeyError, OSError) as error:
+            return False, str(error)
     if amended:
         try:
             validate_amendment(claim, projection_id, catalogue, path)
@@ -103,7 +112,7 @@ def validate_claim(claim_id, projection_id, *, path=STORE, catalogue=None):
         left, right = (lookup_term(projection_id, endpoint, path=path)
                        for endpoint in (claim["subject_id"], claim["object_id"]))
         source_scope = dict(json.loads(claim["scope"]))
-        if amended:
+        if amended or composed:
             source_scope = {key: source_scope.get(key) for key in SOURCE_SCOPE}
         if not matched_fuel(left, right) or source_scope != SOURCE_SCOPE:
             return False, "The documented source scope requires an exact base-2024 CPI fuel item and its corresponding PPAC product."
@@ -183,6 +192,15 @@ def review_claim(claim_id, decision, reason, expected_graph_version, *, reviewer
             packet = amendment_package(claim_id, path=path, graph_id=expected_graph_version)
             if packet["review_digest"] != review_digest:
                 raise ValueError("Publication requires the exact amendment review digest.")
+            approved_review_digest = review_digest
+        from src.axiom.semantic_composition import MODE, composition_package
+        from src.axiom.semantic_store import reader
+        with reader(path) as db:
+            mode = db.execute("SELECT mode FROM semantic_run WHERE id=?", (claim["run_id"],)).fetchone()
+        if mode and mode["mode"] == MODE:
+            packet = composition_package(claim_id, path=path, graph_id=expected_graph_version)
+            if packet["review_digest"] != review_digest:
+                raise ValueError("Publication requires the exact composition review digest.")
             approved_review_digest = review_digest
         valid, explanation = validate_claim(claim_id, projection_id, path=path, catalogue=catalogue)
         if not valid:
