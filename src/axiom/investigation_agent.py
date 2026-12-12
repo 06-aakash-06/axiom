@@ -292,6 +292,63 @@ def bind_findings(tools, references):
     return findings, tuple(sources.values())
 
 
+def _same_decomposition_identity(index_series, target_series):
+    """Match the exact CPI item/scope while permitting the rate-to-index operation bridge."""
+    return (
+        index_series.dataset == target_series.dataset == "cpi"
+        and index_series.code == target_series.code
+        and index_series.geography == target_series.geography
+        and index_series.population == target_series.population
+        and index_series.frequency == target_series.frequency
+        and index_series.base_year == target_series.base_year
+        and index_series.measure == "index"
+        and target_series.measure == "yoy"
+        and target_series.unit == "percent_yoy"
+    )
+
+
+def run_verified_decomposition(request):
+    """Run existing CPI decomposition tools and independent replay without model inference."""
+    tools = InvestigationTools(request, Budget(rounds=1, tools=48, workers=2, batch=2),
+                               source_factory=AvailableSources)
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        tools.execute(["discover"], executor)
+        exact_target = tools.target
+        choices = []
+        for action in tools.actions():
+            if not action.startswith("decompose "):
+                continue
+            candidate = tools.candidates().get(action.split()[1])
+            if candidate and any(_same_decomposition_identity(tools.data.series(native), exact_target)
+                                 for native in candidate.requests):
+                choices.append(action)
+        if not choices:
+            return {"status": "blocked", "run_id": tools.run_id, "request": request,
+                    "findings": {}, "trace": tuple(tools.trace),
+                    "termination": "no_qualified_cpi_decomposition_candidate"}
+        action = sorted(choices)[0]
+        tools.execute([action], executor)
+        calculation = tools.history.get(action)
+        if calculation is None or not calculation.success or calculation.verification != "calculation_replayed":
+            return {"status": "blocked", "run_id": tools.run_id, "request": request,
+                    "findings": {}, "trace": tuple(tools.trace),
+                    "termination": "decomposition_calculation_failed"}
+        verify_action = f"verify {calculation.id}"
+        tools.execute([verify_action], executor)
+        replay = tools.history.get(verify_action)
+        if replay is None or not replay.success or replay.verification != "result_replayed":
+            return {"status": "blocked", "run_id": tools.run_id, "request": request,
+                    "findings": {}, "trace": tuple(tools.trace),
+                    "termination": "independent_decomposition_replay_failed"}
+        findings, sources = bind_findings(tools, [calculation.id])
+    return {"status": "complete", "run_id": tools.run_id, "request": request,
+            "completeness": {"status": "complete", "verified_tool": calculation.id,
+                             "replay_tool": replay.id},
+            "findings": findings, "sources": sources, "trace": tuple(tools.trace),
+            "model_calls": 0, "termination": "deterministic_calculation_and_independent_replay",
+            "authority": "verified CPI decomposition; arithmetic, not causation"}
+
+
 def assess_hypotheses(tools, references):
     if tools.discovery is None:
         return []

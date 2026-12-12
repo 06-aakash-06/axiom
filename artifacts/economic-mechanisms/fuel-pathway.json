@@ -1,0 +1,95 @@
+{
+  "start": "global_crude_oil_price",
+  "end": "headline_cpi",
+  "review_status": "analyst_curated_pending_human_review",
+  "documents": {
+    "rbi_oil": {
+      "authority": "primary_economic_research",
+      "path": "data/raw/publications/rbi_pass_through.html",
+      "sha256": "7a11b005e64a83839293c49d03a19d1374bbd83f2dc2e170b4451b85ce7ebbf9",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23516",
+      "locator": "Revisiting the Oil Price and Inflation Nexus in India, sections III.1 and V",
+      "applicability": "General direct and indirect Indian oil-price channels, subject to policy. The research sample ends in 2023–24."
+    },
+    "mospi_fuel": {
+      "authority": "official_publisher_methodology",
+      "path": "data/raw/publications/launch.pdf",
+      "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+      "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf",
+      "locator": "CPI 2024 first release, PDF page 19, FAQ 32",
+      "applicability": "MoSPI sources fuel retail prices from PPAC. Exact input tables, city observations and aggregation lineage are unverified."
+    },
+    "mospi_weights": {
+      "authority": "official_publisher_methodology",
+      "path": "data/raw/publications/methodology.pdf",
+      "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+      "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf",
+      "locator": "CPI 2024 methodology, PDF page 60, printed page 54, §§4.6.2.4–4.6.2.5",
+      "applicability": "CPI higher-level index aggregation under base 2024. Establishes arithmetic inclusion when corroborated by the native category path."
+    }
+  },
+  "cpi_hierarchy": [
+    ["consumer_petrol_cpi", "07.2.2.2.1.01"],
+    ["transport_cpi", "07"],
+    ["headline_cpi", "GENERAL"]
+  ],
+  "edges": [
+    {
+      "source": "global_crude_oil_price",
+      "target": "domestic_pump_prices",
+      "authority": "documented_general_mechanism",
+      "evidence": ["rbi_oil"],
+      "claim": "International crude prices can transmit to Indian pump prices. Taxes and administered price changes can alter the transmission.",
+      "missing": ["aligned INR landed crude exposure and state excise/VAT and pump-price revision dates"]
+    },
+    {
+      "source": "domestic_pump_prices",
+      "target": "consumer_petrol_cpi",
+      "authority": "official_publisher_fact",
+      "evidence": ["mospi_fuel"],
+      "claim": "MoSPI identifies PPAC retail fuel prices as a CPI input source at publisher level.",
+      "missing": ["confirmed PPAC input table, aggregation weights and observation lineage for the national Petrol CPI"]
+    },
+    {
+      "source": "consumer_petrol_cpi",
+      "target": "transport_cpi",
+      "authority": "arithmetic_inclusion",
+      "evidence": ["mospi_weights"],
+      "claim": "Petrol is nested in the Transport division. Higher-level CPI indices aggregate expenditure-weighted item indices.",
+      "missing": ["complete aligned weights and operands to allocate the event-specific change to Petrol"]
+    },
+    {
+      "source": "transport_cpi",
+      "target": "headline_cpi",
+      "authority": "arithmetic_inclusion",
+      "evidence": ["mospi_weights"],
+      "claim": "Transport is a headline CPI division.",
+      "missing": ["all aligned division operands and weights for a headline contribution calculation"]
+    },
+    {
+      "source": "domestic_pump_prices",
+      "target": "freight_and_transport_input_costs",
+      "authority": "documented_general_mechanism",
+      "evidence": ["rbi_oil"],
+      "claim": "Fuel used by carriers can raise transport costs. The household Petrol index is a separate measurement from carrier diesel exposure.",
+      "missing": ["matched carrier diesel exposure and road-freight rates by route and month"]
+    },
+    {
+      "source": "freight_and_transport_input_costs",
+      "target": "headline_cpi",
+      "authority": "unverified_event_hypothesis",
+      "evidence": ["rbi_oil"],
+      "claim": "Freight costs may have raised downstream consumer prices in the investigated period.",
+      "missing": ["downstream product exposure, retail price timing and a credible counterfactual with controls"]
+    }
+  ],
+  "alternatives": [
+    "Exchange rates and a shared global oil shock can move wholesale and retail fuel measures together.",
+    "Excise/VAT and administered pump pricing can dampen or delay changes at retail.",
+    "Fares, vehicle prices, other Transport components and the prior-year comparison base can change Transport inflation independently of Petrol CPI."
+  ],
+  "follow_up": {
+    "gap_edge": ["domestic_pump_prices", "freight_and_transport_input_costs"],
+    "action": "Obtain route-level monthly road-freight rates and match them to regional diesel pump-price changes and excise/VAT revision dates. Check whether freight changes align with diesel exposure after accounting for demand and seasonal movements."
+  }
+}

@@ -22,6 +22,10 @@ Open [Ask Axiom](http://127.0.0.1:8765) and use Structured CPI lookup. The setup
 
 The full captured-data workflow adds economic discovery, decomposition and the larger native catalogue. It requires an authorized capture bundle, its separately confirmed owner manifest, and the pinned research captures. The [full reviewer guide](artifacts/phase10/REVIEWER_SETUP.md) documents the protected setup. The full external restore remains conditional on those artifacts.
 
+## Economic mechanism investigation
+
+The model-free national petrol study links source-verified wholesale and consumer price changes to the CPI basket and a separate freight hypothesis. The case includes an independent Transport CPI accounting replay, historical abnormal-movement checks and two refusal controls. Read the [results and replay command](artifacts/economic-mechanisms/RESULTS.md).
+
 ## Current state
 
 - **Ask Axiom** supports model-free exact CPI scope and edition selection with citation and replay. Natural-language interpretation is available through the existing local provider path.
