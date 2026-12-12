@@ -215,6 +215,10 @@ def _selector(series):
     }
 
 
+def bind_series(series, capture_id):
+    return NativeBinding(series.dataset, series.id, capture_id, _selector(series), digest(asdict(series)))
+
+
 def selector_filter(data):
     value = dict(data)
     if value.get("area"):
@@ -230,15 +234,7 @@ def list_bindings(term, capture_id, catalogue=None, *, limit=12, offset=0):
         raise QueryError("Invalid native binding page.")
     page = catalogue.series(SeriesFilter(term["dataset"], code=term["code"]),
                             limit=limit, offset=offset, capture=capture_id)
-    result = []
-    for series in page.series:
-        selector = _selector(series)
-        binding = NativeBinding(
-            series.dataset, series.id, capture_id, selector,
-            digest(asdict(series)),
-        )
-        result.append(binding)
-    return tuple(result), page.next_offset
+    return tuple(bind_series(series, capture_id) for series in page.series), page.next_offset
 
 
 def resolve_binding(binding, catalogue=None):

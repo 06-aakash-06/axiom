@@ -878,8 +878,8 @@ def execute_analysis_plan(plan, *, catalogue=None, path=STORE, verify_sources=Tr
 
 
 def run_investigation(candidate, *, catalogue=None, replay_catalogue=None, path=STORE,
-                      verify_sources=True):
-    plan = freeze_analysis_plan(candidate, catalogue=catalogue)
+                      verify_sources=True, start=None, end=None):
+    plan = freeze_analysis_plan(candidate, start=start, end=end, catalogue=catalogue)
     if plan.get("status") != "frozen":
         result = execute_analysis_plan(plan, catalogue=catalogue, path=path, verify_sources=verify_sources)
         save_investigation_plan(plan["id"], candidate.id, plan, result, {
