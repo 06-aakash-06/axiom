@@ -27,6 +27,8 @@ The full captured-data workflow adds economic discovery, decomposition and the l
 
 See the [release handover](artifacts/final-bridge/HANDOVER.md), the [technical guide](artifacts/final-bridge/TECHNICAL_GUIDE.md), and the [previous Phase 10 handover](artifacts/phase10/HANDOVER.md).
 
+This experimental branch adds a scoped autonomous evaluation and an independent reader workflow. See the [evaluation result](artifacts/autonomous-proof/RESULTS.md) and [operator handover](artifacts/autonomous-proof/HANDOVER.md). The verified release remains the recommended submission.
+
 ## Run the local application
 
 After installing dependencies and restoring the required data:
