@@ -20,6 +20,11 @@ QUESTIONS = {
                    "and food prices?"),
 }
 ALLOCATIONS = {"household": "primary", "production": "control"}
+AUDIT_QUESTION = (
+    "Do the exact native descriptor and cited official passages establish the Kannur quote's "
+    "transaction stage or explicitly exclude it from CPI inputs? Does the proposed downstream "
+    "action depend on resolving either point?"
+)
 
 
 def comparator(frame, path):
@@ -67,9 +72,11 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--directory", type=Path, required=True,
                         help="Private output directory with independently projected semantic.sqlite")
-    parser.add_argument("stage", choices=("freeze", "comparator", "explorer"))
+    parser.add_argument("stage", choices=("freeze", "comparator", "explorer", "reconsider"))
     parser.add_argument("case", choices=QUESTIONS)
     args = parser.parse_args()
+    if args.stage == "reconsider" and args.case != "household":
+        parser.error("Only the frozen household evidence challenge has a reconsideration allowance.")
     root = args.directory
     store = root / "semantic.sqlite"
     if not store.is_file():
@@ -94,6 +101,10 @@ def main():
             if not comparator_store.is_file():
                 parser.error("Project the same captures into a separate comparator.sqlite first.")
             result = comparator(frame, comparator_store)
+        elif args.stage == "reconsider":
+            previous = json.loads((root / f"{args.case}-explorer.json").read_text())
+            result = investigate(frame, path=store, allocation="runtime", model=PRIMARY_MODEL,
+                                 evidence_audit={"run_id": previous["run_id"], "question": AUDIT_QUESTION})
         else:
             result = investigate(frame, path=store, allocation=ALLOCATIONS[args.case], model=PRIMARY_MODEL)
         _record(result_path, result)

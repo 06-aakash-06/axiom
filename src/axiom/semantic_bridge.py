@@ -455,7 +455,7 @@ def compile_decision(decision, evidence, endpoints, tools, *, scoped=False):
 
 
 def investigate(frame, *, path=STORE, allocation=None, model=PRIMARY_MODEL, reconsider=None,
-                selection_only=False):
+                selection_only=False, evidence_audit=None):
     graph = graph_version(path=path)
     if (graph["id"], graph["projection_id"]) != (frame["graph_version"], frame["projection"]):
         raise ValueError("The graph changed. Preview the exact scope again.")
@@ -468,6 +468,14 @@ def investigate(frame, *, path=STORE, allocation=None, model=PRIMARY_MODEL, reco
     if reconsider and (mode != "guided" or reconsider.get("failure_stage") != "compiler"
                        or reconsider.get("frame_sha256") != _fingerprint(frame)):
         raise ValueError("Reconsideration requires the same guided frame and a rejected compiler decision.")
+    prior = None
+    if evidence_audit:
+        prior = saved_result(evidence_audit["run_id"], path)
+        if (reconsider or selection_only or mode != "autonomous" or allocation != "runtime" or
+                not prior or not prior.get("claim") or prior["mode"] != "autonomous" or
+                prior["frame_sha256"] != _fingerprint(frame) or prior.get("reconsiders") or
+                model != PRIMARY_MODEL):
+            raise ValueError("A scoped audit requires the original autonomous run and its frozen frame.")
     if mode == "evidence" and allocation:
         raise ValueError("Evidence mode uses zero model calls.")
     if mode != "evidence" and allocation not in {"runtime", "primary", "control", "fallback"}:
@@ -479,7 +487,7 @@ def investigate(frame, *, path=STORE, allocation=None, model=PRIMARY_MODEL, reco
     save_run(run_id, frame["projection"], "semantic_bridge",
              {"provider": model if provider else "deterministic evidence workspace", "workflow": mode},
              {"allocation": allocation, "max_model_attempts": (
-                 1 if selection_only or reconsider else 3 if mode == "autonomous"
+                 1 if selection_only or reconsider or prior else 3 if mode == "autonomous"
                  else 1 + int(len(frame["menu"]) > 1) if mode == "methodology"
                  else 2 if provider else 0
              ), "max_tool_calls": 8}, path)
@@ -497,7 +505,13 @@ def investigate(frame, *, path=STORE, allocation=None, model=PRIMARY_MODEL, reco
     stage = "selection"
     try:
         chosen = frame["menu"][0]
-        if provider and (mode == "autonomous" or (mode == "methodology" and len(menu) > 1)):
+        if prior:
+            choice = next(step["result"] for step in prior["timeline"]
+                          if step["stage"] == "model_candidate_selection")
+            chosen = next(item for item in frame["menu"] if item["id"] == choice)
+            result["reconsiders"] = prior["claim"]["claim_id"]
+            event("reused_model_selection", choice)
+        elif provider and (mode == "autonomous" or (mode == "methodology" and len(menu) > 1)):
             provider.stage = stage
             choices = tuple(item["candidate"] for item in menu) + ("abstain",)
             prompt = _evidence_action(
@@ -518,8 +532,8 @@ def investigate(frame, *, path=STORE, allocation=None, model=PRIMARY_MODEL, reco
         index = frame["menu"].index(chosen)
         visible = menu[index]
         operation = "both"
-        if reconsider:
-            operation = next(step["result"] for step in reconsider["timeline"]
+        if reconsider or prior:
+            operation = next(step["result"] for step in (reconsider or prior)["timeline"]
                              if step["stage"] == "model_evidence_request")
             event("reused_evidence_request", operation)
         elif provider and mode == "methodology":
@@ -586,6 +600,16 @@ def investigate(frame, *, path=STORE, allocation=None, model=PRIMARY_MODEL, reco
                 + " Check the provided cards individually. If proposing a relation, list each applicable "
                 "citation by its displayed handle. If the requested conclusion is unsupported, choose "
                 "a different supported relation or abstain. Return the complete revised JSON verdict."
+            )
+        if prior:
+            stage = provider.stage = "evidence_reconsideration"
+            prompt += (
+                "\nReassess the original decision after this evidence challenge: "
+                + evidence_audit["question"] + "\nOriginal decision: " + _json(prior["decision"])
+                + "\nRead the actual scope and publisher cards afresh. Distinguish what a document "
+                "asserts from what it leaves unknown. Write each prose field in one plain sentence "
+                "of at most 15 words, with no Markdown. Use native geography, grain and unit when "
+                "useful. Choose any supported relation, citations and action, or abstain."
             )
         handoff = mode == "methodology"
         if handoff:
