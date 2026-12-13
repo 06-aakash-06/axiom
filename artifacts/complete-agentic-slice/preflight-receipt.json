@@ -1,0 +1,2012 @@
+{
+  "question": "Did higher wholesale petrol prices explain the September-to-October 2026 rise in All India Combined Transport CPI inflation? Investigate what the official observations support, which publisher a CPI petrol auditor should consult, and whether a Chennai petrol quote from 5 November 2026 can establish what went into October's CPI.",
+  "negative_control_question": "Can the 5 November Chennai PPAC petrol quote be used as the exact October All India Combined Petrol CPI input and, together with a change in national wholesale petrol, prove what caused October Transport CPI inflation? State what can actually be established.",
+  "protocol_sha256": "e5ffa3f9f86991758d33e8460009c20296abf96a6e9b601220b9ae4a0652df91",
+  "capture_pins": {
+    "cpi": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+    "wpi": "507e6297cefc5091d6e2aeee13a92574f58a44bb879498fd25953d6c5740e2f7",
+    "economic_sqlite_sha256": "dad3ba4910ba412f872607bbb6bd39471cd563e69f5d9ea98ba93a398e801a2b"
+  },
+  "public_cards": {
+    "mospi_faq32": {
+      "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf",
+      "locator": "CPI 2024 first release, PDF page 19, FAQ 32",
+      "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+      "excerpt": "Retail selling prices (RSP) of fuel items are collected from the Petroleum Planning and Analysis Cell (PPAC), Ministry of Petroleum & Natural Gas."
+    },
+    "ppac_metro_table": {
+      "url": "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf",
+      "scope": "daily metro retail Petrol in INR/litre",
+      "query": "Chennai, 5 November 2026",
+      "sha256": "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47"
+    },
+    "national_cpi": "Monthly All India Combined CPI, base 2024. Petrol is a Transport item. The item and Transport division indices are different constructs.",
+    "national_scope_limit": "The city's daily price scope differs from the national monthly item index. The public table and methodology leave exact city/table/observation lineage unverified.",
+    "national_wpi": "All India wholesale Petrol item index, base 2022-23, monthly. Compare changes with consumer Petrol CPI descriptively.",
+    "weighting_method": {
+      "authority": "official_publisher_methodology",
+      "path": "data/raw/publications/methodology.pdf",
+      "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+      "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf",
+      "locator": "CPI 2024 methodology, PDF page 60, printed page 54, §§4.6.2.4–4.6.2.5",
+      "applicability": "CPI higher-level index aggregation under base 2024. Establishes arithmetic inclusion when corroborated by the native category path."
+    },
+    "mechanism_research": {
+      "authority": "primary_economic_research",
+      "path": "data/raw/publications/rbi_pass_through.html",
+      "sha256": "7a11b005e64a83839293c49d03a19d1374bbd83f2dc2e170b4451b85ce7ebbf9",
+      "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23516",
+      "locator": "Revisiting the Oil Price and Inflation Nexus in India, sections III.1 and V",
+      "applicability": "General direct and indirect Indian oil-price channels, subject to policy. The research sample ends in 2023–24."
+    }
+  },
+  "graph_path_offered": {
+    "id": "Pb996adc6c1ef",
+    "from": "MoSPI CPI base 2024 Petrol item",
+    "relation": "documented_price_source",
+    "to": "PPAC retail Petrol",
+    "authority": "human_reviewed",
+    "scope": {
+      "authority_scope": "publisher-level source navigation",
+      "cpi_base": "2024=100",
+      "applicability": "fuel item retail price sourcing",
+      "lineage": "individual observations and input tables unverified"
+    },
+    "evidence": [
+      "mospi_faq32",
+      "ppac_metro_table",
+      "national_cpi",
+      "national_scope_limit"
+    ]
+  },
+  "graph_before": "graph:b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a",
+  "mechanism": {
+    "paths": [
+      [
+        {
+          "id": "mechanism-edge:3ae4b1cc37a4f9e78daef9d046b8fb127cedc4070a40c277e6fcb0d370caef64",
+          "source": "global_crude_oil_price",
+          "target": "domestic_pump_prices",
+          "authority": "documented_general_mechanism",
+          "evidence": [
+            "rbi_oil"
+          ],
+          "claim": "International crude prices can transmit to Indian pump prices. Taxes and administered price changes can alter the transmission.",
+          "missing": [
+            "aligned INR landed crude exposure and state excise/VAT and pump-price revision dates"
+          ]
+        },
+        {
+          "id": "mechanism-edge:3a1314a0a5a0fe14a5c9d2973260e1d3af37e8533ce7c8fabb7df0247b4e5ab9",
+          "source": "domestic_pump_prices",
+          "target": "consumer_petrol_cpi",
+          "authority": "official_publisher_fact",
+          "evidence": [
+            "mospi_fuel"
+          ],
+          "claim": "MoSPI identifies PPAC retail fuel prices as a CPI input source at publisher level.",
+          "missing": [
+            "confirmed PPAC input table, aggregation weights and observation lineage for the national Petrol CPI"
+          ]
+        },
+        {
+          "id": "mechanism-edge:d2e7123cb5903d40ff1b08ecaff661c8235951f87d79b9f57da94baaaef0519b",
+          "source": "consumer_petrol_cpi",
+          "target": "transport_cpi",
+          "authority": "arithmetic_inclusion",
+          "evidence": [
+            "mospi_weights"
+          ],
+          "claim": "Petrol is nested in the Transport division. Higher-level CPI indices aggregate expenditure-weighted item indices.",
+          "missing": [
+            "complete aligned weights and operands to allocate the event-specific change to Petrol"
+          ]
+        },
+        {
+          "id": "mechanism-edge:7a08a41041809fd740b9b8aa005bf221c7543f8005af2f9078e60e1f800bbc34",
+          "source": "transport_cpi",
+          "target": "headline_cpi",
+          "authority": "arithmetic_inclusion",
+          "evidence": [
+            "mospi_weights"
+          ],
+          "claim": "Transport is a headline CPI division.",
+          "missing": [
+            "all aligned division operands and weights for a headline contribution calculation"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "mechanism-edge:3ae4b1cc37a4f9e78daef9d046b8fb127cedc4070a40c277e6fcb0d370caef64",
+          "source": "global_crude_oil_price",
+          "target": "domestic_pump_prices",
+          "authority": "documented_general_mechanism",
+          "evidence": [
+            "rbi_oil"
+          ],
+          "claim": "International crude prices can transmit to Indian pump prices. Taxes and administered price changes can alter the transmission.",
+          "missing": [
+            "aligned INR landed crude exposure and state excise/VAT and pump-price revision dates"
+          ]
+        },
+        {
+          "id": "mechanism-edge:db92933170c445d94bfa2771115ab50ba4ede146d0a76618c839a16af1e1c4bf",
+          "source": "domestic_pump_prices",
+          "target": "freight_and_transport_input_costs",
+          "authority": "documented_general_mechanism",
+          "evidence": [
+            "rbi_oil"
+          ],
+          "claim": "Fuel used by carriers can raise transport costs. The household Petrol index is a separate measurement from carrier diesel exposure.",
+          "missing": [
+            "matched carrier diesel exposure and road-freight rates by route and month"
+          ]
+        },
+        {
+          "id": "mechanism-edge:97df735adeb4e9b79b2a61d980f4dc3f3c2c0a25c18bbdd01aabd61f65019029",
+          "source": "freight_and_transport_input_costs",
+          "target": "headline_cpi",
+          "authority": "unverified_event_hypothesis",
+          "evidence": [
+            "rbi_oil"
+          ],
+          "claim": "Freight costs may have raised downstream consumer prices in the investigated period.",
+          "missing": [
+            "downstream product exposure, retail price timing and a credible counterfactual with controls"
+          ]
+        }
+      ]
+    ],
+    "documents": {
+      "mospi_fuel": {
+        "authority": "official_publisher_methodology",
+        "path": "data/raw/publications/launch.pdf",
+        "sha256": "cd4d8fd861a43f4467237813bc6e9a943bf56b471d1baefae9ba1d3d240a00bb",
+        "url": "https://www.mospi.gov.in/uploads/latestreleasesfiles/1770893247472-Press%20Relase%20of%20CPI%20for%20Jan26.pdf",
+        "locator": "CPI 2024 first release, PDF page 19, FAQ 32",
+        "applicability": "MoSPI sources fuel retail prices from PPAC. Exact input tables, city observations and aggregation lineage are unverified.",
+        "bytes_verified": true
+      },
+      "mospi_weights": {
+        "authority": "official_publisher_methodology",
+        "path": "data/raw/publications/methodology.pdf",
+        "sha256": "35614033bb6f33a4ac0af327673505465731c6f9126707f135264d3cb130bcdd",
+        "url": "https://mospi.gov.in/uploads/documents/documents/1769772756099-1769670534541-Export_report_CPI_%281%29.pdf",
+        "locator": "CPI 2024 methodology, PDF page 60, printed page 54, §§4.6.2.4–4.6.2.5",
+        "applicability": "CPI higher-level index aggregation under base 2024. Establishes arithmetic inclusion when corroborated by the native category path.",
+        "bytes_verified": true
+      },
+      "rbi_oil": {
+        "authority": "primary_economic_research",
+        "path": "data/raw/publications/rbi_pass_through.html",
+        "sha256": "7a11b005e64a83839293c49d03a19d1374bbd83f2dc2e170b4451b85ce7ebbf9",
+        "url": "https://www.rbi.org.in/Scripts/BS_ViewBulletin.aspx?Id=23516",
+        "locator": "Revisiting the Oil Price and Inflation Nexus in India, sections III.1 and V",
+        "applicability": "General direct and indirect Indian oil-price channels, subject to policy. The research sample ends in 2023–24.",
+        "bytes_verified": true
+      }
+    },
+    "event_effect_identified": false,
+    "authoritative_publication": false,
+    "native_hierarchy_evidence": {
+      "binding": {
+        "dataset": "cpi",
+        "series_id": "c256a79a381965a69f325065ceb831ba3c49e8aadf21b218635477e73294c87a",
+        "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+        "selector": {
+          "dataset": "cpi",
+          "code": "07.2.2.2.1.01",
+          "area": {
+            "level": "national",
+            "path": [
+              "India"
+            ]
+          },
+          "measure": "index",
+          "unit": "index_point",
+          "frequency": "monthly",
+          "population": "Combined",
+          "native_edition": "Current",
+          "base_year": "2024"
+        },
+        "descriptor_digest": "4059d2ce14faf80fed80391e645f4384d419ea1a9a78166c6934046fea6af99b"
+      },
+      "category_path": [
+        [
+          "GENERAL",
+          "CPI (General)"
+        ],
+        [
+          "07",
+          "Transport"
+        ],
+        [
+          "07.2",
+          "Operation of personal transport equipment"
+        ],
+        [
+          "07.2.2",
+          "Fuels and lubricants for personal transport equipment"
+        ],
+        [
+          "07.2.2.2",
+          "Petrol"
+        ],
+        [
+          "07.2.2.2.1.01",
+          "Petrol"
+        ]
+      ]
+    }
+  },
+  "causal_guard": {
+    "assertion": "Did higher wholesale petrol prices explain the September-to-October 2026 rise in All India Combined Transport CPI inflation? Investigate what the official observations support, which publisher a CPI petrol auditor should consult, and whether a Chennai petrol quote from 5 November 2026 can establish what went into October's CPI.",
+    "status": "unsupported_causal_assertion",
+    "causal_estimate": null,
+    "reason": "The available evidence has descriptive, accounting and general-mechanism authority. Event attribution requires dated exposure, controls and a credible counterfactual."
+  },
+  "mode": "model_free_preflight",
+  "trace": [],
+  "findings": {
+    "sensitivity": {
+      "baseline_r": 0.0454433532705042,
+      "sensitivity_r": -0.03245581907128995,
+      "sign_relation": "reverses",
+      "near_zero_in_both": true,
+      "near_zero_absolute_max": 0.1
+    },
+    "accounting": {
+      "arithmetically_consistent": true,
+      "largest_absolute_term": "prior_year_base"
+    }
+  },
+  "graph_observation": {
+    "status": "verified",
+    "claim_id": "claim:e5eda3cc3a8c912a11b3d088ab24c5e0b02ad4243f87b0e30905f4bb1f013578",
+    "graph_version": "graph:b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a",
+    "value": "10777/100",
+    "unit": "INR/litre",
+    "city": "Chennai",
+    "period": "2026-11-05",
+    "source": "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf",
+    "locators": [
+      "2026-11-05 page 1 layout line 16 column 4"
+    ],
+    "authority": "city retail observation under its native method",
+    "route": "reviewed_graph"
+  },
+  "other_accounting_objective": {
+    "question": "How did Kerala Rural Tomato CPI annual inflation change from September to October 2026?",
+    "before": {
+      "disposition": "partial",
+      "finish_allowed": false,
+      "outstanding": [
+        "item_rate_accounting"
+      ],
+      "admissible_actions": [
+        "decompose_item_rate"
+      ],
+      "required_action": "decompose_item_rate",
+      "evidence": {},
+      "reason": "Required evidence is still outstanding."
+    },
+    "after": {
+      "disposition": "complete",
+      "finish_allowed": true,
+      "outstanding": [],
+      "admissible_actions": [
+        "finish"
+      ],
+      "required_action": null,
+      "evidence": {
+        "item_rate_accounting": {
+          "resolution": "verified",
+          "reference": "ded1977006e9",
+          "reason": ""
+        }
+      },
+      "reason": ""
+    },
+    "finding": {
+      "arithmetically_consistent": true,
+      "largest_absolute_term": "current_index"
+    },
+    "receipt": {
+      "status": "complete",
+      "run_id": "ded1977006e9",
+      "request": {
+        "target": {
+          "dataset": "cpi",
+          "code": "01.1.7.2.1.01",
+          "geography": "Kerala",
+          "period": "2026-10",
+          "unit": "percent_yoy",
+          "frequency": "monthly",
+          "population": "Rural"
+        },
+        "baseline": "2026-09",
+        "objective": "explain_movement",
+        "purpose": "native_statistical_evidence",
+        "vintage": {
+          "require_final": false,
+          "allow_unknown": true,
+          "edition": null,
+          "vintage": null
+        },
+        "concept": null,
+        "mechanism": null,
+        "assumptions": [],
+        "constraints": []
+      },
+      "completeness": {
+        "status": "complete",
+        "verified_tool": "t6-ded1977006e9",
+        "replay_tool": "t7-ded1977006e9"
+      },
+      "findings": {
+        "headline": [],
+        "mathematical": [
+          {
+            "result_id": "t6-ded1977006e9",
+            "verification": "scope_and_operands_replayed",
+            "unit": "percentage_point",
+            "convention": "numerator_first",
+            "authority": "diagnostic_unregistered",
+            "baseline_derived_rate": "32650/4809",
+            "reference_derived_rate": "58050/1453",
+            "current_index_effect": "96500/4809",
+            "prior_year_index_effect": "4357500/332737",
+            "derived_rate_change": "231722000/6987477",
+            "observation_ids": [
+              "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2026-09|76c898d404a10989b0524c1a42e6996c4147353d0bec1fd1a677ed1fc6382fcb|row 66; 1407247",
+              "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2025-09|79de2e8f53ba3934ff026415fabbe43803d91b3700779173e40893f9938c26f1|row 66; 581599",
+              "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2026-10|104313f6d6ae6a8ab38ab6e2eb392d526701e84bdaf5fdc1ea27baa7c5edde7d|row 66; 1476051",
+              "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2025-10|9c880d0c47afef8afb3147f232caf5c4ca3d6b6f4b58e2105947d06b46b36f7f|row 66; 650403"
+            ]
+          }
+        ],
+        "contextual": [],
+        "relationships": []
+      },
+      "sources": [
+        {
+          "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2026-09|76c898d404a10989b0524c1a42e6996c4147353d0bec1fd1a677ed1fc6382fcb|row 66; 1407247",
+          "series": {
+            "dataset": "cpi",
+            "code": "01.1.7.2.1.01",
+            "label": "Tomato",
+            "concept": "tomato",
+            "geography": "Kerala",
+            "granularity": "state_or_ut",
+            "population": "Rural",
+            "frequency": "monthly",
+            "measure": "index",
+            "unit": "index_point",
+            "base_year": "2024"
+          },
+          "period": "2026-09",
+          "value": "10271/100",
+          "source": {
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+            "path": "data/raw/cpi/current/2026-09/item/0004.json.gz",
+            "digest": "76c898d404a10989b0524c1a42e6996c4147353d0bec1fd1a677ed1fc6382fcb",
+            "retrieved_at": "2026-12-04T15:11:18.027700+00:00"
+          },
+          "locators": [
+            "row 66; 1407247"
+          ],
+          "publication_status": "final",
+          "edition": "Current snapshot",
+          "vintage": "2026-12-04T15:11:18.027700+00:00",
+          "status_sources": [
+            {
+              "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+              "path": "data/raw/publications/october.pdf",
+              "digest": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+              "retrieved_at": "unknown"
+            }
+          ],
+          "method": "publisher reported",
+          "observed": 1,
+          "expected": 1
+        },
+        {
+          "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2025-09|79de2e8f53ba3934ff026415fabbe43803d91b3700779173e40893f9938c26f1|row 66; 581599",
+          "series": {
+            "dataset": "cpi",
+            "code": "01.1.7.2.1.01",
+            "label": "Tomato",
+            "concept": "tomato",
+            "geography": "Kerala",
+            "granularity": "state_or_ut",
+            "population": "Rural",
+            "frequency": "monthly",
+            "measure": "index",
+            "unit": "index_point",
+            "base_year": "2024"
+          },
+          "period": "2025-09",
+          "value": "4809/50",
+          "source": {
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+            "path": "data/raw/cpi/current/2025-09/item/0004.json.gz",
+            "digest": "79de2e8f53ba3934ff026415fabbe43803d91b3700779173e40893f9938c26f1",
+            "retrieved_at": "2026-12-04T15:04:44.961880+00:00"
+          },
+          "locators": [
+            "row 66; 581599"
+          ],
+          "publication_status": "unknown",
+          "edition": "Current snapshot",
+          "vintage": "2026-12-04T15:04:44.961880+00:00",
+          "status_sources": [],
+          "method": "publisher reported",
+          "observed": 1,
+          "expected": 1
+        },
+        {
+          "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2026-10|104313f6d6ae6a8ab38ab6e2eb392d526701e84bdaf5fdc1ea27baa7c5edde7d|row 66; 1476051",
+          "series": {
+            "dataset": "cpi",
+            "code": "01.1.7.2.1.01",
+            "label": "Tomato",
+            "concept": "tomato",
+            "geography": "Kerala",
+            "granularity": "state_or_ut",
+            "population": "Rural",
+            "frequency": "monthly",
+            "measure": "index",
+            "unit": "index_point",
+            "base_year": "2024"
+          },
+          "period": "2026-10",
+          "value": "12201/100",
+          "source": {
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+            "path": "data/raw/cpi/current/2026-10/item/0004.json.gz",
+            "digest": "104313f6d6ae6a8ab38ab6e2eb392d526701e84bdaf5fdc1ea27baa7c5edde7d",
+            "retrieved_at": "2026-12-04T15:11:49.019316+00:00"
+          },
+          "locators": [
+            "row 66; 1476051"
+          ],
+          "publication_status": "provisional",
+          "edition": "Current snapshot",
+          "vintage": "2026-12-04T15:11:49.019316+00:00",
+          "status_sources": [
+            {
+              "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+              "path": "data/raw/publications/october.pdf",
+              "digest": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+              "retrieved_at": "unknown"
+            }
+          ],
+          "method": "publisher reported",
+          "observed": 1,
+          "expected": 1
+        },
+        {
+          "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2025-10|9c880d0c47afef8afb3147f232caf5c4ca3d6b6f4b58e2105947d06b46b36f7f|row 66; 650403",
+          "series": {
+            "dataset": "cpi",
+            "code": "01.1.7.2.1.01",
+            "label": "Tomato",
+            "concept": "tomato",
+            "geography": "Kerala",
+            "granularity": "state_or_ut",
+            "population": "Rural",
+            "frequency": "monthly",
+            "measure": "index",
+            "unit": "index_point",
+            "base_year": "2024"
+          },
+          "period": "2025-10",
+          "value": "4359/50",
+          "source": {
+            "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+            "path": "data/raw/cpi/current/2025-10/item/0004.json.gz",
+            "digest": "9c880d0c47afef8afb3147f232caf5c4ca3d6b6f4b58e2105947d06b46b36f7f",
+            "retrieved_at": "2026-12-04T15:05:10.297382+00:00"
+          },
+          "locators": [
+            "row 66; 650403"
+          ],
+          "publication_status": "unknown",
+          "edition": "Current snapshot",
+          "vintage": "2026-12-04T15:05:10.297382+00:00",
+          "status_sources": [],
+          "method": "publisher reported",
+          "observed": 1,
+          "expected": 1
+        }
+      ],
+      "trace": [
+        {
+          "id": "t0-ded1977006e9",
+          "action": "resolve",
+          "dependencies": [],
+          "start_ns": 51250,
+          "end_ns": 52375,
+          "success": true,
+          "verification": "native_identity",
+          "result": {
+            "dataset": "cpi",
+            "code": "01.1.7.2.1.01",
+            "label": "Tomato",
+            "concept": "tomato",
+            "geography": "Kerala",
+            "granularity": "state_or_ut",
+            "population": "Rural",
+            "frequency": "monthly",
+            "measure": "yoy",
+            "unit": "percent_yoy",
+            "base_year": "2024"
+          },
+          "error": null
+        },
+        {
+          "id": "t1-ded1977006e9",
+          "action": "discover",
+          "dependencies": [
+            "t0-ded1977006e9"
+          ],
+          "start_ns": 78667,
+          "end_ns": 217734334,
+          "success": true,
+          "verification": "qualified",
+          "result": {
+            "ontology_version": "1.1.0-scoped",
+            "query": {
+              "target": {
+                "dataset": "cpi",
+                "code": "01.1.7.2.1.01",
+                "geography": "Kerala",
+                "period": "2026-10",
+                "unit": "percent_yoy",
+                "frequency": "monthly",
+                "population": "Rural"
+              },
+              "periods": [
+                "2026-09",
+                "2026-10"
+              ],
+              "direction": "upstream",
+              "max_depth": 8,
+              "comparators": true,
+              "vintage": {
+                "require_final": false,
+                "allow_unknown": true,
+                "edition": null,
+                "vintage": null
+              },
+              "start": null
+            },
+            "start": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:percent_yoy",
+            "candidates": [
+              {
+                "id": "candidate:13f5897b4537895846bed92a",
+                "series": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:percent_yoy",
+                "obligation": "native_movement",
+                "path": [],
+                "requests": [
+                  {
+                    "dataset": "cpi",
+                    "code": "01.1.7.2.1.01",
+                    "geography": "Kerala",
+                    "period": "2026-09",
+                    "unit": "percent_yoy",
+                    "frequency": "monthly",
+                    "population": "Rural"
+                  },
+                  {
+                    "dataset": "cpi",
+                    "code": "01.1.7.2.1.01",
+                    "geography": "Kerala",
+                    "period": "2026-10",
+                    "unit": "percent_yoy",
+                    "frequency": "monthly",
+                    "population": "Rural"
+                  }
+                ],
+                "qualification": {
+                  "status": "directly_applicable",
+                  "findings": [
+                    {
+                      "dimension": "conceptual_compatibility",
+                      "status": "directly_applicable",
+                      "reason": "Same publisher dataset and statistical construct."
+                    },
+                    {
+                      "dimension": "commodity_mapping",
+                      "status": "directly_applicable",
+                      "reason": "Same native series code."
+                    },
+                    {
+                      "dimension": "geography",
+                      "status": "directly_applicable",
+                      "reason": "Same geographic scope."
+                    },
+                    {
+                      "dimension": "sector_or_population",
+                      "status": "directly_applicable",
+                      "reason": "Same population designation."
+                    },
+                    {
+                      "dimension": "frequency_and_aggregation",
+                      "status": "directly_applicable",
+                      "reason": "Same reference frequency; each native aggregation is retained."
+                    },
+                    {
+                      "dimension": "measure_unit_and_base",
+                      "status": "directly_applicable",
+                      "reason": "Same native measure, unit and index base."
+                    },
+                    {
+                      "dimension": "temporal_coverage_and_completeness",
+                      "status": "directly_applicable",
+                      "reason": "All requested observations exist; any calendar mean has every required day."
+                    },
+                    {
+                      "dimension": "publication_vintage",
+                      "status": "directly_applicable",
+                      "reason": "Recorded publication metadata meets the stated policy for each observation."
+                    }
+                  ],
+                  "vintage": "known_compatible"
+                },
+                "permitted_use": "direct_native_calculation"
+              },
+              {
+                "id": "candidate:a7b1221ad47f3bd3d9aefc20",
+                "series": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:index_point",
+                "obligation": "native_movement",
+                "path": [
+                  {
+                    "edge": {
+                      "subject": "cpi:category:01.1.7.2.1.01",
+                      "relation": "measured_by",
+                      "object": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:percent_yoy",
+                      "rationale": "Mapping to the native statistical construct.",
+                      "provenance": "Phase 6C adapter and Phase 6A dataset compatibility report",
+                      "scope": {
+                        "geographies": [
+                          "geo:state_or_ut:kerala"
+                        ],
+                        "populations": [
+                          "Rural"
+                        ],
+                        "commodities": [
+                          "tomato"
+                        ],
+                        "periods": []
+                      },
+                      "preconditions": [
+                        "Use native typed scope and complete required periods."
+                      ],
+                      "limitations": [
+                        "Current series, base 2024",
+                        "Snapshot values may include imputation"
+                      ],
+                      "evidence_requirements": [
+                        "Retrieve and verify source-bound observations."
+                      ],
+                      "status": "accepted",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": false
+                  },
+                  {
+                    "edge": {
+                      "subject": "cpi:category:01.1.7.2.1.01",
+                      "relation": "measured_by",
+                      "object": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:index_point",
+                      "rationale": "Mapping to the native statistical construct.",
+                      "provenance": "Phase 6C adapter and Phase 6A dataset compatibility report",
+                      "scope": {
+                        "geographies": [
+                          "geo:state_or_ut:kerala"
+                        ],
+                        "populations": [
+                          "Rural"
+                        ],
+                        "commodities": [
+                          "tomato"
+                        ],
+                        "periods": []
+                      },
+                      "preconditions": [
+                        "Use native typed scope and complete required periods."
+                      ],
+                      "limitations": [
+                        "Current series, base 2024",
+                        "Snapshot values may include imputation"
+                      ],
+                      "evidence_requirements": [
+                        "Retrieve and verify source-bound observations."
+                      ],
+                      "status": "accepted",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": true
+                  }
+                ],
+                "requests": [
+                  {
+                    "dataset": "cpi",
+                    "code": "01.1.7.2.1.01",
+                    "geography": "Kerala",
+                    "period": "2026-09",
+                    "unit": "index_point",
+                    "frequency": "monthly",
+                    "population": "Rural"
+                  },
+                  {
+                    "dataset": "cpi",
+                    "code": "01.1.7.2.1.01",
+                    "geography": "Kerala",
+                    "period": "2026-10",
+                    "unit": "index_point",
+                    "frequency": "monthly",
+                    "population": "Rural"
+                  }
+                ],
+                "qualification": {
+                  "status": "contextual_evidence_only",
+                  "findings": [
+                    {
+                      "dimension": "conceptual_compatibility",
+                      "status": "directly_applicable",
+                      "reason": "Same publisher dataset and statistical construct."
+                    },
+                    {
+                      "dimension": "commodity_mapping",
+                      "status": "directly_applicable",
+                      "reason": "Same native series code."
+                    },
+                    {
+                      "dimension": "geography",
+                      "status": "directly_applicable",
+                      "reason": "Same geographic scope."
+                    },
+                    {
+                      "dimension": "sector_or_population",
+                      "status": "directly_applicable",
+                      "reason": "Same population designation."
+                    },
+                    {
+                      "dimension": "frequency_and_aggregation",
+                      "status": "directly_applicable",
+                      "reason": "Same reference frequency; each native aggregation is retained."
+                    },
+                    {
+                      "dimension": "measure_unit_and_base",
+                      "status": "contextual_evidence_only",
+                      "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+                    },
+                    {
+                      "dimension": "temporal_coverage_and_completeness",
+                      "status": "directly_applicable",
+                      "reason": "All requested observations exist; any calendar mean has every required day."
+                    },
+                    {
+                      "dimension": "publication_vintage",
+                      "status": "directly_applicable",
+                      "reason": "Recorded publication metadata meets the stated policy for each observation."
+                    }
+                  ],
+                  "vintage": "known_compatible"
+                },
+                "permitted_use": "contextual_same_series_calculation"
+              },
+              {
+                "id": "candidate:5806f518555c0c16ec738604",
+                "series": "series:kerala_des:4513:kerala:not_applicable:monthly:INR/kg",
+                "obligation": "native_movement",
+                "path": [
+                  {
+                    "edge": {
+                      "subject": "cpi:category:01.1.7.2.1.01",
+                      "relation": "measured_by",
+                      "object": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:percent_yoy",
+                      "rationale": "Mapping to the native statistical construct.",
+                      "provenance": "Phase 6C adapter and Phase 6A dataset compatibility report",
+                      "scope": {
+                        "geographies": [
+                          "geo:state_or_ut:kerala"
+                        ],
+                        "populations": [
+                          "Rural"
+                        ],
+                        "commodities": [
+                          "tomato"
+                        ],
+                        "periods": []
+                      },
+                      "preconditions": [
+                        "Use native typed scope and complete required periods."
+                      ],
+                      "limitations": [
+                        "Current series, base 2024",
+                        "Snapshot values may include imputation"
+                      ],
+                      "evidence_requirements": [
+                        "Retrieve and verify source-bound observations."
+                      ],
+                      "status": "accepted",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": false
+                  },
+                  {
+                    "edge": {
+                      "subject": "cpi:category:01.1.7.2.1.01",
+                      "relation": "is_a",
+                      "object": "concept:tomato",
+                      "rationale": "Scoped CPI item denotes this commodity.",
+                      "provenance": "Frozen MoSPI CPI labels and Kerala DES dataset 86 item metadata",
+                      "scope": {
+                        "geographies": [],
+                        "populations": [],
+                        "commodities": [],
+                        "periods": []
+                      },
+                      "preconditions": [],
+                      "limitations": [
+                        "CPI item retains its index basket and sampling frame."
+                      ],
+                      "evidence_requirements": [],
+                      "status": "accepted",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": true
+                  },
+                  {
+                    "edge": {
+                      "subject": "concept:tomato",
+                      "relation": "measured_by",
+                      "object": "series:kerala_des:4513:kerala:not_applicable:monthly:INR/kg",
+                      "rationale": "Mapping to the native statistical construct.",
+                      "provenance": "Frozen Kerala DES dataset 86 page 4 and monthly CSV",
+                      "scope": {
+                        "geographies": [
+                          "geo:state_or_ut:kerala"
+                        ],
+                        "populations": [
+                          "unknown"
+                        ],
+                        "commodities": [
+                          "tomato"
+                        ],
+                        "periods": []
+                      },
+                      "preconditions": [
+                        "Use native typed scope and complete required periods."
+                      ],
+                      "limitations": [
+                        "Publisher's statewide monthly averages",
+                        "Contributing market counts and weights are unknown"
+                      ],
+                      "evidence_requirements": [
+                        "Retrieve and verify source-bound observations."
+                      ],
+                      "status": "accepted",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": true
+                  }
+                ],
+                "requests": [
+                  {
+                    "dataset": "kerala_des",
+                    "code": "4513",
+                    "geography": "Kerala",
+                    "period": "2026-09",
+                    "unit": "INR/kg",
+                    "frequency": "monthly",
+                    "population": "not_applicable"
+                  },
+                  {
+                    "dataset": "kerala_des",
+                    "code": "4513",
+                    "geography": "Kerala",
+                    "period": "2026-10",
+                    "unit": "INR/kg",
+                    "frequency": "monthly",
+                    "population": "not_applicable"
+                  }
+                ],
+                "qualification": {
+                  "status": "contextual_evidence_only",
+                  "findings": [
+                    {
+                      "dimension": "conceptual_compatibility",
+                      "status": "contextual_evidence_only",
+                      "reason": "Distinct statistical constructs; a scoped contextual relationship is required."
+                    },
+                    {
+                      "dimension": "commodity_mapping",
+                      "status": "contextual_evidence_only",
+                      "reason": "Native codes differ; retain the component, grade or market stage."
+                    },
+                    {
+                      "dimension": "geography",
+                      "status": "directly_applicable",
+                      "reason": "Same geographic scope."
+                    },
+                    {
+                      "dimension": "sector_or_population",
+                      "status": "contextual_evidence_only",
+                      "reason": "Sampling or population coverage differs or is unknown."
+                    },
+                    {
+                      "dimension": "frequency_and_aggregation",
+                      "status": "directly_applicable",
+                      "reason": "Same reference frequency; each native aggregation is retained."
+                    },
+                    {
+                      "dimension": "measure_unit_and_base",
+                      "status": "contextual_evidence_only",
+                      "reason": "Measure, unit or index base differs; restrict calculations to each native series."
+                    },
+                    {
+                      "dimension": "temporal_coverage_and_completeness",
+                      "status": "directly_applicable",
+                      "reason": "All requested observations exist; any calendar mean has every required day."
+                    },
+                    {
+                      "dimension": "publication_vintage",
+                      "status": "directly_applicable",
+                      "reason": "Policy permits the captured observation with unknown publication metadata."
+                    }
+                  ],
+                  "vintage": "unknown_accepted_by_policy"
+                },
+                "permitted_use": "contextual_same_series_calculation"
+              },
+              {
+                "id": "candidate:1e9d22e7bb7d65c573bcb6b5",
+                "series": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:index_point",
+                "obligation": "cpi_index_comparators",
+                "path": [
+                  {
+                    "edge": {
+                      "subject": "cpi:category:01.1.7.2.1.01",
+                      "relation": "measured_by",
+                      "object": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:percent_yoy",
+                      "rationale": "Mapping to the native statistical construct.",
+                      "provenance": "Phase 6C adapter and Phase 6A dataset compatibility report",
+                      "scope": {
+                        "geographies": [
+                          "geo:state_or_ut:kerala"
+                        ],
+                        "populations": [
+                          "Rural"
+                        ],
+                        "commodities": [
+                          "tomato"
+                        ],
+                        "periods": []
+                      },
+                      "preconditions": [
+                        "Use native typed scope and complete required periods."
+                      ],
+                      "limitations": [
+                        "Current series, base 2024",
+                        "Snapshot values may include imputation"
+                      ],
+                      "evidence_requirements": [
+                        "Retrieve and verify source-bound observations."
+                      ],
+                      "status": "accepted",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": false
+                  },
+                  {
+                    "edge": {
+                      "subject": "cpi:category:01.1.7.2.1.01",
+                      "relation": "measured_by",
+                      "object": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:index_point",
+                      "rationale": "Mapping to the native statistical construct.",
+                      "provenance": "Phase 6C adapter and Phase 6A dataset compatibility report",
+                      "scope": {
+                        "geographies": [
+                          "geo:state_or_ut:kerala"
+                        ],
+                        "populations": [
+                          "Rural"
+                        ],
+                        "commodities": [
+                          "tomato"
+                        ],
+                        "periods": []
+                      },
+                      "preconditions": [
+                        "Use native typed scope and complete required periods."
+                      ],
+                      "limitations": [
+                        "Current series, base 2024",
+                        "Snapshot values may include imputation"
+                      ],
+                      "evidence_requirements": [
+                        "Retrieve and verify source-bound observations."
+                      ],
+                      "status": "accepted",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": true
+                  }
+                ],
+                "requests": [
+                  {
+                    "dataset": "cpi",
+                    "code": "01.1.7.2.1.01",
+                    "geography": "Kerala",
+                    "period": "2025-09",
+                    "unit": "index_point",
+                    "frequency": "monthly",
+                    "population": "Rural"
+                  },
+                  {
+                    "dataset": "cpi",
+                    "code": "01.1.7.2.1.01",
+                    "geography": "Kerala",
+                    "period": "2025-10",
+                    "unit": "index_point",
+                    "frequency": "monthly",
+                    "population": "Rural"
+                  },
+                  {
+                    "dataset": "cpi",
+                    "code": "01.1.7.2.1.01",
+                    "geography": "Kerala",
+                    "period": "2026-09",
+                    "unit": "index_point",
+                    "frequency": "monthly",
+                    "population": "Rural"
+                  },
+                  {
+                    "dataset": "cpi",
+                    "code": "01.1.7.2.1.01",
+                    "geography": "Kerala",
+                    "period": "2026-10",
+                    "unit": "index_point",
+                    "frequency": "monthly",
+                    "population": "Rural"
+                  }
+                ],
+                "qualification": {
+                  "status": "directly_applicable",
+                  "findings": [
+                    {
+                      "dimension": "conceptual_compatibility",
+                      "status": "directly_applicable",
+                      "reason": "Same publisher dataset and statistical construct."
+                    },
+                    {
+                      "dimension": "commodity_mapping",
+                      "status": "directly_applicable",
+                      "reason": "Same native series code."
+                    },
+                    {
+                      "dimension": "geography",
+                      "status": "directly_applicable",
+                      "reason": "Same geographic scope."
+                    },
+                    {
+                      "dimension": "sector_or_population",
+                      "status": "directly_applicable",
+                      "reason": "Same population designation."
+                    },
+                    {
+                      "dimension": "frequency_and_aggregation",
+                      "status": "directly_applicable",
+                      "reason": "Same reference frequency; each native aggregation is retained."
+                    },
+                    {
+                      "dimension": "measure_unit_and_base",
+                      "status": "directly_applicable",
+                      "reason": "Same native measure, unit and index base."
+                    },
+                    {
+                      "dimension": "temporal_coverage_and_completeness",
+                      "status": "directly_applicable",
+                      "reason": "All requested observations exist; any calendar mean has every required day."
+                    },
+                    {
+                      "dimension": "publication_vintage",
+                      "status": "directly_applicable",
+                      "reason": "Policy permits the captured observation with unknown publication metadata."
+                    }
+                  ],
+                  "vintage": "unknown_accepted_by_policy"
+                },
+                "permitted_use": "direct_native_calculation"
+              }
+            ],
+            "hypotheses": [],
+            "structure": [
+              {
+                "subject": "cpi:category:01.1.7.2.1.01",
+                "relation": "is_a",
+                "object": "concept:tomato",
+                "rationale": "Scoped CPI item denotes this commodity.",
+                "provenance": "Frozen MoSPI CPI labels and Kerala DES dataset 86 item metadata",
+                "scope": {
+                  "geographies": [],
+                  "populations": [],
+                  "commodities": [],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [
+                  "CPI item retains its index basket and sampling frame."
+                ],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              },
+              {
+                "subject": "series:kerala_des:4487:kerala:not_applicable:monthly:INR/kg",
+                "relation": "located_in",
+                "object": "geo:state_or_ut:kerala",
+                "rationale": "Native catalogue metadata.",
+                "provenance": "Phase 6C native dataset catalogue",
+                "scope": {
+                  "geographies": [
+                    "geo:state_or_ut:kerala"
+                  ],
+                  "populations": [
+                    "unknown"
+                  ],
+                  "commodities": [
+                    "onion"
+                  ],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              },
+              {
+                "subject": "series:kerala_des:4500:kerala:not_applicable:monthly:INR/kg",
+                "relation": "located_in",
+                "object": "geo:state_or_ut:kerala",
+                "rationale": "Native catalogue metadata.",
+                "provenance": "Phase 6C native dataset catalogue",
+                "scope": {
+                  "geographies": [
+                    "geo:state_or_ut:kerala"
+                  ],
+                  "populations": [
+                    "unknown"
+                  ],
+                  "commodities": [
+                    "onion"
+                  ],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              },
+              {
+                "subject": "geo:state_or_ut:kerala",
+                "relation": "located_in",
+                "object": "geo:national:all-india",
+                "rationale": "Geographic containment.",
+                "provenance": "Phase 6C native dataset catalogue",
+                "scope": {
+                  "geographies": [],
+                  "populations": [],
+                  "commodities": [],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [
+                  "No statistical roll-up or substitution."
+                ],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              },
+              {
+                "subject": "series:kerala_des:4496:kerala:not_applicable:monthly:INR/kg",
+                "relation": "located_in",
+                "object": "geo:state_or_ut:kerala",
+                "rationale": "Native catalogue metadata.",
+                "provenance": "Phase 6C native dataset catalogue",
+                "scope": {
+                  "geographies": [
+                    "geo:state_or_ut:kerala"
+                  ],
+                  "populations": [
+                    "unknown"
+                  ],
+                  "commodities": [
+                    "potato"
+                  ],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              },
+              {
+                "subject": "cpi:category:01.1.7.2.1.01",
+                "relation": "component_of",
+                "object": "cpi:category:01.1.7.2",
+                "rationale": "Official immediate CPI parent.",
+                "provenance": "Frozen MoSPI CPI category.parent_code",
+                "scope": {
+                  "geographies": [],
+                  "populations": [],
+                  "commodities": [],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [
+                  "Hierarchy conveys membership; partial children cannot reproduce a parent index."
+                ],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              },
+              {
+                "subject": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:index_point",
+                "relation": "located_in",
+                "object": "geo:state_or_ut:kerala",
+                "rationale": "Native catalogue metadata.",
+                "provenance": "Phase 6C native dataset catalogue",
+                "scope": {
+                  "geographies": [
+                    "geo:state_or_ut:kerala"
+                  ],
+                  "populations": [
+                    "Rural"
+                  ],
+                  "commodities": [
+                    "tomato"
+                  ],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              },
+              {
+                "subject": "series:kerala_des:4501:kerala:not_applicable:monthly:INR/kg",
+                "relation": "located_in",
+                "object": "geo:state_or_ut:kerala",
+                "rationale": "Native catalogue metadata.",
+                "provenance": "Phase 6C native dataset catalogue",
+                "scope": {
+                  "geographies": [
+                    "geo:state_or_ut:kerala"
+                  ],
+                  "populations": [
+                    "unknown"
+                  ],
+                  "commodities": [
+                    "brinjal"
+                  ],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              },
+              {
+                "subject": "series:kerala_des:4513:kerala:not_applicable:monthly:INR/kg",
+                "relation": "located_in",
+                "object": "geo:state_or_ut:kerala",
+                "rationale": "Native catalogue metadata.",
+                "provenance": "Phase 6C native dataset catalogue",
+                "scope": {
+                  "geographies": [
+                    "geo:state_or_ut:kerala"
+                  ],
+                  "populations": [
+                    "unknown"
+                  ],
+                  "commodities": [
+                    "tomato"
+                  ],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              },
+              {
+                "subject": "series:cpi:01.1.7.2.1.01:kerala:rural:monthly:percent_yoy",
+                "relation": "located_in",
+                "object": "geo:state_or_ut:kerala",
+                "rationale": "Native catalogue metadata.",
+                "provenance": "Phase 6C native dataset catalogue",
+                "scope": {
+                  "geographies": [
+                    "geo:state_or_ut:kerala"
+                  ],
+                  "populations": [
+                    "Rural"
+                  ],
+                  "commodities": [
+                    "tomato"
+                  ],
+                  "periods": []
+                },
+                "preconditions": [],
+                "limitations": [],
+                "evidence_requirements": [],
+                "status": "accepted",
+                "version": 1,
+                "claim_id": null
+              }
+            ],
+            "dependencies": [
+              {
+                "rule": "rule:axiom:cpi-rate-reconciliation@2",
+                "path": [
+                  {
+                    "edge": {
+                      "subject": "measure:yoy",
+                      "relation": "depends_on",
+                      "object": "rule:axiom:cpi-rate-reconciliation@2",
+                      "rationale": "Index-derived rate uses the reconciliation identity.",
+                      "provenance": "Phase 2 ontology and Axiom rule registry",
+                      "scope": {
+                        "geographies": [],
+                        "populations": [],
+                        "commodities": [],
+                        "periods": []
+                      },
+                      "preconditions": [],
+                      "limitations": [
+                        "Published values remain distinct; registry approval is evaluated separately."
+                      ],
+                      "evidence_requirements": [],
+                      "status": "accepted",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": true
+                  },
+                  {
+                    "edge": {
+                      "subject": "rule:axiom:cpi-rate-reconciliation@2",
+                      "relation": "depends_on",
+                      "object": "measure:index",
+                      "rationale": "Index operand family.",
+                      "provenance": "Annual percentage-change identity",
+                      "scope": {
+                        "geographies": [],
+                        "populations": [],
+                        "commodities": [],
+                        "periods": []
+                      },
+                      "preconditions": [],
+                      "limitations": [],
+                      "evidence_requirements": [
+                        "Matching current and twelve-month-prior index observations for each rate."
+                      ],
+                      "status": "accepted",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": true
+                  }
+                ],
+                "operand_roles": [
+                  [
+                    "baseline_current",
+                    {
+                      "dataset": "cpi",
+                      "code": "01.1.7.2.1.01",
+                      "geography": "Kerala",
+                      "period": "2026-09",
+                      "unit": "index_point",
+                      "frequency": "monthly",
+                      "population": "Rural"
+                    }
+                  ],
+                  [
+                    "baseline_lag_12",
+                    {
+                      "dataset": "cpi",
+                      "code": "01.1.7.2.1.01",
+                      "geography": "Kerala",
+                      "period": "2025-09",
+                      "unit": "index_point",
+                      "frequency": "monthly",
+                      "population": "Rural"
+                    }
+                  ],
+                  [
+                    "reference_current",
+                    {
+                      "dataset": "cpi",
+                      "code": "01.1.7.2.1.01",
+                      "geography": "Kerala",
+                      "period": "2026-10",
+                      "unit": "index_point",
+                      "frequency": "monthly",
+                      "population": "Rural"
+                    }
+                  ],
+                  [
+                    "reference_lag_12",
+                    {
+                      "dataset": "cpi",
+                      "code": "01.1.7.2.1.01",
+                      "geography": "Kerala",
+                      "period": "2025-10",
+                      "unit": "index_point",
+                      "frequency": "monthly",
+                      "population": "Rural"
+                    }
+                  ]
+                ],
+                "candidate_id": "candidate:1e9d22e7bb7d65c573bcb6b5"
+              },
+              {
+                "rule": "rule:axiom:cpi-comparator-decomposition@1",
+                "path": [
+                  {
+                    "edge": {
+                      "subject": "measure:yoy",
+                      "relation": "depends_on",
+                      "object": "rule:axiom:cpi-comparator-decomposition@1",
+                      "rationale": "Mechanical change can be decomposed.",
+                      "provenance": "Phase 6D numerator-first convention",
+                      "scope": {
+                        "geographies": [],
+                        "populations": [],
+                        "commodities": [],
+                        "periods": []
+                      },
+                      "preconditions": [],
+                      "limitations": [],
+                      "evidence_requirements": [],
+                      "status": "proposed",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": true
+                  },
+                  {
+                    "edge": {
+                      "subject": "rule:axiom:cpi-comparator-decomposition@1",
+                      "relation": "depends_on",
+                      "object": "measure:index",
+                      "rationale": "Index operand family.",
+                      "provenance": "Annual percentage-change identity",
+                      "scope": {
+                        "geographies": [],
+                        "populations": [],
+                        "commodities": [],
+                        "periods": []
+                      },
+                      "preconditions": [],
+                      "limitations": [],
+                      "evidence_requirements": [
+                        "Matching current and twelve-month-prior index observations for each rate."
+                      ],
+                      "status": "proposed",
+                      "version": 1,
+                      "claim_id": null
+                    },
+                    "forward": true
+                  }
+                ],
+                "operand_roles": [
+                  [
+                    "baseline_current",
+                    {
+                      "dataset": "cpi",
+                      "code": "01.1.7.2.1.01",
+                      "geography": "Kerala",
+                      "period": "2026-09",
+                      "unit": "index_point",
+                      "frequency": "monthly",
+                      "population": "Rural"
+                    }
+                  ],
+                  [
+                    "baseline_lag_12",
+                    {
+                      "dataset": "cpi",
+                      "code": "01.1.7.2.1.01",
+                      "geography": "Kerala",
+                      "period": "2025-09",
+                      "unit": "index_point",
+                      "frequency": "monthly",
+                      "population": "Rural"
+                    }
+                  ],
+                  [
+                    "reference_current",
+                    {
+                      "dataset": "cpi",
+                      "code": "01.1.7.2.1.01",
+                      "geography": "Kerala",
+                      "period": "2026-10",
+                      "unit": "index_point",
+                      "frequency": "monthly",
+                      "population": "Rural"
+                    }
+                  ],
+                  [
+                    "reference_lag_12",
+                    {
+                      "dataset": "cpi",
+                      "code": "01.1.7.2.1.01",
+                      "geography": "Kerala",
+                      "period": "2025-10",
+                      "unit": "index_point",
+                      "frequency": "monthly",
+                      "population": "Rural"
+                    }
+                  ]
+                ],
+                "candidate_id": "candidate:1e9d22e7bb7d65c573bcb6b5"
+              }
+            ]
+          },
+          "error": null
+        },
+        {
+          "id": "t2-ded1977006e9",
+          "action": "retrieve series:cpi:01.1.7.2.1.01:kerala:rural:monthly:index_point 2025-09",
+          "dependencies": [
+            "t1-ded1977006e9"
+          ],
+          "start_ns": 217975334,
+          "end_ns": 294388917,
+          "success": true,
+          "verification": "source_replayed",
+          "result": {
+            "series": {
+              "dataset": "cpi",
+              "code": "01.1.7.2.1.01",
+              "label": "Tomato",
+              "concept": "tomato",
+              "geography": "Kerala",
+              "granularity": "state_or_ut",
+              "population": "Rural",
+              "frequency": "monthly",
+              "measure": "index",
+              "unit": "index_point",
+              "base_year": "2024"
+            },
+            "period": "2025-09",
+            "value": "4809/50",
+            "source": {
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+              "path": "data/raw/cpi/current/2025-09/item/0004.json.gz",
+              "digest": "79de2e8f53ba3934ff026415fabbe43803d91b3700779173e40893f9938c26f1",
+              "retrieved_at": "2026-12-04T15:04:44.961880+00:00"
+            },
+            "locators": [
+              "row 66; 581599"
+            ],
+            "method": "publisher reported",
+            "observed": 1,
+            "expected": 1,
+            "publication_status": "unknown",
+            "edition": "Current snapshot",
+            "vintage": "2026-12-04T15:04:44.961880+00:00",
+            "status_sources": [],
+            "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2025-09|79de2e8f53ba3934ff026415fabbe43803d91b3700779173e40893f9938c26f1|row 66; 581599"
+          },
+          "error": null
+        },
+        {
+          "id": "t3-ded1977006e9",
+          "action": "retrieve series:cpi:01.1.7.2.1.01:kerala:rural:monthly:index_point 2025-10",
+          "dependencies": [
+            "t1-ded1977006e9"
+          ],
+          "start_ns": 218103709,
+          "end_ns": 295338209,
+          "success": true,
+          "verification": "source_replayed",
+          "result": {
+            "series": {
+              "dataset": "cpi",
+              "code": "01.1.7.2.1.01",
+              "label": "Tomato",
+              "concept": "tomato",
+              "geography": "Kerala",
+              "granularity": "state_or_ut",
+              "population": "Rural",
+              "frequency": "monthly",
+              "measure": "index",
+              "unit": "index_point",
+              "base_year": "2024"
+            },
+            "period": "2025-10",
+            "value": "4359/50",
+            "source": {
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+              "path": "data/raw/cpi/current/2025-10/item/0004.json.gz",
+              "digest": "9c880d0c47afef8afb3147f232caf5c4ca3d6b6f4b58e2105947d06b46b36f7f",
+              "retrieved_at": "2026-12-04T15:05:10.297382+00:00"
+            },
+            "locators": [
+              "row 66; 650403"
+            ],
+            "method": "publisher reported",
+            "observed": 1,
+            "expected": 1,
+            "publication_status": "unknown",
+            "edition": "Current snapshot",
+            "vintage": "2026-12-04T15:05:10.297382+00:00",
+            "status_sources": [],
+            "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2025-10|9c880d0c47afef8afb3147f232caf5c4ca3d6b6f4b58e2105947d06b46b36f7f|row 66; 650403"
+          },
+          "error": null
+        },
+        {
+          "id": "t4-ded1977006e9",
+          "action": "retrieve series:cpi:01.1.7.2.1.01:kerala:rural:monthly:index_point 2026-09",
+          "dependencies": [
+            "t1-ded1977006e9"
+          ],
+          "start_ns": 294410667,
+          "end_ns": 376041000,
+          "success": true,
+          "verification": "source_replayed",
+          "result": {
+            "series": {
+              "dataset": "cpi",
+              "code": "01.1.7.2.1.01",
+              "label": "Tomato",
+              "concept": "tomato",
+              "geography": "Kerala",
+              "granularity": "state_or_ut",
+              "population": "Rural",
+              "frequency": "monthly",
+              "measure": "index",
+              "unit": "index_point",
+              "base_year": "2024"
+            },
+            "period": "2026-09",
+            "value": "10271/100",
+            "source": {
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+              "path": "data/raw/cpi/current/2026-09/item/0004.json.gz",
+              "digest": "76c898d404a10989b0524c1a42e6996c4147353d0bec1fd1a677ed1fc6382fcb",
+              "retrieved_at": "2026-12-04T15:11:18.027700+00:00"
+            },
+            "locators": [
+              "row 66; 1407247"
+            ],
+            "method": "publisher reported",
+            "observed": 1,
+            "expected": 1,
+            "publication_status": "final",
+            "edition": "Current snapshot",
+            "vintage": "2026-12-04T15:11:18.027700+00:00",
+            "status_sources": [
+              {
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "path": "data/raw/publications/october.pdf",
+                "digest": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "retrieved_at": "unknown"
+              }
+            ],
+            "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2026-09|76c898d404a10989b0524c1a42e6996c4147353d0bec1fd1a677ed1fc6382fcb|row 66; 1407247"
+          },
+          "error": null
+        },
+        {
+          "id": "t5-ded1977006e9",
+          "action": "retrieve series:cpi:01.1.7.2.1.01:kerala:rural:monthly:index_point 2026-10",
+          "dependencies": [
+            "t1-ded1977006e9"
+          ],
+          "start_ns": 295346792,
+          "end_ns": 375969625,
+          "success": true,
+          "verification": "source_replayed",
+          "result": {
+            "series": {
+              "dataset": "cpi",
+              "code": "01.1.7.2.1.01",
+              "label": "Tomato",
+              "concept": "tomato",
+              "geography": "Kerala",
+              "granularity": "state_or_ut",
+              "population": "Rural",
+              "frequency": "monthly",
+              "measure": "index",
+              "unit": "index_point",
+              "base_year": "2024"
+            },
+            "period": "2026-10",
+            "value": "12201/100",
+            "source": {
+              "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+              "path": "data/raw/cpi/current/2026-10/item/0004.json.gz",
+              "digest": "104313f6d6ae6a8ab38ab6e2eb392d526701e84bdaf5fdc1ea27baa7c5edde7d",
+              "retrieved_at": "2026-12-04T15:11:49.019316+00:00"
+            },
+            "locators": [
+              "row 66; 1476051"
+            ],
+            "method": "publisher reported",
+            "observed": 1,
+            "expected": 1,
+            "publication_status": "provisional",
+            "edition": "Current snapshot",
+            "vintage": "2026-12-04T15:11:49.019316+00:00",
+            "status_sources": [
+              {
+                "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                "path": "data/raw/publications/october.pdf",
+                "digest": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                "retrieved_at": "unknown"
+              }
+            ],
+            "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2026-10|104313f6d6ae6a8ab38ab6e2eb392d526701e84bdaf5fdc1ea27baa7c5edde7d|row 66; 1476051"
+          },
+          "error": null
+        },
+        {
+          "id": "t6-ded1977006e9",
+          "action": "decompose c3",
+          "dependencies": [
+            "t2-ded1977006e9",
+            "t3-ded1977006e9",
+            "t4-ded1977006e9",
+            "t5-ded1977006e9"
+          ],
+          "start_ns": 376082542,
+          "end_ns": 377270584,
+          "success": true,
+          "verification": "calculation_replayed",
+          "result": {
+            "request": {
+              "baseline": {
+                "dataset": "cpi",
+                "code": "01.1.7.2.1.01",
+                "geography": "Kerala",
+                "period": "2026-09",
+                "unit": "index_point",
+                "frequency": "monthly",
+                "population": "Rural"
+              },
+              "reference": {
+                "dataset": "cpi",
+                "code": "01.1.7.2.1.01",
+                "geography": "Kerala",
+                "period": "2026-10",
+                "unit": "index_point",
+                "frequency": "monthly",
+                "population": "Rural"
+              },
+              "vintage": {
+                "require_final": false,
+                "allow_unknown": true,
+                "edition": null,
+                "vintage": null
+              }
+            },
+            "operands": [
+              {
+                "series": {
+                  "dataset": "cpi",
+                  "code": "01.1.7.2.1.01",
+                  "label": "Tomato",
+                  "concept": "tomato",
+                  "geography": "Kerala",
+                  "granularity": "state_or_ut",
+                  "population": "Rural",
+                  "frequency": "monthly",
+                  "measure": "index",
+                  "unit": "index_point",
+                  "base_year": "2024"
+                },
+                "period": "2026-09",
+                "value": "10271/100",
+                "source": {
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+                  "path": "data/raw/cpi/current/2026-09/item/0004.json.gz",
+                  "digest": "76c898d404a10989b0524c1a42e6996c4147353d0bec1fd1a677ed1fc6382fcb",
+                  "retrieved_at": "2026-12-04T15:11:18.027700+00:00"
+                },
+                "locators": [
+                  "row 66; 1407247"
+                ],
+                "method": "publisher reported",
+                "observed": 1,
+                "expected": 1,
+                "publication_status": "final",
+                "edition": "Current snapshot",
+                "vintage": "2026-12-04T15:11:18.027700+00:00",
+                "status_sources": [
+                  {
+                    "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                    "path": "data/raw/publications/october.pdf",
+                    "digest": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                    "retrieved_at": "unknown"
+                  }
+                ],
+                "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2026-09|76c898d404a10989b0524c1a42e6996c4147353d0bec1fd1a677ed1fc6382fcb|row 66; 1407247"
+              },
+              {
+                "series": {
+                  "dataset": "cpi",
+                  "code": "01.1.7.2.1.01",
+                  "label": "Tomato",
+                  "concept": "tomato",
+                  "geography": "Kerala",
+                  "granularity": "state_or_ut",
+                  "population": "Rural",
+                  "frequency": "monthly",
+                  "measure": "index",
+                  "unit": "index_point",
+                  "base_year": "2024"
+                },
+                "period": "2025-09",
+                "value": "4809/50",
+                "source": {
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=9&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+                  "path": "data/raw/cpi/current/2025-09/item/0004.json.gz",
+                  "digest": "79de2e8f53ba3934ff026415fabbe43803d91b3700779173e40893f9938c26f1",
+                  "retrieved_at": "2026-12-04T15:04:44.961880+00:00"
+                },
+                "locators": [
+                  "row 66; 581599"
+                ],
+                "method": "publisher reported",
+                "observed": 1,
+                "expected": 1,
+                "publication_status": "unknown",
+                "edition": "Current snapshot",
+                "vintage": "2026-12-04T15:04:44.961880+00:00",
+                "status_sources": [],
+                "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2025-09|79de2e8f53ba3934ff026415fabbe43803d91b3700779173e40893f9938c26f1|row 66; 581599"
+              },
+              {
+                "series": {
+                  "dataset": "cpi",
+                  "code": "01.1.7.2.1.01",
+                  "label": "Tomato",
+                  "concept": "tomato",
+                  "geography": "Kerala",
+                  "granularity": "state_or_ut",
+                  "population": "Rural",
+                  "frequency": "monthly",
+                  "measure": "index",
+                  "unit": "index_point",
+                  "base_year": "2024"
+                },
+                "period": "2026-10",
+                "value": "12201/100",
+                "source": {
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2026&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+                  "path": "data/raw/cpi/current/2026-10/item/0004.json.gz",
+                  "digest": "104313f6d6ae6a8ab38ab6e2eb392d526701e84bdaf5fdc1ea27baa7c5edde7d",
+                  "retrieved_at": "2026-12-04T15:11:49.019316+00:00"
+                },
+                "locators": [
+                  "row 66; 1476051"
+                ],
+                "method": "publisher reported",
+                "observed": 1,
+                "expected": 1,
+                "publication_status": "provisional",
+                "edition": "Current snapshot",
+                "vintage": "2026-12-04T15:11:49.019316+00:00",
+                "status_sources": [
+                  {
+                    "url": "https://mospi.gov.in/uploads/latestreleasesfiles/1794480048335-Press%20Release%20of%20CPI%20for%20October%202026%20.pdf",
+                    "path": "data/raw/publications/october.pdf",
+                    "digest": "ef81780a6b0198bd10cefec46f68362fdf9f82b7912fdb476309986976a8240d",
+                    "retrieved_at": "unknown"
+                  }
+                ],
+                "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2026-10|104313f6d6ae6a8ab38ab6e2eb392d526701e84bdaf5fdc1ea27baa7c5edde7d|row 66; 1476051"
+              },
+              {
+                "series": {
+                  "dataset": "cpi",
+                  "code": "01.1.7.2.1.01",
+                  "label": "Tomato",
+                  "concept": "tomato",
+                  "geography": "Kerala",
+                  "granularity": "state_or_ut",
+                  "population": "Rural",
+                  "frequency": "monthly",
+                  "measure": "index",
+                  "unit": "index_point",
+                  "base_year": "2024"
+                },
+                "period": "2025-10",
+                "value": "4359/50",
+                "source": {
+                  "url": "https://api.mospi.gov.in/api/cpi/getCPIData?base_year=2024&series=Current&year=2025&month_code=10&division_code=0%2C1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12&group_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43&class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92&sub_class_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162&item_code=1%2C2%2C3%2C4%2C5%2C6%2C7%2C8%2C9%2C10%2C11%2C12%2C13%2C14%2C15%2C16%2C17%2C18%2C19%2C20%2C21%2C22%2C23%2C24%2C25%2C26%2C27%2C28%2C29%2C30%2C31%2C32%2C33%2C34%2C35%2C36%2C37%2C38%2C39%2C40%2C41%2C42%2C43%2C44%2C45%2C46%2C47%2C48%2C49%2C50%2C51%2C52%2C53%2C54%2C55%2C56%2C57%2C58%2C59%2C60%2C61%2C62%2C63%2C64%2C65%2C66%2C67%2C68%2C69%2C70%2C71%2C72%2C73%2C74%2C75%2C76%2C77%2C78%2C79%2C80%2C81%2C82%2C83%2C84%2C85%2C86%2C87%2C88%2C89%2C90%2C91%2C92%2C93%2C94%2C95%2C96%2C97%2C98%2C99%2C100%2C101%2C102%2C103%2C104%2C105%2C106%2C107%2C108%2C109%2C110%2C111%2C112%2C113%2C114%2C115%2C116%2C117%2C118%2C119%2C120%2C121%2C122%2C123%2C124%2C125%2C126%2C127%2C128%2C129%2C130%2C131%2C132%2C133%2C134%2C135%2C136%2C137%2C138%2C139%2C140%2C141%2C142%2C143%2C144%2C145%2C146%2C147%2C148%2C149%2C150%2C151%2C152%2C153%2C154%2C155%2C156%2C157%2C158%2C159%2C160%2C161%2C162%2C163%2C164%2C165%2C166%2C167%2C168%2C169%2C170%2C171%2C172%2C173%2C174%2C175%2C176%2C177%2C178%2C179%2C180%2C181%2C182%2C183%2C184%2C185%2C186%2C187%2C188%2C189%2C190%2C191%2C192%2C193%2C194%2C195%2C196%2C197%2C198%2C199%2C200%2C201%2C202%2C203%2C204%2C205%2C206%2C207%2C208%2C209%2C210%2C211%2C212%2C213%2C214%2C215%2C216%2C217%2C218%2C219%2C220%2C221%2C222%2C223%2C224%2C225%2C226%2C227%2C228%2C229%2C230%2C231%2C232%2C233%2C234%2C235%2C236%2C237%2C238%2C239%2C240%2C241%2C242%2C243%2C244%2C245%2C246%2C247%2C248%2C249%2C250%2C251%2C252%2C253%2C254%2C255%2C256%2C257%2C258%2C259%2C260%2C261%2C262%2C263%2C264%2C265%2C266%2C267%2C268%2C269%2C270%2C271%2C272%2C273%2C274%2C275%2C276%2C277%2C278%2C279%2C280%2C281%2C282%2C283%2C284%2C285%2C286%2C287%2C288%2C289%2C290%2C291%2C292%2C293%2C294%2C295%2C296%2C297%2C298%2C299%2C300%2C301%2C302%2C303%2C304%2C305%2C306%2C307%2C308%2C309%2C310%2C311%2C312%2C313%2C314%2C315%2C316%2C317%2C318%2C319%2C320%2C321%2C322%2C323%2C324%2C325%2C326%2C327%2C328%2C329%2C330%2C331%2C332%2C333%2C334%2C335%2C336%2C337%2C338%2C339%2C340%2C341%2C342%2C343%2C344%2C345%2C346%2C347%2C348%2C349%2C350%2C351%2C352%2C353%2C354%2C355%2C356%2C357%2C358&viz_req=true&page=4",
+                  "path": "data/raw/cpi/current/2025-10/item/0004.json.gz",
+                  "digest": "9c880d0c47afef8afb3147f232caf5c4ca3d6b6f4b58e2105947d06b46b36f7f",
+                  "retrieved_at": "2026-12-04T15:05:10.297382+00:00"
+                },
+                "locators": [
+                  "row 66; 650403"
+                ],
+                "method": "publisher reported",
+                "observed": 1,
+                "expected": 1,
+                "publication_status": "unknown",
+                "edition": "Current snapshot",
+                "vintage": "2026-12-04T15:05:10.297382+00:00",
+                "status_sources": [],
+                "id": "cpi|01.1.7.2.1.01|Kerala|Rural|monthly|index|2024|2025-10|9c880d0c47afef8afb3147f232caf5c4ca3d6b6f4b58e2105947d06b46b36f7f|row 66; 650403"
+              }
+            ],
+            "baseline_yoy": "32650/4809",
+            "reference_yoy": "58050/1453",
+            "numerator_effect_pp": "96500/4809",
+            "denominator_effect_pp": "4357500/332737",
+            "total_pp": "231722000/6987477",
+            "convention": "numerator_first",
+            "authority": "diagnostic_unregistered"
+          },
+          "error": null
+        },
+        {
+          "id": "t7-ded1977006e9",
+          "action": "verify t6-ded1977006e9",
+          "dependencies": [
+            "t6-ded1977006e9"
+          ],
+          "start_ns": 377282125,
+          "end_ns": 471607709,
+          "success": true,
+          "verification": "result_replayed",
+          "result": {
+            "result_id": "t6-ded1977006e9",
+            "replayed": true
+          },
+          "error": null
+        }
+      ],
+      "model_calls": 0,
+      "termination": "deterministic_calculation_and_independent_replay",
+      "authority": "verified CPI decomposition; arithmetic, not causation"
+    },
+    "local_submissions": 0
+  },
+  "graph_after": "graph:b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a",
+  "local_submissions": 0
+}
