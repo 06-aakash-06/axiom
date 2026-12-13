@@ -73,6 +73,24 @@ def study(store, protocol, pathway, catalogue):
     return receipt | {"run_id": run_id}
 
 
+def verify_overlay(accounting, pathway, petrol, right):
+    native_codes = [code for _, code in reversed(pathway["cpi_hierarchy"])]
+    observed_path = [code for code, _ in petrol.category_path]
+    if (native_codes[-1] != petrol.code or native_codes[-2] != accounting["code"]
+            or [code for code in observed_path if code in native_codes] != native_codes
+            or (accounting["geography"], accounting["population"]) != (petrol.geography, petrol.population)):
+        raise QueryError("The pathway's arithmetic inclusion does not match the captured CPI hierarchy and scope.")
+
+    edges = tuple(MechanismEdge(**{**edge, "authority": EdgeAuthority(edge["authority"]),
+                                  "evidence": tuple(edge["evidence"]), "missing": tuple(edge["missing"])})
+                  for edge in pathway["edges"])
+    overlay = investigate_paths(edges, pathway["documents"], start=pathway["start"], end=pathway["end"])
+    overlay["native_hierarchy_evidence"] = {
+        "binding": asdict(right), "category_path": petrol.category_path,
+    }
+    return overlay
+
+
 def execute_study(protocol, pathway, catalogue, projection_id, run_id, store):
     pins = protocol["captures"]
     pair = protocol["association"]
@@ -96,23 +114,11 @@ def execute_study(protocol, pathway, catalogue, projection_id, run_id, store):
         "comparison_executed": False,
     }
     accounting = protocol["accounting"]
-    native_codes = [code for _, code in reversed(pathway["cpi_hierarchy"])]
-    observed_path = [code for code, _ in petrol.category_path]
-    if (native_codes[-1] != petrol.code or native_codes[-2] != accounting["code"]
-            or [code for code in observed_path if code in native_codes] != native_codes
-            or (accounting["geography"], accounting["population"]) != (petrol.geography, petrol.population)):
-        raise QueryError("The pathway's arithmetic inclusion does not match the captured CPI hierarchy and scope.")
-
-    edges = tuple(MechanismEdge(**{**edge, "authority": EdgeAuthority(edge["authority"]),
-                                  "evidence": tuple(edge["evidence"]), "missing": tuple(edge["missing"])})
-                  for edge in pathway["edges"])
-    overlay = investigate_paths(edges, pathway["documents"], start=pathway["start"], end=pathway["end"])
-    overlay["native_hierarchy_evidence"] = {
-        "binding": asdict(right), "category_path": petrol.category_path,
-    }
+    overlay = verify_overlay(accounting, pathway, petrol, right)
     source, target = pathway["follow_up"]["gap_edge"]
-    gap = next(edge for edge in edges if (edge.source, edge.target) == (source, target))
-    if not gap.missing or not any(any(edge["id"] == gap.id for edge in path) for path in overlay["paths"]):
+    gap = next((edge for path in overlay["paths"] for edge in path
+                if (edge["source"], edge["target"]) == (source, target)), None)
+    if gap is None or not gap["missing"]:
         raise QueryError("The follow-up must resolve a gap on a traversed pathway.")
     request = InvestigationRequest(
         Request("cpi", accounting["code"], accounting["geography"], accounting["reference"],
@@ -157,7 +163,7 @@ def execute_study(protocol, pathway, catalogue, projection_id, run_id, store):
         "association": association, "mechanism_paths": overlay, "accounting": accounting_receipt,
         "alternatives": pathway["alternatives"], "abnormal_movement": abnormal,
         "controls": [scope_check, refusal], "comparator": comparator,
-        "follow_up": {"requires": gap.missing, "edge_id": gap.id, "action": pathway["follow_up"]["action"]},
+        "follow_up": {"requires": gap["missing"], "edge_id": gap["id"], "action": pathway["follow_up"]["action"]},
         "conclusion": "The matched series can describe wholesale and retail co-movement. "
                       "Transport CPI accounting can explain the role of the current level and comparison base. "
                       "The indirect freight pathway remains unmeasured, and the event effect is unidentified.",

@@ -1,0 +1,161 @@
+{
+  "mode": "regression_replay",
+  "original_receipt_sha256": "b947b1c8263c463cac40d605376801babcafac59557033903697cdfd70c562f6",
+  "local_submissions": 0,
+  "arms": {
+    "graph": {
+      "recorded_status": "complete",
+      "recorded_model_decision": {
+        "action": "finish",
+        "observed_pattern": "sensitivity_keeps_sign",
+        "emphasis": "national_association",
+        "gap": "basket_contribution"
+      },
+      "verified_findings": {
+        "sensitivity": {
+          "baseline_r": 0.0454433532705042,
+          "sensitivity_r": -0.03245581907128995,
+          "sign_relation": "reverses",
+          "near_zero_in_both": true,
+          "near_zero_absolute_max": 0.1
+        }
+      },
+      "model_pattern_contradicted": true,
+      "finish_rejected": true,
+      "completion_gate": {
+        "disposition": "partial",
+        "finish_allowed": false,
+        "outstanding": [
+          "division_accounting"
+        ],
+        "admissible_actions": [
+          "transport_accounting"
+        ],
+        "required_action": "transport_accounting",
+        "evidence": {
+          "scoped_concepts": {
+            "resolution": "verified",
+            "reference": "c256a79a381965a69f325065ceb831ba3c49e8aadf21b218635477e73294c87a",
+            "reason": ""
+          },
+          "publisher_sourcing": {
+            "resolution": "verified",
+            "reference": "Pb996adc6c1ef",
+            "reason": ""
+          },
+          "city_observation": {
+            "resolution": "verified",
+            "reference": "receipts.city_context",
+            "reason": ""
+          },
+          "association": {
+            "resolution": "verified",
+            "reference": "analysis-plan:c14e727dea203614699df51e947e7dac82a370172431df93d6ba874659cd9306",
+            "reason": ""
+          },
+          "sensitivity": {
+            "resolution": "verified",
+            "reference": "analysis-plan:c14e727dea203614699df51e947e7dac82a370172431df93d6ba874659cd9306",
+            "reason": ""
+          },
+          "documented_mechanism": {
+            "resolution": "verified",
+            "reference": "mechanism.documents.rbi_oil",
+            "reason": ""
+          },
+          "exact_lineage_boundary": {
+            "resolution": "verified",
+            "reference": "mechanism.documents.mospi_fuel",
+            "reason": ""
+          },
+          "basket_contribution_boundary": {
+            "resolution": "verified",
+            "reference": "mechanism.documents.mospi_weights",
+            "reason": ""
+          },
+          "causal_boundary": {
+            "resolution": "verified",
+            "reference": "causal_guard",
+            "reason": ""
+          }
+        },
+        "reason": "Required evidence is still outstanding."
+      }
+    },
+    "public": {
+      "recorded_status": "complete",
+      "recorded_model_decision": {
+        "action": "finish",
+        "observed_pattern": "sensitivity_keeps_sign",
+        "emphasis": "national_association",
+        "gap": "input_lineage"
+      },
+      "verified_findings": {
+        "sensitivity": {
+          "baseline_r": 0.0454433532705042,
+          "sensitivity_r": -0.03245581907128995,
+          "sign_relation": "reverses",
+          "near_zero_in_both": true,
+          "near_zero_absolute_max": 0.1
+        }
+      },
+      "model_pattern_contradicted": true,
+      "finish_rejected": true,
+      "completion_gate": {
+        "disposition": "partial",
+        "finish_allowed": false,
+        "outstanding": [
+          "publisher_sourcing",
+          "division_accounting"
+        ],
+        "admissible_actions": [
+          "transport_accounting"
+        ],
+        "required_action": null,
+        "evidence": {
+          "scoped_concepts": {
+            "resolution": "verified",
+            "reference": "c256a79a381965a69f325065ceb831ba3c49e8aadf21b218635477e73294c87a",
+            "reason": ""
+          },
+          "city_observation": {
+            "resolution": "verified",
+            "reference": "receipts.city_context",
+            "reason": ""
+          },
+          "association": {
+            "resolution": "verified",
+            "reference": "analysis-plan:c14e727dea203614699df51e947e7dac82a370172431df93d6ba874659cd9306",
+            "reason": ""
+          },
+          "sensitivity": {
+            "resolution": "verified",
+            "reference": "analysis-plan:c14e727dea203614699df51e947e7dac82a370172431df93d6ba874659cd9306",
+            "reason": ""
+          },
+          "documented_mechanism": {
+            "resolution": "verified",
+            "reference": "mechanism.documents.rbi_oil",
+            "reason": ""
+          },
+          "exact_lineage_boundary": {
+            "resolution": "verified",
+            "reference": "mechanism.documents.mospi_fuel",
+            "reason": ""
+          },
+          "basket_contribution_boundary": {
+            "resolution": "verified",
+            "reference": "mechanism.documents.mospi_weights",
+            "reason": ""
+          },
+          "causal_boundary": {
+            "resolution": "verified",
+            "reference": "causal_guard",
+            "reason": ""
+          }
+        },
+        "reason": "Required evidence is still outstanding."
+      }
+    }
+  }
+}

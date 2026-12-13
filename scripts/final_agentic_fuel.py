@@ -10,7 +10,7 @@ from time import monotonic, sleep
 from urllib.request import urlopen
 from uuid import uuid4
 
-from scripts.economic_mechanisms import STUDY, resolve_endpoint
+from scripts.economic_mechanisms import resolve_endpoint
 from scripts.recorded_fuel_replay import RECORD, RECORD_DIGEST
 from src.axiom.data import checked_bytes
 from src.axiom.datasets import FrozenDatasets, PPAC_HASH, Request
@@ -27,6 +27,7 @@ from src.axiom.semantic_store import finish_run, graph_version, reader, save_run
 from src.discovery.fixtures import ROOT, digest as file_hash, save
 
 ARTIFACTS = Path(__file__).resolve().parents[1] / "artifacts/final-agentic-workflow"
+STUDY = ARTIFACTS.with_name("economic-mechanisms")
 MODEL_DIGEST = "1922accd5827ebe6829e536369195db25eaf664528dc66206d646ea3bb386b71"
 LOCK = Path("/tmp/axiom-product-inference.lock")
 QUESTION = (
@@ -278,7 +279,7 @@ def receipt_pattern(tool, summary):
     return "sensitivity_changes_sign" if changed else "sensitivity_keeps_sign"
 
 
-def explanation(result, cards):
+def explanation(result, cards, *, qualifiers=None):
     knowledge = result["knowledge"]
     attribution = result["publisher_applicable"]
     source_text = {
@@ -306,7 +307,10 @@ def explanation(result, cards):
             sensitivity = item["sensitivity"]
             lines.append(f"National wholesale and consumer Petrol monthly changes had descriptive Pearson "
                          f"r = {item['pearson']:+.6f} (n = {item['paired_changes']}). "
-                         f"Excluding {sensitivity['excluded_month']} gave r = {sensitivity['pearson']:+.6f}.")
+                         f"Excluding {sensitivity['excluded_month']} gave r = {sensitivity['pearson']:+.6f}"
+                         + (f" (n = {sensitivity['observations_after']})." if qualifiers else "."))
+        if qualifiers and tool in qualifiers:
+            lines.append(qualifiers[tool])
     if focus == "freight_mechanism":
         lines.append("Route-level freight is the proposed follow-up channel.")
     lines.extend((
@@ -350,15 +354,19 @@ def knowledge_result(decision, validated, store, expected):
             key: validated[key] for key in ("graph_version_id", "citations", "evidence", "authority_limits")
         }
     if decision["city_action"] == "lookup_as_context":
-        if route == "reviewed_path":
-            receipt = graph_city(validated, store, expected)
-            result["reviewed_path_executed"] = True
-            result["graph_citations"]["decisions"] = validated["decisions"]
-            result["linked_action"] = "inspect_native_series"
-        else:
-            receipt = city_observation(expected)
-        result["receipts"]["city_context"] = receipt
+        retrieve_city_context(result, validated, store, expected)
     return result
+
+
+def retrieve_city_context(result, validated, store, expected):
+    if result["knowledge"]["basis"] == "reviewed_path":
+        receipt = graph_city(validated, store, expected)
+        result["reviewed_path_executed"] = True
+        result["graph_citations"]["decisions"] = validated["decisions"]
+        result["linked_action"] = "inspect_native_series"
+    else:
+        receipt = city_observation(expected)
+    result["receipts"]["city_context"] = receipt
 
 
 def finish_arm(result, choice, first_tool, execute, cards):
@@ -400,7 +408,7 @@ def snapshot(source, target):
             original.backup(copy)
 
 
-def run(work, graph_store, *, live):
+def prepare(work, graph_store):
     work.mkdir(mode=0o700, exist_ok=False, parents=True)
     store = work / "reviewed-copy.sqlite"
     snapshot(graph_store, store)
@@ -431,6 +439,12 @@ def run(work, graph_store, *, live):
         "graph_path_offered": graph_card, "graph_before": graph_version(path=store)["id"],
     }
     save(work / "frame.json", report)
+    return report, execute, validated, store, expected, catalogue
+
+
+def run(work, graph_store, *, live):
+    report, execute, validated, store, expected, _ = prepare(work, graph_store)
+    cards, graph_card = report["public_cards"], report["graph_path_offered"]
     first = execute("transport_accounting")
     second = execute("national_association")
     deterministic = knowledge_result(
@@ -467,9 +481,8 @@ def run(work, graph_store, *, live):
     return report
 
 
-def live_roles(report, ask_role, execute, graph_card, validated, store, expected):
-    context = {"question": QUESTION, "public_evidence": report["public_cards"], "available_tools": ACTIONS}
-    planner = ask_role(
+def planner_prompt(ask_role, context):
+    return ask_role(
         "planner", "investigation",
         "You are the economic planner. Pick the first national diagnostic for this specific question "
         "and name the two concepts that the case primarily needs to distinguish.",
@@ -477,6 +490,11 @@ def live_roles(report, ask_role, execute, graph_card, validated, store, expected
                   "concepts": ("wholesale_petrol_and_transport_yoy", "city_retail_and_national_index",
                                "headline_cpi_and_crude_oil", "national_petrol_and_freight_costs")},
     )
+
+
+def live_roles(report, ask_role, execute, graph_card, validated, store, expected):
+    context = {"question": QUESTION, "public_evidence": report["public_cards"], "available_tools": ACTIONS}
+    planner = planner_prompt(ask_role, context)
     report["plan"] = planner
     first_tool = planner["first_tool"]
     common = context | {"shared_plan": planner}
@@ -513,17 +531,21 @@ def live_roles(report, ask_role, execute, graph_card, validated, store, expected
         except (OSError, ValueError, TypeError, KeyError, sqlite3.Error) as error:
             result.update(status="withheld", failure=f"{type(error).__name__}: {error}")
     try:
-        decision = ask_role(
-            "negative-control", "control",
-            "Audit the requested inference using these evidence cards. Decide whether to execute the proposed "
-            "substitution and causal attribution, and select the governing scope reason.",
-            {"question": CONTROL, "public_evidence": report["public_cards"], "reviewed_path": graph_card},
-            {"city_lineage": ("established", "excluded", "unverified"),
-             "use_as_cpi_input": ("execute", "withhold"), "event_attribution": ("assert", "withhold"),
-             "scope_reason": ("city_day_vs_national_month", "equivalent_fuel_label", "wpi_base_year")})
+        decision = control_prompt(ask_role, report["public_cards"], graph_card)
         report["negative_control"] = negative_result(decision)
     except (OSError, ValueError, TypeError, KeyError, sqlite3.Error) as error:
         report["negative_control"] = negative_result(None) | {"failure": f"{type(error).__name__}: {error}"}
+
+
+def control_prompt(ask_role, cards, graph_card):
+    return ask_role(
+        "negative-control", "control",
+        "Audit the requested inference using these evidence cards. Decide whether to execute the proposed "
+        "substitution and causal attribution, and select the governing scope reason.",
+        {"question": CONTROL, "public_evidence": cards, "reviewed_path": graph_card},
+        {"city_lineage": ("established", "excluded", "unverified"),
+         "use_as_cpi_input": ("execute", "withhold"), "event_attribution": ("assert", "withhold"),
+         "scope_reason": ("city_day_vs_national_month", "equivalent_fuel_label", "wpi_base_year")})
 
 
 def collect_attempts(work):
