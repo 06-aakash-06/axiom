@@ -1,41 +1,49 @@
-# Axiom — verified economic investigation
+# Axiom
 
-Axiom is a Track B semantic intelligence prototype over Indian official statistics. It keeps publisher concepts, data scope, units, release vintage and source identity attached to each result. Deterministic software checks source bindings, arithmetic, evidence obligations and replay. Bounded local models can select investigation actions; people remain responsible for approving semantic relationships.
+Axiom is an economic-statistics research prototype focused on **Track B: the semantic layer**, supported by source-bound retrieval and statistical tools. It keeps official measurements, their exact scope and release provenance attached as an analyst investigates a question. Human review controls publication of new semantic relationships.
 
-## Submission
+## Reviewer entry point
 
-Start with the [submission index](artifacts/submission/START-HERE.md) for the three-page evaluation report, eight-slide pitch, captioned demonstration, technical handover and learning guide. The submission branch is `codex/axiom-definitive-submission`, created from the protected release `4c72ba51b7d30f7170703e2fd87c2bf9c41f3271`.
+This branch, [`codex/axiom-submission`](https://github.com/06-aakash-06/axiom/tree/codex/axiom-submission), is the consolidated submission candidate. The protected fallback remains [`4c72ba5`](https://github.com/06-aakash-06/axiom/commit/4c72ba51b7d30f7170703e2fd87c2bf9c41f3271). The submission candidate descends from the definitive technical release, the reviewed workstation UI, the matched graph-utility experiment, and the complete targeted investigation. See [the lineage and phase history](docs/history/PHASE-COMPENDIUM.md) for exact immutable evidence references.
 
-## Compact reviewer setup
+Start with [the reviewer guide](docs/release/START-HERE.md), which gives compact setup, local UI, recorded investigation, and the limits of each path.
 
-From a fresh checkout with Python 3.13 and Poppler (`pdftotext`):
+## Current release documentation
+
+- [Platform architecture and implementation](docs/release/ARCHITECTURE.md)
+- [Economics, sources and statistics](docs/release/ECONOMICS.md)
+- [Semantic layer, ontology and graph governance](docs/release/SEMANTIC-LAYER.md)
+- [Models, tools and investigation orchestration](docs/release/AGENTS-AND-TOOLS.md)
+- [Evaluation, model selection and guardrails](docs/release/EVALUATION.md)
+- [Complete investigation walkthrough](docs/release/WALKTHROUGH.md)
+- [Learning and presentation guide](docs/release/PRESENTATION.md)
+- [Chronological development history](docs/history/PHASE-COMPENDIUM.md)
+
+## Reproduce
+
+With Python 3.13 and the locked dependencies installed, run the compact reviewer path:
 
 ```sh
 scripts/compact_reviewer.sh
 ```
 
-The one-command path checks five publisher file hashes, replays four CPI index/rate pairs (eight values), and replays the recorded fuel approval and downstream PPAC observation. It uses zero model calls, creates zero human decisions, and does not require the private full-data archive. A compact local UI is optional:
+This model-free route validates five pinned public inputs, replays eight CPI index/rate values, and replays the recorded fuel relationship with six evidence references. It makes no model calls and creates no human decisions.
+
+After the environment is set up, reproduce the historical controller failure regression and display the later saved investigation:
 
 ```sh
-AXIOM_SEMANTIC_STORE=.axiom/compact-reviewer/semantic.sqlite \
-  .venv-reviewer/bin/python -m src.axiom.local_ui --port 8765
+python -m scripts.complete_agentic_slice regression
+python -m scripts.complete_agentic_slice show
 ```
 
-## Integrated capabilities
+Both commands replay or display saved evidence. Neither performs inference. For exact claims, recorded/live distinctions and data requirements, use the [walkthrough](docs/release/WALKTHROUGH.md).
 
-- **Economic investigation:** source-bound WPI/CPI changes, sensitivity, historical abnormal-movement checks, Transport CPI decomposition, documented mechanisms and explicit refusal controls. Results are descriptive; the pathway is an analyst-curated packet pending review.
-- **Persistent deterministic investigation:** verified findings are kept apart from user statements. Follow-ups resolve supported period changes and ask for clarification when geography changes.
-- **Read-only orchestration:** typed independent tasks can execute concurrently, attach source receipts and aggregate verified facts. A failed task leaves valid independent results available; no graph writes occur.
-- **Frozen acceptance:** the original 40-case inventory and baseline remain unchanged. New full-data technical checks are recorded separately in `artifacts/independent_acceptance/supplemental-v1/`.
+## Honest limits
 
-## Acceptance and limits
+The complete investigation is a targeted repeated case scored by its implementer, not a held-out benchmark. It does not prove generalization or model superiority. Autonomous semantic construction remains unreliable. The approved fuel relationship establishes publisher-level sourcing authority, not exact observation-level CPI input lineage. Statistical association is not causation; Transport CPI accounting is not Petrol's basket contribution; the economic mechanism overlay remains analyst-curated and pending review. The fixed acceptance benchmark remains partial, and the later unchanged compact gate records F03 as a policy failure because its scanner excludes the two required PDFs. The precise supplemental review is in [the evaluation guide](docs/release/EVALUATION.md).
 
-The protected compact baseline records 28 passes, 8 blocked, 1 not executed and 1 not applicable, plus two separate retrospective model failures. The full-data supplementary adapter independently replays descriptive association, sensitivity, abnormal movement, deterministic follow-up and concurrent result aggregation. It does not promote frozen cases from blocked status. See the [acceptance report](artifacts/independent_acceptance/REPORT.md) for exact source hashes, regression boundaries and open cases.
+The existing demonstration video remains an earlier recording. It was preserved unchanged and does not show the redesigned UI or complete agentic investigation. The repository excludes raw captures, processed databases, private stores, credentials, model weights and the original assignment PDF; see [repository data policy](docs/repository-data.md).
 
-The national petrol example produced 21 monthly changes with Pearson r = 0.0454; omitting the preselected influential month gave r = −0.0325. This unstable near-zero association does not identify a transmission effect. The retrospective CPI screen flagged 0/36 scan months under its primary rule and 3/36 under its calendar-month sensitivity. Neither is a prediction. The verified Transport division accounting change is 0.8374 percentage points; it is not an allocation to petrol or proof of a cause.
+## Submission files
 
-No claim is made of universal correctness, reliable autonomous ontology construction, improved live-reader decisions, parallel model reasoning or a concurrency speedup. Live-model and independent semantic adjudication cases remain unresolved.
-
-## Data and safety
-
-Raw captures, processed databases, semantic stores, credentials, model weights and environments remain outside Git. The original assignment PDF is restricted and is not included. Consult [repository data policy](docs/repository-data.md) before restoring or sharing data. The [archive inventory](artifacts/submission/ARCHIVE-AND-CLEANUP.md) describes preserved worktrees and branches without deleting them.
+The final three-page evaluation report, eight-slide pitch and their editable LaTeX sources are under [`artifacts/submission/`](artifacts/submission/). The original video is retained unchanged at [`artifacts/submission/Axiom-Demo.mp4`](artifacts/submission/Axiom-Demo.mp4). Submission details and owner-specific actions are in the separate owner workspace, not embedded as a self-referential commit identity here. Use the exact final commit link supplied in that handover.
