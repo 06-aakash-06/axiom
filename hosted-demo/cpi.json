@@ -1,0 +1,83 @@
+{
+  "source_bytes": 3963249,
+  "files": 5,
+  "manifest_sha256": "63a5ebc327669533fbda1091ae4be92e83bbf4d5173b9dc1fc34608d2d6b8caa",
+  "seconds": 1.786,
+  "reference_replays": [
+    {
+      "period": "2026-09",
+      "geography": "All India",
+      "category": "GENERAL",
+      "measure": "index",
+      "value": "109.49",
+      "archive_replayed": true,
+      "api_replayed": true
+    },
+    {
+      "period": "2026-09",
+      "geography": "All India",
+      "category": "GENERAL",
+      "measure": "yoy",
+      "value": "5.54",
+      "archive_replayed": true,
+      "api_replayed": true
+    },
+    {
+      "period": "2026-10",
+      "geography": "All India",
+      "category": "GENERAL",
+      "measure": "index",
+      "value": "110.05",
+      "archive_replayed": true,
+      "api_replayed": true
+    },
+    {
+      "period": "2026-10",
+      "geography": "All India",
+      "category": "GENERAL",
+      "measure": "yoy",
+      "value": "6.09",
+      "archive_replayed": true,
+      "api_replayed": true
+    },
+    {
+      "period": "2026-10",
+      "geography": "All India",
+      "category": "01",
+      "measure": "index",
+      "value": "112.78",
+      "archive_replayed": true,
+      "api_replayed": true
+    },
+    {
+      "period": "2026-10",
+      "geography": "All India",
+      "category": "01",
+      "measure": "yoy",
+      "value": "8.51",
+      "archive_replayed": true,
+      "api_replayed": true
+    },
+    {
+      "period": "2026-10",
+      "geography": "Tamil Nadu",
+      "category": "GENERAL",
+      "measure": "index",
+      "value": "111.01",
+      "archive_replayed": true,
+      "api_replayed": true
+    },
+    {
+      "period": "2026-10",
+      "geography": "Tamil Nadu",
+      "category": "GENERAL",
+      "measure": "yoy",
+      "value": "7.29",
+      "archive_replayed": true,
+      "api_replayed": true
+    }
+  ],
+  "semantic_mode": "methodology evidence, zero calls",
+  "semantic_tools": 3,
+  "unavailable_api_pages": {}
+}

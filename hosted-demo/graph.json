@@ -1,0 +1,303 @@
+{
+  "after": {
+    "created_at": "2026-12-12T10:15:51.128614+00:00",
+    "decision_sequence": 1,
+    "digest": "b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a",
+    "edges_json": [
+      [
+        "claim:e5eda3cc3a8c912a11b3d088ab24c5e0b02ad4243f87b0e30905f4bb1f013578",
+        "published"
+      ]
+    ],
+    "id": "graph:b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a",
+    "parent_id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1"
+  },
+  "amendment_attribution": {
+    "author": "Axiom coding assistant",
+    "correction": "Separate the publisher's documented role from the displayed series' unverified lineage.",
+    "method": "deterministic correction prepared for owner review",
+    "predecessor": "claim:beadd5237ba79450ed15591857d20c5cd36ed1f602395d9909b6fb6fc33e6be5"
+  },
+  "before": {
+    "created_at": "2026-12-12T05:59:39.713109+00:00",
+    "decision_sequence": null,
+    "digest": "ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "edges_json": [],
+    "id": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "parent_id": null,
+    "projection_id": "projection:c8542520113772989ce6e13af0831a0d65dc3a4f67949fc7b33bcfc3c5d53ef1"
+  },
+  "claim": {
+    "alternatives": "[]",
+    "created_at": "2026-12-12T09:51:33.940665+00:00",
+    "evidence_ids": "[\"evidence:351ea5788efe349a48e842d1417bc4ae7ce4f50ebb3fe3f61ad550602ee3ea0f\",\"evidence:37412501dacb920144933c5245c7ccd1ad4f03d060babd296cab8774126e3665\",\"evidence:ca7024cc8c84bd9c5e93c642ea152d76d146ac3a1f48afaefe7e686b36790b5f\",\"evidence:d5159c8ee1b404c40b6501bda9939e554134dbde11c70e38c1a21a6f92e0cac9\"]",
+    "id": "claim:e5eda3cc3a8c912a11b3d088ab24c5e0b02ad4243f87b0e30905f4bb1f013578",
+    "object_id": "term:fa3c3ecbec487a75ff1194d68f71a2aaf8ceea44b9632ac31353748402d5e885",
+    "obligations": "[{\"evidence_ids\":[\"evidence:37412501dacb920144933c5245c7ccd1ad4f03d060babd296cab8774126e3665\"],\"name\":\"documented_publisher_sourcing\",\"note\":\"Publisher sourcing and publication scope are distinct.\",\"status\":\"model_asserted\"},{\"evidence_ids\":[\"evidence:ca7024cc8c84bd9c5e93c642ea152d76d146ac3a1f48afaefe7e686b36790b5f\"],\"name\":\"published_source_scope\",\"note\":\"Publisher sourcing and publication scope are distinct.\",\"status\":\"model_asserted\"},{\"evidence_ids\":[\"evidence:351ea5788efe349a48e842d1417bc4ae7ce4f50ebb3fe3f61ad550602ee3ea0f\",\"evidence:d5159c8ee1b404c40b6501bda9939e554134dbde11c70e38c1a21a6f92e0cac9\"],\"name\":\"non_equivalence_check\",\"note\":\"Publisher sourcing and publication scope are distinct.\",\"status\":\"model_asserted\"}]",
+    "predecessor": "claim:beadd5237ba79450ed15591857d20c5cd36ed1f602395d9909b6fb6fc33e6be5",
+    "rationale": "MoSPI identifies PPAC as a source of retail fuel-price information for CPI compilation. PPAC’s metro retail-price publication is relevant for further investigation. The evidence does not establish that the displayed city series or metro table was used in any particular CPI observation.",
+    "relation": "documented_price_source",
+    "run_id": "amendment:6bdba3b34a434997b30b5d6e4fb6764a",
+    "scope": "[[\"applicability\",\"fuel item retail price sourcing\"],[\"authority_scope\",\"publisher-level source navigation\"],[\"binding_role\",\"scope examples only\"],[\"cpi_base\",\"2024=100\"],[\"lineage\",\"individual observations and input tables unverified\"],[\"object_binding\",\"{\\\"calendar\\\":\\\"calendar\\\",\\\"capture_id\\\":\\\"ppac:9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47\\\",\\\"dataset\\\":\\\"ppac\\\",\\\"descriptor_digest\\\":\\\"1a217cd159213f5899bbfbbe46f498542a3d937d19caf3f5f8f73cfb1267f749\\\",\\\"evidence_id\\\":\\\"evidence:351ea5788efe349a48e842d1417bc4ae7ce4f50ebb3fe3f61ad550602ee3ea0f\\\",\\\"selector\\\":{\\\"area\\\":{\\\"level\\\":\\\"city\\\",\\\"path\\\":[\\\"India\\\",\\\"Chennai\\\"]},\\\"base_year\\\":\\\"not_applicable\\\",\\\"code\\\":\\\"petrol\\\",\\\"dataset\\\":\\\"ppac\\\",\\\"frequency\\\":\\\"daily\\\",\\\"measure\\\":\\\"price\\\",\\\"native_edition\\\":\\\"not_applicable\\\",\\\"population\\\":\\\"not_applicable\\\",\\\"unit\\\":\\\"INR/litre\\\"},\\\"series_id\\\":\\\"b00651cbae80f0ac7a81edc8577cc83e4a013b81f9c4156cdd734fe228acad32\\\",\\\"transaction_stage\\\":\\\"retail\\\"}\"],[\"subject_binding\",\"{\\\"calendar\\\":\\\"calendar\\\",\\\"capture_id\\\":\\\"cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a\\\",\\\"dataset\\\":\\\"cpi\\\",\\\"descriptor_digest\\\":\\\"4059d2ce14faf80fed80391e645f4384d419ea1a9a78166c6934046fea6af99b\\\",\\\"evidence_id\\\":\\\"evidence:d5159c8ee1b404c40b6501bda9939e554134dbde11c70e38c1a21a6f92e0cac9\\\",\\\"selector\\\":{\\\"area\\\":{\\\"level\\\":\\\"national\\\",\\\"path\\\":[\\\"India\\\"]},\\\"base_year\\\":\\\"2024\\\",\\\"code\\\":\\\"07.2.2.2.1.01\\\",\\\"dataset\\\":\\\"cpi\\\",\\\"frequency\\\":\\\"monthly\\\",\\\"measure\\\":\\\"index\\\",\\\"native_edition\\\":\\\"Current\\\",\\\"population\\\":\\\"Combined\\\",\\\"unit\\\":\\\"index_point\\\"},\\\"series_id\\\":\\\"c256a79a381965a69f325065ceb831ba3c49e8aadf21b218635477e73294c87a\\\",\\\"transaction_stage\\\":\\\"not_applicable\\\"}\"]]",
+    "status": "draft",
+    "subject_id": "term:f7ffe0adb5ee5e01f6b8d5cacb2ad859c6728325d6e9d6a2166eb1d83cddff33",
+    "version": 2
+  },
+  "decision": {
+    "claim_id": "claim:e5eda3cc3a8c912a11b3d088ab24c5e0b02ad4243f87b0e30905f4bb1f013578",
+    "created_at": "2026-12-12T10:15:51.128231+00:00",
+    "decision": "human_publish",
+    "expected_graph_version": "graph:ab27094d2bf4a6a833f25b4130552301a9874ed1971ed4cef404afce86853364",
+    "reason": "MoSPI FAQ 32 establishes PPAC's publisher-level role in supplying retail fuel-price information. The corrected claim explicitly avoids asserting unverified city-series, table or observation-level lineage.",
+    "review_digest": "911efe7b009e506165e2aea2967330654a0ff02684d0fa5e310a5be88c431c16",
+    "sequence": 1
+  },
+  "evidence": [
+    {
+      "authority": "official_catalogue_metadata",
+      "capture_id": "ppac:9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+      "content": [
+        [
+          "code",
+          "petrol"
+        ],
+        [
+          "label",
+          "Petrol"
+        ],
+        [
+          "native_measure",
+          "retail fuel price"
+        ]
+      ],
+      "dataset": "ppac",
+      "digest": "1bd3418f27de9a2dadbeac2ab8e2c07ac1c120ad21364fa62b79691b7377bb8e",
+      "id": "evidence:1bd3418f27de9a2dadbeac2ab8e2c07ac1c120ad21364fa62b79691b7377bb8e",
+      "locator": "ppac-fuel:petrol"
+    },
+    {
+      "authority": "economic_catalogue_series",
+      "capture_id": "ppac:9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+      "content": [
+        [
+          "descriptor",
+          "{\"aggregation\": \"published city reference price\", \"aggregation_weights\": \"not_applicable\", \"area\": {\"level\": \"city\", \"path\": [\"India\", \"Chennai\"]}, \"arrivals\": \"not_applicable\", \"base_year\": \"not_applicable\", \"calendar\": \"calendar\", \"category_level\": \"unknown\", \"category_path\": [], \"code\": \"petrol\", \"concept\": \"Petrol\", \"daily_quotations\": \"not_applicable\", \"dataset\": \"ppac\", \"denominator\": \"litre\", \"denominator_basis\": \"published table\", \"derived\": false, \"dispatches\": \"not_applicable\", \"family\": \"unknown\", \"frequency\": \"daily\", \"geography\": \"Chennai\", \"granularity\": \"city\", \"label\": \"Petrol\", \"market_class\": \"not_applicable\", \"measure\": \"price\", \"measurement_method\": \"retail selling price\", \"native_edition\": \"not_applicable\", \"native_unit\": \"INR\", \"population\": \"not_applicable\", \"proposed_semantic_identity\": null, \"sample_definition\": \"unknown\", \"transaction_quantities\": \"not_applicable\", \"transaction_stage\": \"retail\", \"unit\": \"INR/litre\", \"variety_or_brand\": \"unknown\"}"
+        ]
+      ],
+      "dataset": "ppac",
+      "digest": "351ea5788efe349a48e842d1417bc4ae7ce4f50ebb3fe3f61ad550602ee3ea0f",
+      "id": "evidence:351ea5788efe349a48e842d1417bc4ae7ce4f50ebb3fe3f61ad550602ee3ea0f",
+      "locator": "b00651cbae80f0ac7a81edc8577cc83e4a013b81f9c4156cdd734fe228acad32"
+    },
+    {
+      "authority": "official_publisher_methodology",
+      "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "content": [
+        [
+          "document_scope",
+          "CPI base 2024, fuel prices for petrol, diesel, LPG, CNG and PNG"
+        ],
+        [
+          "excerpt",
+          "Retail selling prices (RSP) of fuel items are collected from the Petroleum Planning and Analysis Cell (PPAC), Ministry of Petroleum & Natural Gas."
+        ],
+        [
+          "key",
+          "cpi-fuel-source"
+        ],
+        [
+          "limit",
+          "Publisher-level sourcing. No identification of a particular input table, observation, period, city or aggregation formula."
+        ],
+        [
+          "publication",
+          "First Press Release of Consumer Price Index on Base 2024=100"
+        ],
+        [
+          "publication_date",
+          "2026-02-12"
+        ],
+        [
+          "publisher",
+          "MoSPI via the Press Information Bureau"
+        ],
+        [
+          "source_sha256",
+          "55f6d69b38b970af1d97fcda3925cc55ff2b6f64d4c2ef85671d05304a09230c"
+        ],
+        [
+          "url",
+          "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2227012&reg=48&lang=2"
+        ]
+      ],
+      "dataset": "cpi",
+      "digest": "37412501dacb920144933c5245c7ccd1ad4f03d060babd296cab8774126e3665",
+      "id": "evidence:37412501dacb920144933c5245c7ccd1ad4f03d060babd296cab8774126e3665",
+      "locator": "FAQ 32, source of fuel prices in the CPI 2024 series"
+    },
+    {
+      "authority": "official_catalogue_metadata",
+      "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "content": [
+        [
+          "code",
+          "07.2.2.2.1.01"
+        ],
+        [
+          "label",
+          "Petrol"
+        ],
+        [
+          "taxonomy_level",
+          "item"
+        ]
+      ],
+      "dataset": "cpi",
+      "digest": "4c9f24389deb20bfe58ff592024dd37c78145bb91bbac70119f9382c9a3ab679",
+      "id": "evidence:4c9f24389deb20bfe58ff592024dd37c78145bb91bbac70119f9382c9a3ab679",
+      "locator": "mospi-cpi-category:07.2.2.2.1.01"
+    },
+    {
+      "authority": "official_publisher_methodology",
+      "capture_id": "ppac:9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47",
+      "content": [
+        [
+          "document_scope",
+          "Petrol and diesel retail prices for Delhi, Mumbai, Chennai and Kolkata, recorded by effective revision date"
+        ],
+        [
+          "excerpt",
+          "Retail Selling Price of Petrol / Retail Selling Price of Diesel. Date of Revision. (Rs./Litre)"
+        ],
+        [
+          "key",
+          "ppac-metro-table"
+        ],
+        [
+          "limit",
+          "The captured table is a city price series. Daily observations are derived by carrying each revision forward within captured coverage."
+        ],
+        [
+          "publication",
+          "Retail Selling Price of Petrol and Diesel in Metro Cities"
+        ],
+        [
+          "publication_date",
+          "2026-11-06"
+        ],
+        [
+          "publisher",
+          "Petroleum Planning & Analysis Cell"
+        ],
+        [
+          "source_sha256",
+          "9803a1123bf1a78b29d0a07b4e87201e649f1359e4793af7db08d994de0bce47"
+        ],
+        [
+          "url",
+          "https://ppac.gov.in/retail-selling-price-rsp-of-petrol-diesel-and-domestic-lpg/rsp-of-petrol-and-diesel-in-metro-cities-since-16-6-2017"
+        ]
+      ],
+      "dataset": "ppac",
+      "digest": "ca7024cc8c84bd9c5e93c642ea152d76d146ac3a1f48afaefe7e686b36790b5f",
+      "id": "evidence:ca7024cc8c84bd9c5e93c642ea152d76d146ac3a1f48afaefe7e686b36790b5f",
+      "locator": "Captured PPAC table posted 6-Nov-26, page 1, column headings"
+    },
+    {
+      "authority": "economic_catalogue_series",
+      "capture_id": "cpi-snapshot:21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a",
+      "content": [
+        [
+          "descriptor",
+          "{\"aggregation\": \"publisher CPI statistic\", \"aggregation_weights\": \"unknown\", \"area\": {\"level\": \"national\", \"path\": [\"India\"]}, \"arrivals\": \"not_applicable\", \"base_year\": \"2024\", \"calendar\": \"calendar\", \"category_level\": \"item\", \"category_path\": [[\"GENERAL\", \"CPI (General)\"], [\"07\", \"Transport\"], [\"07.2\", \"Operation of personal transport equipment\"], [\"07.2.2\", \"Fuels and lubricants for personal transport equipment\"], [\"07.2.2.2\", \"Petrol\"], [\"07.2.2.2.1.01\", \"Petrol\"]], \"code\": \"07.2.2.2.1.01\", \"concept\": \"Petrol\", \"daily_quotations\": \"not_applicable\", \"dataset\": \"cpi\", \"denominator\": \"not_applicable\", \"denominator_basis\": \"not_applicable\", \"derived\": false, \"dispatches\": \"not_applicable\", \"family\": \"unknown\", \"frequency\": \"monthly\", \"geography\": \"All India\", \"granularity\": \"national\", \"label\": \"Petrol\", \"market_class\": \"not_applicable\", \"measure\": \"index\", \"measurement_method\": \"consumer price index\", \"native_edition\": \"Current\", \"native_unit\": \"index_point\", \"population\": \"Combined\", \"proposed_semantic_identity\": null, \"sample_definition\": \"unknown\", \"transaction_quantities\": \"not_applicable\", \"transaction_stage\": \"not_applicable\", \"unit\": \"index_point\", \"variety_or_brand\": \"unknown\"}"
+        ]
+      ],
+      "dataset": "cpi",
+      "digest": "d5159c8ee1b404c40b6501bda9939e554134dbde11c70e38c1a21a6f92e0cac9",
+      "id": "evidence:d5159c8ee1b404c40b6501bda9939e554134dbde11c70e38c1a21a6f92e0cac9",
+      "locator": "c256a79a381965a69f325065ceb831ba3c49e8aadf21b218635477e73294c87a"
+    }
+  ],
+  "expected_observation": {
+    "authority": "city retail observation under its native method",
+    "city": "Chennai",
+    "claim_id": "claim:e5eda3cc3a8c912a11b3d088ab24c5e0b02ad4243f87b0e30905f4bb1f013578",
+    "graph_version": "graph:b2ceaa2aa958445392ef0d4cf2f10aed9d88c54d709a4bc48caa35f80213fa3a",
+    "locators": [
+      "2026-11-05 page 1 layout line 16 column 4"
+    ],
+    "period": "2026-11-05",
+    "source": "https://ppac.gov.in/uploads/page-images/1793944518_PP_9_a_DailyPriceMSHSD_Metro_06.11.2026.pdf",
+    "status": "verified",
+    "unit": "INR/litre",
+    "value": "10777/100"
+  },
+  "format": "recorded_human_approval",
+  "matched_live_reader": {
+    "after": {
+      "action": "S0",
+      "citations": [],
+      "status": "public_source_only",
+      "successor_paths": 9
+    },
+    "before": {
+      "action": "S0",
+      "citations": [],
+      "status": "public_source_only",
+      "successor_paths": 0
+    }
+  },
+  "path": {
+    "claim_ids": [
+      "claim:e5eda3cc3a8c912a11b3d088ab24c5e0b02ad4243f87b0e30905f4bb1f013578"
+    ],
+    "edge_directions": [
+      "forward"
+    ],
+    "edge_ids": [
+      "edge:8200cfa0052d67be5da8838d"
+    ],
+    "evidence_ids": [
+      "evidence:351ea5788efe349a48e842d1417bc4ae7ce4f50ebb3fe3f61ad550602ee3ea0f",
+      "evidence:37412501dacb920144933c5245c7ccd1ad4f03d060babd296cab8774126e3665",
+      "evidence:ca7024cc8c84bd9c5e93c642ea152d76d146ac3a1f48afaefe7e686b36790b5f",
+      "evidence:d5159c8ee1b404c40b6501bda9939e554134dbde11c70e38c1a21a6f92e0cac9",
+      "evidence:4c9f24389deb20bfe58ff592024dd37c78145bb91bbac70119f9382c9a3ab679",
+      "evidence:1bd3418f27de9a2dadbeac2ab8e2c07ac1c120ad21364fa62b79691b7377bb8e"
+    ],
+    "node_ids": [
+      "term:f7ffe0adb5ee5e01f6b8d5cacb2ad859c6728325d6e9d6a2166eb1d83cddff33",
+      "term:fa3c3ecbec487a75ff1194d68f71a2aaf8ceea44b9632ac31353748402d5e885"
+    ],
+    "path_id": "Pb996adc6c1ef",
+    "root_id": "term:f7ffe0adb5ee5e01f6b8d5cacb2ad859c6728325d6e9d6a2166eb1d83cddff33",
+    "target_id": "term:fa3c3ecbec487a75ff1194d68f71a2aaf8ceea44b9632ac31353748402d5e885"
+  },
+  "predecessor": {
+    "events_sha256": "fb5d8fa7e87517e71b38eda5bf47a628bf1a2490536b6087c7a3bccdc65edd9f",
+    "failure": "Original rationale blurred publisher sourcing and sampled-series lineage.",
+    "id": "claim:beadd5237ba79450ed15591857d20c5cd36ed1f602395d9909b6fb6fc33e6be5",
+    "record_sha256": "a0f2172b0dea5191b7ec6dc51e35d83b282e9e46c1ba2df3f603792b69274150",
+    "version": 1
+  },
+  "source_revision": "2ba2292757b4c6326bc8ad4b3ed87cae8afd2075",
+  "terms": [
+    {
+      "code": "07.2.2.2.1.01",
+      "dataset": "cpi",
+      "evidence_id": "evidence:4c9f24389deb20bfe58ff592024dd37c78145bb91bbac70119f9382c9a3ab679",
+      "id": "term:f7ffe0adb5ee5e01f6b8d5cacb2ad859c6728325d6e9d6a2166eb1d83cddff33",
+      "label": "Petrol",
+      "namespace": "mospi-cpi-category"
+    },
+    {
+      "code": "petrol",
+      "dataset": "ppac",
+      "evidence_id": "evidence:1bd3418f27de9a2dadbeac2ab8e2c07ac1c120ad21364fa62b79691b7377bb8e",
+      "id": "term:fa3c3ecbec487a75ff1194d68f71a2aaf8ceea44b9632ac31353748402d5e885",
+      "label": "Petrol",
+      "namespace": "ppac-fuel"
+    }
+  ]
+}
