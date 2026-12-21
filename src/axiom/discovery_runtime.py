@@ -28,11 +28,14 @@ def _read_rows(stream):
     return rows
 
 
-def reserve_runtime_call(path, *, run_id, action, model, output_tokens, prompt_sha256):
+def reserve_runtime_call(path, *, run_id, action, model, output_tokens, prompt_sha256,
+                         max_calls=MAX_EXPERIMENT_CALLS, max_tokens=MAX_RESERVED_OUTPUT_TOKENS):
     """Atomically reserve one of ten calls and its generated-token ceiling before I/O."""
     if (not isinstance(run_id, str) or not isinstance(action, str) or not isinstance(model, str)
             or type(output_tokens) is not int or output_tokens < 1
-            or not isinstance(prompt_sha256, str) or len(prompt_sha256) != 64):
+            or not isinstance(prompt_sha256, str) or len(prompt_sha256) != 64
+            or type(max_calls) is not int or not 1 <= max_calls <= 100
+            or type(max_tokens) is not int or not 180 <= max_tokens <= 18000):
         raise ValueError("Runtime reservation metadata is malformed.")
     path = Path(path)
     path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -43,9 +46,9 @@ def reserve_runtime_call(path, *, run_id, action, model, output_tokens, prompt_s
             rows = _read_rows(stream)
             reservations = [row for row in rows if row.get("event") == "reserved"]
             spent_tokens = sum(row.get("reserved_output_tokens", 0) for row in reservations)
-            if len(reservations) >= MAX_EXPERIMENT_CALLS:
+            if len(reservations) >= max_calls:
                 return None, "ten_call_ceiling_reached"
-            if spent_tokens + output_tokens > MAX_RESERVED_OUTPUT_TOKENS:
+            if spent_tokens + output_tokens > max_tokens:
                 return None, "generated_token_ceiling_reached"
             ordinal = len(reservations) + 1
             record = {

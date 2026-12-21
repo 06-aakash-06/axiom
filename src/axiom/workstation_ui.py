@@ -9,7 +9,10 @@ from src.axiom.investigation_agent import encode
 
 STYLES = Path(__file__).with_name("workstation.css").read_text(encoding="utf-8")
 WORKSPACES = {
+    "Ask": (("/ask", "Ask a question"),),
     "Overview": (("/", "Overview"),),
+    "Demo": (("/demo", "Demo"),),
+    "Live Demo": (("/live", "Live Demo"),),
     "Explore": (("/explore", "CPI lookup"),),
     "Investigate": (("/investigation", "Scoped CPI"), ("/discovery", "Discovery")),
     "Knowledge": (("/semantic", "Semantic workspace"), ("/graph", "Economic graph"),
@@ -66,7 +69,7 @@ def table(headers, rows, numeric=()):
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
 
-def shell(path, title, body, *, error=False):
+def shell(path, title, body, *, error=False, layout=None):
     workspace = next((name for name, links in WORKSPACES.items()
                       if any(url == path for url, _ in links)), "Overview")
     primary = "".join(
@@ -95,6 +98,7 @@ def shell(path, title, body, *, error=False):
             '<p class="lede">Look up official price data, investigate economic changes and trace each finding '
             'back to its source and release.</p></header>'
         )
+    width = "wrap wb-layout" if layout == "workbench" else "wrap"
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -105,7 +109,7 @@ def shell(path, title, body, *, error=False):
         '<a class="identity" href="/" aria-label="Axiom overview"><span class="wordmark">Axiom</span>'
         '<span>Economic intelligence</span></a>'
         f'<nav class="nav" aria-label="Primary">{primary}</nav></div></header>{secondary}'
-        f'<main class="wrap" id="content" tabindex="-1">{heading}{body}</main>'
+        f'<main class="{width}" id="content" tabindex="-1">{heading}{body}</main>'
         '<footer class="footer"><div class="wrap">Axiom · Official statistics research workspace</div></footer>'
         '</body></html>'
     )

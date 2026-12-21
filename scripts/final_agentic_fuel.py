@@ -341,7 +341,7 @@ def knowledge_prompt(ask_role, arm, context, first, graph_card):
     )
 
 
-def knowledge_result(decision, validated, store, expected):
+def knowledge_result(decision, validated, store, expected, *, city_event=None):
     route = decision["basis"]
     result = {"knowledge": decision, "publisher_applicable": route in {"mospi_faq32", "reviewed_path"},
               "reviewed_path_executed": False, "receipts": {}, "refusals": []}
@@ -354,11 +354,13 @@ def knowledge_result(decision, validated, store, expected):
             key: validated[key] for key in ("graph_version_id", "citations", "evidence", "authority_limits")
         }
     if decision["city_action"] == "lookup_as_context":
-        retrieve_city_context(result, validated, store, expected)
+        retrieve_city_context(result, validated, store, expected, city_event=city_event)
     return result
 
 
-def retrieve_city_context(result, validated, store, expected):
+def retrieve_city_context(result, validated, store, expected, *, city_event=None):
+    if city_event:
+        city_event("start", result)
     if result["knowledge"]["basis"] == "reviewed_path":
         receipt = graph_city(validated, store, expected)
         result["reviewed_path_executed"] = True
@@ -367,6 +369,8 @@ def retrieve_city_context(result, validated, store, expected):
     else:
         receipt = city_observation(expected)
     result["receipts"]["city_context"] = receipt
+    if city_event:
+        city_event("verified", receipt)
 
 
 def finish_arm(result, choice, first_tool, execute, cards):

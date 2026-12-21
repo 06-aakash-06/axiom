@@ -24,6 +24,10 @@ SCHEMA = {"type": "object", "additionalProperties": False,
                          **{field: {"type": ["string", "null"]} for field in FIELDS}}}
 
 
+class InferenceBudgetExhausted(ValueError):
+    """A configured local session limit was reached before a model call."""
+
+
 @dataclass(frozen=True)
 class Intent:
     operation: str
@@ -397,6 +401,10 @@ def run(question, registry, *, session=None, provider=None):
         payload = json.loads(call.response)
         trace[-1]["intent"] = payload
         intent = Intent.from_payload(payload)
+    except InferenceBudgetExhausted as error:
+        trace.append({"stage": "reservation_failure", "reason": str(error),
+                      "seconds": perf_counter() - call_started})
+        return stop("unavailable", "The local inference session budget is exhausted. Restart the evaluator session to begin a new bounded session.")
     except (OSError, ValueError, TypeError, KeyError, RecursionError) as error:
         evidence = observe(question)
         remember_failure(session, evidence.values, [Issue("request",

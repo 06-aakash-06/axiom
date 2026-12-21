@@ -7,6 +7,7 @@ from dataclasses import asdict
 from hashlib import sha256
 import json
 import os
+import re
 from pathlib import Path
 import shlex
 import sqlite3
@@ -20,6 +21,8 @@ from src.axiom.bridge_ui import review_index, structured_form, studio
 from src.axiom.research_ui import (
     investigation_report, overview, recorded_fuel, scope_summary, structured_explore,
 )
+from src.axiom import workbench_ui
+from src.axiom.investigation_workbench import Workbench
 from src.axiom.workstation_ui import disclosure, facts, friendly, receipt, shell, table, text
 from src.axiom.impact import ClaimStore, impact
 from src.axiom.factual import Session, run
@@ -44,6 +47,9 @@ PHASE10_STORE = ROOT / ".axiom" / "phase10" / "release-gate-v1" / "semantic.sqli
 PHASE10_RUNS = ROOT / ".axiom" / "phase10" / "release-gate-v1" / "runs"
 VIEWS = {
     "/": "Overview",
+    "/ask": "Ask a question",
+    "/demo": "Transport investigation",
+    "/live": "Live Transport investigation",
     "/explore": "CPI lookup",
     "/semantic": "Semantic workspace",
     "/investigation": "Scoped CPI investigation",
@@ -324,9 +330,12 @@ class _MeteredFactualProvider:
         ordinal, status = reserve_runtime_call(
             self.ledger, run_id=run_id, action="factual_retrieval", model=self.model,
             output_tokens=180, prompt_sha256=prompt_sha,
+            max_calls=int(os.environ.get("AXIOM_FACTUAL_SESSION_CALLS", "10")),
+            max_tokens=int(os.environ.get("AXIOM_FACTUAL_SESSION_TOKENS", "7680")),
         )
         if ordinal is None:
-            raise ValueError(f"Local inference reservation failed: {status}")
+            from src.axiom.factual import InferenceBudgetExhausted
+            raise InferenceBudgetExhausted(status)
         try:
             call = self.provider.propose(prompt, schema)
             append_runtime_record(self.ledger, {"event": "response", "run_id": run_id,
@@ -838,14 +847,141 @@ def page(path,params,registry,session=None):
     return shell(path, VIEWS[path], panel)
 
 
-def make_server(registry,port=0):
+def evaluator_question_page(parameters, registry, factual, discovery):
+    question = parameters.get("question", [""])[0][:500].strip()
+    examples = (
+        ("CPI facts", (
+            "What was the CPI index for Rice in Kerala Rural in August 2026?",
+            "What was the CPI inflation for Tomato in Kerala Combined in July 2026?",
+        )),
+        ("Kerala monthly-change discovery", (
+            "Compare Kerala CPI Carrot and DES Carrot monthly price changes.",
+            "Compare Kerala CPI Tomato and DES Tomato monthly price changes.",
+            "Explore Kerala CPI Brinjal and DES Brinjal monthly price changes.",
+        )),
+    )
+    options = ''.join('<optgroup label="' + escape(group) + '">' + ''.join(
+        '<option value="' + escape(item, quote=True) + '">' + escape(item) + '</option>'
+        for item in items) + '</optgroup>' for group, items in examples)
+    form = ('<h2>Research Workspace</h2><p>Enter a question or choose an example, edit it, and run it live.</p>'
+            '<label for="example">Example questions</label><select id="example"><option value="">Choose an example</option>'
+            + options + '</select><form id="question-form" method="post" action="/ask">'
+            '<label for="question">Economic question</label>'
+            '<input id="question" name="question" maxlength="500" required value="' + escape(question, quote=True) + '">'
+            '<button id="run-question">Run question</button></form><p id="question-status" role="status" aria-live="polite"></p>'
+            '<p>Supported: scoped CPI facts and Kerala CPI–DES monthly-change discovery for one named item. '
+            'Discovery is deterministic, requires scope confirmation, and can return additional candidate pairs. '
+            'Other datasets and operations are not supported by this question route.</p>'
+            '<p><a href="/demo">Recorded Transport investigation</a> · '
+            '<a href="/live">Specialized live Transport investigation</a> · '
+            '<a href="/explore?reset=1">Reset CPI conversation</a></p>'
+            '<script>const e=document.getElementById("example"),q=document.getElementById("question"),'
+            'f=document.getElementById("question-form"),b=document.getElementById("run-question"),'
+            's=document.getElementById("question-status");e.addEventListener("change",()=>{if(e.value){q.value=e.value;q.focus()}});'
+            'f.addEventListener("submit",()=>{b.disabled=true;s.textContent="Question submitted. Waiting for the server response; analytical questions first return a scope preview."});</script>')
+    if not question:
+        return shell('/ask', VIEWS['/ask'], form)
+    q = question.casefold()
+    if re.search(r'\b(cause[sd]?|causal|prove[sd]?|predict|forecast|203\d)\b', q):
+        return shell('/ask', VIEWS['/ask'], form + '<p role="alert">This interface cannot establish causality or make forecasts.</p>')
+    pair = re.search(r'\b(cpi|des)\s+([a-z]+)\s+and\s+(cpi|des)\s+([a-z]+)\b', q)
+    permitted = {'compare', 'explore', 'the', 'monthly', 'change', 'changes', 'in', 'kerala',
+                 'cpi', 'des', 'and', 'price', 'prices', 'index', 'of'}
+    words = set(re.findall(r'[a-z0-9]+', q))
+    if (pair and {pair[1], pair[3]} == {'cpi', 'des'} and pair[2] == pair[4]
+            and {'kerala', 'monthly'} <= words and bool({'change', 'changes'} & words)
+            and words <= permitted | {pair[2]}):
+        params = {'action': ['preview'], 'question': [question], 'scope': ['Kerala'], 'mode': ['focused']}
+        return page('/discovery', params, registry, discovery).replace(
+            '<form method="post">', '<form method="post" action="/discovery">')
+    if re.search(r'\bcpi\b', q) and not re.search(r'\b(wpi|ppac|des|market|agricultur\w*)\b', q):
+        return page('/explore', {'q': [question]}, registry, factual)
+    return shell('/ask', VIEWS['/ask'], form + '<p role="alert">This question is outside the supported routes. '
+                 'Specify a scoped CPI fact or a Kerala CPI–DES monthly-change comparison.</p>')
+
+
+def make_server(registry,port=0, *, workbench=None):
     sessions={}
+    book = workbench or Workbench()
     class Handler(BaseHTTPRequestHandler):
+        def reply(self, status, body, content_type):
+            self.send_response(status)
+            self.send_header("Content-Type", content_type)
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def json_reply(self, status, payload):
+            self.reply(status, json.dumps(payload, ensure_ascii=False).encode(), "application/json; charset=utf-8")
+
+        def local_workbench_request(self):
+            port = self.server.server_address[1]
+            host = self.headers.get("Host")
+            origin = self.headers.get("Origin")
+            return host in {f"localhost:{port}", f"127.0.0.1:{port}"} and origin in {None, f"http://{host}"}
+
         def do_GET(self):
+            url = urlsplit(self.path)
+            if url.path in {"/workbench.js", "/workbench/run", "/demo", "/live"}:
+                if not self.local_workbench_request():
+                    self.json_reply(403, {"error": "The workbench is available on loopback only."})
+                    return
+            if url.path == "/workbench.js":
+                asset = Path(workbench_ui.__file__).with_name("workbench.js")
+                self.reply(200, asset.read_bytes(), "text/javascript; charset=utf-8")
+                return
+            if url.path == "/workbench/run":
+                try:
+                    identity = parse_qs(url.query).get("id", [""])[0]
+                    self.json_reply(200, book.get(identity))
+                except ValueError as error:
+                    self.json_reply(400, {"error": str(error)})
+                except FileNotFoundError as error:
+                    self.json_reply(404, {"error": str(error)})
+                return
+            if url.path in {"/demo", "/live"}:
+                try:
+                    body = workbench_ui.page(url.path, parse_qs(url.query), book)
+                    status = 200
+                except (OSError, ValueError, KeyError, sqlite3.Error) as error:
+                    body = shell(url.path, "Investigation evidence unavailable",
+                                 f'<p role="alert">{text(error)}</p><p><a href="{url.path}">Case overview</a></p>',
+                                 error=True)
+                    status = 422
+                self.reply(status, body.encode(), "text/html; charset=utf-8")
+                return
             self.render()
 
+        def start_workbench(self):
+            if (not self.local_workbench_request() or self.headers.get("X-Axiom-Workbench") != "1"
+                    or self.headers.get_content_type() != "application/json"):
+                self.json_reply(403, {"error": "A local workbench request is required."})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 1024:
+                    raise ValueError("Invalid request length.")
+                payload = json.loads(self.rfile.read(length))
+                if (not isinstance(payload, dict) or set(payload) != {"operation", "objective"}
+                        or not all(isinstance(value, str) for value in payload.values())):
+                    raise ValueError("Expected an operation and a supported objective.")
+                identity = book.start(payload["operation"], payload["objective"])
+            except ValueError as error:
+                self.json_reply(400, {"error": str(error)})
+            except RuntimeError as error:
+                self.json_reply(409, {"error": str(error)})
+            except OSError as error:
+                self.json_reply(503, {"error": f"Runtime unavailable. {error}"})
+            else:
+                self.json_reply(202, {"id": identity})
+
         def do_POST(self):
-            if urlsplit(self.path).path not in {"/", "/explore", "/semantic", "/investigation", "/discovery", "/graph"}:
+            if urlsplit(self.path).path == "/workbench/run":
+                self.start_workbench()
+                return
+            if urlsplit(self.path).path not in {"/", "/ask", "/explore", "/semantic", "/investigation", "/discovery", "/graph"}:
                 self.send_error(404)
                 return
             try:
@@ -876,7 +1012,9 @@ def make_server(registry,port=0):
                 parameters = form if form is not None else parse_qs(url.query)
                 if form is None and url.path in {"/", "/explore", "/semantic"}:
                     parameters.pop("action", None)
-                if url.path == "/semantic":
+                if url.path == "/ask":
+                    body = evaluator_question_page(parameters, registry, factual, discovery).encode()
+                elif url.path == "/semantic":
                     body = page(url.path, parameters, registry, semantic_state).encode()
                 elif url.path == "/investigation":
                     body = page(url.path, parameters, registry, investigation).encode()
@@ -911,11 +1049,19 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sandbox",action="store_true")
     parser.add_argument("--port",type=int,default=8765)
+    parser.add_argument("--open-workbench", action="store_true")
     args=parser.parse_args()
     registry=Registry(DEMO/"sandbox_reviews.jsonl" if args.sandbox else DEFAULT,sandbox=args.sandbox)
     with make_server(registry,args.port) as server:
-        print(f"Axiom listening on http://127.0.0.1:{server.server_address[1]}",flush=True)
-        server.serve_forever()
+        url = f"http://127.0.0.1:{server.server_address[1]}"
+        print(f"Axiom listening on {url} · Demo {url}/demo · Live Demo {url}/live", flush=True)
+        if args.open_workbench:
+            import webbrowser
+            webbrowser.open(f"{url}/demo")
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            pass
 
 
 if __name__=="__main__":

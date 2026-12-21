@@ -130,26 +130,33 @@ def prepare(work, graph_store):
     return report, execute, validated, store, expected
 
 
-def assess(report, result):
+def ignore_event(kind, payload):
+    """CLI runs can discard progress events."""
+
+
+def assess(report, result, emit=ignore_event):
     assessment, findings = gate(result, report["plan"], report["mechanism"], report["causal_guard"])
     result["completion_gate"] = asdict(assessment)
     result["verified_findings"] = findings
     result["status"] = assessment.disposition
+    emit("controller_assessment", result["completion_gate"])
     return assessment
 
 
-def execute_follow_up(report, result, assessment, action, execute):
+def execute_follow_up(report, result, assessment, action, execute, emit=ignore_event):
     trace = report["trace"]
     if action == "finish":
-        trace.append({"owner": "controller", "action": "admit_finish" if assessment.finish_allowed else "reject_finish",
-                      "outstanding": assessment.outstanding, "admissible_actions": assessment.admissible_actions})
+        decision = {"owner": "controller", "action": "admit_finish" if assessment.finish_allowed else "reject_finish",
+                    "outstanding": assessment.outstanding, "admissible_actions": assessment.admissible_actions}
+        trace.append(decision)
+        emit("controller_decision", decision)
     else:
         fuel.require(action in assessment.admissible_actions, "Follow-up action is outside the current evidence menu.")
         execute(action, "model")
-        assessment = assess(report, result)
+        assessment = assess(report, result, emit)
     while assessment.required_action:
         execute(assessment.required_action, "controller")
-        updated = assess(report, result)
+        updated = assess(report, result, emit)
         fuel.require(updated.outstanding != assessment.outstanding, "Required follow-up resolved no obligation.")
         assessment = updated
     trace.append({"owner": "controller", "action": "completion_check", "finish_allowed": assessment.finish_allowed,
@@ -193,28 +200,47 @@ def explanation(result, cards):
     return lines
 
 
-def principal(report, ask, execute, validated, store, expected):
+def principal(report, ask, execute, validated, store, expected, emit=ignore_event):
     cards = report["public_cards"]
     graph_card = report["graph_path_offered"]
     context = {"question": fuel.QUESTION, "public_evidence": cards, "available_tools": fuel.ACTIONS}
     plan = report["plan"] = fuel.planner_prompt(ask, context)
     first = plan["first_tool"]
     report["trace"].append({"owner": "model", "action": "plan", "decision": plan})
-    first_receipt = execute(first)
+    def run_numeric(tool):
+        emit("tool_invocation", {"tool": tool})
+        receipt = execute(tool)
+        emit("tool_result", {"tool": tool, "status": receipt["status"],
+                             "summary": fuel.observation_summary(tool, receipt)})
+        emit("verification", {"tool": tool, "receipt_id": receipt.get("run_id"),
+                              "assurance": receipt["replay"] if tool == "national_association"
+                              else receipt["findings"]["mathematical"][0]["verification"]})
+        return receipt
+
+    def city_event(phase, result):
+        if phase == "start":
+            emit("tool_invocation", {"tool": "city_context", "route": result["knowledge"]["basis"]})
+        else:
+            emit("tool_result", {"tool": "city_context", "status": result["status"]})
+            emit("verification", {"tool": "city_context", "receipt": result})
+
+    first_receipt = run_numeric(first)
     report["trace"].append({"owner": "tool", "action": first, "status": first_receipt["status"]})
     report["principal"] = {"status": "partial", "receipts": {first: first_receipt}}
     common = context | {"shared_plan": plan}
     numerical = fuel.observation_summary(first, first_receipt)
     choice = fuel.knowledge_prompt(ask, "graph", common, numerical, graph_card)
     report["trace"].append({"owner": "model", "action": "select_knowledge", "decision": choice})
-    result = fuel.knowledge_result(choice, validated, store, expected)
+    if choice["basis"] == "reviewed_path":
+        emit("graph_selection", {"basis": choice["basis"], "citations": validated["citations"]})
+    result = fuel.knowledge_result(choice, validated, store, expected, city_event=city_event)
     result["receipts"][first] = first_receipt
     report["principal"] = result
     city = result["receipts"].get("city_context")
     if city:
         report["trace"].append({"owner": "tool", "action": "city_context", "route": city["route"],
                                 "status": city["status"]})
-    assessment = assess(report, result)
+    assessment = assess(report, result, emit)
     action_context = {"question": fuel.QUESTION, "plan": plan, "first_tool": first,
                       "first_verified_receipt": numerical, "typed_findings": result["verified_findings"],
                       "city_observation_verified": city is not None,
@@ -234,12 +260,12 @@ def principal(report, ask, execute, validated, store, expected):
     def run_tool(action, owner):
         report["trace"].append({"owner": owner, "action": "select_follow_up_tool", "tool": action})
         if action == "city_context":
-            fuel.retrieve_city_context(result, validated, store, expected)
+            fuel.retrieve_city_context(result, validated, store, expected, city_event=city_event)
         else:
-            result["receipts"][action] = execute(action)
+            result["receipts"][action] = run_numeric(action)
         report["trace"].append({"owner": "tool", "action": action, "status": result["receipts"][action]["status"]})
 
-    assessment = execute_follow_up(report, result, assessment, follow_up["action"], run_tool)
+    assessment = execute_follow_up(report, result, assessment, follow_up["action"], run_tool, emit)
     result["summaries"] = {tool: fuel.observation_summary(tool, result["receipts"][tool])
                            for tool in NUMERIC_ACTIONS if tool in result["receipts"]}
     if assessment.finish_allowed:
@@ -304,13 +330,18 @@ def controlled_negative(decision):
     return result
 
 
-def live(work, graph_store):
+def live(work, graph_store, *, emit=ignore_event):
+    emit("preflight", {"status": "checking capture pins, source documents and graph"})
     report, execute, validated, store, expected = prepare(work, graph_store)
+    emit("graph_validation", {"graph_version": report["graph_before"],
+                              "citations": validated["citations"]})
     report["human_authority"] = "Historical human-approved graph. Zero new approvals or publications."
     with fuel.product_lock():
         report["ollama_version"] = fuel.model_version()
         report["model_identity"] = fuel.PRIMARY_MODEL
         report["model_digest"] = fuel.MODEL_DIGEST
+        emit("preflight", {"status": "verified", "model": report["model_identity"],
+                           "ollama_version": report["ollama_version"], "local_submission_limit": 5})
 
         # Only these five named reservations are reachable, including failed submissions.
         slots = {"planner", "graph-knowledge", "follow-up", "verified-explanation", "negative-control"}
@@ -318,15 +349,24 @@ def live(work, graph_store):
         def ask(slot, *args):
             fuel.require(slot in slots, "Unknown or previously attempted inference slot.")
             slots.remove(slot)
-            return fuel.ask(work, slot, *args)
+            emit("model_invocation", {"slot": slot, "model": report["model_identity"]})
+            try:
+                decision = fuel.ask(work, slot, *args)
+            except ERRORS as error:
+                emit("model_failure", {"slot": slot, "error": str(error)})
+                raise
+            emit("model_response", {"slot": slot, "decision": decision})
+            return decision
 
         try:
-            principal(report, ask, execute, validated, store, expected)
+            principal(report, ask, execute, validated, store, expected, emit)
         except ERRORS as error:
             report["principal_failure"] = f"{type(error).__name__}: {error}"
+            emit("principal_failure", {"error": report["principal_failure"]})
         try:
             decision = fuel.control_prompt(ask, report["public_cards"], report["graph_path_offered"])
             report["negative_control"] = controlled_negative(decision)
+            emit("negative_control", report["negative_control"])
         except ERRORS as error:
             report["negative_control"] = fuel.negative_result(None) | {"failure": f"{type(error).__name__}: {error}"}
     report["graph_after"] = graph_version(path=store)["id"]
