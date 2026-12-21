@@ -35,3 +35,11 @@ def test_structured_rejects_untyped_binding():
         ResearchEngine().structured({'operation': 'fact', 'periods': ['2026-10'], 'operands': [
             {'dataset': [], 'series_id': 'made-up', 'capture': 'made-up'},
         ]})
+
+
+def test_point_intent_distinguishes_source_phrasing_from_time_window():
+    from src.axiom.research_workspace import identify_operation, words
+
+    assert words("Chennai’s diesel") == 'chennai diesel'
+    assert identify_operation('give the index from mospi cpi', period_count=1) == Operation.FACT
+    assert identify_operation('index from january to october', period_count=2) == Operation.HISTORY

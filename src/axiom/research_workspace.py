@@ -66,7 +66,8 @@ class Unsupported(QueryError):
 
 
 def words(value):
-    return ' '.join(re.findall(r'\w+', value.casefold()))
+    text = re.sub(r"(?<=\w)['’]s\b", '', value.casefold())
+    return ' '.join(re.findall(r'\w+', text))
 
 
 def contains(text, value):
@@ -96,7 +97,7 @@ MEASURES = {'index': ('index', 'index level'), 'yoy': ('inflation', 'year over y
             'production': ('production', 'output'), 'yield': ('yield',)}
 FILLER = set(('what was were is are the a an in for of on by to at between from through and vs versus with how '
               'much did does show give list tell me report retrieve find look up get published recorded value values '
-              'observations observation series time trend history change changes changed growth percent percentage '
+              'observations observation series time trend history change changes changed growth percent percentage recorded quote '
               'difference compare comparison across mean average minimum maximum summary descriptive statistics '
               'correlate correlation association pearson sensitivity influential exclude leave one out monthly daily '
               'annual base year level levels dataset data all crop period rate rates point points rs rupees '
@@ -115,7 +116,7 @@ def date_tokens(question):
     return tuple(dict.fromkeys(result))
 
 
-def identify_operation(text):
+def identify_operation(text, *, period_count):
     if re.search(r'\b(publisher|publishes|published by|source agency|who publishes)\b', text):
         return Operation.PUBLISHER
     if re.search(r'\b(sensitivity|leave one out|influential)\b', text):
@@ -132,7 +133,8 @@ def identify_operation(text):
         return Operation.DESCRIBE
     if re.search(r'\b(compare|comparison|difference|versus|vs)\b', text):
         return Operation.COMPARE
-    if re.search(r'\b(series|history|trend|through|from|between)\b', text):
+    if re.search(r'\b(time series|history|trend)\b', text) or (period_count > 1
+            and re.search(r'\b(series|through|from|between)\b', text)):
         return Operation.HISTORY
     return Operation.FACT
 
@@ -177,7 +179,8 @@ class ResearchEngine:
                  for alias in aliases if alias.startswith('#')))
         if not datasets:
             raise Clarification('Name the dataset, then specify the commodity, geography and period.')
-        operation = identify_operation(text)
+        periods = date_tokens(question)
+        operation = identify_operation(text, period_count=len(periods))
         if operation == Operation.PUBLISHER:
             return Plan(operation, (), (), datasets)
         if operation not in {Operation.ASSOCIATION, Operation.SENSITIVITY} and len(datasets) > 1:
@@ -187,7 +190,6 @@ class ResearchEngine:
                 raise Clarification('Specify monthly percentage changes if that is the intended association.')
             if re.search(r'\b(lag|lagged|lagging|spearman|levels|rolling)\b', text):
                 raise Unsupported('The general association tool computes same-month Pearson correlation of percent changes.')
-        periods = date_tokens(question)
         if not periods:
             raise Clarification('Specify a month, day or crop year within the captured scope.')
         scope_text = words(DATE.sub(' ', question))
@@ -398,8 +400,14 @@ class ResearchEngine:
                         'unresolved': [raw['termination']], 'accounting': report}
             calculation = next(event for event in report['trace']
                                if event.get('verification') == 'calculation_replayed')
-            return {'status': 'answered', 'answer': 'Verified accounting decomposition of the CPI inflation change.',
-                    'calculation': calculation, 'accounting': report}
+            finding = report['findings']['mathematical'][0]
+            total, current, prior = (float(Fraction(finding[key])) for key in
+                                     ('derived_rate_change', 'current_index_effect', 'prior_year_index_effect'))
+            answer = (f'{series.label} CPI inflation changed by {total:+.4f} percentage points on the '
+                      f'index-implied measure. Under the numerator-first convention, the current index term '
+                      f'was {current:+.4f} points and the prior-year index term was {prior:+.4f} points. '
+                      'These terms are arithmetic contributions.')
+            return {'status': 'answered', 'answer': answer, 'calculation': calculation, 'accounting': report}
         return self.retrieve_and_analyze(plan, emit, state)
 
     def retrieve_and_analyze(self, plan, emit, state=None):

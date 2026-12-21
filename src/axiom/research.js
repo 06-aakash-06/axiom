@@ -79,6 +79,52 @@ function renderChart(parent, rows) {
     ctx.stroke();
 }
 
+function renderAssociation(parent, calculation, job) {
+    const pairs = calculation?.pairs;
+    if (!pairs?.length) return;
+    const ratio = value => {
+        const [numerator, denominator = 1] = value.split('/');
+        return 100 * Number(numerator) / Number(denominator);
+    };
+    const points = pairs.map(([period, , x, y]) => ({period, x: ratio(x), y: ratio(y)}));
+    const plan = job.events.find(event => event.stage === 'Plan validated').detail;
+    const [left, right] = plan.operands;
+    const canvas = element('canvas', undefined, parent);
+    canvas.width = 720;
+    canvas.height = 310;
+    canvas.setAttribute('role', 'img');
+    canvas.setAttribute('aria-label', 'Scatterplot of paired monthly percentage changes. Exact changes are available under Calculation.');
+    const ctx = canvas.getContext('2d');
+    const minimum = key => Math.min(0, ...points.map(point => point[key]));
+    const maximum = key => Math.max(0, ...points.map(point => point[key]));
+    const x = value => 73 + 610 * (value - minimum('x')) / (maximum('x') - minimum('x'));
+    const y = value => 254 - 214 * (value - minimum('y')) / (maximum('y') - minimum('y'));
+    ctx.font = '14px system-ui';
+    ctx.fillStyle = '#263747';
+    ctx.fillText(`${right.dataset} ${right.label} monthly change (%)`, 74, 23);
+    ctx.fillText(`${left.dataset} ${left.label} monthly change (%)`, 74, 300);
+    ctx.font = '12px system-ui';
+    ctx.fillText(`${maximum('y').toFixed(1)}%`, 16, 45);
+    ctx.fillText(`${minimum('y').toFixed(1)}%`, 16, 254);
+    ctx.fillText(`${minimum('x').toFixed(1)}%`, 73, 275);
+    ctx.textAlign = 'right';
+    ctx.fillText(`${maximum('x').toFixed(1)}%`, 685, 275);
+    ctx.strokeStyle = '#b7c8ce';
+    ctx.beginPath();
+    ctx.moveTo(73, y(0));
+    ctx.lineTo(683, y(0));
+    ctx.moveTo(x(0), 40);
+    ctx.lineTo(x(0), 254);
+    ctx.stroke();
+    for (const point of points) {
+        const excluded = point.period === calculation.sensitivity?.excluded_month;
+        ctx.fillStyle = excluded ? '#b65336' : '#176b79';
+        ctx.beginPath();
+        ctx.arc(x(point.x), y(point.y), excluded ? 6 : 4, 0, 2 * Math.PI);
+        ctx.fill();
+    }
+}
+
 function render(job) {
     const outcome = job.result;
     clearResult();
@@ -91,6 +137,7 @@ function render(job) {
         const button = element('button', 'Confirm and execute', resultRegion);
         button.addEventListener('click', () => run({mode: 'confirm', id: job.id}));
     }
+    renderAssociation(resultRegion, outcome.calculation, job);
     if (outcome.choices?.length) disclosure(resultRegion, 'Candidate native scopes', outcome.choices);
     if (outcome.observations?.length) {
         renderChart(resultRegion, outcome.observations);
