@@ -2,7 +2,7 @@
 
 | Asset | Distribution | Identity |
 |---|---|---|
-| Application source and setup | Public Git branch `codex/research-platform` | Evaluator tag `research-platform-v0.1.0` |
+| Application source and setup | Public Git branch `main` | Current workspace; immutable reproducibility tag [`research-platform-v0.1.0`](https://github.com/06-aakash-06/axiom/tree/research-platform-v0.1.0) |
 | Axiom research data v1 | Separate approved private delivery | SHA-256 `3adf7b02bf847a84063ef09351ce6ca993ee44dfd3fcb11a7c8c03ef8da3c416`, 554 files in the internal manifest |
 | Frozen acceptance questions | Public repository | SHA-256 `ab88a917d5225c56f2b0beb41f519c16a7be3fb30cdfe4c4c841ad8c2b72556a` |
 | Supplemental acceptance questions | Public repository | SHA-256 `bc39671e84a58796fcf80aa14ad12509e7972e03f5618cfcf5e9b3c3eb294272` |
