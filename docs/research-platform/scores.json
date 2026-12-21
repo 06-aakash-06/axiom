@@ -1,0 +1,1416 @@
+{
+  "acceptance-native-first": {
+    "fixture_sha256": "ab88a917d5225c56f2b0beb41f519c16a7be3fb30cdfe4c4c841ad8c2b72556a",
+    "browser": "160.0.8195.19",
+    "scores": [
+      {
+        "id": "C01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 5678
+      },
+      {
+        "id": "C02",
+        "expected": "answered",
+        "observed": "clarification",
+        "passed": false,
+        "errors": [
+          "Expected answered, got clarification"
+        ],
+        "server_ms": 231
+      },
+      {
+        "id": "C03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 244
+      },
+      {
+        "id": "C04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 266
+      },
+      {
+        "id": "C05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 276
+      },
+      {
+        "id": "C06",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 282
+      },
+      {
+        "id": "C07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 746
+      },
+      {
+        "id": "C08",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "C09",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "W01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 145
+      },
+      {
+        "id": "W02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 17
+      },
+      {
+        "id": "W03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 22
+      },
+      {
+        "id": "W04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 12
+      },
+      {
+        "id": "W05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 12
+      },
+      {
+        "id": "W06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3
+      },
+      {
+        "id": "W07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 9
+      },
+      {
+        "id": "W08",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 48
+      },
+      {
+        "id": "P01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1513
+      },
+      {
+        "id": "P02",
+        "expected": "answered",
+        "observed": "clarification",
+        "passed": false,
+        "errors": [
+          "Expected answered, got clarification"
+        ],
+        "server_ms": 0
+      },
+      {
+        "id": "P03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 750
+      },
+      {
+        "id": "P04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 701
+      },
+      {
+        "id": "P05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 778
+      },
+      {
+        "id": "P06",
+        "expected": "unsupported",
+        "observed": "clarification",
+        "passed": false,
+        "errors": [
+          "Expected unsupported, got clarification"
+        ],
+        "server_ms": 1
+      },
+      {
+        "id": "P07",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "M01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 891
+      },
+      {
+        "id": "M02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 634
+      },
+      {
+        "id": "M03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 347
+      },
+      {
+        "id": "M04",
+        "expected": "answered",
+        "observed": "unsupported",
+        "passed": false,
+        "errors": [
+          "Expected answered, got unsupported"
+        ],
+        "server_ms": 2
+      },
+      {
+        "id": "M05",
+        "expected": "answered",
+        "observed": "unsupported",
+        "passed": false,
+        "errors": [
+          "Expected answered, got unsupported"
+        ],
+        "server_ms": 2
+      },
+      {
+        "id": "M06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "D01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 37
+      },
+      {
+        "id": "D02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 29
+      },
+      {
+        "id": "D03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 30
+      },
+      {
+        "id": "D04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 31
+      },
+      {
+        "id": "D05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 29
+      },
+      {
+        "id": "D06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "D07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 61
+      },
+      {
+        "id": "A01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3995
+      },
+      {
+        "id": "A02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3844
+      },
+      {
+        "id": "A03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3800
+      },
+      {
+        "id": "A04",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 2
+      },
+      {
+        "id": "A05",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1
+      },
+      {
+        "id": "A06",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3873
+      },
+      {
+        "id": "X01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1412
+      },
+      {
+        "id": "X02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1266
+      },
+      {
+        "id": "X03",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "X04",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "X05",
+        "expected": "failed",
+        "observed": "failed",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1
+      },
+      {
+        "id": "X06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "X07",
+        "expected": "partial",
+        "observed": "partial",
+        "passed": true,
+        "errors": [],
+        "server_ms": 31
+      }
+    ]
+  },
+  "acceptance-docker": {
+    "fixture_sha256": "ab88a917d5225c56f2b0beb41f519c16a7be3fb30cdfe4c4c841ad8c2b72556a",
+    "browser": "160.0.8195.19",
+    "scores": [
+      {
+        "id": "C01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 8190
+      },
+      {
+        "id": "C02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 360
+      },
+      {
+        "id": "C03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 447
+      },
+      {
+        "id": "C04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 532
+      },
+      {
+        "id": "C05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 379
+      },
+      {
+        "id": "C06",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 338
+      },
+      {
+        "id": "C07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 837
+      },
+      {
+        "id": "C08",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "C09",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "W01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 123
+      },
+      {
+        "id": "W02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 35
+      },
+      {
+        "id": "W03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 26
+      },
+      {
+        "id": "W04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 15
+      },
+      {
+        "id": "W05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 16
+      },
+      {
+        "id": "W06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 4
+      },
+      {
+        "id": "W07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 12
+      },
+      {
+        "id": "W08",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 28
+      },
+      {
+        "id": "P01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1563
+      },
+      {
+        "id": "P02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 932
+      },
+      {
+        "id": "P03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 924
+      },
+      {
+        "id": "P04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 762
+      },
+      {
+        "id": "P05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 788
+      },
+      {
+        "id": "P06",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1
+      },
+      {
+        "id": "P07",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "M01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1209
+      },
+      {
+        "id": "M02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 668
+      },
+      {
+        "id": "M03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 336
+      },
+      {
+        "id": "M04",
+        "expected": "answered",
+        "observed": "unsupported",
+        "passed": false,
+        "errors": [
+          "Expected answered, got unsupported"
+        ],
+        "server_ms": 3
+      },
+      {
+        "id": "M05",
+        "expected": "answered",
+        "observed": "unsupported",
+        "passed": false,
+        "errors": [
+          "Expected answered, got unsupported"
+        ],
+        "server_ms": 3
+      },
+      {
+        "id": "M06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "D01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 42
+      },
+      {
+        "id": "D02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 34
+      },
+      {
+        "id": "D03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 30
+      },
+      {
+        "id": "D04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 35
+      },
+      {
+        "id": "D05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 29
+      },
+      {
+        "id": "D06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1
+      },
+      {
+        "id": "D07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 20
+      },
+      {
+        "id": "A01",
+        "expected": "answered",
+        "observed": "failed",
+        "passed": false,
+        "errors": [
+          "Expected answered, got failed"
+        ],
+        "server_ms": 3191
+      },
+      {
+        "id": "A02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3138
+      },
+      {
+        "id": "A03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3074
+      },
+      {
+        "id": "A04",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3
+      },
+      {
+        "id": "A05",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 2
+      },
+      {
+        "id": "A06",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3229
+      },
+      {
+        "id": "X01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1784
+      },
+      {
+        "id": "X02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1642
+      },
+      {
+        "id": "X03",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "X04",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "X05",
+        "expected": "failed",
+        "observed": "failed",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1
+      },
+      {
+        "id": "X06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 2
+      },
+      {
+        "id": "X07",
+        "expected": "partial",
+        "observed": "partial",
+        "passed": true,
+        "errors": [],
+        "server_ms": 85
+      }
+    ]
+  },
+  "supplemental-docker": {
+    "fixture_sha256": "bc39671e84a58796fcf80aa14ad12509e7972e03f5618cfcf5e9b3c3eb294272",
+    "browser": "160.0.8195.19",
+    "scores": [
+      {
+        "id": "S01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 956
+      },
+      {
+        "id": "S02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 34
+      },
+      {
+        "id": "S03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 878
+      },
+      {
+        "id": "S04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 879
+      },
+      {
+        "id": "S05",
+        "expected": "answered",
+        "observed": "clarification",
+        "passed": false,
+        "errors": [
+          "Expected answered, got clarification"
+        ],
+        "server_ms": 2
+      },
+      {
+        "id": "S06",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 34
+      },
+      {
+        "id": "S07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3226
+      },
+      {
+        "id": "S08",
+        "expected": "answered",
+        "observed": "clarification",
+        "passed": false,
+        "errors": [
+          "Expected answered, got clarification"
+        ],
+        "server_ms": 0
+      },
+      {
+        "id": "S09",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1460
+      },
+      {
+        "id": "S10",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1
+      }
+    ]
+  },
+  "acceptance-docker-final": {
+    "fixture_sha256": "ab88a917d5225c56f2b0beb41f519c16a7be3fb30cdfe4c4c841ad8c2b72556a",
+    "browser": "160.0.8195.19",
+    "scores": [
+      {
+        "id": "C01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 6546
+      },
+      {
+        "id": "C02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 326
+      },
+      {
+        "id": "C03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 328
+      },
+      {
+        "id": "C04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 382
+      },
+      {
+        "id": "C05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 350
+      },
+      {
+        "id": "C06",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 348
+      },
+      {
+        "id": "C07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 820
+      },
+      {
+        "id": "C08",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "C09",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "W01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 152
+      },
+      {
+        "id": "W02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 14
+      },
+      {
+        "id": "W03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 20
+      },
+      {
+        "id": "W04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 13
+      },
+      {
+        "id": "W05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 13
+      },
+      {
+        "id": "W06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 4
+      },
+      {
+        "id": "W07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 11
+      },
+      {
+        "id": "W08",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 42
+      },
+      {
+        "id": "P01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1628
+      },
+      {
+        "id": "P02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 734
+      },
+      {
+        "id": "P03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 749
+      },
+      {
+        "id": "P04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 740
+      },
+      {
+        "id": "P05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 765
+      },
+      {
+        "id": "P06",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "P07",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "M01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 692
+      },
+      {
+        "id": "M02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 618
+      },
+      {
+        "id": "M03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 385
+      },
+      {
+        "id": "M04",
+        "expected": "answered",
+        "observed": "unsupported",
+        "passed": false,
+        "errors": [
+          "Expected answered, got unsupported"
+        ],
+        "server_ms": 4
+      },
+      {
+        "id": "M05",
+        "expected": "answered",
+        "observed": "unsupported",
+        "passed": false,
+        "errors": [
+          "Expected answered, got unsupported"
+        ],
+        "server_ms": 2
+      },
+      {
+        "id": "M06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "D01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 35
+      },
+      {
+        "id": "D02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 25
+      },
+      {
+        "id": "D03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 26
+      },
+      {
+        "id": "D04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 44
+      },
+      {
+        "id": "D05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 26
+      },
+      {
+        "id": "D06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1
+      },
+      {
+        "id": "D07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 11
+      },
+      {
+        "id": "A01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 2932
+      },
+      {
+        "id": "A02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3003
+      },
+      {
+        "id": "A03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3002
+      },
+      {
+        "id": "A04",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 2
+      },
+      {
+        "id": "A05",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1
+      },
+      {
+        "id": "A06",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 2894
+      },
+      {
+        "id": "X01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1442
+      },
+      {
+        "id": "X02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1376
+      },
+      {
+        "id": "X03",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "X04",
+        "expected": "unsupported",
+        "observed": "unsupported",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "X05",
+        "expected": "failed",
+        "observed": "failed",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1
+      },
+      {
+        "id": "X06",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      },
+      {
+        "id": "X07",
+        "expected": "partial",
+        "observed": "partial",
+        "passed": true,
+        "errors": [],
+        "server_ms": 25
+      }
+    ]
+  },
+  "supplemental-docker-final": {
+    "fixture_sha256": "bc39671e84a58796fcf80aa14ad12509e7972e03f5618cfcf5e9b3c3eb294272",
+    "browser": "160.0.8195.19",
+    "scores": [
+      {
+        "id": "S01",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 369
+      },
+      {
+        "id": "S02",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 17
+      },
+      {
+        "id": "S03",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 743
+      },
+      {
+        "id": "S04",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 583
+      },
+      {
+        "id": "S05",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 609
+      },
+      {
+        "id": "S06",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 26
+      },
+      {
+        "id": "S07",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 3116
+      },
+      {
+        "id": "S08",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 741
+      },
+      {
+        "id": "S09",
+        "expected": "answered",
+        "observed": "answered",
+        "passed": true,
+        "errors": [],
+        "server_ms": 1506
+      },
+      {
+        "id": "S10",
+        "expected": "clarification",
+        "observed": "clarification",
+        "passed": true,
+        "errors": [],
+        "server_ms": 0
+      }
+    ]
+  }
+}

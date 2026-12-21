@@ -1,49 +1,57 @@
-# Axiom
+# Axiom Research Workspace
 
-Axiom is an economic-statistics research prototype focused on **Track B: the semantic layer**, supported by source-bound retrieval and statistical tools. It keeps official measurements, their exact scope and release provenance attached as an analyst investigates a question. Human review controls publication of new semantic relationships.
+Axiom investigates bounded economic questions against captured official statistics. It resolves the requested native series and period, retrieves observations, replays publisher evidence, runs qualified calculations, and exposes the full investigation in a browser.
 
-## Reviewer entry point
+![Research Workspace home screen](docs/research-platform/workspace.png)
 
-This branch, [`codex/axiom-submission`](https://github.com/06-aakash-06/axiom/tree/codex/axiom-submission), is the consolidated submission candidate. The protected fallback remains [`4c72ba5`](https://github.com/06-aakash-06/axiom/commit/4c72ba51b7d30f7170703e2fd87c2bf9c41f3271). The submission candidate descends from the definitive technical release, the reviewed workstation UI, the matched graph-utility experiment, and the complete targeted investigation. See [the lineage and phase history](docs/history/PHASE-COMPENDIUM.md) for exact immutable evidence references.
+## Run locally
 
-Start with [the reviewer guide](docs/release/START-HERE.md), which gives compact setup, local UI, recorded investigation, and the limits of each path.
-
-## Current release documentation
-
-- [Platform architecture and implementation](docs/release/ARCHITECTURE.md)
-- [Economics, sources and statistics](docs/release/ECONOMICS.md)
-- [Semantic layer, ontology and graph governance](docs/release/SEMANTIC-LAYER.md)
-- [Models, tools and investigation orchestration](docs/release/AGENTS-AND-TOOLS.md)
-- [Evaluation, model selection and guardrails](docs/release/EVALUATION.md)
-- [Complete investigation walkthrough](docs/release/WALKTHROUGH.md)
-- [Learning and presentation guide](docs/release/PRESENTATION.md)
-- [Chronological development history](docs/history/PHASE-COMPENDIUM.md)
-
-## Reproduce
-
-With Python 3.13 and the locked dependencies installed, run the compact reviewer path:
+Clone the public application repository and obtain the separate versioned capture bundle through the evaluator's approved transfer channel. The application requires the frozen publisher captures for reproducible verification.
 
 ```sh
-scripts/compact_reviewer.sh
+git clone --branch codex/research-platform https://github.com/06-aakash-06/axiom.git
+cd axiom
+python3 scripts/research_data.py install /path/to/axiom-research-data-v1.zip evaluator-data \
+  --sha256 3adf7b02bf847a84063ef09351ce6ca993ee44dfd3fcb11a7c8c03ef8da3c416
+docker compose up --build --wait
 ```
 
-This model-free route validates five pinned public inputs, replays eight CPI index/rate values, and replays the recorded fuel relationship with six evidence references. It makes no model calls and creates no human decisions.
-
-After the environment is set up, reproduce the historical controller failure regression and display the later saved investigation:
+Open [http://127.0.0.1:8765/ask](http://127.0.0.1:8765/ask). Docker Compose and Python 3.11 or newer are required for this setup. The image includes Python 3.13 and Poppler. Deterministic research works without Ollama. For model interpretation and the specialized live Transport run, start Ollama on the host and pull the relevant models.
 
 ```sh
-python -m scripts.complete_agentic_slice regression
-python -m scripts.complete_agentic_slice show
+ollama pull qwen2.5:7b-instruct-q4_K_M
+ollama pull ministral-3:8b-instruct-2512-q4_K_M
 ```
 
-Both commands replay or display saved evidence. Neither performs inference. For exact claims, recorded/live distinctions and data requirements, use the [walkthrough](docs/release/WALKTHROUGH.md).
+The location of the data directory, browser port, and Ollama origin are configurable in `.env`. See [Evaluator Quickstart](docs/research-platform/QUICKSTART.md) and [Portability validation](docs/research-platform/PORTABILITY.md).
 
-## Honest limits
+## Explore the captured data
 
-The complete investigation is a targeted repeated case scored by its implementer, not a held-out benchmark. It does not prove generalization or model superiority. Autonomous semantic construction remains unreliable. The approved fuel relationship establishes publisher-level sourcing authority, not exact observation-level CPI input lineage. Statistical association is not causation; Transport CPI accounting is not Petrol's basket contribution; the economic mechanism overlay remains analyst-curated and pending review. The fixed acceptance benchmark remains partial, and the later unchanged compact gate records F03 as a policy failure because its scanner excludes the two required PDFs. The precise supplemental review is in [the evaluation guide](docs/release/EVALUATION.md).
+| Dataset family | Native scope |
+|---|---|
+| MoSPI CPI | Monthly index and published YoY rate by category, geography, sector and edition |
+| OEA WPI | National monthly item or aggregate index, base 2022–23, explicit snapshot selection where captures overlap |
+| PPAC | Daily metro petrol and diesel retail quotations, plus monthly means when every calendar day is captured |
+| Kerala DES Market Intelligence #85 | Published monthly market-centre prices with native commodity variety and unit |
+| Kerala DES Statewide Essential Prices #86 | Published statewide monthly item prices |
+| Kerala DES Agricultural Statistics 2024–25 | Selected crop-year area, production and yield and selected monthly farm prices |
 
-The existing demonstration video remains an earlier recording. It was preserved unchanged and does not show the redesigned UI or complete agentic investigation. The repository excludes raw captures, processed databases, private stores, credentials, model weights and the original assignment PDF; see [repository data policy](docs/repository-data.md).
+Try “What was WPI All Commodities in October 2026?”, “Compare PPAC petrol prices in Delhi and Chennai on 2026-11-05”, or “Show DES #86 Carrot prices from January 2026 to June 2026.” The examples fill the same editable form as typed questions. Axiom asks for clarification if multiple native series, editions or captures fit. Structured scope selection lets you choose a series and capture directly.
 
-## Submission files
+See the [supported question catalogue and capability matrix](docs/research-platform/CAPABILITIES.md).
 
-The final three-page evaluation report, eight-slide pitch and their editable LaTeX sources are under [`artifacts/submission/`](artifacts/submission/). The original video is retained unchanged at [`artifacts/submission/Axiom-Demo.mp4`](artifacts/submission/Axiom-Demo.mp4). Submission details and owner-specific actions are in the separate owner workspace, not embedded as a self-referential commit identity here. Use the exact final commit link supplied in that handover.
+## How verification works
+
+The general workspace compiles deterministic or evaluator-confirmed model interpretation into a typed operation. It binds series and capture identifiers through the catalogue, validates dimensions and budgets, and retrieves only requested operands. Publisher bytes and source rows are replayed separately for CPI, WPI, PPAC and the three Kerala families. The answer exposes verified rows, exact fractions, source URLs and checksums, the actual execution events, unresolved evidence obligations and expandable model receipts. The versioned reviewed semantic graph supplies navigation where relevant.
+
+**Demo** opens the recorded Transport case. **Live Demo** executes the predefined Transport investigation with the pinned local model and completion controller. **Ask** runs general questions with confirmed intent and deterministic tools. The original submission and historical acceptance evidence remain available. [Architecture](docs/research-platform/ARCHITECTURE.md) · [Original submission](artifacts/submission/Axiom-Evaluation-Report.pdf)
+
+## Evaluation and limits
+
+- [Acceptance and generalization](docs/research-platform/ACCEPTANCE.md)
+- [Kerala generalized investigation](docs/research-platform/KERALA.md)
+- [Transport investigation and container rerun](docs/research-platform/TRANSPORT.md)
+- [Data distribution and deployment](docs/research-platform/PORTABILITY.md)
+- [Release manifest](docs/research-platform/RELEASE.md)
+
+Axiom uses frozen captures, finite operation budgets and explicit statistical scopes. The current build supports single-local-user sessions. Missing observations and ambiguous interpretations are visible. Cross-series association describes paired changes, and causal attribution requires a research design and evidence beyond these captures.
