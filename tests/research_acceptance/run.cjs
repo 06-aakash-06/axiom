@@ -39,7 +39,7 @@ async function main() {
     const directory = process.argv[3];
     if (!directory) throw new Error('Specify an output directory for private evidence.');
     fs.mkdirSync(directory, {recursive:true});
-    const fixture = fs.readFileSync(path.join(__dirname, 'questions.json'));
+    const fixture = fs.readFileSync(process.argv[4] || path.join(__dirname, 'questions.json'));
     const suite = JSON.parse(fixture);
     const browser = await chromium.launch({executablePath:process.env.AXIOM_CHROMIUM || undefined});
     try {

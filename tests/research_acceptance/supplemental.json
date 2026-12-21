@@ -1,0 +1,12 @@
+[
+  {"id":"S01","q":"In August 2026, give CPI Transport for Kerala Combined Current.","op":"fact","operands":[["cpi","Transport","Kerala","index"]],"periods":["2026-08"]},
+  {"id":"S02","q":"Show the mean WPI Wheat index from March 2026 through May 2026.","op":"describe","operands":[["wpi","Wheat","All India","index"]],"periods":["2026-03","2026-05"],"rows":3},
+  {"id":"S03","q":"Compare PPAC petrol and diesel in Mumbai on 2026-11-04.","op":"compare","operands":[["ppac","Petrol","Mumbai","price"],["ppac","Diesel","Mumbai","price"]],"periods":["2026-11-04"]},
+  {"id":"S04","q":"Show monthly DES #85 Arecanut Ripe history in Chengannur from July 2026 to September 2026.","op":"history","operands":[["kerala_market","Arecanut (Ripe) (1000 Nos)","Chengannur","price"]],"periods":["2026-07","2026-09"],"rows":3},
+  {"id":"S05","q":"What percentage change was there in Market Intelligence Arecanut Ripe in Chengannur from July 2026 to September 2026?","op":"change","operands":[["kerala_market","Arecanut (Ripe) (1000 Nos)","Chengannur","price"]],"periods":["2026-07","2026-09"]},
+  {"id":"S06","q":"What was Cabbage from DES #86 in September 2026?","op":"fact","operands":[["kerala_des","Cabbage (Kg.)","Kerala","price"]],"periods":["2026-09"]},
+  {"id":"S07","q":"What was the area of Pepper in Kerala Agricultural Statistics 2024-25?","op":"fact","operands":[["kerala_agriculture","Pepper","Kerala","area"]],"periods":["2024-25"],"value":69891.07},
+  {"id":"S08","q":"Describe the mean PPAC petrol price from 2026-11-02 to 2026-11-05 in Mumbai.","op":"describe","operands":[["ppac","Petrol","Mumbai","price"]],"periods":["2026-11-02","2026-11-05"],"rows":4},
+  {"id":"S09","q":"Correlate CPI Cabbage with DES #86 Cabbage monthly changes in Kerala Combined Current from January 2025 to October 2026.","op":"association","operands":[["cpi","Cabbage","Kerala","index"],["kerala_des","Cabbage (Kg.)","Kerala","price"]],"periods":["2025-01","2026-10"],"rows":44},
+  {"id":"S10","q":"What was the PPAC price of domestic LPG in Delhi on 2026-11-05?","status":"clarification"}
+]
