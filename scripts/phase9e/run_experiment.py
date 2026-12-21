@@ -30,6 +30,7 @@ from src.axiom.semantic_decisions import (
 )
 from src.axiom.semantic_projection import resolve_binding
 from src.axiom.semantic_store import reader
+from src.discovery.ollama_endpoint import ollama_url
 from src.discovery.model import local_discovery_provider
 
 
@@ -80,7 +81,7 @@ def read_json(path):
 
 
 def local_json(path, body=None):
-    request = Request("http://127.0.0.1:11434" + path,
+    request = Request(ollama_url(path),
                       data=None if body is None else json.dumps(body).encode(),
                       headers={"Content-Type": "application/json"})
     with urlopen(request, timeout=8) as response:

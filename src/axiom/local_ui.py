@@ -11,6 +11,8 @@ import re
 from pathlib import Path
 import shlex
 import sqlite3
+import signal
+from threading import Thread
 import sys
 from http.cookies import SimpleCookie
 from secrets import token_urlsafe
@@ -21,7 +23,9 @@ from src.axiom.bridge_ui import review_index, structured_form, studio
 from src.axiom.research_ui import (
     investigation_report, overview, recorded_fuel, scope_summary, structured_explore,
 )
-from src.axiom import workbench_ui
+from src.axiom import research_ui_live, workbench_ui
+from src.axiom.economic_catalogue import DETAILS
+from src.axiom.research_jobs import ResearchJobs
 from src.axiom.investigation_workbench import Workbench
 from src.axiom.workstation_ui import disclosure, facts, friendly, receipt, shell, table, text
 from src.axiom.impact import ClaimStore, impact
@@ -900,9 +904,10 @@ def evaluator_question_page(parameters, registry, factual, discovery):
                  'Specify a scoped CPI fact or a Kerala CPI–DES monthly-change comparison.</p>')
 
 
-def make_server(registry,port=0, *, workbench=None):
+def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published_port=None):
     sessions={}
     book = workbench or Workbench()
+    research = ResearchJobs()
     class Handler(BaseHTTPRequestHandler):
         def reply(self, status, body, content_type):
             self.send_response(status)
@@ -920,10 +925,18 @@ def make_server(registry,port=0, *, workbench=None):
             port = self.server.server_address[1]
             host = self.headers.get("Host")
             origin = self.headers.get("Origin")
-            return host in {f"localhost:{port}", f"127.0.0.1:{port}"} and origin in {None, f"http://{host}"}
+            allowed = {f"{address}:{p}" for p in (port, published_port)
+                       if p is not None for address in ("localhost", "127.0.0.1")}
+            return host in allowed and origin in {None, f"http://{host}"}
 
         def do_GET(self):
             url = urlsplit(self.path)
+            if url.path == "/health":
+                self.json_reply(200, {"status": "ready"})
+                return
+            if url.path in {"/ask", "/research.js", "/research.css", "/research/jobs", "/research/catalogue"}:
+                self.research_get(url)
+                return
             if url.path in {"/workbench.js", "/workbench/run", "/demo", "/live"}:
                 if not self.local_workbench_request():
                     self.json_reply(403, {"error": "The workbench is available on loopback only."})
@@ -954,6 +967,54 @@ def make_server(registry,port=0, *, workbench=None):
                 return
             self.render()
 
+        def research_get(self, url):
+            if not self.local_workbench_request():
+                self.json_reply(403, {"error": "Research Workspace requires a local browser."})
+                return
+            params = parse_qs(url.query)
+            try:
+                if url.path == "/ask":
+                    self.reply(200, research_ui_live.page(research.engine.catalogue).encode(),
+                               "text/html; charset=utf-8")
+                elif url.path == "/research/jobs":
+                    self.json_reply(200, research.get(params.get("id", [""])[0]))
+                elif url.path == "/research/catalogue":
+                    dataset = params.get("dataset", [""])[0]
+                    search = params.get("search", [""])[0].strip().casefold()
+                    if dataset not in DETAILS or not 1 <= len(search) <= 120:
+                        raise ValueError("Choose a dataset and enter a native label or code.")
+                    from itertools import islice
+                    page = list(islice((b for b in research.engine.bindings(dataset)
+                                        if search in b.series.label.casefold() or search == b.series.code), 61))
+                    self.json_reply(200, {"series": [research.engine.descriptor(b) for b in page[:60]],
+                                          "more": len(page) > 60})
+                else:
+                    asset = Path(research_ui_live.__file__).with_name(url.path[1:])
+                    media_type = "text/css" if url.path.endswith(".css") else "text/javascript"
+                    self.reply(200, asset.read_bytes(), media_type + "; charset=utf-8")
+            except KeyError:
+                self.json_reply(404, {"error": "Investigation not found."})
+            except (ValueError, OSError, sqlite3.Error) as error:
+                self.json_reply(422, {"error": str(error)})
+
+        def start_research(self):
+            if (not self.local_workbench_request() or self.headers.get("X-Axiom-Research") != "1"
+                    or self.headers.get_content_type() != "application/json"):
+                self.json_reply(403, {"error": "A local Research Workspace request is required."})
+                return
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 4096:
+                    raise ValueError("Invalid research request size.")
+                payload = json.loads(self.rfile.read(length))
+                identity = research.submit(payload)
+            except ValueError as error:
+                self.json_reply(400, {"error": str(error)})
+            except RuntimeError as error:
+                self.json_reply(409, {"error": str(error)})
+            else:
+                self.json_reply(202, {"id": identity})
+
         def start_workbench(self):
             if (not self.local_workbench_request() or self.headers.get("X-Axiom-Workbench") != "1"
                     or self.headers.get_content_type() != "application/json"):
@@ -978,6 +1039,9 @@ def make_server(registry,port=0, *, workbench=None):
                 self.json_reply(202, {"id": identity})
 
         def do_POST(self):
+            if urlsplit(self.path).path == "/research/jobs":
+                self.start_research()
+                return
             if urlsplit(self.path).path == "/workbench/run":
                 self.start_workbench()
                 return
@@ -1040,7 +1104,7 @@ def make_server(registry,port=0, *, workbench=None):
             self.send_header("Content-Length",str(len(body)))
             self.end_headers()
             self.wfile.write(body)
-    server = TCPServer(("127.0.0.1",port),Handler)
+    server = TCPServer((bind, port), Handler)
     server.axiom_sessions = sessions
     return server
 
@@ -1050,9 +1114,12 @@ def main():
     parser.add_argument("--sandbox",action="store_true")
     parser.add_argument("--port",type=int,default=8765)
     parser.add_argument("--open-workbench", action="store_true")
+    parser.add_argument("--bind", default="127.0.0.1", choices=("127.0.0.1", "0.0.0.0"))
+    parser.add_argument("--published-port", type=int)
     args=parser.parse_args()
     registry=Registry(DEMO/"sandbox_reviews.jsonl" if args.sandbox else DEFAULT,sandbox=args.sandbox)
-    with make_server(registry,args.port) as server:
+    with make_server(registry, args.port, bind=args.bind, published_port=args.published_port) as server:
+        signal.signal(signal.SIGTERM, lambda signum, frame: Thread(target=server.shutdown).start())
         url = f"http://127.0.0.1:{server.server_address[1]}"
         print(f"Axiom listening on {url} · Demo {url}/demo · Live Demo {url}/live", flush=True)
         if args.open_workbench:

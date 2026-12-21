@@ -24,6 +24,7 @@ from src.axiom.investigation_runtime import LocalInvestigator, TABLE
 from src.axiom.semantic_bridge import PRIMARY_MODEL, execute_reader_source_inspection
 from src.axiom.semantic_contracts import digest
 from src.axiom.semantic_store import finish_run, graph_version, reader, save_run
+from src.discovery.ollama_endpoint import ollama_url
 from src.discovery.fixtures import ROOT, digest as file_hash, save
 
 ARTIFACTS = Path(__file__).resolve().parents[1] / "artifacts/final-agentic-workflow"
@@ -95,11 +96,11 @@ def product_lock():
 
 
 def model_version():
-    with urlopen("http://127.0.0.1:11434/api/tags", timeout=5) as response:
+    with urlopen(ollama_url("/api/tags"), timeout=5) as response:
         installed = json.load(response)["models"]
     require(any(item["name"] == PRIMARY_MODEL and item["digest"] == MODEL_DIGEST
                 for item in installed), "The frozen local model digest is unavailable.")
-    with urlopen("http://127.0.0.1:11434/api/version", timeout=5) as response:
+    with urlopen(ollama_url("/api/version"), timeout=5) as response:
         return json.load(response)["version"]
 
 

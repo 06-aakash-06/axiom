@@ -1,0 +1,11 @@
+.research-form { max-width: 850px; }
+.research-form textarea { width: 100%; resize: vertical; min-height: 5em; }
+.research-form label { display: block; margin-block: .7rem .35rem; }
+.research-form textarea, .research-form select, .research-form input { max-width: 100%; }
+.research-actions, .operand { margin-block: 1rem; }
+.research-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.research-form details, #research-result details { margin-block: .9rem; }
+#research-result pre { overflow: auto; max-height: 24rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+#research-result .observations { overflow: auto; max-height: 32rem; }
+#research-result canvas { width: min(100%, 720px); height: auto; background: #fff; }
+#research-status { margin-block: 1rem; }

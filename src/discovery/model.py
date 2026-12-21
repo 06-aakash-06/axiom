@@ -6,6 +6,7 @@ from time import perf_counter
 from typing import Protocol
 from urllib.request import Request, urlopen
 
+from src.discovery.ollama_endpoint import ollama_url
 from src.discovery.fixtures import OUTPUT, TABLES, load, save
 
 MODELS = ("llama3.2:3b", "qwen2.5:7b-instruct-q4_K_M")
@@ -69,7 +70,7 @@ class Ollama:
     def propose(self, prompt, schema):
         start = perf_counter()
         body = self.request_bytes(prompt, schema)
-        request = Request("http://127.0.0.1:11434/api/generate", data=body,
+        request = Request(ollama_url("/api/generate"), data=body,
                           headers={"Content-Type": "application/json"})
         with urlopen(request, timeout=self.timeout) as response:
             status = response.status
