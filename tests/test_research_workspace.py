@@ -43,3 +43,20 @@ def test_point_intent_distinguishes_source_phrasing_from_time_window():
     assert words("Chennai’s diesel") == 'chennai diesel'
     assert identify_operation('give the index from mospi cpi', period_count=1) == Operation.FACT
     assert identify_operation('index from january to october', period_count=2) == Operation.HISTORY
+
+
+def test_crop_table_reconciles_overlapping_identical_marked_text():
+    from src.axiom.economic_agriculture import crop_rows
+
+    header = ('AGRICULTURAL YEAR 2024-25\nArea (ha) (Tones) (Kg/ha)\n'
+              '* Production of rice\n** Production in million nuts\n'
+              '# Production in bales of 170 kg\n" Nuts/Ha\n')
+    rows = [f'{i} Crop {i}   123.45  12.34  456' for i in range(1, 19)]
+    rows[2] = '3 Sample fruit   123.45   **12.34\n                          *12.34     "456'
+    values = list(crop_rows(28, header + '\n'.join(rows)))
+    production = values[7]
+    assert (production.series.label, production.value, production.series.unit) == (
+        'Sample fruit', '12.34', 'million nuts')
+    rows[2] = rows[2].replace('*12.34     ', '*99.99     ')
+    with pytest.raises(QueryError, match='layout changed'):
+        list(crop_rows(28, header + '\n'.join(rows)))

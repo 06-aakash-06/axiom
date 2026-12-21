@@ -89,8 +89,25 @@ def crop_rows(page, section):
             '* Production of rice', '** Production in million nuts',
             '# Production in bales of 170 kg', '" Nuts/Ha')):
         raise QueryError('Crop-year header or Table C unit footnotes changed.')
+    # Poppler can move an overlapping copy of a marked cell onto the next line.
+    # Collapse the duplicate only when its numeric text is identical and its
+    # marker is a strict suffix of the original cell marker.
+    wrapped = re.compile(
+        r'^([ \t]*\d+[ \t]+[^\n]+[ \t]+)([*#"]+)(\d+(?:\.\d+)?)[ \t]*\n'
+        r'[ \t]+([*#"]+)\3([ \t]+[*#"]*\d+(?:\.\d+)?)[ \t]*$', re.M,
+    )
+
+    def reconcile(match):
+        prefix, mark, value, duplicate_mark, final = match.groups()
+        if mark == duplicate_mark or not mark.endswith(duplicate_mark):
+            raise QueryError('Conflicting Table C values or unit markers.')
+        return prefix + mark + value + final
+
+    section = wrapped.sub(reconcile, section)
     cell = r'([*#"]*\d+(?:\.\d+)?)'
-    pattern = re.compile(rf'^\s*(\d+)\s+(\S.*?)\s{{2,}}{cell}\s+{cell}\s+{cell}\s*$', re.M)
+    pattern = re.compile(
+        rf'^[ \t]*(\d+)[ \t]+(\S.*?)[ \t]{{2,}}{cell}[ \t]+{cell}[ \t]+{cell}[ \t]*$', re.M,
+    )
     rows = pattern.findall(section)
     if [int(row[0]) for row in rows] != list(range(1, 19)):
         raise QueryError('Table C row numbering or layout changed.')
