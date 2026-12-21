@@ -1,0 +1,35 @@
+services:
+  axiom:
+    build: .
+    init: true
+    ports:
+      - "127.0.0.1:${AXIOM_PORT:-8765}:8765"
+    environment:
+      AXIOM_PORT: "8765"
+      AXIOM_PUBLISHED_PORT: "${AXIOM_PORT:-8765}"
+      AXIOM_BUNDLE_ROOT: /captures
+      AXIOM_RUNTIME_ROOT: /var/lib/axiom
+      AXIOM_OLLAMA_URL: "${AXIOM_OLLAMA_URL:-http://host.docker.internal:11434}"
+    volumes:
+      - type: bind
+        source: ${AXIOM_DATA_DIR:-./evaluator-data}
+        target: /captures
+        read_only: true
+        bind:
+          create_host_path: false
+      - state:/var/lib/axiom
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:8765/health', timeout=3).read()"]
+      interval: 10s
+      timeout: 4s
+      start_period: 60s
+      retries: 3
+    stop_grace_period: 15s
+    cpus: 3
+    mem_limit: 2g
+    pids_limit: 128
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  state:

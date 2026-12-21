@@ -40,3 +40,8 @@ data/processed/**
 research/phase6a/samples/**
 
 # Holdout run-specific logs are retained as evaluation evidence, not temp files.
+
+# Private evaluator snapshots and local deployment configuration
+/evaluator-data/
+/.env
+/axiom-research-data-*.zip

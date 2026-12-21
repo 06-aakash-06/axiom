@@ -1,0 +1,13 @@
+**
+!requirements.lock
+!src/
+!src/**
+!scripts/
+!scripts/**
+!artifacts/
+!artifacts/**
+!docs/
+!docs/**
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
