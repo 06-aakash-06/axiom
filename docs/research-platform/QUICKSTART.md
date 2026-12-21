@@ -1,5 +1,7 @@
 # Evaluator Quickstart
 
+Read [Data access, acquisition and redistribution](DATA-ACCESS.md) before obtaining the captures. The v1 bundle is privately delivered and is not a public GitHub release asset.
+
 1. Install Docker with Compose and Python 3.11 or newer. Clone `main` for the current workspace. To reproduce the original v0.1.0 source snapshot, substitute the immutable tag in the second command.
 
    ```sh
@@ -10,7 +12,7 @@
    # git clone --branch research-platform-v0.1.0 https://github.com/06-aakash-06/axiom.git
    ```
 
-2. Acquire `axiom-research-data-v1.zip` through the approved private handoff and install it. The value below is the release archive's SHA-256.
+2. Acquire `axiom-research-data-v1.zip` through the approved private handoff and install it. The public repo does not include the bundle; official-source links and the scope of the partial acquisition script are in the data access guide. The value below is the privately delivered archive's SHA-256.
 
    ```sh
    python3 scripts/research_data.py install /path/to/axiom-research-data-v1.zip evaluator-data \

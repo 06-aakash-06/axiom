@@ -4,7 +4,7 @@ Axiom is a local, evidence-aware workspace for investigating bounded questions a
 
 ![Axiom Research Workspace showing the question and investigation panels](docs/research-platform/workspace.png)
 
-**Evaluator setup:** start with the [Evaluator Quickstart](docs/research-platform/QUICKSTART.md). It covers the private capture handoff, Docker setup, optional local models and the pinned reproducibility checkout.
+**Evaluator setup:** start with the [Evaluator Quickstart](docs/research-platform/QUICKSTART.md). It covers the private capture handoff, Docker setup, optional local models and the pinned reproducibility checkout. See [data access and acquisition](docs/research-platform/DATA-ACCESS.md) for the redistribution review and official-source route.
 
 ## What it includes
 
@@ -40,7 +40,7 @@ The general workspace binds operation, series, capture and ordered periods befor
 | Kerala DES Statewide Essential Prices #86 | Published statewide monthly item prices |
 | Kerala DES Agricultural Statistics 2024–25 | Selected crop-year area, production and yield, and selected monthly farm prices |
 
-The [capability matrix](docs/research-platform/CAPABILITIES.md) lists supported operations and boundaries. Setup requires a separate versioned capture bundle delivered through the approved evaluator channel; the bundle is not part of this public repository.
+The [capability matrix](docs/research-platform/CAPABILITIES.md) lists supported operations and boundaries. Setup requires a separate versioned capture bundle delivered through the approved evaluator channel; the bundle is not part of this public repository. The [data access guide](docs/research-platform/DATA-ACCESS.md) explains why and documents official publisher sources.
 
 ## Installation
 
