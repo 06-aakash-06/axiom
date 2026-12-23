@@ -208,7 +208,7 @@ class EconomicCatalogue:
                 ' ORDER BY code,area,id LIMIT ? OFFSET ?', (*params, limit, offset))]
 
     @staticmethod
-    def _cpi_series(scope, limit, offset):
+    def _cpi_series(scope, limit, offset, *, search=None):
         if not CPI_STORE.is_file():
             return []
         sql = ['g.source_label IS NOT NULL', 's.source_label IS NOT NULL', 'o.base_year=2024']
@@ -234,6 +234,13 @@ class EconomicCatalogue:
                 sql.append(clause)
                 params.append(value)
         with reader(CPI_STORE) as db:
+            if search is not None:
+                codes = [code for code, label in db.execute('SELECT code,label FROM category')
+                         if search in label.casefold() or search == code]
+                if not codes:
+                    return []
+                sql.append('o.category_code IN (' + ','.join('?' for _ in codes) + ')')
+                params.extend(codes)
             found = db.execute("""
                 WITH measures(measure,unit) AS (VALUES ('index','index_point'),('yoy','percent_yoy'))
                 SELECT c.code,c.label,c.level,g.source_label,s.source_label,o.base_year,o.series,m.measure,m.unit

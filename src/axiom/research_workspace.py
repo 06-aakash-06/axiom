@@ -3,6 +3,7 @@ from dataclasses import asdict, dataclass
 from enum import StrEnum
 from fractions import Fraction
 from functools import lru_cache
+from itertools import islice
 import calendar
 import os
 from pathlib import Path
@@ -160,6 +161,17 @@ class ResearchEngine:
                 result.extend(Binding(series, capture.id) for series in page.series)
                 offset = page.next_offset
         return tuple(result)
+
+    def search_bindings(self, dataset, search, limit):
+        if dataset == 'cpi':
+            captures = self.catalogue.captures(dataset)
+            if not captures:
+                raise CoverageError(f'No capture is available for {dataset}.')
+            return [Binding(series, captures[0].id) for series in self.catalogue._cpi_series(
+                SeriesFilter(dataset), limit, 0, search=search)]
+        return list(islice((binding for binding in self.bindings(dataset)
+                            if search in binding.series.label.casefold()
+                            or search == binding.series.code), limit))
 
     @lru_cache(maxsize=12)
     def vocabulary(self, dataset):

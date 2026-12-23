@@ -1151,9 +1151,7 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                     search = params.get("search", [""])[0].strip().casefold()
                     if dataset not in DETAILS or not 1 <= len(search) <= 120:
                         raise ValueError("Choose a dataset and enter a native label or code.")
-                    from itertools import islice
-                    page = list(islice((b for b in research.engine.bindings(dataset)
-                                        if search in b.series.label.casefold() or search == b.series.code), 61))
+                    page = research.engine.search_bindings(dataset, search, 61)
                     self.json_reply(200, {"series": [research.engine.descriptor(b) for b in page[:60]],
                                           "more": len(page) > 60})
                 else:

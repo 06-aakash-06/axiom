@@ -65,8 +65,8 @@ class _CpiOnlyCatalogue:
             raise ValueError('Non-CPI datasets are disabled in CPI-only mode.')
         return self._inner.captures('cpi')
 
-    def _cpi_series(self, scope, limit, offset):
-        return self._inner._cpi_series(scope, limit, offset)
+    def _cpi_series(self, scope, limit, offset, *, search=None):
+        return self._inner._cpi_series(scope, limit, offset, search=search)
 
     def _retrieve(self, series, period, capture):
         if series.dataset != 'cpi':
