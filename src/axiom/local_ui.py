@@ -1033,11 +1033,14 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
         def do_GET(self):
             url = urlsplit(self.path)
             if url.path == "/health":
+                explicit_build = os.environ.get("AXIOM_BUILD_SHA", "").strip()
+                if explicit_build.casefold() == "unknown":
+                    explicit_build = ""
                 build_id = (
-                    os.environ.get("AXIOM_BUILD_SHA")
-                    or os.environ.get("RENDER_GIT_COMMIT")
-                    or ""
-                ).strip()[:40] or "local"
+                    explicit_build
+                    or os.environ.get("RENDER_GIT_COMMIT", "").strip()
+                    or "local"
+                )[:40]
                 self.json_reply(200, {
                     "status": "ready",
                     "mode": "cpi_only" if cpi_only else "full",

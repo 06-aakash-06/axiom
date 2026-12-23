@@ -391,12 +391,23 @@ def compile_basket_leaf_resolution(
     )
 
 
+def threshold_expands_descendants(plan: PlanV1) -> bool:
+    """Expand a threshold plan to descendant item leaves only for single-geography sub-general hierarchy filtering."""
+    return (
+        isinstance(plan.parameters, ThresholdParams)
+        and plan.parameters.reference is None
+        and len(plan.scope.geographies) == 1
+        and all(c.level != "general" for c in plan.scope.categories)
+        and any(c.level != "item" for c in plan.scope.categories)
+    )
+
+
 def compile_threshold_candidate_universe(plan: PlanV1, *, budget: Budget | None = None) -> CompiledQuery:
     """Independently establish expected item-level or direct candidate codes from category metadata."""
     assert isinstance(plan.parameters, ThresholdParams)
     budget = budget or Budget()
     codes = tuple(c.code for c in plan.scope.categories)
-    if plan.parameters.reference is None and any(c.level != "item" for c in plan.scope.categories):
+    if threshold_expands_descendants(plan):
         sql = f"""
         WITH RECURSIVE tree(code, level, depth, path) AS (
             SELECT code, level, 0, ',' || code || ','
@@ -603,12 +614,7 @@ def compile_plan(plan: PlanV1, *, budget: Budget | None = None) -> CompiledQuery
             metadata={"audit_periods": tuple(audit_periods)},
         )
 
-    if (
-        op == Operation.THRESHOLD
-        and isinstance(plan.parameters, ThresholdParams)
-        and plan.parameters.reference is None
-        and any(c.level != "item" for c in scope.categories)
-    ):
+    if op == Operation.THRESHOLD and threshold_expands_descendants(plan):
         # Traverse descendants via parent_code and restrict strictly to leaf items (c.level = 'item').
         sql = f"""
         WITH RECURSIVE tree(code, depth, path) AS (

@@ -76,7 +76,7 @@ The 13 frozen unseen questions (U01–U12 plus supplemental U13 from independent
 | **U01** | Punjab Rural June 2026 headline YoY | **Answered** (`4.25%`) | **PASS** — exact match to independent reference |
 | **U02** | Health item count + list immediate group codes | **Clarification** | **PASS (remediation)** — compound count+list disclosed instead of dropping group list |
 | **U03** | Rank urban education inflation (3 states) | **Clarification** | **Miss / Limitation** — did not bind native Education division |
-| **U04** | Odisha/Assam/Bihar rural headline under 4% | **Partial** (728 item rows) | **Defect / Limitation** — plan bound `GENERAL`, but threshold universe expanded to item descendants |
+| **U04** | Odisha/Assam/Bihar rural headline under 4% | **Partial** (728 item rows) | **Defect on `ab67a3f` (fixed post-`ab67a3f`)** — plan bound `GENERAL`, but threshold universe expanded to item descendants; fixed via `threshold_expands_descendants()` without live rerun |
 | **U05** | Compare urban Maharashtra vs. Gujarat Oct 2026 Transport | **Answered** (`6.44%`, `6.63%`, `-0.19 pp`) | **PASS** — exact match to independent reference |
 | **U06** | Two-item carrot–cabbage fixed-weight basket | **Clarification** | **Limitation** — inclusion clause parser supports single root only |
 | **U07** | Back-series Carrot index rural Sikkim Feb 2016 | **Clarification** (`back_series_scope`) | **PASS (remediation)** — refused granular Back-series; never rebound to Current |

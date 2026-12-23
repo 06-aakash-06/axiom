@@ -44,7 +44,7 @@ Axiom solves this by separating **bounded LLM proposal** from **deterministic se
 Question or Structured Scope (Browser UI: /ask, /demo, /live, /graph, /explore)
         │
         ▼
-Semantic Proposal Model (Groq qwen/qwen3.8-27b [default recommended], gpt-oss-20b/120b, or local Ollama)
+Semantic Proposal Model (Groq: recommended AXIOM_GROQ_MODEL=qwen/qwen3.8-27b; code-level MODEL_ID default is openai/gpt-oss-120b; or local Ollama)
         │  ──► 3-field strict JSON proposal (operation, concepts, ambiguities)
         ▼
 Deterministic Semantic Binder (SemanticCatalogue + cpi_conventions.py + PlanV1)

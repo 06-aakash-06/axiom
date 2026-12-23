@@ -13,7 +13,7 @@ from itertools import product
 from urllib.parse import urlsplit
 
 from src.axiom.analytical_contracts import Operation, Measure, ReceiptKind, SeriesKind
-from src.axiom.cpi_query_compiler import open_readonly_cpi, quarter_months, shift_period
+from src.axiom.cpi_query_compiler import open_readonly_cpi, quarter_months, shift_period, threshold_expands_descendants
 from src.axiom.retrieve_receipt_verifier import RetrievePlanVerifier
 from src.axiom.cpi_geographies import STATES_2026, SOURCE_URI as STATE_SOURCE_URI
 from src.discovery.fixtures import ROOT, digest
@@ -88,8 +88,7 @@ class QuantitativePlanVerifier(RetrievePlanVerifier):
         else:
             months = set(plan.scope.periods)
         levels = {c.code:c.level for c in plan.scope.categories}
-        if plan.operation == Operation.THRESHOLD and plan.parameters.reference is None and any(
-                c.level != 'item' for c in plan.scope.categories):
+        if plan.operation == Operation.THRESHOLD and threshold_expands_descendants(plan):
             nodes = self._catalogue()
             if nodes is None: return set()
             if any(c.code not in nodes or nodes[c.code]['level'] != c.level for c in plan.scope.categories):

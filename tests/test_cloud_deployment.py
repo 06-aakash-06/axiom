@@ -290,3 +290,23 @@ class CloudDeploymentTests(unittest.TestCase):
                 finally:
                     conn.close()
                     server.shutdown()
+
+    def test_health_build_sha_ignores_unknown_and_falls_back_to_render_commit(self):
+        env = {
+            "AXIOM_BUILD_SHA": "unknown",
+            "RENDER_GIT_COMMIT": "662f3f2ef37cafe73386a22d8859b151d9efc599",
+        }
+        with patch.dict(os.environ, env, clear=False):
+            with make_server(None) as server:
+                thread = Thread(target=server.serve_forever, daemon=True)
+                thread.start()
+                conn = HTTPConnection("127.0.0.1", server.server_address[1], timeout=5)
+                try:
+                    conn.request("GET", "/health")
+                    r = conn.getresponse()
+                    health = json.loads(r.read())
+                    self.assertEqual(r.status, 200)
+                    self.assertEqual(health["build"], "662f3f2ef37cafe73386a22d8859b151d9efc599")
+                finally:
+                    conn.close()
+                    server.shutdown()

@@ -80,7 +80,7 @@ Axiom's semantic layer prevents the failure modes common to generic NL2SQL and R
 
 | Component | Type | Uses LLM? | What it decides / performs |
 | --- | --- | --- | --- |
-| **CPI Semantic Proposal Model** | Model-driven role | **Yes** (Groq `qwen/qwen3.8-27b` default option / `openai/gpt-oss-20b` / `openai/gpt-oss-120b`, or local Ollama) | Proposes `operation`, grounded `concepts`, and `ambiguities` within a strict 3-field JSON schema. **No** SQL, binding, verification, or approval authority. |
+| **CPI Semantic Proposal Model** | Model-driven role | **Yes** (Groq: recommended production config `AXIOM_GROQ_MODEL=qwen/qwen3.8-27b`; code-level `MODEL_ID` default `openai/gpt-oss-120b`; `openai/gpt-oss-20b` also supported; or local Ollama) | Proposes `operation`, grounded `concepts`, and `ambiguities` within a strict 3-field JSON schema. **No** SQL, binding, verification, or approval authority. |
 | **Transport Specialist Stages** | Model-driven specialist (bounded controller) | **Yes** (local Ollama `ministral-3:8b-instruct-2512-q4_K_M`) | Selects among enumerated tool actions, reviewed graph context, follow-up calculation, constrained explanation, and causal negative control. |
 | **Semantic Governance Proposal & Adjudication Roles** | Model-driven offline/lab roles | **Yes** (configurable `ProposalProvider`) | Explores pairwise term candidates and adjudicates draft claims against evidence handles. **Cannot** self-publish to the graph; requires human CLI/review decision. |
 | **Deterministic Semantic Binder** | Deterministic service | **No** | Reconciles proposal + original wording + `SemanticCatalogue` into typed `PlanV1`, enforces grounding, back-series, geography, compound-intent, and budget guards. |
@@ -176,7 +176,7 @@ sequenceDiagram
   - `src/axiom/groq_provider.py`: `GroqCloudProvider`, `MODEL_ID`, `SUPPORTED_MODELS`, `curl_exchange()`, `compile_groq_strict_schema()`, `normalize_strict_response()`, `build_request_body()`
   - `src/axiom/semantic_providers.py`: `recommended_groq_provider()`, `local_ollama_provider()`
 - **Model & configuration:**
-  - `SUPPORTED_MODELS`: `openai/gpt-oss-120b` (module constant `MODEL_ID`), `openai/gpt-oss-20b`, and **`qwen/qwen3.8-27b`** (selected via `AXIOM_GROQ_MODEL` or `AXIOM_CPI_MODEL`).
+  - `SUPPORTED_MODELS`: `openai/gpt-oss-120b` (code-level `MODEL_ID` default), `openai/gpt-oss-20b`, and **`qwen/qwen3.8-27b`** (recommended production config via `AXIOM_GROQ_MODEL`, set in `render.yaml`; also selectable via `AXIOM_CPI_MODEL`).
   - Provider defaults: `response_mode="strict_schema"`, `temperature=0`, `seed=719`, `reasoning_effort="medium"`, `include_reasoning=False`, `quota_aware=True`, `fallback_interval_seconds=60`, `timeout=90` (planner budget caps provider call at `45s`).
   - Transport: native `curl` (`curl_exchange`) keeping credentials on stdin and never retrying silently. *(Note: Python `urllib`'s default User-Agent triggers Cloudflare WAF HTTP 403 error code 1010 on `api.groq.com`; `curl_exchange` avoids this.)*
   - Local alternative: Ollama (`AXIOM_CPI_PROVIDER=ollama`, e.g., `qwen2.5:7b-instruct-q4_K_M`, `num_ctx=8192`, `num_predict=1024`, `temperature=0`, `seed=719`).

@@ -838,3 +838,62 @@ def test_expanded_budget_and_hybrid_rejection(tmp_path):
     )
     with pytest.raises(Unsupported, match="hybrid"):
         engine.execute(hybrid)
+
+
+def test_threshold_universe_distinguishes_general_multi_geo_from_hierarchy_items(tmp_path):
+    from src.axiom.cpi_query_compiler import compile_threshold_candidate_universe, threshold_expands_descendants
+
+    # U04 shape: GENERAL across multiple geographies must NOT expand to descendant items.
+    u04_plan = PlanV1(
+        schema_version="1",
+        intent="CPI threshold matches",
+        scope=_scope(geographies=["All India", "Kerala"], categories=[CategoryRef("GENERAL", "general")]),
+        operation=Operation.THRESHOLD,
+        measure=Measure.PUBLISHED_YOY,
+        parameters=ThresholdParams(operator="lt", value_decimal="4", reference=None),
+        conventions=(),
+        obligations=("native_scope_bound",),
+        external_requests=(),
+    )
+    assert not threshold_expands_descendants(u04_plan)
+    assert compile_threshold_candidate_universe(u04_plan).template_id == "T_CPI_THRESHOLD_UNIVERSE_DIRECT"
+
+    # Q5 shape: reference threshold across multiple geographies on a division must stay direct.
+    q5_plan = PlanV1(
+        schema_version="1",
+        intent="States above national reference",
+        scope=_scope(geographies=["All India", "Kerala"], categories=[CategoryRef("01", "division")]),
+        operation=Operation.THRESHOLD,
+        measure=Measure.PUBLISHED_YOY,
+        parameters=ThresholdParams(
+            operator="gt", value_decimal="0",
+            reference={"period": "2026-09", "geography": "All India", "sector": "Combined", "category_code": "01"},
+        ),
+        conventions=(),
+        obligations=("native_scope_bound",),
+        external_requests=(),
+    )
+    assert not threshold_expands_descendants(q5_plan)
+    assert compile_threshold_candidate_universe(q5_plan).template_id == "T_CPI_THRESHOLD_UNIVERSE_DIRECT"
+
+    # Q8 shape: single-geography non-general division threshold with numeric cutoff expands to item leaves.
+    q8_plan = PlanV1(
+        schema_version="1",
+        intent="Items above cutoff",
+        scope=_scope(geographies=["All India"], categories=[CategoryRef("01", "division")]),
+        operation=Operation.THRESHOLD,
+        measure=Measure.PUBLISHED_YOY,
+        parameters=ThresholdParams(operator="gt", value_decimal="10", reference=None),
+        conventions=(),
+        obligations=("native_scope_bound",),
+        external_requests=(),
+    )
+    assert threshold_expands_descendants(q8_plan)
+    assert compile_threshold_candidate_universe(q8_plan).template_id == "T_CPI_THRESHOLD_UNIVERSE"
+
+    # Execute U04-shaped plan over synthetic DB and verify only GENERAL rows are inspected.
+    db_path, replay = _build_synthetic_db(tmp_path)
+    engine = CpiAnalyticalEngine(db_path, replay_adapter=replay)
+    res, audit = engine.execute_with_audit(u04_plan)
+    assert all(row["code"] == "GENERAL" for row in res.rows)
+    assert audit.queries[0][0] == "T_CPI_THRESHOLD_UNIVERSE_DIRECT"
