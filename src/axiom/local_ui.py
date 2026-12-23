@@ -25,7 +25,7 @@ from src.axiom.bridge_ui import review_index, structured_form, studio
 from src.axiom.research_ui import (
     investigation_report, overview, recorded_fuel, scope_summary, structured_explore,
 )
-from src.axiom import research_ui_live, workbench_ui
+from src.axiom import evaluator_ui, research_ui_live, workbench_ui
 from src.axiom.economic_catalogue import DETAILS
 from src.axiom.research_jobs import ResearchJobs
 from src.axiom.investigation_workbench import Workbench
@@ -1047,12 +1047,22 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                     "build": build_id,
                 })
                 return
-            if cpi_only and url.path == "/":
-                self.send_response(302)
-                self.send_header("Location", "/ask")
-                self._send_security_headers()
-                self.send_header("Content-Length", "0")
-                self.end_headers()
+            evaluator_path = (url.path in evaluator_ui.SECTIONS and url.path != "/ask"
+                              or url.path.startswith("/benchmark/"))
+            if evaluator_path:
+                if demo_token and not self._has_valid_demo_token():
+                    self.send_response(302)
+                    self.send_header("Location", "/auth")
+                    self._send_security_headers()
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                status, body = evaluator_ui.route(url.path, cpi_only=cpi_only)
+                self.reply(status, body.encode(), "text/html; charset=utf-8")
+                return
+            if url.path == "/evaluator.css":
+                asset = Path(evaluator_ui.__file__).with_name("evaluator.css")
+                self.reply(200, asset.read_bytes(), "text/css; charset=utf-8")
                 return
             if url.path == "/auth":
                 if not self.local_workbench_request():
@@ -1060,12 +1070,12 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                     return
                 if not demo_token or self._has_valid_demo_token():
                     self.send_response(302)
-                    self.send_header("Location", "/ask")
+                    self.send_header("Location", "/")
                     self._send_security_headers()
                     self.send_header("Content-Length", "0")
                     self.end_headers()
                     return
-                body = shell("/auth", "Evaluator access", (
+                body = evaluator_ui.page_frame("/auth", "Evaluator access", (
                     '<form method="post" action="/auth">'
                     '<label for="token">Evaluator demo token</label>'
                     '<input id="token" name="token" type="password" autocomplete="off" required>'
@@ -1227,7 +1237,7 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                     self.send_error(400)
                     return
                 if not demo_token or not hmac.compare_digest(provided, demo_token):
-                    body = shell("/auth", "Evaluator access", (
+                    body = evaluator_ui.page_frame("/auth", "Evaluator access", (
                         '<p role="alert">Invalid evaluator demo token.</p>'
                         '<form method="post" action="/auth">'
                         '<label for="token">Evaluator demo token</label>'
@@ -1238,7 +1248,7 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                     self.reply(401, body, "text/html; charset=utf-8")
                     return
                 self.send_response(302)
-                self.send_header("Location", "/ask")
+                self.send_header("Location", "/")
                 self.send_header("Set-Cookie", self._auth_cookie_header())
                 self._send_security_headers()
                 self.send_header("Content-Length", "0")

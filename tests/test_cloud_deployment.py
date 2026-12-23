@@ -137,12 +137,12 @@ class CloudDeploymentTests(unittest.TestCase):
                     self.assertEqual(health["mode"], "cpi_only")
                     self.assertTrue(health.get("build"))
 
-                    # Root redirects to /ask
+                    # Root joins the evaluator authentication flow
                     conn.request("GET", "/", headers={"Host": "axiom-demo.onrender.com"})
                     r = conn.getresponse()
                     r.read()
                     self.assertEqual(r.status, 302)
-                    self.assertEqual(r.getheader("Location"), "/ask")
+                    self.assertEqual(r.getheader("Location"), "/auth")
 
                     # Unauthenticated /ask redirects to /auth (and ?token= is not accepted in URL)
                     for path in ("/ask", "/ask?token=eval-cookie-secret"):
@@ -177,7 +177,7 @@ class CloudDeploymentTests(unittest.TestCase):
                     r = conn.getresponse()
                     r.read()
                     self.assertEqual(r.status, 302)
-                    self.assertEqual(r.getheader("Location"), "/ask")
+                    self.assertEqual(r.getheader("Location"), "/")
                     self.assertEqual(r.getheader("Cache-Control"), "no-store")
                     cookie_hdr = r.getheader("Set-Cookie") or ""
                     self.assertIn("axiom_demo_token=eval-cookie-secret", cookie_hdr)

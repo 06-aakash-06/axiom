@@ -69,7 +69,8 @@ def table(headers, rows, numeric=()):
     return f"<table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table>"
 
 
-def shell(path, title, body, *, error=False, layout=None):
+def shell(path, title, body, *, error=False, layout=None, primary_nav=None,
+          kicker=None, lead=None, extra_styles=None):
     workspace = next((name for name, links in WORKSPACES.items()
                       if any(url == path for url, _ in links)), "Overview")
     primary = "".join(
@@ -78,6 +79,12 @@ def shell(path, title, body, *, error=False, layout=None):
         + f'>{name}</a>'
         for name, links in WORKSPACES.items()
     )
+    if primary_nav:
+        primary = "".join(
+            f'<a href="{url}"' + (' aria-current="page"' if path == url else
+                                  ' aria-current="true"' if url != "/" and path.startswith(url + "/") else "")
+            + f'>{escape(label)}</a>' for url, label in primary_nav.items()
+        )
     links = WORKSPACES[workspace]
     secondary = ""
     if len(links) > 1:
@@ -91,7 +98,13 @@ def shell(path, title, body, *, error=False, layout=None):
         f'<p class="kicker">{workspace} workspace</p><h1>{escape(title)}</h1>'
         + (f'<p class="lede">{intro}</p>' if intro and not error else "") + '</header>'
     )
-    if path == "/" and not error:
+    if kicker:
+        heading = (
+            '<header class="page-head">'
+            f'<p class="kicker">{escape(kicker)}</p><h1>{escape(title)}</h1>'
+            + (f'<p class="lede">{escape(lead)}</p>' if lead else "") + '</header>'
+        )
+    if path == "/" and not error and not kicker:
         heading = (
             '<header class="page-head overview-head"><p class="kicker">Indian official statistics</p>'
             '<h1>Economic research workstation</h1>'
@@ -99,11 +112,13 @@ def shell(path, title, body, *, error=False, layout=None):
             'back to its source and release.</p></header>'
         )
     width = "wrap wb-layout" if layout == "workbench" else "wrap"
+    extra_css = f'<link rel="stylesheet" href="{escape(extra_styles)}">' if extra_styles else ""
+    body_class = ' class="evaluator"' if primary_nav else ""
     return (
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width,initial-scale=1">'
         '<link rel="icon" href="data:,">'
-        f'<title>{escape(title)} · Axiom</title><style>{STYLES}</style></head><body>'
+        f'<title>{escape(title)} · Axiom</title><style>{STYLES}</style>{extra_css}</head><body{body_class}>'
         '<a class="skip-link" href="#content">Skip to content</a>'
         '<header class="masthead"><div class="wrap masthead-inner">'
         '<a class="identity" href="/" aria-label="Axiom overview"><span class="wordmark">Axiom</span>'

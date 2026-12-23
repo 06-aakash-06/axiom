@@ -2,7 +2,7 @@
 from html import escape
 
 from src.axiom.research_workspace import Operation
-from src.axiom.workstation_ui import shell
+from src.axiom.evaluator_ui import page_frame
 
 EXAMPLES = {
     'MoSPI CPI': {
@@ -46,11 +46,15 @@ def page(catalogue, *, cpi_only=False):
         ('kerala_market', 'Kerala DES #85'), ('kerala_des', 'Kerala DES #86'),
         ('kerala_agriculture', 'Kerala Agricultural Statistics'))
     datasets = ''.join(f'<option value="{key}">{escape(aliases)}</option>' for key, aliases in dataset_choices)
+    visible_ids = {key for key, _ in dataset_choices}
     scope = ''.join(f'<li><a href="{escape(info.source_url)}">{escape(info.id)}</a> '
                     f'{escape(info.grain)} · {"capture available" if info.available else "capture unavailable"}</li>'
-                    for info in catalogue.datasets())
-    return shell('/ask', 'Research Workspace', f'''
+                    for info in catalogue.datasets() if info.id in visible_ids)
+    mode = ("Hosted CPI mode · MoSPI CPI · model availability depends on provider quota."
+            if cpi_only else "Full mode · supported scope depends on installed publisher captures.")
+    return page_frame('/ask', 'Live Workspace', f'''
 <link rel="stylesheet" href="/research.css">
+<p class="eval-mode">{mode}</p>
 <section class="research-form">
   <label for="examples">Example questions</label>
   <select id="examples"><option value="">Choose an example…</option>{options}</select>
@@ -91,4 +95,5 @@ def page(catalogue, *, cpi_only=False):
 <section id="research-status" aria-live="polite"></section>
 <section id="research-result"></section>
 <noscript>JavaScript is required for live research jobs and progress.</noscript>
-<script src="/research.js" defer></script>''')
+<script src="/research.js" defer></script>''', kicker='Independent research',
+        lead='Ask a new question, review its proposed scope, or select a structured request. The workspace executes against the configured publisher captures.')
