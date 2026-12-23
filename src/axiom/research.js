@@ -159,6 +159,13 @@ function render(job) {
         disclosure(resultRegion, 'Source receipts and exact observations', outcome.observations);
     }
     if (outcome.unresolved?.length) disclosure(resultRegion, 'Unresolved evidence obligations', outcome.unresolved);
+    if (outcome.plan_v1) disclosure(resultRegion, 'Validated plan and assumptions', outcome.plan_v1);
+    if (outcome.rows?.length) disclosure(resultRegion, 'Analytical results', outcome.rows);
+    if (outcome.coverage) disclosure(resultRegion, 'Coverage', outcome.coverage);
+    if (outcome.receipts?.length) disclosure(resultRegion, 'Source provenance and verification', outcome.receipts);
+    if (outcome.citations?.length) disclosure(resultRegion, 'External source passages and dates', outcome.citations);
+    if (outcome.sql) disclosure(resultRegion, 'SQL and parameters', outcome.sql);
+    if (outcome.warnings?.length) disclosure(resultRegion, 'Warnings', outcome.warnings);
     if (outcome.calculation) disclosure(resultRegion, 'Calculation', outcome.calculation);
     if (outcome.accounting) disclosure(resultRegion, 'Accounting verification trace', outcome.accounting);
     disclosure(resultRegion, 'Technical execution trace', job.events);

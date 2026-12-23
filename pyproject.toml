@@ -1,6 +1,9 @@
 [project]
 name = "mospi-statistical-discovery"
 version = "0.1.0"
-description = "Reproducible Phase 1 exploration of India's official statistics"
+description = "Reproducible exploration and verification of India's official economic statistics"
 requires-python = ">=3.13,<3.14"
 dependencies = ["requests==2.32.5", "pypdf==6.10.2", "openpyxl==3.1.5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

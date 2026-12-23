@@ -1,0 +1,39 @@
+# Fly.io deployment template for Axiom backend
+# Replace `app` with your unique Fly app name before deploying.
+app = "axiom-backend"
+primary_region = "sin"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  AXIOM_PORT = "8765"
+  AXIOM_PUBLISHED_PORT = "443"
+  AXIOM_BUNDLE_ROOT = "/captures"
+  AXIOM_RUNTIME_ROOT = "/var/lib/axiom"
+  AXIOM_CPI_PROVIDER = "groq"
+  AXIOM_RATE_LIMIT_RPM = "20"
+
+[http_service]
+  internal_port = 8765
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+  processes = ["app"]
+
+  [[http_service.checks]]
+    interval = "15s"
+    timeout = "4s"
+    grace_period = "60s"
+    method = "GET"
+    path = "/health"
+
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "2gb"
+
+[[mounts]]
+  source = "axiom_state"
+  destination = "/var/lib/axiom"
+  initial_size = "1gb"

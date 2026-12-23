@@ -2,22 +2,31 @@
 from dataclasses import asdict
 import json
 import logging
+import re
 from threading import Lock, Thread
 from time import monotonic
 from uuid import uuid4
+from urllib.parse import urlsplit, urlunsplit
 
 from src.axiom.data import QueryError
 from src.axiom.datasets import CoverageError
 from src.axiom.research_workspace import Clarification, ResearchEngine, Unsupported, date_tokens
 from src.discovery.model import Ollama
+from src.axiom.analytical_contracts import Budget, PlanV1, Clarification as ContractClarification, Unsupported as ContractUnsupported
 
 MODEL = 'qwen2.5:7b-instruct-q4_K_M'
 LOGGER = logging.getLogger(__name__)
 
 
 class ResearchJobs:
-    def __init__(self, engine=None):
+    def __init__(self, engine=None, *, coordinator=None, planner=None, catalogue_view=None, anchor=None,
+                 require_cpi_planner=False):
         self.engine = engine or ResearchEngine()
+        self.coordinator = coordinator
+        self.planner = planner
+        self.catalogue_view = catalogue_view
+        self.anchor = anchor
+        self.require_cpi_planner = require_cpi_planner
         self.jobs = {}
         self.pending = {}
         self.active = None
@@ -84,13 +93,44 @@ class ResearchJobs:
             mode = job['mode']
             emit('Interpreting question', {'mode': mode})
             if mode == 'model':
-                result = self.propose(job, emit)
+                if self.planner:
+                    result = self.propose_v1(job, emit)
+                elif self.require_cpi_planner:
+                    raise ContractClarification('The semantic CPI planner is unavailable; configure the data and model provider.')
+                else:
+                    result = self.propose(job, emit)
             else:
                 if mode == 'natural':
-                    plan = self.engine.interpret(job['question'])
+                    # Keep explicitly named non-CPI datasets on the compatibility route.
+                    non_cpi = re.search(r'\b(?:wpi|ppac|des|agricultural statistics)\b', job['question'], re.I)
+                    if self.planner and not non_cpi:
+                        result = self.propose_v1(job, emit)
+                        plan = None
+                    elif self.require_cpi_planner and not non_cpi:
+                        raise ContractClarification('The semantic CPI planner is unavailable; configure the data and model provider.')
+                    else:
+                        plan = self.engine.interpret(job['question'])
                 elif mode == 'structured':
-                    plan = self.engine.structured(payload['plan'])
-                result = self.engine.execute(plan, emit, state=state)
+                    raw = payload['plan']
+                    plan = PlanV1.from_dict(raw) if isinstance(raw, dict) and 'schema_version' in raw else self.engine.structured(raw)
+                if mode == 'natural' and plan is None:
+                    pass
+                elif isinstance(plan, PlanV1):
+                    if self.coordinator is None:
+                        raise ContractUnsupported('The analytical coordinator is not configured.')
+                    result = self.coordinator.run(plan, budget=Budget(), emit=emit).to_dict()
+                    for receipt in result.get('receipts', []):
+                        if isinstance(receipt.get('locator'), dict):
+                            receipt['locator'].pop('raw_path', None)
+                        if receipt.get('source_uri'):
+                            url = urlsplit(receipt['source_uri'])
+                            receipt['source_uri'] = urlunsplit((url.scheme, url.netloc, url.path, '', ''))
+                else:
+                    result = self.engine.execute(plan, emit, state=state)
+        except ContractClarification as error:
+            result = {'status': 'clarification', 'answer': str(error), 'choices': error.choices}
+        except ContractUnsupported as error:
+            result = {'status': 'unsupported', 'answer': str(error)}
         except Clarification as error:
             result = {'status': 'clarification', 'answer': str(error), 'choices': error.choices}
         except (Unsupported, CoverageError) as error:
@@ -108,6 +148,29 @@ class ResearchJobs:
             job.update(status=result['status'], result=result,
                        elapsed_ms=round((monotonic() - started) * 1000))
             self.active = None
+
+    def propose_v1(self, job, emit):
+        if self.catalogue_view is None or not self.anchor:
+            return {'status': 'clarification', 'answer': 'Planner catalogue or capture anchor is unavailable.'}
+        proposal = self.planner.propose(job['question'], self.catalogue_view, self.anchor, Budget())
+        with self.lock:
+            self.model_calls += proposal.model_calls
+            job['model_calls'] += proposal.model_calls
+        emit('Planner proposal', {'model_calls': proposal.model_calls, 'repair_attempted': proposal.repair_attempted,
+                                  'trace': list(proposal.trace)})
+        if proposal.proposal is None:
+            return {'status': 'clarification', 'answer': 'The planner could not bind this request; use structured scope.'}
+        bound = self.planner.bind(proposal.proposal, self.catalogue_view)
+        if isinstance(bound, ContractClarification):
+            raise bound
+        if isinstance(bound, ContractUnsupported):
+            raise bound
+        if not isinstance(bound, PlanV1):
+            raise ValueError('Planner did not return a validated plan.')
+        with self.lock:
+            self.pending[job['id']] = bound
+        return {'status': 'confirmation', 'answer': 'Review the validated plan and assumptions before executing.',
+                'proposal': json.dumps(bound.to_dict(), ensure_ascii=False), 'plan_v1': bound.to_dict()}
 
     def propose(self, job, emit):
         schema = {'type': 'object', 'required': ['question'], 'additionalProperties': False,

@@ -28,6 +28,8 @@ SEED = 719
 REASONING_EFFORT = "medium"
 _INFERENCE_REQUEST_LOCK = Lock()
 _LAST_INFERENCE_FINISHED = None
+_LAST_RATE_LIMIT_HEADERS = {}
+_RESET_PART_RE = re.compile(r"^(?:(\d+(?:\.\d+)?)h)?(?:(\d+(?:\.\d+)?)m)?(?:(\d+(?:\.\d+)?)s)?$")
 
 STAGE_COMPLETION_TOKENS = {
     "explorer": 768,
@@ -179,6 +181,24 @@ def _safe_header_subset(headers):
         if cleaned:
             result[name] = cleaned[:200]
     return result
+
+
+def _reset_seconds(value):
+    """Parse the compact duration strings returned in Groq reset headers."""
+    if not isinstance(value, str):
+        return None
+    match = _RESET_PART_RE.fullmatch(value.strip().casefold())
+    if not match or not any(match.groups()):
+        return None
+    hours, minutes, seconds = (float(part or 0) for part in match.groups())
+    return hours * 3600 + minutes * 60 + seconds
+
+
+def _remaining_int(headers, name):
+    try:
+        return int(headers.get(name))
+    except (TypeError, ValueError):
+        return None
 
 
 def _request_echoed(message, request_texts):
@@ -640,7 +660,8 @@ class GroqCloudProvider:
     """Synchronous, single-attempt GroqCloud provider compatible with ProposalProvider."""
 
     def __init__(self, model=MODEL_ID, *, timeout=90, stage="explorer",
-                 response_mode="strict_schema", min_interval_seconds=0):
+                 response_mode="strict_schema", min_interval_seconds=0,
+                 quota_aware=False, fallback_interval_seconds=60):
         if model != MODEL_ID:
             raise ValueError("This bounded evaluation pins exactly openai/gpt-oss-120b.")
         if not isinstance(timeout, (int, float)) or timeout <= 0:
@@ -651,16 +672,24 @@ class GroqCloudProvider:
             raise ValueError("Choose strict_schema or json_object response mode.")
         if not isinstance(min_interval_seconds, (int, float)) or min_interval_seconds < 0:
             raise ValueError("Minimum inference spacing must be nonnegative.")
+        if type(quota_aware) is not bool:
+            raise ValueError("Quota-aware pacing must be a boolean.")
+        if not isinstance(fallback_interval_seconds, (int, float)) or fallback_interval_seconds < 0:
+            raise ValueError("Quota pacing fallback must be nonnegative.")
         self.model = model
         self.timeout = timeout
         self.stage = stage
         self.response_mode = response_mode
         self.min_interval_seconds = float(min_interval_seconds)
+        self.quota_aware = quota_aware
+        self.fallback_interval_seconds = float(fallback_interval_seconds)
 
     def for_stage(self, stage):
         return GroqCloudProvider(self.model, timeout=self.timeout, stage=stage,
                                  response_mode=self.response_mode,
-                                 min_interval_seconds=self.min_interval_seconds)
+                                 min_interval_seconds=self.min_interval_seconds,
+                                 quota_aware=self.quota_aware,
+                                 fallback_interval_seconds=self.fallback_interval_seconds)
 
     def propose(self, prompt, schema):
         api_key = os.environ.get("GROQ_API_KEY")
@@ -670,15 +699,37 @@ class GroqCloudProvider:
             prompt, schema, stage=self.stage, response_mode=self.response_mode,
         )
         serialized = _canonical_json(body).encode("utf-8")
-        global _LAST_INFERENCE_FINISHED
+        global _LAST_INFERENCE_FINISHED, _LAST_RATE_LIMIT_HEADERS
         with _INFERENCE_REQUEST_LOCK:
-            if _LAST_INFERENCE_FINISHED is not None and self.min_interval_seconds:
-                wait_seconds = self.min_interval_seconds - (
-                    perf_counter() - _LAST_INFERENCE_FINISHED
+            now = perf_counter()
+            elapsed_since_last = (now - _LAST_INFERENCE_FINISHED
+                                  if _LAST_INFERENCE_FINISHED is not None else None)
+            wait_seconds = 0.0
+            if elapsed_since_last is not None and self.min_interval_seconds:
+                wait_seconds = max(wait_seconds, self.min_interval_seconds - elapsed_since_last)
+            if self.quota_aware and elapsed_since_last is not None:
+                headers = _LAST_RATE_LIMIT_HEADERS
+                remaining_tokens = _remaining_int(headers, "x-ratelimit-remaining-tokens")
+                remaining_requests = _remaining_int(headers, "x-ratelimit-remaining-requests")
+                needs_token_reset = (
+                    remaining_tokens is not None and remaining_tokens < budget["total_reserved_tokens"]
                 )
-                if wait_seconds > 0:
-                    sleep(wait_seconds)
+                needs_request_reset = remaining_requests is not None and remaining_requests <= 0
+                has_quota_signal = remaining_tokens is not None or remaining_requests is not None
+                if needs_token_reset:
+                    reset = _reset_seconds(headers.get("x-ratelimit-reset-tokens"))
+                    delay = reset if reset is not None else self.fallback_interval_seconds
+                    wait_seconds = max(wait_seconds, delay - elapsed_since_last)
+                if needs_request_reset:
+                    reset = _reset_seconds(headers.get("x-ratelimit-reset-requests"))
+                    delay = reset if reset is not None else self.fallback_interval_seconds
+                    wait_seconds = max(wait_seconds, delay - elapsed_since_last)
+                if not has_quota_signal:
+                    wait_seconds = max(wait_seconds, self.fallback_interval_seconds - elapsed_since_last)
+            if wait_seconds > 0:
+                sleep(wait_seconds)
             start = perf_counter()
+            response_headers = {}
             try:
                 status, response_headers, raw_body = curl_exchange(
                     API_URL, api_key, method="POST", body=serialized.decode("utf-8"),
@@ -695,6 +746,11 @@ class GroqCloudProvider:
                 raise GroqProviderError(str(error), diagnostics) from None
             finally:
                 _LAST_INFERENCE_FINISHED = perf_counter()
+                safe_headers = _safe_header_subset(response_headers)
+                _LAST_RATE_LIMIT_HEADERS = {
+                    name: value for name, value in safe_headers.items()
+                    if name in _SAFE_RATE_LIMIT_HEADERS
+                }
             elapsed = _LAST_INFERENCE_FINISHED - start
         if not 200 <= status < 300:
             # Parse locally into an allowlisted summary; never retain the unrestricted body.

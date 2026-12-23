@@ -11,3 +11,19 @@
 **/__pycache__/
 **/*.pyc
 **/.DS_Store
+**/EXPECTED-RESULTS.json
+**/REFERENCE-QUERIES/
+**/ground-truth/
+**/*ground-truth*.json
+**/*ground-truth*.sha256
+**/ground_truth*.json
+**/*ground_truth*
+# Historical evaluation packets and scoring outputs are not runtime inputs.
+**/*benchmark*
+**/*BENCHMARK*
+**/*score*
+**/*scoring*
+**/*reference*
+**/*REFERENCE*
+**/evaluation-post-remediation/
+**/.vercel/

@@ -4,10 +4,27 @@ from pathlib import Path
 from unittest.mock import patch
 
 import pytest
+from scripts import research_data
 
 from scripts.evaluator_launch import prepare
 from src.axiom.discovery_runtime import reserve_runtime_call
 from src.axiom.local_ui import evaluator_question_page
+
+
+def test_bundle_rejects_unmanifested_files_and_symlinks(tmp_path, monkeypatch):
+    import json
+    monkeypatch.setattr(research_data, 'REQUIRED', {'capture'})
+    (tmp_path / 'capture').write_bytes(b'capture')
+    entry = {'bytes': 7, 'sha256': hashlib.sha256(b'capture').hexdigest()}
+    (tmp_path / 'manifest.json').write_text(json.dumps({'version': research_data.VERSION, 'files': {'capture': entry}}))
+    assert research_data.validate(tmp_path) == 1
+    (tmp_path / 'extra').write_bytes(b'extra')
+    with pytest.raises(ValueError, match='unmanifested'):
+        research_data.validate(tmp_path)
+    (tmp_path / 'extra').unlink()
+    (tmp_path / 'link').symlink_to(tmp_path / 'capture')
+    with pytest.raises(ValueError, match='symlinks'):
+        research_data.validate(tmp_path)
 
 
 def test_capture_preflight_rejects_changed_bytes(tmp_path):
@@ -27,6 +44,11 @@ def test_capture_preflight_rejects_changed_bytes(tmp_path):
         db.execute('create table example (n int)')
     root, count = prepare(data, research, store, runtime)
     assert count == 1 and (root / 'research/phase9a/samples/source.csv').read_bytes() == b'original'
+    assert (root / 'data/raw').is_dir() and not (root / 'data/raw').is_symlink()
+    (data / 'data/raw/escape').symlink_to(raw)
+    with pytest.raises(ValueError, match='must not contain symlinks'):
+        prepare(data, research, store, runtime)
+    (data / 'data/raw/escape').unlink()
     raw.write_bytes(b'changed')
     with pytest.raises(ValueError, match='hash mismatch'):
         prepare(data, research, store, runtime)

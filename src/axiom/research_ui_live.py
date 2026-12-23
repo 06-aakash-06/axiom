@@ -58,7 +58,7 @@ def page(catalogue):
       placeholder="Ask about an economic series, its scope and period."></textarea>
     <div class="research-actions">
       <button type="submit" id="run-question">Run live question</button>
-      <button type="button" id="model-question">Ask local model to interpret</button>
+      <button type="button" id="model-question">Review model interpretation</button>
       <button type="reset" id="reset-question">New question</button>
     </div>
   </form>

@@ -9,7 +9,14 @@ services:
       AXIOM_PUBLISHED_PORT: "${AXIOM_PORT:-8765}"
       AXIOM_BUNDLE_ROOT: /captures
       AXIOM_RUNTIME_ROOT: /var/lib/axiom
+      AXIOM_CPI_PROVIDER: "${AXIOM_CPI_PROVIDER:-groq}"
       AXIOM_OLLAMA_URL: "${AXIOM_OLLAMA_URL:-http://host.docker.internal:11434}"
+      GROQ_API_KEY: "${GROQ_API_KEY:-}"
+      TAVILY_API_KEY: "${TAVILY_API_KEY:-}"
+      AXIOM_ALLOWED_HOSTS: "${AXIOM_ALLOWED_HOSTS:-}"
+      AXIOM_ALLOWED_ORIGINS: "${AXIOM_ALLOWED_ORIGINS:-}"
+      AXIOM_RATE_LIMIT_RPM: "${AXIOM_RATE_LIMIT_RPM:-}"
+      AXIOM_DEMO_TOKEN: "${AXIOM_DEMO_TOKEN:-}"
     volumes:
       - type: bind
         source: ${AXIOM_DATA_DIR:-./evaluator-data}

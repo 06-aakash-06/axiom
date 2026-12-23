@@ -12,7 +12,11 @@ from zipfile import ZIP_DEFLATED, ZipFile
 VERSION = 'axiom-research-data-v1'
 MANIFEST = 'manifest.json'
 REQUIRED = {'data/processed/cpi.sqlite', 'data/processed/economic.sqlite', 'stores/reviewed.sqlite',
-            'data/raw/publications/retail_sample.pdf'}
+            'data/raw/publications/retail_sample.pdf', 'data/raw/publications/weights.xlsx',
+            'data/raw/publications/weights.xlsx.http.json', 'data/raw/metadata/current_filters.json',
+            'data/raw/metadata/current_filters.json.http.json',
+            'data/raw/publications/pandemic_2020.pdf', 'data/raw/publications/pandemic_2020.pdf.http.json',
+            'data/raw/publications/ppac_october.pdf', 'data/raw/publications/ppac_october.pdf.http.json'}
 MAX_BYTES = 2_000_000_000
 
 
@@ -50,6 +54,14 @@ def manifest(raw):
 
 def validate(root):
     files = manifest((root / MANIFEST).read_bytes())
+    actual = set()
+    for path in root.rglob('*'):
+        if path.is_symlink():
+            raise ValueError('Snapshot must not contain symlinks.')
+        if path.is_file():
+            actual.add(path.relative_to(root).as_posix())
+    if actual != set(files) | {MANIFEST}:
+        raise ValueError('Snapshot contains missing or unmanifested files.')
     for name, entry in files.items():
         path = root / relative(name)
         if (not path.resolve().is_relative_to(root.resolve()) or path.is_symlink() or not path.is_file()

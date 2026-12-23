@@ -39,7 +39,16 @@ def prepare(data, research, store, runtime, reviewed=None):
     root = Path(tempfile.mkdtemp(prefix='session-', dir=runtime))
     (root / 'data').mkdir()
     (root / 'research').mkdir()
-    (root / 'data/raw').symlink_to(data / 'data/raw', target_is_directory=True)
+    # Publisher replay rejects paths traversing symlinks. Keep a private copy,
+    # leaving the supplied capture root untouched and read-only to the session.
+    raw_source = data / 'data/raw'
+    if raw_source.is_symlink() or any(p.is_symlink() for p in raw_source.rglob('*')):
+        raise ValueError('The raw capture tree must not contain symlinks.')
+    raw_copy = root / 'data/raw'
+    shutil.copytree(raw_source, raw_copy, symlinks=False)
+    for path in raw_copy.rglob('*'):
+        path.chmod(0o500 if path.is_dir() else 0o400)
+    raw_copy.chmod(0o500)
     shutil.copytree(data / 'data/processed', root / 'data/processed')
     (root / 'research/phase9a').symlink_to(research / 'research/phase9a', target_is_directory=True)
     if (data / 'research/phase6a').is_dir():

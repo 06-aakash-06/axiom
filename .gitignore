@@ -45,3 +45,5 @@ research/phase6a/samples/**
 /evaluator-data/
 /.env
 /axiom-research-data-*.zip
+/evaluation-post-remediation/
+.vercel/

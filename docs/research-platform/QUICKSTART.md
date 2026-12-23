@@ -1,5 +1,7 @@
 # Evaluator Quickstart
 
+**Phase 3 integration:** This older packaged-release guide has not been revalidated for the integration branch. See [integration status](../phase2/INTEGRATION-STATUS.md) for the current model configuration, verified retrieval slice, missing container secret injection and outstanding release blockers.
+
 Read [Data access, acquisition and redistribution](DATA-ACCESS.md) before obtaining the captures. The v1 bundle is privately delivered and is not a public GitHub release asset.
 
 1. Install Docker with Compose and Python 3.11 or newer. Clone `main` for the current workspace. To reproduce the original v0.1.0 source snapshot, substitute the immutable tag in the second command.
@@ -20,7 +22,7 @@ Read [Data access, acquisition and redistribution](DATA-ACCESS.md) before obtain
    ```
 
 3. Run `docker compose up --build --wait`. Open [Research Workspace](http://127.0.0.1:8765/ask). Use `docker compose logs -f axiom` for startup and request logs, and `docker compose stop` to stop while retaining the state volume.
-4. Type a question or pick and edit an example. Use **Run live question** for deterministic interpretation. Use **Ask local model to interpret** to see one proposed restatement and its resolved scope, then confirm the exact plan. The structured panel supports manual selection of dataset, native series and capture.
+4. Type a question or pick and edit an example. CPI questions use model proposal and deterministic binding, followed by plan confirmation; explicitly named non-CPI datasets retain the existing research route. The structured panel supports manual selection of dataset, native series and capture.
 5. Expand the technical trace or source receipts, and export the full investigation JSON before restarting. **New question** clears the displayed result. An active job can finish in the background.
 
 ## Optional local models

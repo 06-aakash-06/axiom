@@ -1,7 +1,9 @@
 """Read-only loopback interface for the Axiom review, using the real backend."""
 from html import escape
 from http.server import BaseHTTPRequestHandler
-from socketserver import TCPServer
+import hmac
+from socketserver import ThreadingTCPServer
+import time
 import argparse
 from dataclasses import asdict
 from hashlib import sha256
@@ -904,16 +906,44 @@ def evaluator_question_page(parameters, registry, factual, discovery):
                  'Specify a scoped CPI fact or a Kerala CPI–DES monthly-change comparison.</p>')
 
 
+def _csv_env(name):
+    raw = os.environ.get(name, "")
+    return {item.strip() for item in raw.split(",") if item.strip()}
+
+
 def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published_port=None):
     sessions={}
-    book = workbench or Workbench()
-    research = ResearchJobs()
+    rate_buckets = {}
+    cpi_only = os.environ.get("AXIOM_CPI_ONLY", "").strip() in {"1", "true", "yes"}
+    book = None if cpi_only else (workbench or Workbench())
+    from src.axiom.research_integration import make_research_jobs
+    research = make_research_jobs()
+    allowed_hosts_env = _csv_env("AXIOM_ALLOWED_HOSTS")
+    allowed_origins_env = _csv_env("AXIOM_ALLOWED_ORIGINS")
+    demo_token = os.environ.get("AXIOM_DEMO_TOKEN", "").strip()
+    rate_limit_rpm = int(os.environ.get("AXIOM_RATE_LIMIT_RPM", "0") or "0")
+
     class Handler(BaseHTTPRequestHandler):
+        def _cors_origin(self):
+            origin = self.headers.get("Origin")
+            if origin and origin in allowed_origins_env:
+                return origin
+            return None
+
+        def _send_security_headers(self):
+            self.send_header("Cache-Control", "no-store")
+            self.send_header("X-Content-Type-Options", "nosniff")
+            cors_origin = self._cors_origin()
+            if cors_origin:
+                self.send_header("Access-Control-Allow-Origin", cors_origin)
+                self.send_header("Access-Control-Allow-Headers", "Content-Type, X-Axiom-Research, X-Axiom-Workbench, X-Axiom-Demo-Token")
+                self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+                self.send_header("Vary", "Origin")
+
         def reply(self, status, body, content_type):
             self.send_response(status)
             self.send_header("Content-Type", content_type)
-            self.send_header("Cache-Control", "no-store")
-            self.send_header("X-Content-Type-Options", "nosniff")
+            self._send_security_headers()
             self.send_header("Content-Length", str(len(body)))
             self.end_headers()
             self.wfile.write(body)
@@ -925,17 +955,70 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
             port = self.server.server_address[1]
             host = self.headers.get("Host")
             origin = self.headers.get("Origin")
-            allowed = {f"{address}:{p}" for p in (port, published_port)
-                       if p is not None for address in ("localhost", "127.0.0.1")}
-            return host in allowed and origin in {None, f"http://{host}"}
+            allowed_hosts = {f"{address}:{p}" for p in (port, published_port)
+                             if p is not None for address in ("localhost", "127.0.0.1")} | allowed_hosts_env
+            allowed_origins = {None, f"http://{host}", f"https://{host}"} if host in allowed_hosts_env else {None, f"http://{host}"}
+            allowed_origins |= allowed_origins_env
+            return host in allowed_hosts and origin in allowed_origins
+
+        def _check_demo_gate(self):
+            if demo_token:
+                provided = self.headers.get("X-Axiom-Demo-Token", "")
+                if not provided:
+                    cookies = SimpleCookie()
+                    cookies.load(self.headers.get("Cookie", ""))
+                    cookie = cookies.get("axiom_demo_token")
+                    provided = cookie.value if cookie else ""
+                if not hmac.compare_digest(provided, demo_token):
+                    self.json_reply(401, {"error": "Valid evaluator demo token required."})
+                    return False
+            if rate_limit_rpm > 0:
+                forwarded = self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+                client_ip = forwarded or (self.client_address[0] if self.client_address else "unknown")
+                now = time.monotonic()
+                bucket = [ts for ts in rate_buckets.get(client_ip, []) if now - ts < 60.0]
+                if len(bucket) >= rate_limit_rpm:
+                    rate_buckets[client_ip] = bucket
+                    self.json_reply(429, {"error": "Rate limit exceeded; retry shortly."})
+                    return False
+                bucket.append(now)
+                rate_buckets[client_ip] = bucket
+            return True
+
+        def do_OPTIONS(self):
+            self.send_response(204)
+            self._send_security_headers()
+            self.send_header("Content-Length", "0")
+            self.end_headers()
+
+        def _cpi_only_disabled(self, as_json=False):
+            msg = ("This hosted demo is scoped to MoSPI Category A CPI data only. "
+                   "Multi-dataset (Kerala DES, PPAC) and Transport workbench routes are disabled.")
+            if as_json:
+                self.json_reply(503, {"error": msg})
+            else:
+                body = shell("/ask", "Route disabled in CPI-only hosted demo",
+                             f'<p role="alert">{escape(msg)}</p><p><a href="/ask">Return to CPI Research Workspace</a></p>',
+                             error=True).encode()
+                self.reply(503, body, "text/html; charset=utf-8")
 
         def do_GET(self):
             url = urlsplit(self.path)
             if url.path == "/health":
-                self.json_reply(200, {"status": "ready"})
+                self.json_reply(200, {"status": "ready", "mode": "cpi_only" if cpi_only else "full"})
+                return
+            if cpi_only and url.path == "/":
+                self.send_response(302)
+                self.send_header("Location", "/ask")
+                self._send_security_headers()
+                self.send_header("Content-Length", "0")
+                self.end_headers()
                 return
             if url.path in {"/ask", "/research.js", "/research.css", "/research/jobs", "/research/catalogue"}:
                 self.research_get(url)
+                return
+            if cpi_only:
+                self._cpi_only_disabled(as_json=url.path.startswith("/workbench/"))
                 return
             if url.path in {"/workbench.js", "/workbench/run", "/demo", "/live"}:
                 if not self.local_workbench_request():
@@ -974,11 +1057,22 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
             params = parse_qs(url.query)
             try:
                 if url.path == "/ask":
+                    token_param = params.get("token", [""])[0]
+                    if demo_token and token_param and hmac.compare_digest(token_param, demo_token):
+                        self.send_response(302)
+                        self.send_header("Location", "/ask")
+                        self.send_header("Set-Cookie", f"axiom_demo_token={demo_token}; HttpOnly; SameSite=Lax; Path=/")
+                        self._send_security_headers()
+                        self.send_header("Content-Length", "0")
+                        self.end_headers()
+                        return
                     self.reply(200, research_ui_live.page(research.engine.catalogue).encode(),
                                "text/html; charset=utf-8")
                 elif url.path == "/research/jobs":
                     self.json_reply(200, research.get(params.get("id", [""])[0]))
                 elif url.path == "/research/catalogue":
+                    if cpi_only:
+                        raise ValueError("Catalogue browsing of non-CPI datasets is disabled in CPI-only mode.")
                     dataset = params.get("dataset", [""])[0]
                     search = params.get("search", [""])[0].strip().casefold()
                     if dataset not in DETAILS or not 1 <= len(search) <= 120:
@@ -1002,6 +1096,8 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                     or self.headers.get_content_type() != "application/json"):
                 self.json_reply(403, {"error": "A local Research Workspace request is required."})
                 return
+            if not self._check_demo_gate():
+                return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
                 if not 0 < length <= 4096:
@@ -1019,6 +1115,8 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
             if (not self.local_workbench_request() or self.headers.get("X-Axiom-Workbench") != "1"
                     or self.headers.get_content_type() != "application/json"):
                 self.json_reply(403, {"error": "A local workbench request is required."})
+                return
+            if not self._check_demo_gate():
                 return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -1041,6 +1139,9 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
         def do_POST(self):
             if urlsplit(self.path).path == "/research/jobs":
                 self.start_research()
+                return
+            if cpi_only:
+                self._cpi_only_disabled(as_json=urlsplit(self.path).path.startswith("/workbench/"))
                 return
             if urlsplit(self.path).path == "/workbench/run":
                 self.start_workbench()
@@ -1104,7 +1205,11 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
             self.send_header("Content-Length",str(len(body)))
             self.end_headers()
             self.wfile.write(body)
-    server = TCPServer((bind, port), Handler)
+    class AxiomServer(ThreadingTCPServer):
+        allow_reuse_address = True
+        daemon_threads = True
+
+    server = AxiomServer((bind, port), Handler)
     server.axiom_sessions = sessions
     return server
 
@@ -1117,7 +1222,8 @@ def main():
     parser.add_argument("--bind", default="127.0.0.1", choices=("127.0.0.1", "0.0.0.0"))
     parser.add_argument("--published-port", type=int)
     args=parser.parse_args()
-    registry=Registry(DEMO/"sandbox_reviews.jsonl" if args.sandbox else DEFAULT,sandbox=args.sandbox)
+    cpi_only = os.environ.get("AXIOM_CPI_ONLY", "").strip() in {"1", "true", "yes"}
+    registry = None if cpi_only else Registry(DEMO/"sandbox_reviews.jsonl" if args.sandbox else DEFAULT,sandbox=args.sandbox)
     with make_server(registry, args.port, bind=args.bind, published_port=args.published_port) as server:
         signal.signal(signal.SIGTERM, lambda signum, frame: Thread(target=server.shutdown).start())
         url = f"http://127.0.0.1:{server.server_address[1]}"
