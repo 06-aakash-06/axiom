@@ -28,6 +28,8 @@ def test_workbook_source_aggregation_and_provenance(tmp_path):
     assert result.weights[0].worksheet_rows == (5,6,7)
     assert result.source_uri == 'https://www.mospi.gov.in/weights.xlsx'
     assert read_workbook_weights(['A'],'Alpha','Urban',raw_root=tmp_path).weights[0].all_india_share == Decimal('0.2')
+    subclass = read_workbook_weights(['S'],'Alpha','Combined',raw_root=tmp_path,level='sub_class').weights[0]
+    assert subclass.all_india_share == Decimal('0.3') and {row[5] for row in subclass.worksheet_entries} == {'A'}
     with pytest.raises(ValueError,match='missing'):
         read_workbook_weights(['missing'],'All India','Combined',raw_root=tmp_path)
 

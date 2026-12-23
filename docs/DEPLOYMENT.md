@@ -2,78 +2,69 @@
 
 ## Architecture
 
-Axiom runs as a **Vercel edge/rewrite frontend** paired with a **containerized Python 3.13 backend** (`Dockerfile` + `scripts/research_start.py`):
+Axiom runs cleanly in **two modes** from the same containerized Python 3.13 service (`Dockerfile` + `scripts/research_start.py` + `src/axiom/local_ui.py`):
 
-```text
-Evaluator Browser (HTTPS)
-   │
-   ▼
-Vercel Edge (`vercel.json` rewrites /:path* -> backend)
-   │  (same-origin TLS, zero browser CORS friction)
-   ▼
-Container Backend (`src/axiom/local_ui.py` on port 8765, ThreadingTCPServer)
-   ├── /captures (read-only authorized data bundle)
-   ├── /var/lib/axiom (persistent SQLite state & external evidence cache)
-   ├── GroqCloud API (`GROQ_API_KEY`, `openai/gpt-oss-120b` planner)
-   └── Tavily Search (`TAVILY_API_KEY`, official/research web retrieval)
-```
-
-Because `src/axiom/local_ui.py` serves `/ask`, `/demo`, `/live`, static assets (`/research.js`, `/research.css`, `/workbench.js`), and JSON APIs (`/research/jobs`, `/research/catalogue`, `/workbench/run`, `/health`) from one process, proxying through `vercel.json` preserves all interactive views, session cookies, and plan-confirmation flows without rewriting the UI.
+1. **Public CPI-Only Hosted Mode (`AXIOM_CPI_ONLY=1` on Render Free, ₹0/mo):**
+   - Provisions only **MoSPI Category A CPI data** (`cpi.sqlite`, `data/raw/cpi/`, `current_filters.json`, `weights.xlsx`).
+   - Serves `/ask` (structured CPI series picker + optional natural-language CPI planning when provider keys are configured), `/auth`, `/health` (with non-sensitive `build` SHA), `/research/catalogue?dataset=cpi`, and `/research/jobs`.
+   - Disables non-CPI datasets (`422`) and Transport workbench routes (`503`).
+   - Requires `AXIOM_DEMO_TOKEN` across `/ask`, `/research/jobs`, `/research/catalogue`, and `/workbench/run` when configured (`302 /auth` for HTML, `401` JSON for API endpoints).
+2. **Local Full Mode (`AXIOM_CPI_ONLY=0`, Docker Compose):**
+   - Mounts the authorized private bundle (`axiom-research-data-v1.zip` or `evaluator-bundle-v2`) read-only at `/captures`.
+   - Enables all datasets (MoSPI CPI, OEA WPI, PPAC, Kerala DES #85/#86 & Agri), `/demo`, `/live` (with host Ollama `ministral-3:8b-instruct-2512-q4_K_M`), `/graph`, and `/explore`.
 
 ## Environment Variables
 
-Copy `.env.example` to `.env` for local Docker Compose, or set secrets in your hosting provider:
+Copy `.env.example` to `.env` for local Docker Compose, or set secrets in the Render dashboard:
 
 | Variable | Purpose | Default / Example |
-|---|---|---|
-| `GROQ_API_KEY` | GroqCloud API key for `openai/gpt-oss-120b` planner | Required for `AXIOM_CPI_PROVIDER=groq` |
+| --- | --- | --- |
+| `GROQ_API_KEY` | GroqCloud API key for semantic proposal model | Required for `AXIOM_CPI_PROVIDER=groq` |
+| `AXIOM_GROQ_MODEL` | Groq model ID (`qwen/qwen3.8-27b`, `openai/gpt-oss-20b`, `openai/gpt-oss-120b`) | `openai/gpt-oss-120b` (`qwen/qwen3.8-27b` recommended) |
 | `TAVILY_API_KEY` | Tavily API key for hybrid web research | Optional; disables live web search if unset |
 | `AXIOM_CPI_PROVIDER` | Planner provider (`groq` or `ollama`) | `groq` |
+| `AXIOM_CPI_ONLY` | Restrict routes/catalogue/engine to MoSPI CPI only | `0` (`1` in `render.yaml`) |
+| `AXIOM_CPI_ONLY_URL` | Optional URL to bootstrap MoSPI Category A CPI-only bundle | Unset |
+| `AXIOM_CPI_ONLY_SHA256` | Required SHA-256 verification digest for `AXIOM_CPI_ONLY_URL` | Unset |
 | `AXIOM_BUNDLE_ROOT` | Path to validated capture bundle inside container | `/captures` |
 | `AXIOM_RUNTIME_ROOT` | Persistent runtime state directory | `/var/lib/axiom` |
-| `AXIOM_ALLOWED_HOSTS` | Comma-separated allowed `Host` headers (cloud proxy) | Unset (loopback-only) |
-| `AXIOM_ALLOWED_ORIGINS` | Comma-separated allowed `Origin` headers (CORS) | Unset (loopback-only) |
-| `AXIOM_RATE_LIMIT_RPM` | Per-IP `POST` requests per minute on `/research/jobs` & `/workbench/run` | `20` (unset = disabled) |
-| `AXIOM_DEMO_TOKEN` | Optional shared evaluator token (`X-Axiom-Demo-Token` or cookie) | Unset (no token gate) |
+| `AXIOM_ALLOWED_HOSTS` | Comma-separated allowed `Host` headers (cloud proxy) | Loopback-only |
+| `AXIOM_ALLOWED_ORIGINS` | Comma-separated allowed `Origin` headers (CORS) | Loopback-only |
+| `AXIOM_TRUST_FORWARDED_PROTO` | Trust `X-Forwarded-Proto: https` for `Secure` auth cookie | `0` (`1` behind TLS proxy) |
+| `AXIOM_RATE_LIMIT_RPM` | Per-IP `POST` requests per minute on job & auth endpoints | `20` (in `.env.example`) |
+| `AXIOM_DEMO_TOKEN` | Shared evaluator token (`X-Axiom-Demo-Token` header or `axiom_demo_token` cookie) | Unset |
+| `AXIOM_BUILD_SHA` | Non-sensitive build SHA exposed on `/health` (falls back to `RENDER_GIT_COMMIT`) | `local` |
 
-## Authorized Data Provisioning
+## Request Size & Access Guards
 
-The capture bundle is **not** included in the public repository or Docker image because Kerala DES and PPAC captures lack blanket public redistribution rights (see [DATA-ACCESS.md](research-platform/DATA-ACCESS.md)). Provision the authorized bundle onto a private read-only volume mounted at `/captures` before starting the backend.
+- `POST /research/jobs`: **4,096 bytes** maximum for `natural`, `model`, and `confirm` modes; **65,536 bytes** maximum strictly for `structured` typed `PlanV1` payloads (accommodating legitimate weighted baskets such as Q3 at 15,496 bytes).
+- `GET /research/jobs`, `GET /research/catalogue`, `GET /workbench/run`: require valid `AXIOM_DEMO_TOKEN` whenever configured (`401` otherwise).
+- `GET /health`: open, returns `{"status": "ready", "mode": "cpi_only"|"full", "build": "<sha>"}` with zero secrets or private paths.
 
-## Local Container Deployment
+## Local Full-Mode Deployment
 
 ```sh
 cp .env.example .env
-# Populate GROQ_API_KEY, TAVILY_API_KEY, and AXIOM_DATA_DIR in .env
+# Populate GROQ_API_KEY, AXIOM_GROQ_MODEL=qwen/qwen3.8-27b, TAVILY_API_KEY, and AXIOM_DATA_DIR
 docker compose up --build --wait
 curl -sf http://127.0.0.1:8765/health
 ```
 
-## Hosting Comparison: Render Free vs Fly.io (₹0 Constraint)
+## Public Cloud Deployment (Render Free — ₹0 / Month)
 
-| Dimension | Render Free Web Service (`render.yaml`) | Fly.io (`fly.toml`) |
-|---|---|---|
-| **Cost / Billing** | **₹0 / month** (no credit card required) | Requires credit card / billing activation; risk of overage charges |
-| **RAM** | **512 MB** (verified: Axiom uses **46.1 MiB** idle, **59.3 MiB** post-execution) | 256 MB–2 GB (paid) |
-| **Cold Starts** | Spins down after 15 min idle (~30–50s wake-up) | Auto-stop/auto-start (~2–5s wake-up, paid) |
-| **Storage** | Ephemeral only (no free persistent disk) | Persistent volumes (paid) |
-| **HTTP Timeouts** | 100s per HTTP request; compatible with Axiom's `202` async job + polling | 60s default |
-| **Recommendation** | **Recommended for ₹0 hosted demo** (serves UI + backend together) | Alternative if paid hosting is approved later |
+1. Push the reviewed clean public release squash to `origin/main` on GitHub (`https://github.com/06-aakash-06/axiom`). Never push `outputs/final-benchmark/ground-truth/` or private datasets.
+2. Render deploys `render.yaml` (`plan: free`, `runtime: docker`, 512 MB RAM, ephemeral disk, auto-sleep after 15 min idle, ~30–50 s cold start).
+3. Configure in Render dashboard: `AXIOM_CPI_ONLY=1`, `AXIOM_ALLOWED_HOSTS=axiom-demo-20wr.onrender.com`, `AXIOM_TRUST_FORWARDED_PROTO=1`, `AXIOM_DEMO_TOKEN`, `AXIOM_GROQ_MODEL=qwen/qwen3.8-27b`, and optional `GROQ_API_KEY`, `AXIOM_CPI_ONLY_URL`, `AXIOM_CPI_ONLY_SHA256`.
+4. Verify:
+   - `GET /health` returns HTTP 200 with `mode: "cpi_only"` and matching `build` SHA.
+   - `GET /ask` redirects to `/auth` (302) when `AXIOM_DEMO_TOKEN` is set.
+   - Unlocking `/auth` and browsing `/research/catalogue?dataset=cpi&search=GENERAL` returns real CPI series and completes a browser structured lookup.
+   - `GET /research/catalogue?dataset=kerala_des&search=carrot` returns `422` and `GET /demo` returns `503`.
 
-## Cloud Deployment (Render Free — ₹0, Single Service)
-
-1. Push the clean public release commit to GitHub (see safe publication strategy; never push `outputs/final-benchmark/ground-truth/` to `main`).
-2. Connect the repository in Render using `render.yaml` (`plan: free`, `runtime: docker`).
-3. Set `GROQ_API_KEY`, `TAVILY_API_KEY`, `AXIOM_DEMO_TOKEN`, and `AXIOM_ALLOWED_HOSTS=<your-app>.onrender.com` in Render's environment dashboard.
-4. **Data Provisioning Constraint:** Because Render Free has no persistent disk and Kerala DES/PPAC captures lack blanket public redistribution rights, a public hosted demo must provision **only MoSPI Category A CPI data** (`cpi.sqlite`, `data/raw/cpi/`, `current_filters.json`, `weights.xlsx`). Complete multi-dataset evaluation (including Kerala DES and PPAC) runs locally via `docker compose up --build --wait`.
-5. *(Optional)* If you also front the service with Vercel Hobby (`$0/mo`), set `vercel.json`'s destination to your Render URL and add the Vercel hostname to `AXIOM_ALLOWED_HOSTS` and `AXIOM_ALLOWED_ORIGINS`.
-
-## Estimated Monthly Hosting Costs
+## Hosting Cost Summary
 
 | Component | Tier | Estimated Cost |
-|---|---|---|
+| --- | --- | --- |
 | Render Web Service (`render.yaml`) | Free (512 MB RAM, ephemeral disk) | **₹0 / month** |
-| Vercel Frontend (`vercel.json`, optional) | Hobby | **₹0 / month** |
-| GroqCloud & Tavily APIs | Free tier (protected by `AXIOM_RATE_LIMIT_RPM` & `AXIOM_DEMO_TOKEN`) | **₹0 / month** |
-MDEOF
-Overwrite:true,Path:
+| GroqCloud API (`curl_exchange`) | Free tier | **₹0 / month** |
+| Tavily Search API | Optional free tier | **₹0 / month** |

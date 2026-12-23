@@ -70,7 +70,7 @@ _QUARTER_RE = re.compile(
     re.IGNORECASE,
 )
 _UNSAFE_TEXT_RE = re.compile(
-    r"(?:;|`|\b(?:select|insert|update|delete|drop|alter|create|pragma|attach|detach|union|exec|execute|system)\b)",
+    r"(?:;|`|\b(?:select|insert|update|delete|drop|alter|create|pragma|attach|detach|exec|execute|system)\b)",
     re.IGNORECASE,
 )
 
@@ -135,6 +135,16 @@ def _text_tuple(value: Any, field: str, *, max_items: int, max_chars: int) -> tu
 
 def _normal(value: str) -> str:
     return " ".join(re.findall(r"[a-z0-9]+", value.casefold()))
+
+
+class _GroundingError(ValueError):
+    """Sanitized validation error identifying which candidate concept failed grounding."""
+
+    def __init__(self, field: str, phrase: str, reason: str = "ungrounded") -> None:
+        self.field = field
+        self.sanitized_phrase = re.sub(r"[\x00-\x1f\x7f]+", " ", phrase).strip()[:80]
+        self.detail_reason = reason
+        super().__init__(f"candidate_not_grounded:{field}")
 
 
 def _has_phrase(text: str, phrase: str) -> bool:
@@ -211,31 +221,13 @@ def _candidate_grounded(field: str, candidate: str, text: str, catalogue: Catalo
                 matches = list(resolver(candidate))
         if not matches:
             return _has_phrase(text, candidate)
-        question_tokens = set(_normal(text).split())
-        geo_tokens = {token for name in catalogue.geographies() for token in _normal(name).split()}
-        sector_tokens = {"rural", "urban", "combined", "village", "villages", "city", "cities", "town", "towns"}
-        query_tokens = question_tokens - geo_tokens - sector_tokens - {
-            "cpi", "inflation", "rate", "index", "year", "month", "quarter", "yoy", "published",
-            "what", "which", "how", "was", "were", "for", "in", "the", "and", "or", "of", "to",
-            "compare", "rank", "top", "bottom", "highest", "lowest", "states", "state", "at", "least",
-            "percent", "percentage", "change", "latest", "available", "month", "calculate", "show",
-        }
-        for node in matches:
-            if _contains_any(text, (r"\bnon[- ]?food\b",)) and "food" in _normal(node.label).split():
-                continue
-            if node.ref.code == "GENERAL" and _contains_any(text, (r"\bheadline\b", r"\boverall\b", r"\bgeneral\b")):
-                return True
-            label_tokens = set(_normal(node.label).split()) - {"and", "or", "the", "of", "for"}
-            if query_tokens & label_tokens:
-                return True
-            if "vegetable" in label_tokens and _contains_any(text, (r"\bvegetables?\b", r"\bveg(?:gies)?\b", r"\bgreens?\b")):
-                return True
-            if callable(getattr(catalogue, "ancestors", None)):
-                for matched in catalogue.resolve_category(text):
-                    ancestors = catalogue.ancestors(matched.ref.code)
-                    if node.ref.code == matched.ref.code or node.ref.code in {parent.ref.code for parent in ancestors}:
-                        return True
-        return False
+        if _has_phrase(text, candidate):
+            return True
+        mentions = catalogue.category_mentions(text) if callable(getattr(catalogue, 'category_mentions', None)) else ()
+        grounded = {node.ref.code for node in (*mentions, *_category_alias_nodes(text, nodes))}
+        if callable(getattr(catalogue, 'ancestors', None)):
+            grounded.update(parent.ref.code for node in mentions for parent in catalogue.ancestors(node.ref.code))
+        return any(node.ref.code in grounded for node in matches)
     return False
 
 
@@ -265,7 +257,7 @@ def _proposal_from_payload(data: Any, question: str, catalogue: CatalogueView) -
             raise ValueError("concepts_item")
         field = "candidate_categories" if kind == "category" else "candidate_geographies"
         if not _candidate_grounded(field, phrase, question, catalogue):
-            raise ValueError(f"candidate_not_grounded:{field}")
+            raise _GroundingError(field, phrase, f"ungrounded_{kind}")
         (categories if kind == "category" else geographies).append(phrase)
     if len({value.casefold() for value in categories}) != len(categories):
         raise ValueError("candidate_categories_duplicate")
@@ -347,7 +339,10 @@ def _proposal_prompt(question: str, anchor: str, catalogue_view: dict[str, Any],
         "matching the supplied schema. Choose the single analytical operation. Use concepts only for a CPI "
         "category concept the deterministic parser cannot resolve from the request, or a place phrase that "
         "does not match a native geography. Each concept has kind category or geography and a short phrase "
-        "grounded in the user request. Do not return dates, measures, sectors, native geography names, codes, "
+        "copied from the user request. Do not extrapolate narrower classes from broad concepts. Unqualified "
+        "household fuel inflation uses the documented electricity, gas and other fuels proxy, so omit any "
+        "candidate category unless explicitly named or needed for disambiguation. Do not return dates, "
+        "measures, sectors, native geography names, codes, "
         "or operation parameters as concepts: the local planner extracts and validates those from the original "
         "request. Common headline/overall CPI means the native GENERAL category. Emit an empty concepts list "
         "when no additional concept is needed. Emit ambiguities only for a genuine unresolved user choice "
@@ -366,7 +361,8 @@ def _proposal_prompt(question: str, anchor: str, catalogue_view: dict[str, Any],
     }
     prompt = instructions + "\nINPUT JSON:\n" + json.dumps(body, ensure_ascii=False, separators=(",", ":"))
     if repair:
-        prompt += "\nThe prior response failed validation (" + repair + "). Correct only that issue and return a valid object."
+        prompt += ("\nThe prior response failed validation (" + repair + "). Remove an ungrounded "
+                   "concept when no literal replacement is present. Return a valid object.")
     return prompt
 
 
@@ -487,6 +483,7 @@ class SemanticPlanner:
                             "context_budget", "strict_schema_compile", "response_mode"):
                     if key in provider_metadata:
                         call_trace[key] = provider_metadata[key]
+            rejected_detail: dict[str, str] = {}
             if parse_error is None:
                 try:
                     parsed = _strict_json_loads(raw)
@@ -500,6 +497,8 @@ class SemanticPlanner:
                                   }})
                     return ProposalResult(proposal, calls, repair_attempted, tuple(trace), None)
                 except (ValueError, TypeError, ContractError, json.JSONDecodeError) as error:
+                    if isinstance(error, _GroundingError):
+                        rejected_detail = {"rejected_value": error.sanitized_phrase, "detail": error.detail_reason}
                     parse_error = str(error) if str(error) in {
                         "proposal_keys", "operation_enum", "concepts_shape", "concepts_item", "concepts_kind",
                         "candidate_categories_duplicate", "candidate_geographies_duplicate", "ambiguities_shape",
@@ -511,11 +510,16 @@ class SemanticPlanner:
                             "candidate_categories", "candidate_geographies",
                         } else "invalid_json_or_schema"
                     )
-            trace.append({"event": "proposal_parse_rejected", "call": calls, "reason": parse_error,
-                          "response_sha256": raw_hash})
+            reject_event: dict[str, Any] = {"event": "proposal_parse_rejected", "call": calls, "reason": parse_error,
+                                             "response_sha256": raw_hash}
+            reject_event.update(rejected_detail)
+            trace.append(reject_event)
             if calls == 1 and budget.max_model_calls >= 2:
                 repair_attempted = True
-                repair_error = parse_error
+                repair_error = (
+                    f"{parse_error}: {rejected_detail['rejected_value']}"
+                    if "rejected_value" in rejected_detail else parse_error
+                )
                 prompt = _proposal_prompt(question, effective_anchor, metadata, repair=repair_error)
                 continue
             return ProposalResult(None, calls, repair_attempted, tuple(trace), "invalid_structured_proposal")
@@ -550,10 +554,17 @@ class SemanticPlanner:
                 return BindingTrace(Clarification("The proposal contains text outside the structured planning vocabulary."),
                                     tuple(trace + [{"event": "binding_clarification", "reason": "unsafe_proposal_text"}]))
             if proposal.ambiguities:
-                return BindingTrace(Clarification(
-                    "The proposal reports material ambiguity: " + "; ".join(proposal.ambiguities),
-                    proposal.ambiguities,
-                ), tuple(trace + [{"event": "binding_clarification", "reason": "model_ambiguity"}]))
+                external_only = (_operation_cue(proposal.scope_text) == (Operation.HYBRID,) and all(
+                    re.fullmatch(r'\s*(?:the\s+)?(?:request\s+includes?\s+)?(?:socioeconomic\s+|economic\s+)?'
+                                 r'(?:impact|weather|rainfall|policy|supply|context)\s+(?:which\s+)?(?:is\s+)?'
+                                 r'not\s+(?:an?\s+)?(?:cpi|consumer price index)\s+measure\s*[.!]?\s*',
+                                 ambiguity, re.I) for ambiguity in proposal.ambiguities))
+                if not external_only:
+                    return BindingTrace(Clarification(
+                        "The proposal reports material ambiguity: " + "; ".join(proposal.ambiguities),
+                        proposal.ambiguities,
+                    ), tuple(trace + [{"event": "binding_clarification", "reason": "model_ambiguity"}]))
+                trace.append({'event':'external_evidence_uncertainty_preserved', 'count':len(proposal.ambiguities)})
 
             expected = _operation_cue(proposal.scope_text)
             if expected is not None and proposal.operation not in expected:
@@ -637,7 +648,8 @@ class SemanticPlanner:
                 operation = Operation.HYBRID
 
             series = SeriesKind.BACK if _contains_any(proposal.scope_text, (
-                r"\bback\s+series\b", r"\blinked\s+(?:back\s+)?series\b", r"\b2012\s*[- ]base\b",
+                r"\bback[\s-]+series\b", r"\bbackseries\b",
+                r"\blinked[\s-]+(?:back[\s-]+)?series\b", r"\b2012\s*[- ]base\b",
             )) else SeriesKind.CURRENT
             if series == SeriesKind.BACK and (
                 geographies != ("All India",) or any(item.code != "GENERAL" for item in categories)
@@ -1037,6 +1049,20 @@ def _resolve_geographies(proposal: Proposal, catalogue: CatalogueView):
             )
         ):
             return Clarification("The native CPI geography catalogue does not include city or district series.", available)
+        if _contains_any(text, (
+            r"\b(?:coastal|inland|hilly|mountain(?:ous)?|desert|arid|tribal|border|peri[- ]?urban|suburban|"
+            r"metropolitan|metro|north(?:ern)?|south(?:ern)?|east(?:ern)?|west(?:ern)?|central|"
+            r"north[- ]?east(?:ern)?)\s+(?:areas?|regions?|zones?|belts?|corridors?|cities|towns|"
+            r"villages?|states?|districts?)\b",
+            r"\b(?:taluks?|tehsils?|wards?|localit(?:y|ies)|neighbourhoods?|neighborhoods?|metros?|"
+            r"metropolitan|tier[- ]?[123])\b",
+            r"\b(?:in|across|for)\s+(?:the\s+)?(?:coast|coastal|hills?|plains?|border|suburbs?)\b",
+        )):
+            return Clarification(
+                "The requested geographic region is not represented in the native CPI catalogue. "
+                "Select All India or a native state/union territory.",
+                available,
+            )
         selected = ["All India"] if "All India" in available else []
         if not selected:
             return Clarification("No default native CPI geography is available.")
@@ -1124,7 +1150,11 @@ def _category_alias_nodes(text: str, nodes: tuple[CategoryNode, ...]) -> tuple[C
     if _contains_any(text, (r"\bheadline\b", r"\boverall\b", r"\bgeneral\s+cpi\b", r"\bheadline inflation\b")):
         general = _find_general(nodes)
         return (general,) if general else ()
-    if (_contains_any(text, (r'\bveg(?:etables?|gies)?\b',)) and _contains_any(text, (r'\bspices?\b',))):
+    vegetable_basket = bool(re.search(r'\bveg(?:etables?|gies)?\b', text, re.I)) and not re.search(
+        r'\b(?:other|leafy|stem|fruit[- ]bearing|leguminous|dried|frozen|processed|pickled) (?:fresh )?vegetables?\b',
+        text, re.I,
+    )
+    if vegetable_basket and _contains_any(text, (r'\bspices?\b',)):
         vegetables = _fresh_vegetable_nodes(nodes)
         spices = [n for n in nodes if n.ref.level == 'sub_class'
                   and {'spices','herbs','seeds'} <= set(_normal(n.label).split())]
@@ -1136,19 +1166,19 @@ def _category_alias_nodes(text: str, nodes: tuple[CategoryNode, ...]) -> tuple[C
                 and _normal(n.label) == 'electricity gas and other fuels']
         if len(fuel) == 1:
             return (fuel[0],)
-    if (_contains_any(text, (r'\bveg(?:etables?|gies)?\b',))
+    if (vegetable_basket
             and _contains_any(text, (r'\bpulses?\b',))
             and not _contains_any(text, (r'\b(?:versus|compare)\b',))):
         labels = (*_FRESH_VEGETABLE_LABELS, 'pulses')
         candidates = [n for label in labels for n in nodes if n.ref.level == 'sub_class' and _normal(n.label) == label]
         if len(candidates) == len(labels):
             return tuple(candidates)
-    if (_contains_any(text, (r'\bveg(?:etables?|gies)?\b',))
+    if (vegetable_basket
             and not _contains_any(text, (r'\b(?:pulses?|spices?)\b',))):
         fresh = _fresh_vegetable_nodes(nodes)
         if fresh:
             return fresh
-    if _contains_any(text, (r"\bfresh\s+vegetables?\b",)):
+    if vegetable_basket and _contains_any(text, (r"\bfresh\s+vegetables?\b",)):
         fresh = _fresh_vegetable_nodes(nodes)
         if fresh:
             return fresh
@@ -1165,7 +1195,7 @@ def _category_alias_nodes(text: str, nodes: tuple[CategoryNode, ...]) -> tuple[C
         if fresh_subclasses:
             return tuple(fresh_subclasses)
     rich = next((node for node in nodes if "fresh vegetables" == _normal(node.label)), None)
-    if rich and _contains_any(text, (r"\bvegetables?\b", r"\bveg\b")):
+    if rich and vegetable_basket:
         return (rich,)
     return ()
 
@@ -1210,10 +1240,10 @@ def _resolve_categories(proposal: Proposal, catalogue: CatalogueView, nodes: tup
         return tuple(n.ref for n in selected), (), tuple(
             {'phrase':'explicit native code','code':n.ref.code,'level':n.ref.level} for n in selected)
     alias_nodes = _category_alias_nodes(text, nodes)
-    if (not alias_nodes and _contains_any(text, (r'\bveg(?:etables?|gies)?\b',))
+    if (not alias_nodes and not proposal.candidate_categories and _contains_any(text, (r'\bveg(?:etables?|gies)?\b',))
             and _contains_any(text, (r'\bspices?\b',))):
         return Clarification('The separate native fresh-vegetable and spice categories are unavailable.')
-    if (not alias_nodes and _contains_any(text, (r'\bveg(?:etables?|gies)?\b',))
+    if (not alias_nodes and not proposal.candidate_categories and _contains_any(text, (r'\bveg(?:etables?|gies)?\b',))
             and _contains_any(text, (r'\bpulses?\b',))):
         return Clarification('Specify the native vegetable and pulse categories; the available aggregate includes additional foods.')
     if alias_nodes:
@@ -1247,8 +1277,13 @@ def _resolve_categories(proposal: Proposal, catalogue: CatalogueView, nodes: tup
     if not selected:
         exact_mentions = [node for node in nodes if node.label and _has_phrase(text, node.label)]
         if exact_mentions:
-            longest = max(len(_normal(node.label)) for node in exact_mentions)
-            selected.extend(node for node in exact_mentions if len(_normal(node.label)) == longest)
+            selected.extend(node for node in exact_mentions if not any(
+                _normal(other.label) != _normal(node.label) and _has_phrase(other.label, node.label)
+                for other in exact_mentions
+            ))
+            if len({_normal(node.label) for node in selected}) != len(selected):
+                return Clarification('A named category has multiple native levels. Specify the level or code.',
+                                     tuple(f'{node.label} ({node.ref.code})' for node in selected))
             mapping.extend({"phrase": node.label, "code": node.ref.code, "level": node.ref.level} for node in selected)
     if not selected and proposal.operation == Operation.WEIGHTED_BASKET and _contains_any(
         text, (r"\bnon[- ]?food\b", r"\bwhole\s+(?:cpi\s+)?basket\b", r"\ball\s+(?:native\s+)?items\b", r"\bfull[- ]basket\b")
@@ -1321,8 +1356,11 @@ def _resolve_measure(text: str, proposed: Measure) -> Measure | Clarification:
         selected = Measure.INDEX if "index" in override.group(1) else Measure.PUBLISHED_YOY
         return selected
     if yoy_cue and index_cue:
-        return Clarification("The request mentions both index levels and published YoY rates. Select one measure.",
-                             (Measure.INDEX.value, Measure.PUBLISHED_YOY.value))
+        return Clarification(
+            "This request asks for both index levels and published YoY rates (a compound multi-measure request "
+            "not executed in a single plan). Select one measure to continue.",
+            (Measure.INDEX.value, Measure.PUBLISHED_YOY.value),
+        )
     if yoy_cue:
         return Measure.PUBLISHED_YOY
     if index_cue:
@@ -1511,6 +1549,16 @@ def _parameters_for(operation, measure, proposal, catalogue, nodes, categories, 
         if not level_match:
             return Clarification("Specify the native descendant level to count: divisions, groups, classes, sub-classes, or items.")
         level = _native_level(level_match.group(1))
+        if re.search(
+            r"\b(?:list|show|enumerate|display|return|also\s+give|give\s+the)\b.{0,40}\b"
+            r"(?:divisions?|groups?|sub[- ]?class(?:es)?|class(?:es)?|items?|codes?)\b",
+            text, re.IGNORECASE,
+        ):
+            return Clarification(
+                "Compound request detected: counting descendants and separately listing hierarchy codes "
+                "cannot be returned completely in one hierarchy-count plan. Request the count only to proceed.",
+                (f"Count {level} codes only",),
+            )
         roots = tuple(item.code for item in final_categories)
         if not roots:
             return Clarification("Name a native parent CPI category whose descendants should be counted.")
@@ -1686,7 +1734,7 @@ def _parameters_for(operation, measure, proposal, catalogue, nodes, categories, 
                     child_scope = Scope('cpi', 2024, series, (geography,), (sector,), vegetable_refs,
                                         final_periods, _latest_capture(catalogue) or 'unavailable')
                     basket = WeightedBasketParams(tuple(n.ref.code for n in vegetable_roots), (),
-                                                  'published_workbook_all_india_share_2024', 'yoy')
+                                                  'published_workbook_scoped_subclass_share_2024', 'yoy')
                     steps.append(PlanV1('1', 'Fresh or chilled vegetable basket', child_scope,
                         Operation.WEIGHTED_BASKET, Measure.INDEX, basket,
                         selected_conventions('basket.fixed_published_weights', 'category.fresh_vegetable_basket'),
@@ -1705,6 +1753,8 @@ def _parameters_for(operation, measure, proposal, catalogue, nodes, categories, 
                               (r'\bmandi\b','mandi'), (r'\bpolic(?:y|ies)\b','policy'),
                               (r'\bsocioeconomic\s+impact\b','socioeconomic impact')):
             if re.search(pattern,text,re.IGNORECASE): needs.append(need)
+        if 'fuel' in needs and 'socioeconomic impact' in needs:
+            needs.insert(needs.index('fuel') + 1, 'electricity tariff')
         outside_requested = (_operation_cue(text) == (Operation.HYBRID,) and not _quarter_audit_requested(text))
         if not needs and outside_requested:
             needs = ['economic context']
@@ -1726,7 +1776,7 @@ def _parameters_for(operation, measure, proposal, catalogue, nodes, categories, 
         requests = tuple(ExternalRequest(
             query=focused_query(geography, need), geography=geography,
             period_start=min(final_periods), period_end=max(final_periods), evidence_need=need,
-            permitted_source_types=('official','research'))
+            permitted_source_types=('official','research','reporting'))
             for geography in final_geographies for need in needs)
         params = HybridParams(analytical_steps=tuple(steps), evidence_needs=tuple(needs))
         return (params, final_categories, final_geographies, final_sectors, final_periods, requests, ())

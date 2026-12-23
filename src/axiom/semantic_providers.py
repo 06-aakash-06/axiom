@@ -1,13 +1,21 @@
 """Recommended and local provider configurations for Stream A proposals."""
 from __future__ import annotations
 
+import os
 
-def recommended_groq_provider():
-    """Build the qualified strict-schema GPT-OSS provider; key loading stays external."""
+
+def recommended_groq_provider(model: str | None = None):
+    """Build a qualified strict-schema Groq provider; key loading stays external."""
     from src.axiom.groq_provider import GroqCloudProvider, MODEL_ID
 
+    selected = (
+        model
+        or os.environ.get("AXIOM_GROQ_MODEL", "").strip()
+        or os.environ.get("AXIOM_CPI_MODEL", "").strip()
+        or MODEL_ID
+    )
     return GroqCloudProvider(
-        model=MODEL_ID,
+        model=selected,
         stage="explorer",
         response_mode="strict_schema",
         min_interval_seconds=0,

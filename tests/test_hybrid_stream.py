@@ -11,6 +11,33 @@ from src.axiom.research_gate import CompletionGate
 from tests.test_analytical_contracts import _sample_plan_dict
 
 
+def test_composite_rows_order_geography_then_period_without_changing_values():
+    from src.axiom.research_coordinator import _ordered_composite_rows
+    rows=({'geography':'B','period':'2026-02','value':'1'},
+          {'geography':'A','period':'2026-02','value':'2'},
+          {'geography':'A','period':'2026-01','value':'3'})
+    assert [row['value'] for row in _ordered_composite_rows(rows)] == ['3','2','1']
+    assert _ordered_composite_rows(({'quarter':'2026-Q1'},)) == ({'quarter':'2026-Q1'},)
+
+
+@pytest.mark.parametrize('error,trace,expected', [
+    ('provider_unavailable', ({'event':'model_call_failed','http_status':429},), 'provider_rate_limited'),
+    ('provider_unavailable', ({'event':'model_call_failed','http_status':503},), 'provider_unavailable'),
+    ('invalid_structured_proposal', (), 'invalid_structured_proposal'),
+    ('budget_exceeded', (), 'budget_exceeded'),
+    ('model_call_budget_exhausted', (), 'model_call_budget_exhausted'),
+])
+def test_proposal_failure_dispositions_are_not_user_ambiguity(error, trace, expected):
+    from src.axiom.analytical_contracts import ProposalResult
+    from src.axiom.research_jobs import ResearchJobs
+    class Planner:
+        def propose(self,*args): return ProposalResult(None,1,False,trace,error)
+    jobs=ResearchJobs(planner=Planner(),catalogue_view=object(),anchor='2026-01')
+    job={'id':'fixture','question':'CPI question','model_calls':0}
+    result=jobs.propose_v1(job,lambda *_:None)
+    assert result['status'] == 'failed' and result['error_code'] == expected
+
+
 def plan(external=False):
     req = {'query': 'test', 'geography': 'Kerala', 'period_start': '2026-01', 'period_end': '2026-02',
            'evidence_need': 'tariff', 'permitted_source_types': ['research']}

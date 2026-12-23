@@ -31,19 +31,21 @@ EXAMPLES = {
 }
 
 
-def page(catalogue):
+def page(catalogue, *, cpi_only=False):
+    visible_examples = {'MoSPI CPI': EXAMPLES['MoSPI CPI']} if cpi_only else EXAMPLES
     option_groups = []
-    for group, questions in EXAMPLES.items():
+    for group, questions in visible_examples.items():
         options = ''.join(f'<option value="{escape(question)}">{escape(operation)}</option>'
                           for operation, question in questions.items())
         option_groups.append(f'<optgroup label="{escape(group)}">{options}</optgroup>')
     options = ''.join(option_groups)
     operations = ''.join(f'<option value="{op}">{op.replace("_", " ").title()}</option>'
                          for op in Operation if op != Operation.PUBLISHER)
-    datasets = ''.join(f'<option value="{key}">{escape(aliases)}</option>' for key, aliases in (
+    dataset_choices = (('cpi', 'MoSPI CPI'),) if cpi_only else (
         ('cpi', 'MoSPI CPI'), ('wpi', 'OEA WPI'), ('ppac', 'PPAC retail fuel'),
         ('kerala_market', 'Kerala DES #85'), ('kerala_des', 'Kerala DES #86'),
-        ('kerala_agriculture', 'Kerala Agricultural Statistics')))
+        ('kerala_agriculture', 'Kerala Agricultural Statistics'))
+    datasets = ''.join(f'<option value="{key}">{escape(aliases)}</option>' for key, aliases in dataset_choices)
     scope = ''.join(f'<li><a href="{escape(info.source_url)}">{escape(info.id)}</a> '
                     f'{escape(info.grain)} · {"capture available" if info.available else "capture unavailable"}</li>'
                     for info in catalogue.datasets())

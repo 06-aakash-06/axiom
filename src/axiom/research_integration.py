@@ -17,7 +17,11 @@ SOURCE_POLICY = {
     'gov.in': 'official', 'nic.in': 'official', 'rbi.org.in': 'official',
     'icar.org.in': 'official', 'imd.gov.in': 'official',
     'mospi.gov.in': 'official', 'niti.gov.in': 'official',
-    'worldbank.org': 'research', 'fao.org': 'research',
+    'kseb.in': 'official', 'iocl.com': 'official', 'bharatpetroleum.in': 'official',
+    'tnau.ac.in': 'research', 'worldbank.org': 'research', 'fao.org': 'research',
+    'thehindu.com': 'reporting', 'indianexpress.com': 'reporting',
+    'newindianexpress.com': 'reporting', 'timesofindia.indiatimes.com': 'reporting',
+    'dtnext.in': 'reporting', 'onmanorama.com': 'reporting',
 }
 
 
@@ -29,40 +33,78 @@ class UnavailableExternal:
 def _load_groq_key():
     if os.environ.get('GROQ_API_KEY'):
         return
-    path = Path.home() / '.config/axiom/groq.key'
-    if path.is_symlink() or not path.is_file():
+    try:
+        path = Path.home() / '.config/axiom/groq.key'
+        if path.is_symlink() or not path.is_file():
+            return
+        info = path.stat()
+        if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o600:
+            return
+        key = path.read_text(encoding='utf-8').strip()
+    except OSError:
         return
-    info = path.stat()
-    if info.st_uid != os.getuid() or stat.S_IMODE(info.st_mode) != 0o600:
-        return
-    key = path.read_text(encoding='utf-8').strip()
     if key and '\n' not in key and '\r' not in key:
         os.environ['GROQ_API_KEY'] = key
 
 
-class _CpiDatasetInfo:
-    id = 'cpi'
-    source_url = 'https://www.mospi.gov.in/consumer-price-index'
-    grain = 'monthly by category, geography, population, native edition and measure'
-    available = True
+from src.axiom.research_workspace import ResearchEngine
 
 
 class _CpiOnlyCatalogue:
-    def datasets(self):
-        return (_CpiDatasetInfo(),)
-
-
-class _CpiOnlyEngine:
-    """Lightweight engine stub for MoSPI CPI-only hosted mode (no economic.sqlite)."""
+    """Authorized MoSPI Category A CPI-only catalogue facade (never touches economic.sqlite)."""
 
     def __init__(self):
-        self.catalogue = _CpiOnlyCatalogue()
+        from src.axiom.economic_catalogue import EconomicCatalogue
+        self._inner = EconomicCatalogue()
+
+    def datasets(self):
+        return tuple(info for info in self._inner.datasets() if info.id == 'cpi')
+
+    def captures(self, dataset):
+        if dataset != 'cpi':
+            raise ValueError('Non-CPI datasets are disabled in CPI-only mode.')
+        return self._inner.captures('cpi')
+
+    def _cpi_series(self, scope, limit, offset):
+        return self._inner._cpi_series(scope, limit, offset)
+
+    def _retrieve(self, series, period, capture):
+        if series.dataset != 'cpi':
+            raise ValueError('Non-CPI datasets are disabled in CPI-only mode.')
+        return self._inner._retrieve(series, period, capture)
+
+    def _artifact_locator(self, *args, **kwargs):
+        return self._inner._artifact_locator(*args, **kwargs)
+
+    def __getattr__(self, name):
+        return getattr(self._inner, name)
+
+
+class _CpiOnlyEngine(ResearchEngine):
+    """ResearchEngine restricted strictly to MoSPI Category A CPI."""
+
+    def __init__(self):
+        super().__init__(catalogue=_CpiOnlyCatalogue())
 
     def bindings(self, dataset):
-        return ()
+        if dataset != 'cpi':
+            raise ValueError('Non-CPI datasets are disabled in CPI-only mode.')
+        return super().bindings('cpi')
 
-    def descriptor(self, binding):
-        return {}
+    def structured(self, payload):
+        if isinstance(payload, dict):
+            operands = payload.get('operands', [])
+            if isinstance(operands, list) and any(
+                isinstance(op, dict) and op.get('dataset') != 'cpi' for op in operands
+            ):
+                raise ValueError('Non-CPI datasets are disabled in CPI-only mode.')
+        return super().structured(payload)
+
+    def interpret(self, question):
+        plan = super().interpret(question)
+        if any(dataset != 'cpi' for dataset in plan.datasets):
+            raise ValueError('Non-CPI datasets are disabled in CPI-only mode.')
+        return plan
 
 
 def make_research_jobs():

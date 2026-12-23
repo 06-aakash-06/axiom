@@ -1,52 +1,65 @@
 # Evaluator Quickstart
 
-**Phase 3 integration:** This older packaged-release guide has not been revalidated for the integration branch. See [integration status](../phase2/INTEGRATION-STATUS.md) for the current model configuration, verified retrieval slice, missing container secret injection and outstanding release blockers.
+This quickstart gets Axiom running locally in **under 15 minutes** with no committed secrets and full provenance replay. For the full public deliverable index, start with [README.md](../../README.md) and [docs/final/AGENTS.md](../final/AGENTS.md).
 
-Read [Data access, acquisition and redistribution](DATA-ACCESS.md) before obtaining the captures. The v1 bundle is privately delivered and is not a public GitHub release asset.
+## 1. Public Online Demo (No Setup Required)
 
-1. Install Docker with Compose and Python 3.11 or newer. Clone `main` for the current workspace. To reproduce the original v0.1.0 source snapshot, substitute the immutable tag in the second command.
+- **CPI-Only Hosted Demo (Render Free):** [https://axiom-demo-20wr.onrender.com/ask](https://axiom-demo-20wr.onrender.com/ask)
+  - Check `https://axiom-demo-20wr.onrender.com/health` for `mode: "cpi_only"` and the deployed `build` commit SHA.
+  - Cold start takes ~30–50 seconds after 15 minutes of idle time.
+  - Unlock with the evaluator token if `AXIOM_DEMO_TOKEN` is enabled, expand **Structured scope selection**, pick **MoSPI CPI**, search `GENERAL`, select a series, enter `2026-10`, and click **Run selected scope**.
 
-   ```sh
-   git clone --branch main https://github.com/06-aakash-06/axiom.git
-   cd axiom
+## 2. Full-Mode Local Setup (All Datasets + Graph + Transport Replay)
 
-   # Optional reproducibility checkout (instead of cloning main):
-   # git clone --branch research-platform-v0.1.0 https://github.com/06-aakash-06/axiom.git
-   ```
-
-2. Acquire `axiom-research-data-v1.zip` through the approved private handoff and install it. The public repo does not include the bundle; official-source links and the scope of the partial acquisition script are in the data access guide. The value below is the privately delivered archive's SHA-256.
-
-   ```sh
-   python3 scripts/research_data.py install /path/to/axiom-research-data-v1.zip evaluator-data \
-     --sha256 3adf7b02bf847a84063ef09351ce6ca993ee44dfd3fcb11a7c8c03ef8da3c416
-   ```
-
-3. Run `docker compose up --build --wait`. Open [Research Workspace](http://127.0.0.1:8765/ask). Use `docker compose logs -f axiom` for startup and request logs, and `docker compose stop` to stop while retaining the state volume.
-4. Type a question or pick and edit an example. CPI questions use model proposal and deterministic binding, followed by plan confirmation; explicitly named non-CPI datasets retain the existing research route. The structured panel supports manual selection of dataset, native series and capture.
-5. Expand the technical trace or source receipts, and export the full investigation JSON before restarting. **New question** clears the displayed result. An active job can finish in the background.
-
-## Optional local models
-
-Start host Ollama and run `ollama pull qwen2.5:7b-instruct-q4_K_M` for model interpretation. For **Live Demo**, also run `ollama pull ministral-3:8b-instruct-2512-q4_K_M`. The Transport workflow checks the latter's frozen model digest. [Ollama installation](https://ollama.com/download)
-
-Docker Desktop can reach host Ollama via `http://host.docker.internal:11434`. The tested Colima setup used `http://host.lima.internal:11434`. Copy `.env.example` to `.env` and set `AXIOM_OLLAMA_URL` for your runtime. Keep the model service private. [Docker Desktop networking](https://docs.docker.com/desktop/features/networking/networking-how-tos/)
-
-On Linux, the optional CPU container profile avoids publishing the inference port. Allow enough memory for the active model. It was configuration-checked. Apple Silicon testing used host-native inference.
+**Prerequisites:** Python 3.13, Poppler (`pdftotext`), and Docker with Compose. Obtain the private capture bundle (`axiom-research-data-v1.zip` or `evaluator-bundle-v2`) through the authorized evaluator handoff (see [DATA-ACCESS.md](DATA-ACCESS.md)).
 
 ```sh
-docker compose -f compose.yaml -f compose.ollama.yaml up -d --build
-docker compose -f compose.yaml -f compose.ollama.yaml exec ollama ollama pull qwen2.5:7b-instruct-q4_K_M
-docker compose -f compose.yaml -f compose.ollama.yaml exec ollama ollama pull ministral-3:8b-instruct-2512-q4_K_M
+# 1. Clone the public repository
+git clone https://github.com/06-aakash-06/axiom.git
+cd axiom
+
+# 2. Install the authorized data bundle outside Git
+python3 scripts/research_data.py install /path/to/axiom-research-data-v1.zip evaluator-data \
+  --sha256 3adf7b02bf847a84063ef09351ce6ca993ee44dfd3fcb11a7c8c03ef8da3c416
+
+# 3. Configure environment (never commit .env)
+cp .env.example .env
+# Optional: set GROQ_API_KEY, AXIOM_GROQ_MODEL=qwen/qwen3.8-27b, and TAVILY_API_KEY
+
+# 4. Build and start
+docker compose up --build --wait
 ```
 
-## Portable native launcher
+Verify health:
 
-On macOS or a POSIX Linux environment with Python 3.13 and Poppler installed:
+```sh
+curl -sf http://127.0.0.1:8765/health
+```
+
+## 3. Recommended Evaluator Walkthrough
+
+1. **Research Workspace (`http://127.0.0.1:8765/ask`):** Try a CPI question (natural language if `GROQ_API_KEY` is set, or **Structured scope selection** with zero model calls). Inspect SQL, coverage, warnings, and source receipts.
+2. **Kerala Investigation (`http://127.0.0.1:8765/ask`):** Run *"Sensitivity of the correlation between CPI Carrot and DES #86 Carrot monthly changes in Kerala Combined Current from January 2025 to October 2026."* Verify 44 observations, 21 pairs, `r = 0.9728`, sensitivity `r = 0.9696` (excl. June 2025).
+3. **Transport Recorded Replay (`http://127.0.0.1:8765/demo?stage=findings`):** Works with zero model calls; inspect the 10 evidence obligations, inflation accounting (`+0.8374 pp`), reviewed graph edge `Pb996adc6c1ef`, and causal negative control.
+4. **Live Transport (`http://127.0.0.1:8765/live`):** Requires host Ollama with `ollama pull ministral-3:8b-instruct-2512-q4_K_M`.
+5. **Semantic Graph (`http://127.0.0.1:8765/graph`):** Traverse canonical native aliases and inspect authority tiers.
+6. **CPI Lookup (`http://127.0.0.1:8765/explore`):** Check October 2026 national headline CPI provenance.
+
+## 4. Native Setup (Without Docker)
 
 ```sh
 python3.13 -m venv .venv
-.venv/bin/python -m pip install -r requirements.lock
+.venv/bin/python -m pip install --no-deps -r requirements.lock
 .venv/bin/python scripts/research_start.py
 ```
 
-The native launcher defaults to `127.0.0.1:8765`, `./evaluator-data` and `./.axiom/research-platform`. Configure `AXIOM_PORT`, `AXIOM_BUNDLE_ROOT`, `AXIOM_RUNTIME_ROOT` and `AXIOM_OLLAMA_URL` as needed. The existing evaluator ZIP and branch are available as the prior fallback.
+Configure `AXIOM_PORT`, `AXIOM_BUNDLE_ROOT`, `AXIOM_RUNTIME_ROOT`, `AXIOM_CPI_PROVIDER`, `AXIOM_GROQ_MODEL`, and `AXIOM_OLLAMA_URL` as needed.
+
+## 5. Run Verification Tests
+
+```sh
+.venv/bin/python -m pytest -q tests/test_analytical_contracts.py tests/test_cpi_analytics.py \
+  tests/test_semantic_planner.py tests/test_hybrid_stream.py tests/test_research_claims.py \
+  tests/test_research_workspace.py tests/test_phase9g2_graph.py tests/test_research_web.py \
+  tests/test_cloud_deployment.py
+```

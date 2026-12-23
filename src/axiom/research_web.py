@@ -24,7 +24,7 @@ from urllib.parse import urlencode, urlsplit
 
 from src.axiom.analytical_contracts import Budget, BudgetExceeded, BudgetTracker, ClaimClass, EvidenceType, ExternalEvidence
 from src.axiom.external_research import RetrievalError
-from src.axiom.research_claims import assertion_text, enforce_budget_ceiling
+from src.axiom.research_claims import assertion_text, enforce_budget_ceiling, subject_matches
 
 
 class IsolatedFetcher:
@@ -97,6 +97,70 @@ class SearchHit:
     snippet: str = ''
 
 
+def _hit_priority(hit, request):
+    """Rank untrusted discovery metadata; verification still uses fetched bodies."""
+    text = (hit.title + ' ' + hit.snippet).casefold()
+    geo = bool(request.geography and re.search(
+        r'(?<!\w)' + re.escape(request.geography.casefold()) + r'(?!\w)', text))
+    terms = {t for t in re.findall(r'[a-z]{4,}', request.evidence_need.casefold())
+             if t not in {'evidence', 'report', 'about', 'from', 'with'}}
+    topic = int(subject_matches(text, request.evidence_need)) + sum(bool(re.search(r'\b' + re.escape(t) + r'\b', text)) for t in terms)
+    years = {x[:4] for x in (request.period_start, request.period_end) if x}
+    year = bool(years.intersection(re.findall(r'\b(?:19|20)\d{2}\b', text)))
+    return (geo, topic > 0, year, topic)
+
+
+def _discovery_query(query):
+    """Translate ISO month tokens into search-friendly calendar words."""
+    focused = query.split('\nResearch question: ', 1)[0]
+    def month(match):
+        year, number = match.groups()
+        return datetime(int(year), int(number), 1).strftime('%B %Y')
+    return re.sub(r'\b((?:19|20)\d{2})-(0[1-9]|1[0-2])\b', month, focused)
+
+
+# Source-independent facets keep market observations, policy instruments, and
+# economic impacts from competing inside a single broad provider query.
+_DISCOVERY_FACETS = {
+    'fuel': ('LPG petrol diesel price revision', 'retail fuel prices transport operators'),
+    'electricity tariff': ('electricity regulator tariff order domestic commercial', 'power distribution tariff schedule fuel surcharge'),
+    'socioeconomic impact': ('household cooking gas commercial LPG costs', 'household energy expenditure business operating costs'),
+    'weather': ('observed monsoon rainfall deficit seasonal report', 'rainfall actual departure meteorological centre'),
+    'mandi': ('wholesale market arrivals prices', 'APMC mandi supply harvest agricultural marketing'),
+}
+
+
+def _research_queries(request):
+    first = _discovery_query(request.query)
+    facets = _DISCOVERY_FACETS.get(request.evidence_need)
+    if not (request.geography and request.period_start and request.period_end and facets
+            and '\nResearch question: ' in request.query):
+        return (first,)
+    subject = request.query.split('\n', 1)[0]
+    subject = subject.removeprefix(request.geography + ' ').removesuffix(
+        f' {request.period_start} {request.period_end}').removesuffix(' ' + request.evidence_need)
+    if request.evidence_need in {'weather', 'fuel', 'electricity tariff', 'socioeconomic impact'}:
+        subject = ''
+    year = request.period_end[:4]
+    end = _discovery_query(request.period_end)
+    return tuple(' '.join(part for part in (request.geography, subject, facet, date) if part)
+                 for facet, date in zip(facets, (end, year)))
+
+
+def _eligible_hits(hits, policy, request):
+    by_host = {}
+    for hit in sorted(hits, key=lambda hit: _hit_priority(hit, request), reverse=True):
+        host = (urlsplit(hit.url).hostname or '').lower()
+        domain = next((d for d in sorted(policy, key=len, reverse=True)
+                       if host == d or host.endswith('.' + d)), None)
+        if domain and policy[domain] in request.permitted_source_types:
+            bucket = by_host.setdefault(host, [])
+            if all(existing.url != hit.url for existing, _ in bucket):
+                bucket.append((hit, policy[domain]))
+    depth = max((len(bucket) for bucket in by_host.values()), default=0)
+    return [bucket[i] for i in range(depth) for bucket in by_host.values() if i < len(bucket)]
+
+
 class SearxSearch:
     """SearXNG JSON API; endpoint must be explicitly configured by operator."""
     def __init__(self, endpoint, fetcher):
@@ -155,13 +219,17 @@ class _Document(HTMLParser):
         self.hidden = 0
         self.title = False
         self.titles = []
+        self.json_ld = []
+        self.json_ld_script = None
     def handle_starttag(self, tag, attrs):
         attrs = dict(attrs)
         if tag in {'script', 'style', 'noscript', 'svg', 'template'}:
+            if tag == 'script' and not self.hidden and attrs.get('type') == 'application/ld+json':
+                self.json_ld_script = []
             self.hidden += 1
         if tag == 'title': self.title = True
         if tag == 'meta':
-            key = (attrs.get('property') or attrs.get('name') or '').lower()
+            key = (attrs.get('property') or attrs.get('name') or attrs.get('itemprop') or '').lower()
             if key and attrs.get('content'): self.meta.setdefault(key, attrs['content'])
         if tag in {'p', 'li', 'h1', 'h2', 'h3', 'br'}: self.parts.append('\n')
     def handle_endtag(self, tag):
@@ -170,6 +238,7 @@ class _Document(HTMLParser):
         if tag in {'p', 'li', 'h1', 'h2', 'h3'}: self.parts.append('\n')
     def handle_data(self, data):
         if self.title: self.titles.append(data)
+        if self.json_ld_script is not None: self.json_ld_script.append(data)
         if not self.hidden: self.parts.append(data)
 
 
@@ -192,6 +261,58 @@ def _valid_date(value):
         return datetime.fromisoformat(value[:10]).date().isoformat()
     except ValueError:
         return None
+
+
+def _structured_publication_date(records):
+    dates = set()
+    for record in records:
+        try:
+            value = json.loads(record)
+        except (ValueError, RecursionError):
+            continue
+        items = value if isinstance(value, list) else [value]
+        for item in items[:50]:
+            if not isinstance(item, dict):
+                continue
+            graph = item.get('@graph')
+            entries = [item, *graph[:50]] if isinstance(graph, list) else [item]
+            for entry in entries:
+                if not isinstance(entry, dict):
+                    continue
+                kinds = entry.get('@type', ())
+                kinds = [kinds] if isinstance(kinds, str) else kinds
+                if isinstance(kinds, (list, tuple)) and any(
+                        kind in ('Article', 'NewsArticle', 'Report', 'ScholarlyArticle') for kind in kinds):
+                    value = entry.get('datePublished')
+                    if isinstance(value, str) and (parsed := _valid_date(value)):
+                        dates.add(parsed)
+    return next(iter(dates)) if len(dates) == 1 else None
+
+
+def _explicit_publication_date(text, *, document_header=False):
+    """Read publication labels and datelines, never generic event dates."""
+    labels = r'(?:(?:first )?published|released|posted)\s*(?:on\s*:?\s*|:\s*)'
+    if document_header:
+        labels = rf'(?:{labels}|\bdate(?:d)?\s*:\s*)'
+        text = ' '.join(text.split())[:600]
+    pattern = (r'\b' + labels +
+               r'((?:\d{4}-\d{2}-\d{2})|(?:\d{1,2}\.\d{1,2}\.\d{4})|'
+               r'(?:\d{1,2}(?:st|nd|rd|th)?\s+[A-Za-z]+\s+\d{4})|'
+               r'(?:[A-Za-z]+\s+\d{1,2},?\s+\d{4}))\b')
+    values = set()
+    for match in re.finditer(pattern, text, re.I):
+        value = re.sub(r'(?<=\d)(?:st|nd|rd|th)\b', '', match.group(1), flags=re.I)
+        parsed = _valid_date(value)
+        if not parsed:
+            for fmt in ('%d.%m.%Y', '%d %B %Y', '%d %b %Y', '%B %d %Y', '%b %d %Y'):
+                try:
+                    parsed = datetime.strptime(value.replace(',', ''), fmt).date().isoformat()
+                    break
+                except ValueError:
+                    pass
+        if parsed:
+            values.add(parsed)
+    return next(iter(values)) if len(values) == 1 else None
 
 
 def extract_pdf(body, timeout, *, cancelled=lambda: False):
@@ -230,8 +351,7 @@ def retrieve_document(hit, fetcher):
         text = extract_pdf(body, min(fetcher.remaining(), fetcher.budget.external_request_timeout_s),
                            cancelled=fetcher.cancelled)
         title, publisher = hit.title, host
-        explicit = re.search(r'\b(?:published|released)\s*:\s*(\d{4}-\d{2}-\d{2})\b', text, re.I)
-        date = _valid_date(explicit.group(1)) if explicit else None
+        date = _explicit_publication_date(text, document_header=True)
     elif kind in {'text/html', 'text/plain'}:
         raw = body.decode('utf-8', errors='replace')
         parser = _Document()
@@ -241,8 +361,7 @@ def retrieve_document(hit, fetcher):
         publisher = (parser.meta.get('og:site_name') or host).strip()[:200]
         date = _valid_date(parser.meta.get('article:published_time') or parser.meta.get('datepublished') or parser.meta.get('date'))
         if date is None:
-            explicit = re.search(r'\b(?:published|released)\s*:\s*(\d{4}-\d{2}-\d{2})\b', text, re.I)
-            date = _valid_date(explicit.group(1)) if explicit else None
+            date = _structured_publication_date(parser.json_ld) or _explicit_publication_date(text)
     else:
         raise RetrievalError('Search result is not a supported document.')
     if not title or not publisher or not text.strip(): raise RetrievalError('Document lacks usable metadata or text.')
@@ -319,11 +438,11 @@ def assess_document(document, request, *, evidence_type=EvidenceType.REPORTING):
         # Forecasts are not observations and the shared contract has no forecast class.
         if re.search(r'\b(will|project(?:ed|ion|s)?|forecast\w*|expected|set to)\b', chunk, re.I): continue
         matches = tuple(sorted(t for t in tokens if re.search(r'\b' + re.escape(t) + r'\b', chunk.casefold())))
-        if matches:
+        if subject_matches(chunk, request.evidence_need):
             geo_score = bool(request.geography and re.search(r'(?<!\w)' + re.escape(request.geography) + r'(?!\w)', chunk, re.I))
             years = {bound[:4] for bound in (request.period_start, request.period_end) if bound}
             date_score = bool(years and any(re.search(r'\b' + re.escape(year) + r'\b', chunk) for year in years))
-            scored.append((len(matches) + geo_score + date_score, chunk, matches))
+            scored.append((4 * geo_score + 3 * date_score + len(matches), chunk, matches))
     scored.sort(key=lambda x: -x[0])
     out = []
     for _, passage, matches in scored[:3]:
@@ -375,50 +494,74 @@ class WebResearch:
         self.documents = {}
 
     def search(self, request, *, budget):
+        return self.search_with_reserve(request, budget=budget, remaining_requests=0)
+
+    def search_with_reserve(self, request, *, budget, remaining_requests):
         if self.fetcher is None:
             self.begin_job(budget)
         if type(self.fetcher) is not IsolatedFetcher:
             raise RetrievalError('Web research requires the isolated budgeted fetcher.')
         self.errors = []
-        allowed_domains = [('*.' + domain if domain in {'gov.in','nic.in'} else domain)
-                           for domain,kind in self.source_types.items() if kind in request.permitted_source_types]
-        if self.tavily_key and not allowed_domains:
+        policy = {domain: kind for domain, kind in self.source_types.items()
+                  if kind in request.permitted_source_types}
+        if not policy:
             self.errors.append('No configured source domains match the requested source types.')
             return []
-        provider = TavilySearch(self.tavily_key, self.fetcher, allowed_domains) if self.tavily_key else SearxSearch(self.endpoint, self.fetcher)
-        search_query = request.query.split('\nResearch question: ', 1)[0]
-        hits = provider.search(search_query)
-        eligible = []
-        for hit in hits:
-            host = (urlsplit(hit.url).hostname or '').lower()
-            configured = next((kind for domain, kind in self.source_types.items()
-                if host == domain or host.endswith('.' + domain)), None)
-            if configured is not None and configured in request.permitted_source_types:
-                eligible.append((hit, configured))
-        if not eligible:
-            self.errors.append('No search results matched the configured source policy.')
-        if len(eligible) > self.max_documents:
-            self.errors.append('Search results exceeded the document selection limit; remaining candidates were not fetched.')
+        # Scope enforcement is local. Provider preferences use documented plain
+        # domains and preserve a free-tier basic search for each strategy.
+        restricted = TavilySearch(self.tavily_key, self.fetcher, list(policy)) if self.tavily_key else None
+        first = restricted or SearxSearch(self.endpoint, self.fetcher)
+        broad = TavilySearch(self.tavily_key, self.fetcher) if self.tavily_key else first
+        queries = _research_queries(request)
+        doc_limit = min(self.max_documents, max(0, budget.max_fetched_docs -
+                        self.fetcher.tracker.fetched_docs - remaining_requests))
+        attempted = set()
         out = []
-        for hit, configured in eligible[:self.max_documents]:
-            self.fetcher.remaining()
+        for index, query in enumerate(queries):
+            if budget.max_searches - self.fetcher.tracker.searches <= remaining_requests:
+                break
+            provider = first if index == 0 else broad
             try:
-                kind = EvidenceType(configured)
-                document = retrieve_document(hit, self.fetcher)
-                final_host = (urlsplit(document.url).hostname or '').lower()
-                if not any((final_host == d or final_host.endswith('.' + d)) and k == configured
-                           for d, k in self.source_types.items()):
-                    self.errors.append('Redirect left the configured source policy.')
-                    continue
-                if self.evidence_root is not None:
-                    save_evidence_body(self.evidence_root, document)
-                for item in assess_document(document, request, evidence_type=kind):
-                    if self.evidence_root is not None:
-                        save_evidence_metadata(self.evidence_root, document, item.citation)
-                    self.documents[item.citation.id] = document
-                    out.append(item.citation)
-            except BudgetExceeded:
+                hits = _eligible_hits(provider.search(query), policy, request)
+            except InterruptedError:
                 raise
-            except (OSError, ValueError, subprocess.SubprocessError) as exc:
-                self.errors.append(f'Document unavailable ({type(exc).__name__}).')
-        return out
+            except (OSError, ValueError) as exc:
+                self.errors.append(f'Search unavailable ({type(exc).__name__}).')
+                continue
+            self.errors.append(f'Discovery strategy {index + 1} found {len(hits)} eligible candidates.')
+            # Reserve a document attempt for refinement when no selected
+            # passage has both geography and a relevant event year.
+            retry = index + 1 < len(queries) and budget.max_searches - self.fetcher.tracker.searches > remaining_requests
+            limit = doc_limit - int(retry and doc_limit > 1)
+            for hit, configured in hits:
+                if len(attempted) >= limit:
+                    break
+                if hit.url in attempted:
+                    continue
+                attempted.add(hit.url)
+                try:
+                    document = retrieve_document(hit, self.fetcher)
+                    final_host = (urlsplit(document.url).hostname or '').lower()
+                    if not any((final_host == d or final_host.endswith('.' + d)) and k == configured
+                               for d, k in policy.items()):
+                        self.errors.append('Redirect left the configured source policy.')
+                        continue
+                    if self.evidence_root is not None:
+                        save_evidence_body(self.evidence_root, document)
+                    for item in assess_document(document, request, evidence_type=EvidenceType(configured)):
+                        if self.evidence_root is not None:
+                            save_evidence_metadata(self.evidence_root, document, item.citation)
+                        self.documents[item.citation.id] = document
+                        out.append(item)
+                except BudgetExceeded:
+                    raise
+                except InterruptedError:
+                    raise
+                except (OSError, ValueError, subprocess.SubprocessError) as exc:
+                    self.errors.append(f'Document unavailable ({type(exc).__name__}).')
+            if any(item.geography_match and item.citation.published_at and
+                   request.period_start and request.period_start[:4] in item.claim for item in out):
+                break
+        out.sort(key=lambda item: (bool(item.geography_match), bool(item.citation.published_at),
+                                   bool(request.period_start and request.period_start[:4] in item.claim)), reverse=True)
+        return [item.citation for item in out]

@@ -14,7 +14,7 @@ from pathlib import Path
 import shlex
 import sqlite3
 import signal
-from threading import Thread
+from threading import Thread, Lock
 import sys
 from http.cookies import SimpleCookie
 from secrets import token_urlsafe
@@ -914,6 +914,8 @@ def _csv_env(name):
 def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published_port=None):
     sessions={}
     rate_buckets = {}
+    auth_buckets = {}
+    rate_lock = Lock()
     cpi_only = os.environ.get("AXIOM_CPI_ONLY", "").strip() in {"1", "true", "yes"}
     book = None if cpi_only else (workbench or Workbench())
     from src.axiom.research_integration import make_research_jobs
@@ -922,6 +924,7 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
     allowed_origins_env = _csv_env("AXIOM_ALLOWED_ORIGINS")
     demo_token = os.environ.get("AXIOM_DEMO_TOKEN", "").strip()
     rate_limit_rpm = int(os.environ.get("AXIOM_RATE_LIMIT_RPM", "0") or "0")
+    trust_forwarded_proto = os.environ.get("AXIOM_TRUST_FORWARDED_PROTO", "").strip().lower() in {"1","true","yes"}
 
     class Handler(BaseHTTPRequestHandler):
         def _cors_origin(self):
@@ -961,28 +964,53 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
             allowed_origins |= allowed_origins_env
             return host in allowed_hosts and origin in allowed_origins
 
+        def _is_https(self):
+            proto = self.headers.get("X-Forwarded-Proto", "").split(",")[0].strip().lower()
+            return published_port == 443 or (trust_forwarded_proto and proto == "https")
+
+        def _auth_cookie_header(self):
+            secure = "; Secure" if self._is_https() else ""
+            return f"axiom_demo_token={demo_token}; HttpOnly; SameSite=Lax; Path=/{secure}"
+
+        def _check_auth_rate_limit(self):
+            limit = rate_limit_rpm if rate_limit_rpm > 0 else 10
+            client_ip = self.client_address[0] if self.client_address else "unknown"
+            now = time.monotonic()
+            with rate_lock:
+                bucket = [ts for ts in auth_buckets.get(client_ip, []) if now - ts < 60.0]
+                allowed = len(bucket) < limit
+                if allowed: bucket.append(now)
+                auth_buckets[client_ip] = bucket
+            if not allowed:
+                self.json_reply(429, {"error": "Too many authentication attempts; retry shortly."})
+                return False
+            return True
+        def _has_valid_demo_token(self):
+            if not demo_token:
+                return True
+            provided = self.headers.get("X-Axiom-Demo-Token", "")
+            if not provided:
+                cookies = SimpleCookie()
+                cookies.load(self.headers.get("Cookie", ""))
+                cookie = cookies.get("axiom_demo_token")
+                provided = cookie.value if cookie else ""
+            return bool(provided) and hmac.compare_digest(provided, demo_token)
+
         def _check_demo_gate(self):
-            if demo_token:
-                provided = self.headers.get("X-Axiom-Demo-Token", "")
-                if not provided:
-                    cookies = SimpleCookie()
-                    cookies.load(self.headers.get("Cookie", ""))
-                    cookie = cookies.get("axiom_demo_token")
-                    provided = cookie.value if cookie else ""
-                if not hmac.compare_digest(provided, demo_token):
-                    self.json_reply(401, {"error": "Valid evaluator demo token required."})
-                    return False
+            if demo_token and not self._has_valid_demo_token():
+                self.json_reply(401, {"error": "Valid evaluator demo token required."})
+                return False
             if rate_limit_rpm > 0:
-                forwarded = self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
-                client_ip = forwarded or (self.client_address[0] if self.client_address else "unknown")
+                client_ip = self.client_address[0] if self.client_address else "unknown"
                 now = time.monotonic()
-                bucket = [ts for ts in rate_buckets.get(client_ip, []) if now - ts < 60.0]
-                if len(bucket) >= rate_limit_rpm:
+                with rate_lock:
+                    bucket = [ts for ts in rate_buckets.get(client_ip, []) if now - ts < 60.0]
+                    allowed = len(bucket) < rate_limit_rpm
+                    if allowed: bucket.append(now)
                     rate_buckets[client_ip] = bucket
+                if not allowed:
                     self.json_reply(429, {"error": "Rate limit exceeded; retry shortly."})
                     return False
-                bucket.append(now)
-                rate_buckets[client_ip] = bucket
             return True
 
         def do_OPTIONS(self):
@@ -1005,7 +1033,16 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
         def do_GET(self):
             url = urlsplit(self.path)
             if url.path == "/health":
-                self.json_reply(200, {"status": "ready", "mode": "cpi_only" if cpi_only else "full"})
+                build_id = (
+                    os.environ.get("AXIOM_BUILD_SHA")
+                    or os.environ.get("RENDER_GIT_COMMIT")
+                    or ""
+                ).strip()[:40] or "local"
+                self.json_reply(200, {
+                    "status": "ready",
+                    "mode": "cpi_only" if cpi_only else "full",
+                    "build": build_id,
+                })
                 return
             if cpi_only and url.path == "/":
                 self.send_response(302)
@@ -1013,6 +1050,26 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                 self._send_security_headers()
                 self.send_header("Content-Length", "0")
                 self.end_headers()
+                return
+            if url.path == "/auth":
+                if not self.local_workbench_request():
+                    self.json_reply(403, {"error": "Research Workspace requires a local browser."})
+                    return
+                if not demo_token or self._has_valid_demo_token():
+                    self.send_response(302)
+                    self.send_header("Location", "/ask")
+                    self._send_security_headers()
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
+                body = shell("/auth", "Evaluator access", (
+                    '<form method="post" action="/auth">'
+                    '<label for="token">Evaluator demo token</label>'
+                    '<input id="token" name="token" type="password" autocomplete="off" required>'
+                    '<button type="submit">Unlock workspace</button>'
+                    '</form>'
+                )).encode()
+                self.reply(200, body, "text/html; charset=utf-8")
                 return
             if url.path in {"/ask", "/research.js", "/research.css", "/research/jobs", "/research/catalogue"}:
                 self.research_get(url)
@@ -1029,6 +1086,9 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                 self.reply(200, asset.read_bytes(), "text/javascript; charset=utf-8")
                 return
             if url.path == "/workbench/run":
+                if demo_token and not self._has_valid_demo_token():
+                    self.json_reply(401, {"error": "Valid evaluator demo token required."})
+                    return
                 try:
                     identity = parse_qs(url.query).get("id", [""])[0]
                     self.json_reply(200, book.get(identity))
@@ -1038,6 +1098,13 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                     self.json_reply(404, {"error": str(error)})
                 return
             if url.path in {"/demo", "/live"}:
+                if demo_token and not self._has_valid_demo_token():
+                    self.send_response(302)
+                    self.send_header("Location", "/auth")
+                    self._send_security_headers()
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                    return
                 try:
                     body = workbench_ui.page(url.path, parse_qs(url.query), book)
                     status = 200
@@ -1057,23 +1124,27 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
             params = parse_qs(url.query)
             try:
                 if url.path == "/ask":
-                    token_param = params.get("token", [""])[0]
-                    if demo_token and token_param and hmac.compare_digest(token_param, demo_token):
+                    if demo_token and not self._has_valid_demo_token():
                         self.send_response(302)
-                        self.send_header("Location", "/ask")
-                        self.send_header("Set-Cookie", f"axiom_demo_token={demo_token}; HttpOnly; SameSite=Lax; Path=/")
+                        self.send_header("Location", "/auth")
                         self._send_security_headers()
                         self.send_header("Content-Length", "0")
                         self.end_headers()
                         return
-                    self.reply(200, research_ui_live.page(research.engine.catalogue).encode(),
+                    self.reply(200, research_ui_live.page(research.engine.catalogue, cpi_only=cpi_only).encode(),
                                "text/html; charset=utf-8")
                 elif url.path == "/research/jobs":
+                    if demo_token and not self._has_valid_demo_token():
+                        self.json_reply(401, {"error": "Valid evaluator demo token required."})
+                        return
                     self.json_reply(200, research.get(params.get("id", [""])[0]))
                 elif url.path == "/research/catalogue":
-                    if cpi_only:
-                        raise ValueError("Catalogue browsing of non-CPI datasets is disabled in CPI-only mode.")
+                    if demo_token and not self._has_valid_demo_token():
+                        self.json_reply(401, {"error": "Valid evaluator demo token required."})
+                        return
                     dataset = params.get("dataset", [""])[0]
+                    if cpi_only and dataset != "cpi":
+                        raise ValueError("Catalogue browsing of non-CPI datasets is disabled in CPI-only mode.")
                     search = params.get("search", [""])[0].strip().casefold()
                     if dataset not in DETAILS or not 1 <= len(search) <= 120:
                         raise ValueError("Choose a dataset and enter a native label or code.")
@@ -1100,9 +1171,11 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                 return
             try:
                 length = int(self.headers.get("Content-Length", "0"))
-                if not 0 < length <= 4096:
+                if not 0 < length <= 65536:
                     raise ValueError("Invalid research request size.")
                 payload = json.loads(self.rfile.read(length))
+                if (not isinstance(payload, dict) or payload.get("mode") != "structured") and length > 4096:
+                    raise ValueError("Invalid research request size.")
                 identity = research.submit(payload)
             except ValueError as error:
                 self.json_reply(400, {"error": str(error)})
@@ -1137,6 +1210,39 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
                 self.json_reply(202, {"id": identity})
 
         def do_POST(self):
+            if urlsplit(self.path).path == "/auth":
+                if not self.local_workbench_request():
+                    self.json_reply(403, {"error": "Research Workspace requires a local browser."})
+                    return
+                if not self._check_auth_rate_limit():
+                    return
+                try:
+                    length = int(self.headers.get("Content-Length", "0"))
+                    if not 0 < length <= 1024:
+                        raise ValueError("Invalid token form length.")
+                    form = parse_qs(self.rfile.read(length).decode(), keep_blank_values=True)
+                    provided = form.get("token", [""])[0]
+                except ValueError:
+                    self.send_error(400)
+                    return
+                if not demo_token or not hmac.compare_digest(provided, demo_token):
+                    body = shell("/auth", "Evaluator access", (
+                        '<p role="alert">Invalid evaluator demo token.</p>'
+                        '<form method="post" action="/auth">'
+                        '<label for="token">Evaluator demo token</label>'
+                        '<input id="token" name="token" type="password" autocomplete="off" required>'
+                        '<button type="submit">Unlock workspace</button>'
+                        '</form>'
+                    ), error=True).encode()
+                    self.reply(401, body, "text/html; charset=utf-8")
+                    return
+                self.send_response(302)
+                self.send_header("Location", "/ask")
+                self.send_header("Set-Cookie", self._auth_cookie_header())
+                self._send_security_headers()
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+                return
             if urlsplit(self.path).path == "/research/jobs":
                 self.start_research()
                 return
@@ -1163,6 +1269,13 @@ def make_server(registry, port=0, *, workbench=None, bind="127.0.0.1", published
             url=urlsplit(self.path)
             if url.path not in VIEWS:
                 self.send_error(404)
+                return
+            if demo_token and not self._has_valid_demo_token():
+                self.send_response(302)
+                self.send_header("Location", "/auth")
+                self._send_security_headers()
+                self.send_header("Content-Length", "0")
+                self.end_headers()
                 return
             try:
                 cookies=SimpleCookie()

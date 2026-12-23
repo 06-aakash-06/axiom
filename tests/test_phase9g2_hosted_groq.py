@@ -419,6 +419,19 @@ class Phase10AttemptLedgerTests(unittest.TestCase):
             self.assertEqual(state["primary_status_counts"]["failed"], 1)
             self.assertEqual(state["legacy_terminal_role_mismatches"], 1)
 
+    def test_qualified_alternative_models_and_env_selection(self):
+        from src.axiom.semantic_providers import recommended_groq_provider
+
+        schema = GroqSchemaCompatibilityTests.schema
+        for model in ("openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"):
+            with patch.dict(os.environ, {"AXIOM_GROQ_MODEL": model}, clear=False):
+                provider = recommended_groq_provider()
+                self.assertEqual(provider.model, model)
+                body, _, _ = build_request_body("Synthetic test.", schema, stage="explorer", model=model)
+                self.assertEqual(body["model"], model)
+        with self.assertRaisesRegex(ValueError, "Unsupported Groq model"):
+            GroqCloudProvider(model="unsupported/model")
+
 
 if __name__ == "__main__":
     unittest.main()

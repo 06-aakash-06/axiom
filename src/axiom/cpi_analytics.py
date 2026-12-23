@@ -50,6 +50,7 @@ from src.axiom.cpi_query_compiler import (
     compile_threshold_candidate_universe,
     compile_threshold_reference,
     compile_weighted_basket_observations,
+    compile_weighted_result_query,
     execute_compiled,
     open_readonly_cpi,
     quarter_months,
@@ -112,6 +113,9 @@ class CpiAnalyticalEngine(CpiAnalyticalEngineProtocol):
             if plan.operation == Operation.WEIGHTED_BASKET:
                 leaf_rows = audited(compiled)
                 resolved_leaves = tuple(r["code"] for r in leaf_rows)
+                if (plan.parameters.weight_basis == 'published_workbook_scoped_subclass_share_2024'
+                        and set(resolved_leaves) != set(plan.parameters.include_codes)):
+                    raise Unsupported('The requested subclass basket is not completely bound.')
                 compiled = compile_weighted_basket_observations(plan, resolved_leaves, budget=budget)
             elif plan.operation == Operation.THRESHOLD:
                 uni_query = compile_threshold_candidate_universe(plan, budget=budget)
@@ -204,6 +208,9 @@ class CpiAnalyticalEngine(CpiAnalyticalEngineProtocol):
                 or plan.operation == Operation.IMPUTATION_AUDIT and res.status in {ToolStatus.OK, ToolStatus.PARTIAL}):
             self._verify_result_sql(plan, compiled, res, budget, queries, raw_rows)
 
+        if res.status == ToolStatus.OK and plan.operation == Operation.WEIGHTED_BASKET:
+            self._verify_weighted_result_sql(plan, compiled, res, budget, queries, raw_rows)
+
         audit = AuditRecord(
             template_id=compiled.template_id,
             sql=compiled.sql,
@@ -215,6 +222,55 @@ class CpiAnalyticalEngine(CpiAnalyticalEngineProtocol):
             queries=tuple(queries),
         )
         return res, audit
+
+    def _verify_weighted_result_sql(self, plan, operands, result, budget, queries, source_rows):
+        workbook = {receipt.locator['code']: Decimal(receipt.locator['weight_text'])
+                    for receipt in result.receipts if receipt.verification == 'publisher_workbook_loaded'}
+        weights = [workbook[row['category_code']] if workbook else parse_positive_weight(row['weight_text'])
+                   for row in source_rows]
+        # Split exact scaled weights into integer limbs so even full-precision
+        # workbook weights fit SQLite SUM without conversion to binary floats.
+        places = max(0, max(-value.as_tuple().exponent for value in weights))
+        if places > 60 or any(value.adjusted() > 30 for value in weights):
+            return
+        scale = 10 ** places
+        ratios = [value.as_integer_ratio() for value in weights]
+        units = [numerator * (scale // denominator) for numerator, denominator in ratios]
+        limb_base = 10**8
+        limbs = (len(str(max(units))) + 7) // 8
+        bindings = [
+            (row['period'], row['category_code'], limb, (weight // limb_base**limb) % limb_base)
+            for row, weight in zip(source_rows, units) for limb in range(limbs)
+        ]
+        if (len(bindings) > 7000 or
+                limb_base * sum(abs(row['index_centi']) for row in source_rows) >= 2**63):
+            return
+        query = compile_weighted_result_query(plan, operands, bindings, budget=budget)
+        sql_rows = defaultdict(list)
+        with open_readonly_cpi(self.db_path, timeout_s=budget.sql_timeout_s) as db:
+            for row in execute_compiled(db, query):
+                sql_rows[row['period']].append(row)
+        for row in result.rows:
+            def index_at(period):
+                parts = sql_rows.get(period, ())
+                if len(parts) != limbs or any(part['matched_count'] != row['resolved_leaf_count'] for part in parts):
+                    raise ContractError('Result SQL has incomplete weighted basket operands.')
+                numerator = sum(part['weighted_centi_sum'] * limb_base**part['limb'] for part in parts)
+                denominator = sum(part['weight_units'] * limb_base**part['limb'] for part in parts)
+                return Decimal(numerator) / Decimal(denominator * 100)
+            current = index_at(row['period'])
+            prior = index_at(row['prior_period']) if row['prior_period'] else None
+            value = replay_weighted_yoy(current, prior) if prior is not None else current
+            expected = tuple(Decimal(str(row[key])) if row[key] is not None else None
+                             for key in ('basket_index', 'prior_basket_index', 'value'))
+            # Decimal replay rounds intermediate products and running sums.
+            # Compare at ten decimal places, finer than the public replay
+            # tolerance, while preserving the exact SQL operands in the audit.
+            if any((actual is None) != (replayed is None) or
+                   (actual is not None and abs(actual - replayed) > Decimal('1e-10'))
+                   for actual, replayed in zip((current, prior, value), expected)):
+                raise ContractError('Result SQL disagrees with the replayed weighted basket.')
+        queries.append((query.template_id, query.sql, query.params))
 
     def _verify_result_sql(self, plan, operands, result, budget, queries, source_rows=()):
         """Cross-check executable integer result SQL against the independently replayed result."""
@@ -757,14 +813,16 @@ class CpiAnalyticalEngine(CpiAnalyticalEngineProtocol):
         for r in raw_rows:
             by_period[r["period"]][r["category_code"]] = r
 
-        workbook_basis = plan.parameters.weight_basis == 'published_workbook_all_india_share_2024'
+        subclass_basis = plan.parameters.weight_basis == 'published_workbook_scoped_subclass_share_2024'
+        workbook_basis = plan.parameters.weight_basis in {'published_workbook_all_india_share_2024',
+                                                           'published_workbook_scoped_subclass_share_2024'}
         receipts, warnings, replay_ok = self._replay_all(
             raw_rows, check_weight=True, weight_basis=None if workbook_basis else plan.parameters.weight_basis
         )
         workbook_weights = {}
         if workbook_basis:
             from src.axiom.cpi_workbook_weights import read_workbook_weights
-            source = read_workbook_weights(target_leaves, geo, sec)
+            source = read_workbook_weights(target_leaves, geo, sec, level='sub_class' if subclass_basis else 'item')
             workbook_weights = {item.code:item.all_india_share for item in source.weights}
             for item in source.weights:
                 receipts.append(Receipt(

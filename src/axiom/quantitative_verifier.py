@@ -321,13 +321,19 @@ class QuantitativePlanVerifier(RetrievePlanVerifier):
     def _basket(self, plan, result):
         from src.axiom.cpi_workbook_weights import read_workbook_weights
         params, scope = plan.parameters, plan.scope
-        basis = 'published_workbook_all_india_share_2024'
-        if (params.weight_basis != basis or scope.series != SeriesKind.CURRENT
+        basis = params.weight_basis
+        subclass_basis = basis == 'published_workbook_scoped_subclass_share_2024'
+        if (basis not in {'published_workbook_all_india_share_2024','published_workbook_scoped_subclass_share_2024'} or scope.series != SeriesKind.CURRENT
                 or len(scope.geographies) != 1 or len(scope.sectors) != 1): return set()
         nodes = self._catalogue()
         if nodes is None or any(c.code not in nodes or nodes[c.code]['level'] != c.level for c in scope.categories):
             return set()
-        if params.include_codes:
+        if subclass_basis:
+            if (not params.include_codes or params.exclude_codes or any(
+                    code not in nodes or nodes[code]['level'] != 'sub_class' for code in params.include_codes)):
+                return set()
+            included = set(params.include_codes)
+        elif params.include_codes:
             included = self._descendants(nodes, params.include_codes, 'item')
         else:
             included = {code for code, node in nodes.items() if node['level'] == 'item'}
@@ -342,14 +348,20 @@ class QuantitativePlanVerifier(RetrievePlanVerifier):
         keys = set(product(periods, (geo,), (sec,), leaves))
         weight_receipts = {}
         native, obs, calc = self._operands(plan, result, keys, 'index_centi',
-                                           levels={code:'item' for code in leaves},
+                                           levels={code:'sub_class' if subclass_basis else 'item' for code in leaves},
                                            weight_receipts=weight_receipts)
         if native is None or set(weight_receipts) != set(leaves): return set()
-        source = read_workbook_weights(leaves, geo, sec)
+        source = read_workbook_weights(leaves, geo, sec, level='sub_class' if subclass_basis else 'item')
         workbook = {w.code:w for w in source.weights}
+        if subclass_basis:
+            for code,item in workbook.items():
+                native_items = self._descendants(nodes, (code,), 'item')
+                if native_items is None or not {entry[5] for entry in item.worksheet_entries} <= native_items:
+                    return set()
         sectors = {'1','2'} if sec == 'Combined' else ({'1'} if sec == 'Rural' else {'2'})
         sql = ('SELECT worksheet_row, workbook_state_code, geography_label, workbook_sector_code, '
-               'all_india_share FROM published_item_weight WHERE item_code=? ORDER BY worksheet_row')
+               'all_india_share, item_code FROM published_item_weight WHERE '
+               + ('subclass_code' if subclass_basis else 'item_code') + '=? ORDER BY worksheet_row')
         with open_readonly_cpi(self.db_path) as db:
             for code in leaves:
                 self.last_queries.append({'template':'V_CPI_WORKBOOK_ROWS','sql':sql,'parameters':[code]})
@@ -361,7 +373,8 @@ class QuantitativePlanVerifier(RetrievePlanVerifier):
                 for row, entry in zip(selected,item.worksheet_entries):
                     if ((row['worksheet_row'],str(row['workbook_state_code']),row['geography_label'],
                          str(row['workbook_sector_code'])) != entry[:4]
-                            or Decimal(str(row['all_india_share'])) != Decimal(entry[4])): return set()
+                            or Decimal(str(row['all_india_share'])) != Decimal(entry[4])
+                            or (subclass_basis and row['item_code'] != entry[5])): return set()
                 loc = {'locator_version':'workbook-1','worksheet':'5.3d',
                        'worksheet_rows':list(item.worksheet_rows),
                        'worksheet_entries':[list(entry) for entry in item.worksheet_entries],

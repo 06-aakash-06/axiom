@@ -108,8 +108,10 @@ CONVENTIONS: dict[str, Convention] = {
     ),
     "category.fresh_vegetable_basket": Convention(
         "category.fresh_vegetable_basket", CONVENTION_VERSION,
-        "The calculated fresh or chilled vegetable basket combines four native subclasses using publisher "
-        "item weights for the requested geography and sector. It excludes pulses, tubers and preparations. "
+        "The calculated fresh or chilled vegetable basket combines four published native subclass indices, "
+        "using sums of the publisher's national-share column filtered to the requested geography and sector, "
+        "then normalized within the basket. "
+        "It excludes pulses, tubers and preparations. "
         "It is a calculated proxy, not a published native aggregate.", MOSPI_CPI_URI,
     ),
     "category.household_fuel_proxy": Convention(

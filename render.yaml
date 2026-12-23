@@ -21,6 +21,10 @@ services:
         value: "/tmp/axiom-runtime"
       - key: AXIOM_CPI_PROVIDER
         value: "groq"
+      - key: AXIOM_GROQ_MODEL
+        value: "qwen/qwen3.8-27b"
+      - key: AXIOM_TRUST_FORWARDED_PROTO
+        value: "1"
       - key: AXIOM_RATE_LIMIT_RPM
         value: "20"
       - key: AXIOM_CPI_ONLY_URL

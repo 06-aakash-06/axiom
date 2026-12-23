@@ -14,6 +14,11 @@ from src.discovery.model import ModelCall
 
 
 MODEL_ID = "openai/gpt-oss-120b"
+SUPPORTED_MODELS = frozenset({
+    MODEL_ID,
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+})
 API_URL = "https://api.groq.com/openai/v1/chat/completions"
 CONTEXT_LIMIT_TOKENS = 131_072
 FREE_TOKENS_PER_MINUTE = 8_000
@@ -582,8 +587,10 @@ def _unique_pairs(pairs):
     return result
 
 
-def build_request_body(prompt, schema, *, stage, response_mode="strict_schema"):
+def build_request_body(prompt, schema, *, stage, response_mode="strict_schema", model=MODEL_ID):
     """Build and budget a response before any network operation."""
+    if model not in SUPPORTED_MODELS:
+        raise ValueError(f"Unsupported Groq model {model!r}.")
     if stage not in STAGE_COMPLETION_TOKENS:
         raise ValueError(f"Unknown Groq output-budget stage {stage!r}.")
     if not isinstance(prompt, str) or not prompt:
@@ -616,7 +623,7 @@ def build_request_body(prompt, schema, *, stage, response_mode="strict_schema"):
             },
         }
     body = {
-        "model": MODEL_ID,
+        "model": model,
         "messages": [{"role": "user", "content": prompt}],
         "temperature": TEMPERATURE,
         "seed": SEED,
@@ -662,8 +669,8 @@ class GroqCloudProvider:
     def __init__(self, model=MODEL_ID, *, timeout=90, stage="explorer",
                  response_mode="strict_schema", min_interval_seconds=0,
                  quota_aware=False, fallback_interval_seconds=60):
-        if model != MODEL_ID:
-            raise ValueError("This bounded evaluation pins exactly openai/gpt-oss-120b.")
+        if model not in SUPPORTED_MODELS:
+            raise ValueError(f"Unsupported Groq model {model!r}.")
         if not isinstance(timeout, (int, float)) or timeout <= 0:
             raise ValueError("Groq timeout must be positive.")
         if stage not in STAGE_COMPLETION_TOKENS:
@@ -697,6 +704,7 @@ class GroqCloudProvider:
             raise GroqProviderError("GROQ_API_KEY is unavailable to this process.")
         body, budget, schema_report = build_request_body(
             prompt, schema, stage=self.stage, response_mode=self.response_mode,
+            model=self.model,
         )
         serialized = _canonical_json(body).encode("utf-8")
         global _LAST_INFERENCE_FINISHED, _LAST_RATE_LIMIT_HEADERS
@@ -726,6 +734,12 @@ class GroqCloudProvider:
                     wait_seconds = max(wait_seconds, delay - elapsed_since_last)
                 if not has_quota_signal:
                     wait_seconds = max(wait_seconds, self.fallback_interval_seconds - elapsed_since_last)
+            if wait_seconds >= self.timeout:
+                raise GroqProviderError("Groq quota will not reset within the request deadline.", {
+                    "http_outcome": "quota_wait_exceeds_deadline",
+                    "model_identity": self.model,
+                    "safe_rate_limit_headers": dict(_LAST_RATE_LIMIT_HEADERS),
+                })
             if wait_seconds > 0:
                 sleep(wait_seconds)
             start = perf_counter()
@@ -733,7 +747,7 @@ class GroqCloudProvider:
             try:
                 status, response_headers, raw_body = curl_exchange(
                     API_URL, api_key, method="POST", body=serialized.decode("utf-8"),
-                    timeout=self.timeout,
+                    timeout=self.timeout - wait_seconds,
                 )
             except GroqProviderError as error:
                 diagnostics = dict(getattr(error, "diagnostics", {}) or {})

@@ -54,6 +54,7 @@ VALID_WEIGHT_BASES = frozenset({
     "within_state_2024",
     "observation_weight_text",
     "published_workbook_all_india_share_2024",
+    "published_workbook_scoped_subclass_share_2024",
     "published_item_weight",
 })
 
@@ -222,6 +223,19 @@ def compile_result_query(plan: PlanV1, operands: CompiledQuery, *, budget: Budge
                          {'units':'integer centi-units; divide by 100 exactly' if op != Operation.HIERARCHY_COUNT else 'count'})
 
 
+def compile_weighted_result_query(plan, operands, weights, *, budget):
+    """Aggregate verified, fixed-point weights with integer centi-index values."""
+    values = ','.join('(?,?,?,?)' for _ in weights)
+    params = operands.params + tuple(value for row in weights for value in row)
+    sql = (f'WITH base AS ({operands.sql}), weights(period,code,limb,units) AS (VALUES {values}) '
+           'SELECT base.period, weights.limb, SUM(weights.units * base.index_centi) AS weighted_centi_sum, '
+           'SUM(weights.units) AS weight_units, COUNT(base.index_centi) AS matched_count '
+           'FROM base JOIN weights ON base.period=weights.period AND base.category_code=weights.code '
+           'GROUP BY base.period, weights.limb ORDER BY base.period, weights.limb')
+    return CompiledQuery('T_CPI_RESULT_WEIGHTED_BASKET', sql, params, plan.operation, budget.max_rows,
+                         {'units':'Combine sums by limb before dividing weighted centi-index sums by weight sums and 100.'})
+
+
 def _cpi_authorizer(action: int, arg1: str | None, arg2: str | None, db_name: str | None, trigger: str | None) -> int:
     if action == sqlite3.SQLITE_SELECT:
         return sqlite3.SQLITE_OK
@@ -293,7 +307,7 @@ def validate_weight_basis(plan: PlanV1) -> None:
     basis = plan.parameters.weight_basis
     if basis not in VALID_WEIGHT_BASES:
         raise Unsupported(f"Unsupported weight_basis {basis!r}.")
-    if basis not in {"observation_weight_text", "published_workbook_all_india_share_2024"}:
+    if basis not in {"observation_weight_text", "published_workbook_all_india_share_2024", "published_workbook_scoped_subclass_share_2024"}:
         raise Unsupported(f"weight_basis {basis!r} is not independently sourced.")
 
 
@@ -304,6 +318,13 @@ def compile_basket_leaf_resolution(
     budget = budget or Budget()
     inc = params.include_codes
     exc = params.exclude_codes
+
+    if params.weight_basis == 'published_workbook_scoped_subclass_share_2024':
+        if not inc or exc:
+            raise Unsupported('Subclass baskets require explicit included subclasses and no exclusions.')
+        sql = f"SELECT code FROM category WHERE level='sub_class' AND code IN ({_placeholders(len(inc))}) ORDER BY code"
+        return CompiledQuery('T_CPI_SUBCLASS_BASKET_SCOPE', sql, inc, Operation.WEIGHTED_BASKET,
+                             budget.max_categories, {'limit_name':'max_categories'})
 
     if inc:
         inc_cte = f"""

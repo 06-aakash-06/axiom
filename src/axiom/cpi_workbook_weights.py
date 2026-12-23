@@ -29,7 +29,7 @@ class WorkbookWeightSet:
     weights: tuple[WorkbookWeight, ...]
 
 
-def read_workbook_weights(codes, geography, sector, *, raw_root=None):
+def read_workbook_weights(codes, geography, sector, *, raw_root=None, level='item'):
     """Sum exact stored decimal shares over the requested geography/sector.
 
     These are shares in the national basket, not within-state shares. They are
@@ -37,6 +37,8 @@ def read_workbook_weights(codes, geography, sector, *, raw_root=None):
     disclosed precision policy. Missing and duplicate workbook rows fail closed.
     """
     codes = tuple(codes)
+    if level not in {'item','sub_class'}:
+        raise ValueError('Unsupported workbook aggregation level.')
     if not codes or len(codes) != len(set(codes)) or len(codes) > 400:
         raise ValueError('Require 1–400 distinct native item codes.')
     if sector not in {'Rural','Urban','Combined'} or not isinstance(geography, str) or not geography:
@@ -61,10 +63,13 @@ def read_workbook_weights(codes, geography, sector, *, raw_root=None):
         sheet = book['5.3d']
         for number, row in enumerate(sheet.iter_rows(min_row=5, values_only=True),5):
             if len(row) < 15: raise ValueError('Malformed workbook row.')
-            state_code, label, sector_code, code = str(row[0]), row[1], str(row[2]), row[4]
+            state_code, label, sector_code, item_code = str(row[0]), row[1], str(row[2]), row[4]
+            code = item_code if level == 'item' else row[5]
             if code not in selected or sector_code not in selected_sectors or (geography != 'All India' and label != geography):
                 continue
-            identity = (state_code, sector_code, code)
+            if not isinstance(item_code,str) or not item_code:
+                raise ValueError('Workbook row lacks a native item identity.')
+            identity = (state_code, sector_code, item_code)
             if identity in identities: raise ValueError('Duplicate workbook weight identity.')
             identities.add(identity)
             try: value = Decimal(str(row[13]))
@@ -74,7 +79,8 @@ def read_workbook_weights(codes, geography, sector, *, raw_root=None):
             locations[code].append(number)
             if not isinstance(label, str) or not label or state_code == 'None':
                 raise ValueError('Workbook weight lacks a native geography identity.')
-            entries[code].append((number, state_code, label, sector_code, str(value)))
+            entry = (number, state_code, label, sector_code, str(value))
+            entries[code].append(entry if level == 'item' else (*entry, item_code))
     finally:
         book.close()
     if any(not locations[code] or totals[code] <= 0 for code in codes):

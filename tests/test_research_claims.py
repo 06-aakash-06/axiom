@@ -295,3 +295,13 @@ def test_single_paragraph_document_title_can_establish_scope_but_not_publication
     dated=f'<html><head><title>{title2}</title></head><body><p>{proposal.text}</p></body></html>'.encode()
     dated_doc=replace(doc,title=title2,body=dated,digest=sha256(dated).hexdigest(),text=title2+'\n'+proposal.text)
     assert not verify(req,dated_doc,replace(citation,title=title2,content_sha256=dated_doc.digest),proposal).supported
+
+
+def test_explicit_day_dated_event_interval_is_context_only_when_its_scope_differs():
+    req, doc, e, p = fixture(
+        text='Canada wheat flour exports increased from 01.12.2023 to 10.02.2024.',
+        start='2024-01', end='2024-03',
+    )
+    decision = verify(req, doc, e, p)
+    assert decision.supported and decision.partial_period
+    assert not verify(replace(req, period_start='2024-03', period_end='2024-06'), doc, e, p).supported

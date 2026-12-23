@@ -5,7 +5,7 @@ from dataclasses import replace
 from hashlib import sha256
 from time import monotonic
 import pytest
-from src.axiom.analytical_contracts import Budget, BudgetExceeded, EvidenceType, ExternalRequest
+from src.axiom.analytical_contracts import BudgetTracker, Budget, BudgetExceeded, EvidenceType, ExternalRequest
 from src.axiom.external_research import RetrievalError
 from src.axiom.research_web import (Document, IsolatedFetcher, SearchHit, SearxSearch,
     WebResearch, assess_document, retrieve_document)
@@ -14,6 +14,17 @@ from src.axiom.research_web import (Document, IsolatedFetcher, SearchHit, SearxS
 def request():
     return ExternalRequest('Canada wheat export prices', 'Canada', '2024-01', '2024-02',
                            'wheat exports', ('official',))
+
+
+def test_discovery_ranking_uses_regional_topic_and_year_only_as_hints():
+    from src.axiom.research_web import _hit_priority
+    req = ExternalRequest('Peru copper exports', 'Peru', '2022-01', '2022-12',
+                          'copper exports', ('official',))
+    relevant = SearchHit('https://agency.example/a', 'Peru copper exports in 2022')
+    off_region = SearchHit('https://agency.example/b', 'Chile copper exports in 2022')
+    unrelated = SearchHit('https://agency.example/c', 'Peru wheat imports in 2019')
+    assert _hit_priority(relevant, req) > _hit_priority(off_region, req)
+    assert _hit_priority(relevant, req) > _hit_priority(unrelated, req)
 
 
 def test_document_metadata_grounding_and_injection_inert():
@@ -37,6 +48,13 @@ def test_citation_identity_includes_full_capture_digest():
     assert first != second and len(first) == len('web:') + 64
     later=assess_document(replace(doc,retrieved_at='2024-03-03'),request(),evidence_type=EvidenceType.OFFICIAL)[0].citation.id
     assert later != first
+
+
+def test_explicit_publication_dates_are_distinct_from_event_dates():
+    from src.axiom.research_web import _explicit_publication_date
+    assert _explicit_publication_date('Published on 13 April 2026. Rainfall in March 2026 increased.') == '2026-04-13'
+    assert _explicit_publication_date('Rainfall was recorded on 13 April 2026.') is None
+    assert _explicit_publication_date('Published: 2026-04-13. Released on 14 April 2026.') is None
 
 
 def test_private_evidence_capture_rejects_changed_body_and_symlinks(tmp_path):
@@ -82,7 +100,9 @@ def test_source_policy_and_cumulative_fetches(monkeypatch):
     from src.axiom import research_web
     class Fetcher:
         budget = Budget()
-        def __init__(self): self.calls = []
+        def __init__(self):
+            self.calls = []
+            self.tracker = BudgetTracker(self.budget)
         def remaining(self): return 10
         def get(self, url, document=False):
             self.calls.append((url, document))
@@ -101,7 +121,9 @@ def test_unapproved_search_hits_do_not_consume_document_selection_slots(monkeypa
     from src.axiom import research_web
     class Fetcher:
         budget = Budget()
-        def __init__(self): self.calls=[]
+        def __init__(self):
+            self.calls = []
+            self.tracker = BudgetTracker(self.budget)
         def remaining(self): return 10
         def get(self,url,document=False):
             self.calls.append((url,document))
@@ -183,7 +205,7 @@ def test_discovery_uses_focused_query_but_retains_original_question(monkeypatch)
     web.begin_job(Budget())
     req=replace(request(),query='Canada rainfall 2024-01\nResearch question: What caused wheat prices?')
     assert web.search(req,budget=Budget()) == []
-    assert seen == ['Canada rainfall 2024-01']
+    assert seen == ['Canada rainfall January 2024']
     assert 'caused' in req.query
 
 
@@ -295,3 +317,15 @@ def test_authenticated_provider_refuses_redirect(monkeypatch):
     monkeypatch.setattr(module, '_PinnedHTTPS', Connection)
     with pytest.raises(RetrievalError): module._SafeHTTPS().post_tavily('test', 'synthetic-key', budget=Budget())
     assert seen == ['api.tavily.com']
+
+
+def test_report_dateline_and_article_publication_are_extracted_from_document_metadata():
+    from src.axiom.research_web import _explicit_publication_date, _structured_publication_date
+
+    assert _explicit_publication_date('Agency' + ' ' * 700 + 'Dated: 03rd September 2026',
+                                      document_header=True) == '2026-09-03'
+    assert _explicit_publication_date('The rainfall was measured on 03.09.2026.',
+                                      document_header=True) is None
+    record = '{"@type":"NewsArticle","datePublished":"2026-09-03T09:30:00Z"}'
+    assert _structured_publication_date([record]) == '2026-09-03'
+    assert _structured_publication_date([record, record.replace('09-03','09-04')]) is None

@@ -197,8 +197,8 @@ def test_hierarchy_reconciles_publisher_metadata_and_rejects_tampering(tmp_path,
     prior_record = dict(raw_record, year=2025, index='100.00')
     with sqlite3.connect(db) as conn:
         conn.execute("INSERT INTO observation VALUES (99998, 999, 2, 2024, 'Current', '2025-09', 1, 3, 'I', 10000, 1001, '1', 'N', 'All India', 'Combined')")
-        conn.execute('CREATE TABLE published_item_weight (worksheet_row INTEGER, workbook_state_code TEXT, geography_label TEXT, workbook_sector_code TEXT, item_code TEXT, all_india_share TEXT)')
-        conn.executemany('INSERT INTO published_item_weight VALUES (?,?,?,?,?,?)',[(5,'01','Alpha','1','I','0.1'),(6,'01','Alpha','2','I','0.2')])
+        conn.execute('CREATE TABLE published_item_weight (worksheet_row INTEGER, workbook_state_code TEXT, geography_label TEXT, workbook_sector_code TEXT, item_code TEXT, all_india_share TEXT, subclass_code TEXT)')
+        conn.executemany('INSERT INTO published_item_weight VALUES (?,?,?,?,?,?,?)',[(5,'01','Alpha','1','I','0.1','S'),(6,'01','Alpha','2','I','0.2','S')])
     replay = __import__('src.axiom.cpi_analytics_verify', fromlist=['SourceReplayAdapter']).SourceReplayAdapter(
         raw_loader=lambda path,sha: {'data':[raw_record,prior_record]})
     scope=replace(scope,capture='cpi-snapshot:'+digest(db))
@@ -211,6 +211,29 @@ def test_hierarchy_reconciles_publisher_metadata_and_rejects_tampering(tmp_path,
     weight = next(r for r in basket_result.receipts if r.kind.value == 'weight')
     altered = replace(weight, sha256='wrong')
     assert not verifier.verify(basket,[replace(basket_result,receipts=tuple(altered if r == weight else r for r in basket_result.receipts))])
+    subclass_current = dict(raw_record, code='S', index='103.00')
+    subclass_prior = dict(prior_record, code='S', index='100.00')
+    with sqlite3.connect(db) as conn:
+        conn.execute("INSERT INTO observation VALUES (99997, 999, 3, 2024, 'Current', '2026-09', 1, 3, 'S', 10300, 1001, '1', 'N', 'All India', 'Combined')")
+        conn.execute("INSERT INTO observation VALUES (99996, 999, 4, 2024, 'Current', '2025-09', 1, 3, 'S', 10000, 1001, '1', 'N', 'All India', 'Combined')")
+    replay = __import__('src.axiom.cpi_analytics_verify', fromlist=['SourceReplayAdapter']).SourceReplayAdapter(
+        raw_loader=lambda path,sha: {'data':[raw_record,prior_record,subclass_current,subclass_prior]})
+    subclass_scope=replace(scope,capture='cpi-snapshot:'+digest(db),categories=(CategoryRef('S','sub_class'),))
+    subclass_plan=PlanV1('1','Subclass basket',subclass_scope,Operation.WEIGHTED_BASKET,Measure.INDEX,
+        WeightedBasketParams(('S',),(),'published_workbook_scoped_subclass_share_2024','yoy'),(),('native_scope_bound',),())
+    subclass_result=CpiAnalyticalEngine(db,replay_adapter=replay).execute(subclass_plan)
+    subclass_verifier=QuantitativePlanVerifier(db,receipt_verifier=ReceiptVerifier(replay_adapter=replay))
+    assert CompletionGate(subclass_verifier).evaluate(subclass_plan,[subclass_result],[]).status == 'answered'
+    assert subclass_result.rows[0]['value'] == '3.00'
+    bad_weight=next(r for r in subclass_result.receipts if r.kind.value == 'weight')
+    bad_weight=replace(bad_weight, locator=dict(bad_weight.locator,weight_text='9'))
+    assert not subclass_verifier.verify(subclass_plan,[replace(subclass_result,receipts=tuple(
+        bad_weight if r.kind.value == 'weight' else r for r in subclass_result.receipts))])
+    nodes=subclass_verifier._catalogue()
+    altered_nodes={code:dict(node) for code,node in nodes.items()}
+    altered_nodes['I']['parent_code']='G'
+    monkeypatch.setattr(subclass_verifier,'_catalogue',lambda:altered_nodes)
+    assert not subclass_verifier.verify(subclass_plan,[subclass_result])
     (metadata / 'current_filters.json').write_bytes(body+b' ')
     assert not verifier.verify(basket,[basket_result])
     (metadata / 'current_filters.json').write_bytes(body)

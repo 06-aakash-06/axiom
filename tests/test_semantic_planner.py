@@ -5,6 +5,8 @@ import json
 import os
 from unittest.mock import patch
 
+import pytest
+
 from src.axiom.analytical_contracts import (
     Budget,
     CategoryRef,
@@ -712,7 +714,7 @@ def test_hybrid_context_binds_explicit_commodity_and_scoped_search_needs():
     assert isinstance(result,PlanV1) and result.operation == Operation.HYBRID
     assert result.scope.categories == (CategoryRef('FE','group'),)
     assert result.scope.periods == ('2026-05','2026-06','2026-07')
-    assert {r.evidence_need for r in result.external_requests} == {'fuel','socioeconomic impact'}
+    assert {r.evidence_need for r in result.external_requests} == {'fuel','electricity tariff','socioeconomic impact'}
     assert all(r.geography == 'Kerala' for r in result.external_requests)
     assert 'category.household_fuel_proxy' in {c.id for c in result.conventions}
 
@@ -749,6 +751,24 @@ def test_hybrid_context_separates_places_topics_and_quarter_months():
     assert all('VEG' not in step.parameters.include_codes for step in result.parameters.analytical_steps[:2])
 
 
+def test_external_measure_uncertainty_does_not_erase_grounded_hybrid_scope():
+    original=synthetic_catalogue()
+    nodes=(*original.category_nodes(), CategoryNode(CategoryRef('FE','group'),'Electricity, gas and other fuels','04'),
+           CategoryNode(CategoryRef('GAS','item'),'Gas','FE'))
+    catalogue=SemanticCatalogue(geographies=original.geographies(),sectors=original.sectors(),
+        categories=nodes,periods=original.periods(),captures=original.captures())
+    question='How has fuel inflation and socioeconomic impact in Kerala changed from May through July 2026?'
+    proposal=direct_proposal(question,operation=Operation.RETRIEVE,
+        ambiguities=('Request includes socioeconomic impact which is not a CPI measure',))
+    result=SemanticPlanner(FakeProvider()).bind_detailed(proposal,catalogue)
+    assert isinstance(result.result,PlanV1) and result.result.operation == Operation.HYBRID
+    assert result.result.external_requests and any(e['event']=='external_evidence_uncertainty_preserved' for e in result.trace)
+    mixed=replace(proposal,ambiguities=(*proposal.ambiguities,'Which state or sector is intended?'))
+    assert isinstance(SemanticPlanner(FakeProvider()).bind(mixed,catalogue),Clarification)
+    combined=replace(proposal,ambiguities=('economic impact is not a CPI measure and the state is unclear',))
+    assert isinstance(SemanticPlanner(FakeProvider()).bind(combined,catalogue),Clarification)
+
+
 def test_fresh_vegetable_basket_is_scope_partitioned_without_external_obligation():
     original=synthetic_catalogue()
     labels=('Leafy or stem vegetables, fresh or chilled','Fruit-bearing vegetables, fresh or chilled',
@@ -766,7 +786,7 @@ def test_fresh_vegetable_basket_is_scope_partitioned_without_external_obligation
     for step in result.parameters.analytical_steps:
         assert step.operation == Operation.WEIGHTED_BASKET
         assert set(step.parameters.include_codes) == {'V0','V1','V2','V3'}
-        assert step.parameters.weight_basis == 'published_workbook_all_india_share_2024'
+        assert step.parameters.weight_basis == 'published_workbook_scoped_subclass_share_2024'
         assert 'PULSE' not in step.parameters.include_codes
 
 
@@ -796,3 +816,227 @@ def test_explicit_relative_month_range_overrides_capture_anchor_and_checks_count
     assert isinstance(result,PlanV1) and result.scope.periods == ('2026-05','2026-06','2026-07')
     bad=replace(proposal,scope_text='Show headline inflation for the last 4 months (May to July 2026).')
     assert isinstance(SemanticPlanner(FakeProvider()).bind(bad,synthetic_catalogue()),Clarification)
+
+
+def test_large_catalogue_view_retains_matched_subclasses_on_long_multi_category_question():
+    original = synthetic_catalogue()
+    extra = [
+        CategoryNode(CategoryRef("SP", "sub_class"), "Spices, culinary herbs and seeds", "F"),
+        CategoryNode(CategoryRef("CER", "sub_class"), "Cereals and cereal products", "F"),
+        *(CategoryNode(CategoryRef(f"I{i:03d}", "item"), f"Synthetic item {i}", "F") for i in range(410)),
+    ]
+    catalogue = SemanticCatalogue(
+        geographies=original.geographies(),
+        sectors=original.sectors(),
+        categories=(*original.category_nodes(), *extra),
+        periods=original.periods(),
+        captures=original.captures(),
+    )
+    q = (
+        "Compare inflation in cereals and spices across Tamil Nadu and Kerala during Q3 2026 "
+        "(July-September), and identify weather, supply, or policy factors cited in official reports."
+    )
+    view_codes = {item["code"] for item in catalogue.model_category_view(q, limit=400)}
+    assert {"SP", "CER", "F"}.issubset(view_codes)
+
+
+def test_catalogue_overflow_keeps_relevant_late_node_before_early_nodes():
+    original = synthetic_catalogue()
+    nodes = (*original.category_nodes(),
+             *(CategoryNode(CategoryRef(f'I{i:03d}', 'item'), f'Other item {i}', 'F') for i in range(20)),
+             CategoryNode(CategoryRef('LATE', 'sub_class'), 'Cocoa products', 'F'))
+    catalogue = SemanticCatalogue(geographies=original.geographies(), sectors=original.sectors(),
+        categories=nodes, periods=original.periods(), captures=original.captures())
+    view = catalogue.model_category_view('cocoa products', limit=2)
+    assert len(view) == 2
+    assert view[0]['code'] == 'LATE'
+
+
+def test_singular_plural_and_ancestor_category_concepts_ground_while_hallucinations_reject():
+    original = synthetic_catalogue()
+    nodes = (
+        *original.category_nodes(),
+        CategoryNode(CategoryRef("RF", "group"), "Ready-made food and other food products", "F"),
+        CategoryNode(CategoryRef("SP", "sub_class"), "Spices, culinary herbs and seeds", "RF"),
+    )
+    catalogue = SemanticCatalogue(
+        geographies=original.geographies(),
+        sectors=original.sectors(),
+        categories=nodes,
+        periods=original.periods(),
+        captures=original.captures(),
+    )
+    q = "Compare inflation in spices and tomatoes across Kerala and Tamil Nadu in Q3 2026 and cite weather reports."
+    for valid_phrase in ("spice", "spices", "Spices, culinary herbs and seeds", "Ready-made food and other food products"):
+        proposal = payload(q, operation="hybrid", categories=(valid_phrase,))
+        res = SemanticPlanner(FakeProvider(proposal)).propose(q, catalogue, "2026-10", Budget())
+        assert res.proposal is not None, valid_phrase
+    for bad_phrase in ("Aviation fuel", "Housing and utilities", "Kerala"):
+        bad = payload(q, operation="hybrid", categories=(bad_phrase,))
+        res = SemanticPlanner(FakeProvider(bad, bad)).propose(q, catalogue, "2026-10", Budget())
+        assert res.proposal is None and res.error == "invalid_structured_proposal"
+        rejected = [e for e in res.trace if e.get("event") == "proposal_parse_rejected"]
+        assert rejected and rejected[0].get("rejected_value") == bad_phrase
+
+
+def test_unseen_multi_category_regional_hybrid_and_genuine_ambiguity():
+    original = synthetic_catalogue()
+    nodes = (
+        *original.category_nodes(),
+        CategoryNode(CategoryRef("CER", "sub_class"), "Cereals and cereal products", "F"),
+        CategoryNode(CategoryRef("PUL", "sub_class"), "Pulses", "F"),
+    )
+    catalogue = SemanticCatalogue(
+        geographies=(*original.geographies(), "Maharashtra", "Gujarat"),
+        sectors=original.sectors(),
+        categories=nodes,
+        periods=("2026-07", "2026-08", "2026-09", "2026-10"),
+        captures=original.captures(),
+    )
+    q = "Compare cereal and pulse inflation across Maharashtra and Gujarat in Q3 2026 and identify supply factors cited in official or research reports."
+    prop = payload(q, operation="hybrid", categories=("cereal", "pulse"))
+    propose_res = SemanticPlanner(FakeProvider(prop)).propose(q, catalogue, "2026-10", Budget())
+    assert propose_res.proposal is not None
+    bound = SemanticPlanner(FakeProvider()).bind(propose_res.proposal, catalogue)
+    assert isinstance(bound, PlanV1) and bound.operation == Operation.HYBRID
+    assert {c.code for c in bound.scope.categories} == {"CER", "PUL"}
+    assert set(bound.scope.geographies) == {"Maharashtra", "Gujarat"}
+    assert bound.external_requests
+
+    amb_q = "Show food inflation in Kerala for September 2026."
+    amb_prop = payload(amb_q, categories=("Food and beverages",), ambiguities=("Specify Rural or Urban?",))
+    amb_res = SemanticPlanner(FakeProvider(amb_prop)).propose(amb_q, catalogue, "2026-10", Budget())
+    assert amb_res.proposal is not None
+    assert isinstance(SemanticPlanner(FakeProvider()).bind(amb_res.proposal, catalogue), Clarification)
+
+
+def test_category_grounding_rejects_shared_modifier_and_adjective_matches():
+    original = synthetic_catalogue()
+    nodes = (*original.category_nodes(),
+             CategoryNode(CategoryRef('OV', 'item'), 'Other vegetables', 'F'),
+             CategoryNode(CategoryRef('FP', 'group'), 'Other food products', 'F'),
+             CategoryNode(CategoryRef('EF', 'sub_class'), 'Edible oils and fats', 'F'),
+             CategoryNode(CategoryRef('OF', 'class'), 'Oils and fats', 'F'))
+    catalogue = SemanticCatalogue(geographies=original.geographies(), sectors=original.sectors(),
+        categories=nodes, periods=original.periods(), captures=original.captures())
+    for phrase, invalid in [('other vegetables', 'Other food products'),
+                            ('fresh vegetable', 'Edible oils and fats'),
+                            ('fresh vegetables', 'Oils and fats')]:
+        question = f'Show inflation for {phrase} in Kerala during July 2026.'
+        bad = payload(question, categories=(invalid,))
+        result = SemanticPlanner(FakeProvider(bad, bad)).propose(question, catalogue, '2026-10', Budget())
+        assert result.proposal is None
+    question = 'Show inflation for other vegetables in Kerala during July 2026.'
+    plan = SemanticPlanner(FakeProvider()).bind(direct_proposal(question, categories=('Other vegetables',)), catalogue)
+    assert isinstance(plan, PlanV1)
+    assert plan.scope.categories == (CategoryRef('OV', 'item'),)
+
+
+def test_groq_daily_quota_returns_promptly_without_another_request():
+    from src.axiom.groq_provider import GroqProviderError
+
+    headers = {"x-ratelimit-remaining-requests": "0", "x-ratelimit-reset-requests": "23h59m59s"}
+    with patch.dict(os.environ, {"GROQ_API_KEY": "test-only-key"}), \
+            patch("src.axiom.groq_provider.curl_exchange") as exchange, \
+            patch("src.axiom.groq_provider.sleep") as sleep_call, \
+            patch("src.axiom.groq_provider._LAST_INFERENCE_FINISHED", 100), \
+            patch("src.axiom.groq_provider._LAST_RATE_LIMIT_HEADERS", headers), \
+            patch("src.axiom.groq_provider.perf_counter", return_value=101):
+        provider = GroqCloudProvider(timeout=45, quota_aware=True)
+        with pytest.raises(GroqProviderError) as error:
+            provider.propose("Synthetic request.", proposal_schema())
+    assert error.value.diagnostics["safe_rate_limit_headers"] == headers
+    exchange.assert_not_called()
+    sleep_call.assert_not_called()
+
+
+def test_union_territories_is_a_geography_phrase_without_admitting_sql_text():
+    question = 'Rank the States and Union Territories by headline inflation in July 2026.'
+    valid = payload(question, operation='rank', geographies=('Union Territories',))
+    catalogue = synthetic_catalogue()
+    result = SemanticPlanner(FakeProvider(valid)).propose(question, catalogue, '2026-10', Budget())
+    assert result.proposal is not None
+    unsafe = payload(question, operation='rank', ambiguities=('UNION ALL SELECT observation',))
+    result = SemanticPlanner(FakeProvider(unsafe, unsafe)).propose(question, catalogue, '2026-10', Budget())
+    assert result.error == 'invalid_structured_proposal'
+
+
+def test_unresolved_regional_geography_clarifies_instead_of_defaulting_to_all_india():
+    catalogue = synthetic_catalogue()
+    for question in (
+        "What happened to fuel prices in coastal areas in September 2026?",
+        "What was headline inflation in hilly regions in September 2026?",
+        "What was headline inflation in northern states in September 2026?",
+        "What was headline inflation in metro areas in September 2026?",
+    ):
+        proposal = direct_proposal(question, operation=Operation.RETRIEVE, measure=Measure.PUBLISHED_YOY)
+        result = SemanticPlanner(FakeProvider()).bind(proposal, catalogue)
+        assert isinstance(result, Clarification), question
+        assert "All India" not in str(result) or "native" in str(result).casefold()
+
+    # Positive controls: explicit national, nationwide alias, and truly geography-less default stay valid.
+    for question, expected_default in (
+        ("What was headline inflation nationwide in October 2026?", False),
+        ("What was All India Rural headline inflation in October 2026?", False),
+        ("What was headline inflation in October 2026?", True),
+    ):
+        proposal = direct_proposal(question, operation=Operation.RETRIEVE, measure=Measure.PUBLISHED_YOY)
+        result = SemanticPlanner(FakeProvider()).bind(proposal, catalogue)
+        assert isinstance(result, PlanV1), question
+        assert result.scope.geographies == ("All India",)
+        has_default = any(c.id == "default.geography.all_india" for c in result.conventions)
+        assert has_default is expected_default, question
+
+
+def test_hyphenated_back_series_never_silently_binds_current_series():
+    base = synthetic_catalogue(periods=("2016-02", "2024-01", "2026-10"))
+    nodes = (*base.category_nodes(), CategoryNode(CategoryRef("01.1.7.9", "item"), "Carrot", None))
+    catalogue = SemanticCatalogue(
+        geographies=(*base.geographies(), "Sikkim"),
+        sectors=base.sectors(),
+        categories=nodes,
+        periods=base.periods(),
+        captures=base.captures(),
+    )
+    u07 = "Give the base-2024 Back-series Carrot index for rural Sikkim in February 2016."
+    proposal = direct_proposal(u07, operation=Operation.RETRIEVE, measure=Measure.INDEX)
+    bound = SemanticPlanner(FakeProvider()).bind_detailed(proposal, catalogue)
+    assert isinstance(bound.result, Clarification)
+    assert any(e.get("reason") == "back_series_scope" for e in bound.trace)
+
+    # Positive control: valid national General Back-series with hyphenated phrase binds SeriesKind.BACK.
+    valid = "Retrieve the Back-series headline index nationwide for January 2024."
+    ok = SemanticPlanner(FakeProvider()).bind(
+        direct_proposal(valid, operation=Operation.RETRIEVE, measure=Measure.INDEX), catalogue
+    )
+    assert isinstance(ok, PlanV1)
+    assert ok.scope.series.value == "Back"
+    assert ok.scope.geographies == ("All India",)
+    assert ok.scope.categories == (CategoryRef("GENERAL", "general"),)
+
+
+def test_compound_hierarchy_and_mixed_measure_requests_clarify_explicitly():
+    catalogue = synthetic_catalogue()
+    # U02-style compound count + list request must not silently drop the list subtask.
+    u02 = "How many distinct sub-classes descend from the current CPI Housing and utilities division? List the immediate group codes as well."
+    bound_u02 = SemanticPlanner(FakeProvider()).bind_detailed(
+        direct_proposal(u02, operation=Operation.HIERARCHY_COUNT, measure=Measure.METADATA), catalogue
+    )
+    assert isinstance(bound_u02.result, Clarification)
+    assert "compound" in str(bound_u02.result).casefold()
+
+    # Positive control: single hierarchy count still executes cleanly.
+    simple = "How many distinct sub-classes descend from the current CPI Housing and utilities division?"
+    ok = SemanticPlanner(FakeProvider()).bind(
+        direct_proposal(simple, operation=Operation.HIERARCHY_COUNT, measure=Measure.METADATA), catalogue
+    )
+    assert isinstance(ok, PlanV1)
+    assert ok.operation == Operation.HIERARCHY_COUNT
+
+    # U11-style mixed index + YoY request discloses unsupported compound combination.
+    u11 = "For Kerala Combined headline CPI, report the October 2026 published yearly inflation and separately compute the monthly change from September using the index."
+    bound_u11 = SemanticPlanner(FakeProvider()).bind(
+        direct_proposal(u11, operation=Operation.RETRIEVE, measure=Measure.PUBLISHED_YOY), catalogue
+    )
+    assert isinstance(bound_u11, Clarification)
+    assert "compound" in str(bound_u11).casefold()

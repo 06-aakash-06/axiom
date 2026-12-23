@@ -159,8 +159,25 @@ class ResearchJobs:
         emit('Planner proposal', {'model_calls': proposal.model_calls, 'repair_attempted': proposal.repair_attempted,
                                   'trace': list(proposal.trace)})
         if proposal.proposal is None:
-            return {'status': 'clarification', 'answer': 'The planner could not bind this request; use structured scope.'}
-        bound = self.planner.bind(proposal.proposal, self.catalogue_view)
+            error = proposal.error or 'unknown_planner_failure'
+            rate_limited = any(event.get('http_status') == 429 for event in proposal.trace)
+            if error == 'provider_unavailable' and rate_limited:
+                error = 'provider_rate_limited'
+            messages = {
+                'provider_unavailable': 'The configured planning provider is unavailable. Retry later or use structured scope.',
+                'provider_rate_limited': 'The planning provider reported a quota or rate limit. Retry after the provider reset or use structured scope.',
+                'invalid_structured_proposal': 'The planning provider returned an invalid or ungrounded proposal. Retry or use structured scope.',
+                'budget_exceeded': 'The planning request exceeded its configured budget. Narrow the request or use structured scope.',
+                'model_call_budget_exhausted': 'The planning model-call budget was exhausted. Retry or use structured scope.',
+            }
+            return {'status': 'failed', 'error_code': error if error in messages else 'unknown_planner_failure',
+                    'answer': messages.get(error, 'The planner could not complete. Retry or use structured scope.')}
+        if callable(getattr(self.planner, 'bind_detailed', None)):
+            binding = self.planner.bind_detailed(proposal.proposal, self.catalogue_view)
+            emit('Deterministic binding', {'trace': list(binding.trace)})
+            bound = binding.result
+        else:
+            bound = self.planner.bind(proposal.proposal, self.catalogue_view)
         if isinstance(bound, ContractClarification):
             raise bound
         if isinstance(bound, ContractUnsupported):

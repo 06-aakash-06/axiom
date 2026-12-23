@@ -62,19 +62,39 @@ def _contains_phrase(text, phrase):
     return bool(re.search(pattern, text.casefold()))
 
 
+# Each alternative must identify the requested subject in the source itself.
+SUBJECT_PATTERNS = {
+    'fuel': r'\b(?:fuel|lpg|cooking gas|petrol|diesel)\b',
+    'electricity tariff': r'\b(?:electricity tariff|electricity rates?|power tariff|electricity charges?|fuel surcharge)\b',
+    'socioeconomic impact': r'\b(?:household|domestic consumers?|families|commercial consumers?|businesses)\b.{0,100}\b(?:costs?|bills?|spending|expenditure|tariffs?|charges?)\b|\b(?:costs?|bills?|spending|expenditure|tariffs?|charges?)\b.{0,100}\b(?:households?|domestic consumers?|commercial consumers?|businesses)\b',
+    'weather': r'\b(?:weather|rainfall|precipitation|monsoon|temperature)\b',
+    'mandi': r'\b(?:mandi|apmc|wholesale markets?|market arrivals?)\b',
+}
+
+
+def subject_matches(text, need):
+    pattern = SUBJECT_PATTERNS.get(need.casefold())
+    return bool(pattern and re.search(pattern, text, re.I)) or _contains_phrase(text, need)
+
+
 def _dates(text):
     months = {'january':1,'february':2,'march':3,'april':4,'may':5,'june':6,
               'july':7,'august':8,'september':9,'october':10,'november':11,'december':12}
     found = set(re.findall(r'\b(?:19|20)\d{2}-(?:0[1-9]|1[0-2])\b', text))
     for month, year in re.findall(r'\b(' + '|'.join(months) + r')\s+((?:19|20)\d{2})\b', text.casefold()):
         found.add(f'{year}-{months[month]:02d}')
+    for day, month, year in re.findall(r'(?<![\d.])(\d{1,2})\.(\d{1,2})\.((?:19|20)\d{2})(?!\d|\.\d)', text):
+        try:
+            found.add(date(int(year), int(month), int(day)).isoformat()[:7])
+        except ValueError:
+            continue
     years = set(re.findall(r'(?<![\d-])(?:19|20)\d{2}(?![\d-])', text))
     return found, years
 
 
 def _event_text(text):
     # Publication/release dates do not establish when the reported event occurred.
-    return re.sub(r'\b(?:published|publication|released|copyright)\s*(?:in|on|:)?\s*(?:(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?|(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+(?:19|20)\d{2})', '', text, flags=re.I)
+    return re.sub(r'\b(?:published|publication|released|posted|copyright)\s*(?:in|on|:)?\s*(?:(?:19|20)\d{2}(?:-\d{2}(?:-\d{2})?)?|(?:january|february|march|april|may|june|july|august|september|october|november|december)\s+(?:19|20)\d{2})', '', text, flags=re.I)
 
 
 def _event_matches(text, start, end):
@@ -102,6 +122,19 @@ def _partial_month_matches(text, start, end):
     if len(months) != 1 or re.search(r'\b(?:from|through|between|until)\b',clean,re.I): return False
     month = next(iter(months))
     return start <= month <= end and all(start[:4] <= year <= end[:4] for year in years)
+
+
+def _precisely_dated_interval(text):
+    match = re.search(
+        r'(\d{1,2}\.\d{1,2}\.\d{4})\s+(?:to|through)\s+(\d{1,2}\.\d{1,2}\.\d{4})',
+        _event_text(text), re.I,
+    )
+    if match:
+        try:
+            return tuple(datetime.strptime(value, '%d.%m.%Y').date() for value in match.groups())
+        except ValueError:
+            pass
+    return None
 
 
 def _valid_publication(publication, retrieved):
@@ -256,6 +289,18 @@ def _source_contains(document, text, *, pdf_extractor=None, pdf_cache=None):
     return ' '.join(text.split()) in ' '.join(decoded.split())
 
 
+def _pdf_state_antecedent(document, quote, cached_text, geography):
+    if not document or document.content_type != 'application/pdf' or not re.match(
+            r'^The [Ss]tate (?:recorded|received|reported|registered)\b', quote):
+        return False
+    text = ' '.join(cached_text.get(document.digest, '').split())
+    if text.count(quote) != 1:
+        return False
+    preceding = text.partition(quote)[0].rstrip()
+    previous = re.split(r'(?<=[.!?])\s+', preceding)[-1]
+    return len(previous) <= 400 and _context_scope(previous, quote, geography)
+
+
 def propose_claims(request_index, request, citations, *, max_claims=12):
     """Produce only exact quotations; no model calls, inference or paraphrases."""
     return tuple(ClaimProposal(f'claim:{request_index}:{i}', request_index, citation.id, citation.excerpt,
@@ -291,22 +336,32 @@ class ClaimVerifier:
                      and ' '.join(proposal.text.split()) in ' '.join(document.text.split())
                      and 35 <= len(proposal.text) <= 800)
         source_text = _source_contains(document, proposal.text, pdf_extractor=self.pdf_extractor, pdf_cache=self.pdf_cache)
-        subject_match = _contains_phrase(proposal.text, request.evidence_need)
-        if request.evidence_need.casefold() == 'weather' and re.search(r'\bweather\b', request.query, re.I):
-            subject_match = subject_match or bool(re.search(r'\b(?:rainfall|precipitation|monsoon|temperature)\b',
-                                                            proposal.text, re.I))
-        subject = bool(proposal.subject == request.evidence_need and subject_match)
+        subject = bool(proposal.subject == request.evidence_need and
+                       subject_matches(proposal.text, request.evidence_need))
         # Missing geography is unknown, not a validated national/global scope.
         section, document_context = _section_context(document, proposal.text)
         context_ok = _context_scope(section, document.text if document_context and document else proposal.text,
                                     request.geography)
-        geo = bool(request.geography and (_contains_phrase(proposal.text, request.geography) or context_ok))
+        geo = bool(request.geography and (_contains_phrase(proposal.text, request.geography) or context_ok or
+                   _pdf_state_antecedent(document, proposal.text, self.pdf_cache, request.geography)))
         event_context = section if context_ok and _section_event_context(section) else ''
         event_text = event_context + ' ' + proposal.text
         full_period = _event_matches(event_text, request.period_start, request.period_end)
         partial_period = not full_period and _partial_month_matches(event_text, request.period_start, request.period_end)
+        # Exact date ranges may provide contextual overlap without supporting a
+        # claim about the entire requested interval. Endpoint-only month mentions
+        # remain insufficient.
+        interval = _precisely_dated_interval(event_text)
+        overlap = bool(interval and request.period_start and request.period_end
+                       and interval[0] <= interval[1]
+                       and interval[0].isoformat()[:7] <= request.period_end
+                       and interval[1].isoformat()[:7] >= request.period_start)
+        partial_period = partial_period or (overlap and not full_period)
         event = full_period or partial_period
-        query_months, query_years = _dates(_event_text(request.query + ' ' + request.evidence_need))
+        # The focused discovery line may contain strategy-specific dates. Event
+        # verification uses the typed scope, independent of search vocabulary.
+        original = request.query.partition('\nResearch question: ')[2] or request.query
+        query_months, query_years = _dates(_event_text(original + ' ' + request.evidence_need))
         passage_months, passage_years = _dates(_event_text(event_text))
         passage_years |= {month[:4] for month in passage_months}
         if partial_period:
@@ -361,7 +416,7 @@ def synthesize(requests, evidence_by_request, records, source_types, *, max_clai
             decision = verifier.verify(proposal, request, citation, records.get(citation.id), source_types)
             decisions.append(decision)
             if decision.supported and decision.partial_period:
-                gaps.append(f'Request {index}: {proposal.id} covers only one month of the requested interval.')
+                gaps.append(f'Request {index}: {proposal.id} covers only one month or a partially aligned period.')
             if not decision.supported:
                 gaps.append(f'Request {index}: {proposal.id} failed checks: {", ".join(decision.reasons)}.')
         matched = [d for d in decisions if d.proposal.request_index == index and d.supported]

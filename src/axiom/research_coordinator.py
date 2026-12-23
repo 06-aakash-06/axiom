@@ -7,6 +7,13 @@ from src.axiom.research_gate import CompletionGate
 from src.axiom.research_claims import enforce_budget_ceiling, synthesize
 
 
+def _ordered_composite_rows(rows):
+    if not rows or not all(isinstance(row,dict) and 'geography' in row and 'period' in row for row in rows):
+        return rows
+    return tuple(sorted(rows, key=lambda row: (row['geography'], row['period'], row.get('sector',''),
+        row.get('code',''), tuple(row.get('included_codes',())))))
+
+
 class Coordinator:
     def __init__(self, analytics, external, gate=None, *, clock=monotonic, cancelled=lambda: False):
         self.analytics, self.external = analytics, external
@@ -32,8 +39,6 @@ class Coordinator:
             enforce_budget_ceiling(budget)
             if hasattr(self.analytics, 'begin_job'):
                 self.analytics.begin_job(budget, cancelled=self.cancelled)
-            if hasattr(self.external, 'begin_job'):
-                self.external.begin_job(budget, cancelled=self.cancelled)
             tracker.check_scope(plan.scope)
             for step in steps:
                 checkpoint()
@@ -53,13 +58,20 @@ class Coordinator:
                 warnings.extend(result.warnings)
                 event('Analytical tool completed', {'status': result.status.value, 'rows': len(result.rows)})
                 checkpoint()
-            for request in plan.external_requests:
+            if plan.external_requests and hasattr(self.external, 'begin_job'):
+                self.external.begin_job(budget, cancelled=self.cancelled)
+            for index, request in enumerate(plan.external_requests):
                 checkpoint()
                 tracker.record_tool_invocation()
                 tracker.record_search()
                 event('External research started', {'evidence_need': request.evidence_need})
                 try:
-                    items = self.external.search(request, budget=budget)
+                    search_with_reserve = getattr(self.external, 'search_with_reserve', None)
+                    if search_with_reserve:
+                        items = search_with_reserve(request, budget=budget,
+                                                    remaining_requests=len(plan.external_requests) - index - 1)
+                    else:
+                        items = self.external.search(request, budget=budget)
                     if not isinstance(items, (list, tuple)):
                         raise ValueError('External research returned an invalid result collection.')
                     available = max(0, budget.max_fetched_docs * 3 - len(evidence))
@@ -130,6 +142,8 @@ class Coordinator:
         else:
             status = decision.status
         rows = tuple(row for result in results for row in result.rows)
+        if plan.operation == Operation.HYBRID:
+            rows = _ordered_composite_rows(rows)
         receipts = tuple(receipt for result in results for receipt in result.receipts)
         coverage = None
         if results:

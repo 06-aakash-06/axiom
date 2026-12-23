@@ -617,8 +617,8 @@ def test_weighted_basket_nested_exclusion_and_overlapping_selection(tmp_path):
     assert Decimal(res.rows[0]["value"]) == Decimal("15")
     assert audit.template_id == "T_CPI_WEIGHTED_BASKET"
     assert audit.candidate_cardinality == 2
-    assert len(audit.queries) == 2
-    assert audit.queries[-1] == (audit.template_id, audit.sql, audit.params)
+    assert audit.queries[-1][0] == 'T_CPI_RESULT_WEIGHTED_BASKET'
+    assert audit.queries[-2] == (audit.template_id, audit.sql, audit.params)
 
 
 def test_weighted_basket_refuses_missing_constituents_and_weight_basis_mismatch(tmp_path):

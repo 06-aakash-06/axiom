@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from difflib import SequenceMatcher
 from pathlib import Path
 import re
 import sqlite3
@@ -77,6 +76,16 @@ class SemanticCatalogue:
     @staticmethod
     def _normal(value: str) -> str:
         return " ".join(_TOKEN_RE.findall(value.casefold()))
+
+    @staticmethod
+    def _stem(token: str) -> str:
+        if len(token) > 4 and token.endswith("ies"):
+            return token[:-3] + "y"
+        if len(token) > 4 and token.endswith(("sses", "shes", "ches", "xes", "zes")):
+            return token[:-2]
+        if len(token) > 3 and token.endswith("s") and not token.endswith("ss"):
+            return token[:-1]
+        return token
 
     @classmethod
     def from_read_only_store(cls, path: str | Path | None = None) -> SemanticCatalogue:
@@ -185,33 +194,44 @@ class SemanticCatalogue:
         return tuple(result)
 
     def resolve_category(self, text: str) -> tuple[CategoryNode, ...]:
-        """Find plausible native labels; close ties remain visible to the binder."""
-        query = self._normal(text)
-        if not query:
+        """Resolve a category phrase and preserve competing native identities."""
+        exact = self._by_code.get(text.strip())
+        if exact is not None:
+            return (exact,)
+        phrase = self._normal(text)
+        if not phrase:
             return ()
-        exact_code = self._by_code.get(text.strip())
-        if exact_code is not None:
-            return (exact_code,)
-        exact_label = tuple(node for node in self._nodes if self._normal(node.label) == self._normal(text))
-        if exact_label:
-            return exact_label
-        query_tokens = {token for token in _TOKEN_RE.findall(query) if token not in _STOP_WORDS}
-        ranked: list[tuple[float, CategoryNode]] = []
+        labels = tuple(node for node, label in self._label_index if label == phrase)
+        if labels:
+            return labels
+        if match := tuple(node for node, label in self._label_index
+                          if self._category_words(label) == self._category_words(phrase)):
+            return match
+        return tuple(node for node, _ in self._label_index
+                     if self._short_label(node.label) == self._category_words(phrase))
+
+    @classmethod
+    def _category_words(cls, text):
+        return tuple(cls._stem(word) for word in cls._normal(text).split())
+
+    @classmethod
+    def _short_label(cls, label):
+        # Publishers place alternative descriptions and qualifiers after a comma.
+        # Coordinated labels retain all terms unless a curated alias handles them.
+        if label in {'Food and beverages', 'Cereals and cereal products'}:
+            return cls._category_words(label.split()[0])
+        return cls._category_words(label.split(',', 1)[0]) if ',' in label else ()
+
+    def category_mentions(self, text: str) -> tuple[CategoryNode, ...]:
+        """Find complete native labels or explicit label abbreviations in prose."""
+        words = ' ' + ' '.join(self._category_words(text)) + ' '
+        mentions = []
         for node, label in self._label_index:
-            label_tokens = {token for token in _TOKEN_RE.findall(label) if token not in _STOP_WORDS}
-            overlap = len(query_tokens & label_tokens)
-            if not overlap:
-                continue
-            containment = overlap / max(1, min(len(query_tokens), len(label_tokens)))
-            jaccard = overlap / max(1, len(query_tokens | label_tokens))
-            similarity = SequenceMatcher(None, query, label).ratio()
-            score = 0.62 * containment + 0.25 * jaccard + 0.13 * similarity
-            ranked.append((score, node))
-        if not ranked:
-            return ()
-        ranked.sort(key=lambda pair: (-pair[0], pair[1].ref.code, pair[1].ref.level))
-        best = ranked[0][0]
-        return tuple(node for score, node in ranked if score >= max(0.60, best - 0.12))[:8]
+            for parts in (self._category_words(label), self._short_label(node.label)):
+                if parts and (' ' + ' '.join(parts) + ' ') in words:
+                    mentions.append(node)
+                    break
+        return tuple(mentions)
 
     def model_category_view(self, query: str, *, limit: int = 400) -> tuple[dict[str, str | None], ...]:
         """Return a relevance-bounded label/hierarchy view with no observations."""
@@ -221,16 +241,49 @@ class SemanticCatalogue:
         if len(nodes) <= limit:
             chosen = list(nodes)
         else:
-            plausible = self.resolve_category(query)
+            plausible = list(self.category_mentions(query))
+            query_stems = {self._stem(t) for t in _TOKEN_RE.findall(self._normal(query)) if t not in _STOP_WORDS}
+            if query_stems:
+                seen_plausible = {node.ref.code for node in plausible}
+                for node, label in self._label_index:
+                    if node.ref.code in seen_plausible or node.ref.level == "item":
+                        continue
+                    label_stems = {self._stem(t) for t in _TOKEN_RE.findall(label) if t not in _STOP_WORDS}
+                    if query_stems & label_stems:
+                        plausible.append(node)
+                        seen_plausible.add(node.ref.code)
             selected = {node.ref.code for node in plausible}
             for node in plausible:
                 selected.update(item.ref.code for item in self.ancestors(node.ref.code))
-                selected.update(item.ref.code for item in self.descendants(node.ref.code))
+                if node.ref.level in {"class", "sub_class"}:
+                    selected.update(item.ref.code for item in self.descendants(node.ref.code))
             broad = [node for node in nodes if node.ref.level in {"general", "division", "group"}]
-            selected.update(node.ref.code for node in broad)
+            for node in broad:
+                if len(selected) >= limit:
+                    break
+                selected.add(node.ref.code)
             if len(selected) > limit:
-                selected = {node.ref.code for node in broad[:limit]}
-            chosen = [node for node in nodes if node.ref.code in selected]
+                priority = {node.ref.code for node in plausible} | {
+                    item.ref.code for node in plausible for item in self.ancestors(node.ref.code)
+                }
+                for node in broad:
+                    if len(priority) >= limit:
+                        break
+                    priority.add(node.ref.code)
+                selected = priority
+            # Preserve relevance order before enforcing the hard limit. Catalogue
+            # order alone can discard all late matching categories on overflow.
+            ordered = list(plausible)
+            ordered.extend(parent for node in plausible for parent in self.ancestors(node.ref.code))
+            ordered.extend(node for node in nodes if node.ref.code in selected)
+            seen = set()
+            chosen = []
+            for node in ordered:
+                if node.ref.code not in seen:
+                    chosen.append(node)
+                    seen.add(node.ref.code)
+                if len(chosen) == limit:
+                    break
         labels = {node.ref.code: node.label for node in nodes}
         return tuple({
             "code": node.ref.code,
