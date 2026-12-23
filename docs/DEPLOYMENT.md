@@ -1,5 +1,7 @@
 # Axiom Deployment Guide
 
+Start at the [evaluator Overview](https://axiom-demo-20wr.onrender.com/). The [demo runbook](release/EVALUATOR-DEMO.md) covers recorded walkthroughs, live CPI queries and authorized full mode.
+
 ## Architecture
 
 Axiom runs cleanly in **two modes** from the same containerized Python 3.13 service (`Dockerfile` + `scripts/research_start.py` + `src/axiom/local_ui.py`):

@@ -2,7 +2,11 @@
 
 Axiom is an evidence-aware analytical workspace for investigating bounded questions about India's official economic statistics (**MoSPI CPI**, plus local full-mode **OEA WPI**, **PPAC** retail fuel prices, and **Kerala DES** datasets). Instead of letting an LLM generate ungrounded SQL or unverified numbers, Axiom compiles natural-language questions into typed, scope-bound plans (`PlanV1`), executes read-only SQLite queries against pinned publisher snapshots, independently replays every observation against raw publisher bytes and workbook weights, and surfaces source receipts, release-vintage status, and claim-level limitations in the browser.
 
-![Axiom Research Workspace showing the question and investigation panels](docs/research-platform/workspace.png)
+## Start the interactive evaluator
+
+Open the [hosted Overview](https://axiom-demo-20wr.onrender.com/) and sign in with the separately supplied evaluator token. Follow the three platform layers, walk through all twelve recorded questions in the [Benchmark Explorer](https://axiom-demo-20wr.onrender.com/benchmark), then submit a fresh CPI question in [Live Workspace](https://axiom-demo-20wr.onrender.com/ask).
+
+[Evaluator delivery index](docs/release/EVALUATOR-INDEX.md) · [Demo runbook](docs/release/EVALUATOR-DEMO.md) · [Submission links](docs/release/EVALUATOR-SUBMISSION.md)
 
 ## Key Evaluator Deliverables
 
@@ -17,11 +21,12 @@ Axiom is an evidence-aware analytical workspace for investigating bounded questi
 
 ## Demo Links & Recommended Workflows
 
-- **Public Hosted CPI-Only Demo (Render Free, ₹0/mo):** [https://axiom-demo-20wr.onrender.com/ask](https://axiom-demo-20wr.onrender.com/ask) *(cold start ~30–50 s after 15 min idle; check `/health` for `mode: "cpi_only"` and `build` commit SHA).*
+- **Public Hosted CPI-Only Demo (Render Free, ₹0/mo):** [Evaluator overview](https://axiom-demo-20wr.onrender.com/) *(cold start ~30–50 s after 15 min idle; check `/health` for `mode: "cpi_only"` and `build` commit SHA).*
   - Supports **MoSPI Category A CPI** structured series lookup/execution and (when provider credentials are active) natural-language CPI planning with confirmation.
-  - Non-CPI datasets (Kerala DES, PPAC, WPI) and Transport workbench routes are intentionally disabled (`422` / `503`) in public hosting due to redistribution boundaries.
+  - Non-CPI datasets (Kerala DES, PPAC, WPI) and live Transport workbench routes are disabled (`422` / `503`) in public hosting due to redistribution boundaries. Published aggregate findings remain available under Investigations.
 - **Public GitHub Repository:** [https://github.com/06-aakash-06/axiom](https://github.com/06-aakash-06/axiom)
 - **Full-Mode Local Demo (with authorized private bundle):**
+  - `/` — Overview and recorded evaluator walkthroughs.
   - `/ask` — Natural-language CPI, structured scope selection, and Kerala DES #86 association/sensitivity.
   - `/demo?stage=findings` — Recorded Transport investigation replay (works without Ollama).
   - `/live` — Live Transport investigation using pinned local Ollama `ministral-3:8b-instruct-2512-q4_K_M`.
