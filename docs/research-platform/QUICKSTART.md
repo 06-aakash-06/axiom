@@ -1,6 +1,6 @@
 # Evaluator Quickstart
 
-This quickstart gets Axiom running locally in **under 15 minutes** with no committed secrets and full provenance replay. For the full public deliverable index, start with [README.md](../../README.md) and [docs/final/AGENTS.md](../final/AGENTS.md).
+This quickstart describes the hosted CPI-only experience and authorized local setup with no committed secrets. For the full public deliverable index, start with [README.md](../../README.md) and [docs/final/AGENTS.md](../final/AGENTS.md).
 
 ## 1. Public Online Demo (No Setup Required)
 
@@ -8,6 +8,8 @@ This quickstart gets Axiom running locally in **under 15 minutes** with no commi
   - Check `https://axiom-demo-20wr.onrender.com/health` for `mode: "cpi_only"` and the deployed `build` commit SHA.
   - Cold start takes ~30–50 seconds after 15 minutes of idle time.
   - Unlock with the evaluator token if `AXIOM_DEMO_TOKEN` is enabled, expand **Structured scope selection**, pick **MoSPI CPI**, search `GENERAL`, select a series, enter `2026-10`, and click **Run selected scope**.
+
+Structured scope selection runs without a model call. Natural-language planning requires an available configured model provider. The frozen GitHub release has no public CPI data bundle; local reproduction requires an authorized matching bundle.
 
 ## 2. Full-Mode Local Setup (All Datasets + Graph + Transport Replay)
 
