@@ -1,5 +1,7 @@
 # Axiom — Evidence-Verified Economic Statistics Workspace
 
+**Experimental branch:** [Post-submission experiment summary](docs/experiments/README.md). The release implementation remains unchanged.
+
 Axiom is an evidence-aware analytical workspace for investigating bounded questions about India's official economic statistics (**MoSPI CPI**, plus local full-mode **OEA WPI**, **PPAC** retail fuel prices, and **Kerala DES** datasets). Instead of letting an LLM generate ungrounded SQL or unverified numbers, Axiom compiles natural-language questions into typed, scope-bound plans (`PlanV1`), executes read-only SQLite queries against pinned publisher snapshots, independently replays every observation against raw publisher bytes and workbook weights, and surfaces source receipts, release-vintage status, and claim-level limitations in the browser.
 
 ## Start the interactive evaluator
