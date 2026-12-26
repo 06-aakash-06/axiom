@@ -1,137 +1,50 @@
-# Axiom — Evidence-Verified Economic Statistics Workspace
+# Axiom
 
-Axiom is an evidence-aware analytical workspace for investigating bounded questions about India's official economic statistics (**MoSPI CPI**, plus local full-mode **OEA WPI**, **PPAC** retail fuel prices, and **Kerala DES** datasets). Instead of letting an LLM generate ungrounded SQL or unverified numbers, Axiom compiles natural-language questions into typed, scope-bound plans (`PlanV1`), executes read-only SQLite queries against pinned publisher snapshots, independently replays every observation against raw publisher bytes and workbook weights, and surfaces source receipts, release-vintage status, and claim-level limitations in the browser.
-
-## Start the interactive evaluator
-
-Open the [hosted Overview](https://axiom-demo-20wr.onrender.com/) and sign in with the separately supplied evaluator token. Follow the three platform layers, walk through all twelve recorded questions in the [Benchmark Explorer](https://axiom-demo-20wr.onrender.com/benchmark), then submit a fresh CPI question in [Live Workspace](https://axiom-demo-20wr.onrender.com/ask).
-
-[Evaluator delivery index](docs/release/EVALUATOR-INDEX.md) · [Demo runbook](docs/release/EVALUATOR-DEMO.md) · [Submission links](docs/release/EVALUATOR-SUBMISSION.md)
-
-## Key Evaluator Deliverables
-
-| Deliverable | Document |
-| --- | --- |
-| **Final Benchmark Report** (historical `04b1298` + fresh `ab67a3f` metrics, separated) | [docs/final/BENCHMARK-REPORT.md](docs/final/BENCHMARK-REPORT.md) |
-| **Exclusive Agent & Component Implementation Docs** (Layer B flagship, diagrams, exact code/schemas/budgets) | [docs/final/AGENTS.md](docs/final/AGENTS.md) |
-| **Transport Investigation Report** (graph traversal, Ministral actions, accounting, negative control) | [docs/final/TRANSPORT-REPORT.md](docs/final/TRANSPORT-REPORT.md) |
-| **Kerala Investigation Report** (cross-dataset alignment, sensitivity, browser acceptance) | [docs/final/KERALA-REPORT.md](docs/final/KERALA-REPORT.md) |
-| **Deployment Guide** (Render Free CPI-only + local Docker full mode) | [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) |
-| **Data Access & Redistribution Boundaries** | [docs/research-platform/DATA-ACCESS.md](docs/research-platform/DATA-ACCESS.md) |
-
-## Demo Links & Recommended Workflows
-
-- **Public Hosted CPI-Only Demo (Render Free, ₹0/mo):** [Evaluator overview](https://axiom-demo-20wr.onrender.com/) *(cold start ~30–50 s after 15 min idle; check `/health` for `mode: "cpi_only"` and `build` commit SHA).*
-  - Supports **MoSPI Category A CPI** structured series lookup/execution and (when provider credentials are active) natural-language CPI planning with confirmation.
-  - Non-CPI datasets (Kerala DES, PPAC, WPI) and live Transport workbench routes are disabled (`422` / `503`) in public hosting due to redistribution boundaries. Published aggregate findings remain available under Investigations.
-- **Public GitHub Repository:** [https://github.com/06-aakash-06/axiom](https://github.com/06-aakash-06/axiom)
-- **Full-Mode Local Demo (with authorized private bundle):**
-  - `/` — Overview and recorded evaluator walkthroughs.
-  - `/ask` — Natural-language CPI, structured scope selection, and Kerala DES #86 association/sensitivity.
-  - `/demo?stage=findings` — Recorded Transport investigation replay (works without Ollama).
-  - `/live` — Live Transport investigation using pinned local Ollama `ministral-3:8b-instruct-2512-q4_K_M`.
-  - `/graph` — Semantic graph neighborhood traversal over reviewed publisher links.
-  - `/explore` — Direct CPI lookup and November 2026 release provenance.
-
-## Problem Statement
-
-General-purpose NL2SQL and RAG systems routinely fail on official economic statistics because they:
-- Confuse native hierarchy levels (`general`, `division`, `group`, `class`, `sub_class`, `item`) and mixed baskets (e.g., `01.1.7` includes pulses alongside vegetables).
-- Reconstruct year-over-year inflation from rounded display indices instead of using published YoY fields or fixed-weight matched-period baskets.
-- Silently default unresolved geographies to `All India`, silently rebind `Back-series` requests to `Current`, or silently drop secondary subtasks in compound queries.
-- Treat `NULL` imputation flags as non-imputed, or assert causal claims from undated/off-scope web passages.
-
-Axiom solves this by separating **bounded LLM proposal** from **deterministic semantic binding, read-only SQL execution, independent source replay, and explicit completion gates**.
-
-## Architecture
+Axiom is an economic research workspace for India's official statistics. It combines LLM-proposed analytical intent with deterministic scope binding, read-only SQLite queries, source receipts and numerical checks. A controller tracks unresolved evidence and can return a partial result or ask for clarification.
 
 ```text
-Question or Structured Scope (Browser UI: /ask, /demo, /live, /graph, /explore)
-        │
-        ▼
-Semantic Proposal Model (Groq: recommended AXIOM_GROQ_MODEL=qwen/qwen3.8-27b; code-level MODEL_ID default is openai/gpt-oss-120b; or local Ollama)
-        │  ──► 3-field strict JSON proposal (operation, concepts, ambiguities)
-        ▼
-Deterministic Semantic Binder (SemanticCatalogue + cpi_conventions.py + PlanV1)
-        │  ──► Confirmation Gate (or Clarification for ambiguous/unsupported/compound requests)
-        ▼
-Isolated Analytical Executor (RO SQLite + authorizer + Annexure 5.3d workbook weights)
-        │
-        ├──► QuantitativePlanVerifier (independent SQL + source_page SHA-256 byte replay)
-        ├──► Optional WebResearch + ClaimVerifier (Tavily, HTTPS-only, isolated PDF/HTML fetch)
-        └──► CompletionGate (answered / partial / failed + causal restraint)
+Question → typed model proposal → scope binding and confirmation → read-only tools
+                                                        ↓
+                                  source and arithmetic checks → answer or partial result
 ```
 
-See [docs/final/AGENTS.md](docs/final/AGENTS.md) for full architecture and sequence diagrams, Layer B details, and exact class/function mappings.
+The model helps interpret questions and select bounded actions. The analytical engine selects data and computes results. Evidence checks and completion rules determine what can be reported. A reviewed semantic graph provides scoped links between sources. Explicit structured requests can use the analytical path without model calls. See the [architecture and tool contracts](docs/final/AGENTS.md) and [platform architecture](docs/release/ARCHITECTURE.md).
 
-## One-Command Local Setup (< 15 Minutes)
+## Evaluation at a glance
 
-**Prerequisites:** Python 3.13 (`>=3.13,<3.14`), Poppler (`pdftotext`), and Docker with Compose. Obtain the authorized private capture bundle through the evaluator handoff (see [docs/research-platform/DATA-ACCESS.md](docs/research-platform/DATA-ACCESS.md)).
+| Historical evaluation | Result and conditions |
+| --- | --- |
+| Fresh Qwen run on candidate `ab67a3f` | 96/96 expected numerical slots correct across 12 exposed CPI questions. Eight results were answered and four partial. The benchmark runner automatically confirmed plans. |
+| Saved-plan replay | 12/12 recorded plans reproduced their rows, coverage and status with zero model calls. This tests execution conditional on the saved plans. |
+| First-attempt unseen set on `ab67a3f` | Three exact answers, three appropriate clarifications, two semantic misses, one threshold defect and four quota exits across 13 questions. |
+| External claims in the 12-question run | One of 17 claims was flagged supported in the original report. A later stricter review classified that passage as contextual and found no fully verified obligations. |
 
-```sh
-git clone https://github.com/06-aakash-06/axiom.git && cd axiom
-python3 scripts/research_data.py install /path/to/axiom-research-data-v1.zip evaluator-data \
-  --sha256 3adf7b02bf847a84063ef09351ce6ca993ee44dfd3fcb11a7c8c03ef8da3c416
-cp .env.example .env
-# Add GROQ_API_KEY (and optional TAVILY_API_KEY, AXIOM_GROQ_MODEL=qwen/qwen3.8-27b) to .env
-docker compose up --build --wait
-```
+The 12-question benchmark was exposed during development. Its numerical slots are rubric-defined values, not independent questions. Correct arithmetic does not establish that a plan captures the user's full intent. The latest evaluator release, `1a63ac9`, was not freshly benchmarked. See the [benchmark report](docs/final/BENCHMARK-REPORT.md) for model comparisons, tolerances and historical results. The later external-evidence review is summarized in the [experimental branch](https://github.com/06-aakash-06/axiom/tree/codex/portfolio-experiments).
 
-Open [http://127.0.0.1:8765/ask](http://127.0.0.1:8765/ask). Native setup without Docker:
+## Explore
+
+- [Evaluator overview](https://axiom-demo-20wr.onrender.com/) and [benchmark explorer](https://axiom-demo-20wr.onrender.com/benchmark) contain recorded walkthroughs. Hosted access may require a separately supplied token and the service may sleep.
+- [Live workspace](https://axiom-demo-20wr.onrender.com/ask) supports CPI-only requests when the service and any configured model provider are available. Recordings are not live inference.
+- [Transport investigation](docs/final/TRANSPORT-REPORT.md) demonstrates bounded action selection, evidence obligations and causal restraint. [Kerala investigation](docs/final/KERALA-REPORT.md) shows a deterministic, cross-source correlation and sensitivity analysis.
+- [Recorded question summaries](src/axiom/evaluator_recordings/) contain the saved evaluator walkthroughs. They are summaries rather than raw model traces.
+
+## Run and test
+
+Python 3.13 is required. The [quickstart](docs/research-platform/QUICKSTART.md) covers Docker and local execution. Full data-backed execution requires an authorized private bundle. The public repository does not include the CPI snapshot or other restricted captures. See [data access and redistribution](docs/research-platform/DATA-ACCESS.md). Some hosted functionality also requires provider credentials.
+
+To run synthetic contract and evidence-checking tests without publisher data or model calls:
 
 ```sh
 python3.13 -m venv .venv
 .venv/bin/python -m pip install --no-deps -r requirements.lock
-.venv/bin/python scripts/research_start.py
+.venv/bin/python -m pip install pytest
+.venv/bin/python -m pytest -q tests/test_analytical_contracts.py tests/test_research_claims.py
 ```
 
-## Four Mandatory CPI Reference Pairs & Data Vintage
+These tests exercise typed analytical contracts and synthetic external-evidence checks. They do not reproduce the data-backed benchmark. The [CI workflow](.github/workflows/ci.yml) lists a broader test selection, and the [evaluator documentation index](docs/release/EVALUATOR-INDEX.md) links operational, semantic and evaluation material.
 
-Frozen benchmark snapshot (`cpi.sqlite` SHA-256 `21d3c57753ad6f5fa68ee6323d5a4f536f3efe4c6616fd09bcdcfebe3e3bdf6a`) and archived **November 12, 2026 MoSPI release** match all four reference pairs exactly:
+## Project scope
 
-| Period | Geography | Category (Combined, Current, Base 2024) | Frozen / Release Index | Frozen / Release YoY | Fresh eSankhyiki API |
-| --- | --- | --- | ---: | ---: | --- |
-| `2026-10` | All India | `CPI (General)` | `110.05` | `6.09%` | **`110.06`** / `6.09%` *(vintage difference)* |
-| `2026-09` | All India | `CPI (General)` | `109.49` | `5.54%` | `109.49` / `5.54%` |
-| `2026-10` | All India | `Food and beverages` | `112.78` | `8.51%` | `112.78` / `8.51%` |
-| `2026-10` | Tamil Nadu | `CPI (General)` | `111.01` | `7.29%` | `111.01` / `7.29%` |
+The frozen CPI snapshot contains 1,514,120 observations. Full local mode also supports selected WPI, PPAC and Kerala DES data, subject to the authorized bundle and native coverage. Source identities, periods, units and vintages matter when combining datasets. Graph relationships authorize specific uses and do not establish causality or row-level lineage.
 
-Both the frozen release (`110.05`) and the newer publisher API response (`110.06`) report **`6.09%`** inflation for October 2026 national headline CPI. Axiom preserves the frozen benchmark snapshot and its hashes without modification; the publisher's reason for the `0.01` index-point discrepancy is not established in the inspected artifacts.
-
-## Model & Environment Configuration
-
-| Variable | Description | Default |
-| --- | --- | --- |
-| `GROQ_API_KEY` | GroqCloud API key (loaded externally; never committed) | Unset |
-| `TAVILY_API_KEY` | Optional Tavily API key for hybrid web research | Unset |
-| `AXIOM_CPI_PROVIDER` | Planner backend (`groq` or `ollama`) | `groq` |
-| `AXIOM_GROQ_MODEL` | Groq model ID (`qwen/qwen3.8-27b`, `openai/gpt-oss-20b`, `openai/gpt-oss-120b`) | `openai/gpt-oss-120b` (`MODEL_ID` constant; set `qwen/qwen3.8-27b` for recommended config) |
-| `AXIOM_CPI_ONLY` | Restrict deployment to MoSPI Category A CPI only (`1`/`0`) | `0` |
-| `AXIOM_DEMO_TOKEN` | Shared evaluator access token enforced on HTML views and API reads/writes | Unset |
-| `AXIOM_RATE_LIMIT_RPM` | Per-IP `POST` rate limit on job and auth endpoints | `20` (in `.env.example`) |
-| `AXIOM_ALLOWED_HOSTS` | Allowed `Host` headers behind a reverse proxy | Loopback-only |
-| `AXIOM_ALLOWED_ORIGINS` | Allowed CORS `Origin` headers | Loopback-only |
-| `AXIOM_BUILD_SHA` | Non-sensitive build SHA exposed on `/health` (auto-reads `RENDER_GIT_COMMIT` on Render) | `local` |
-
-## Testing & Verification
-
-```sh
-python -m pytest -q tests/test_analytical_contracts.py tests/test_cpi_analytics.py \
-  tests/test_semantic_planner.py tests/test_hybrid_stream.py tests/test_research_claims.py \
-  tests/test_research_workspace.py tests/test_phase9g2_graph.py tests/test_research_web.py \
-  tests/test_cloud_deployment.py
-```
-
-No secrets, raw private datasets, model weights, or private benchmark ground-truth answers are committed to this repository.
-
-## Known Limitations
-
-- **External explanatory coverage:** Historical hybrid claim verification supported only `1/17` claims (`0/5` Q10, `1/12` Q11) because undated/off-scope web passages are rejected rather than overclaimed.
-- **Data redistribution:** Only MoSPI Category A CPI is authorized for public CPI-only hosting; Kerala DES and PPAC captures remain private for authorized local evaluation.
-- **Single-tenant demo auth:** `AXIOM_DEMO_TOKEN` gates evaluator access across all routes and API endpoints; it is not multi-tenant per-user RBAC.
-- **Compound intents:** Single `PlanV1` execution handles one primary operation/measure at a time and clarifies explicit compound requests (e.g., count + list, or mixed index + YoY).
-- **Observational scope:** Axiom measures association and arithmetic decomposition; it does not identify causal economic effects.
-
-## AI Coding Assistant Disclosure
-
-AI coding assistants (Codex and Antigravity / Gemini) were used during repository development, refactoring, test authoring, remediation, documentation drafting, and verification orchestration. All architectural boundaries, security exclusions, benchmark evaluations, and outgoing public diffs were reviewed against the actual implementation and reproducible test runs.
+Axiom was developed for an assessment. AI coding assistants were used substantially during development, testing and documentation. The project is a research prototype, and the reported results are scoped to the documented runs.
