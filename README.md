@@ -21,6 +21,10 @@ The model helps interpret questions and select bounded actions. The analytical e
 
 The 12-question benchmark was exposed during development. Its numerical slots are rubric-defined values, not independent questions. Correct arithmetic does not establish that a plan captures the user's full intent. The latest evaluator release, `1a63ac9`, was not freshly benchmarked. See the [benchmark report](docs/final/BENCHMARK-REPORT.md) for model comparisons, tolerances and historical results. The later external-evidence review is summarized in the [experimental branch](https://github.com/06-aakash-06/axiom/tree/codex/portfolio-experiments).
 
+## Additional experiments
+
+Post-submission experiments investigated semantic plan intent and external-evidence classification. These are research findings, not capabilities integrated into the evaluator release. In the Semantic Intelligence V3 10-case holdout, intent correctness rose from 6/10 to 8/10; remaining errors and the small sample limit the result. External Evidence V2 reached 10/10 on a corrected 10-case replay, but that replay was non-blind. Neither experiment used fresh model inference. The [experimental summary](docs/experiments/README.md) provides development results, numerical-slot results, methods and limitations. It publishes sanitized findings, not the experimental implementation or the private materials needed for independent reproduction.
+
 ## Explore
 
 - [Evaluator overview](https://axiom-demo-20wr.onrender.com/) and [benchmark explorer](https://axiom-demo-20wr.onrender.com/benchmark) contain recorded walkthroughs. Hosted access may require a separately supplied token and the service may sleep.
